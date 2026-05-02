@@ -1,0 +1,447 @@
+\documentclass[aspectratio=169]{beamer}
+
+\usetheme{Madrid}
+\usecolortheme{default}
+
+\definecolor{primaryblue}{RGB}{0,102,204}
+\definecolor{accentgreen}{RGB}{0,153,102}
+\definecolor{warningorange}{RGB}{255,153,51}
+\definecolor{premiumgold}{RGB}{255,193,7}
+\definecolor{deepgray}{RGB}{52,58,64}
+\definecolor{lightgray}{RGB}{248,249,250}
+\definecolor{successgreen}{RGB}{40,167,69}
+\definecolor{dangerred}{RGB}{220,53,69}
+\definecolor{purplecolor}{RGB}{153,51,255}
+\definecolor{cyancolor}{RGB}{0,172,193}
+
+\setbeamercolor{structure}{fg=primaryblue}
+\setbeamercolor{frametitle}{bg=primaryblue,fg=white}
+\setbeamercolor{title}{fg=primaryblue}
+\setbeamercolor{author}{fg=deepgray}
+\setbeamercolor{institute}{fg=deepgray}
+\setbeamercolor{date}{fg=deepgray}
+\setbeamercolor{item}{fg=primaryblue}
+\setbeamercolor{enumerate item}{fg=primaryblue}
+
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric,arrows,positioning,shadows,decorations.pathmorphing,backgrounds,calc}
+\usepackage{fontawesome}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{multicol}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\usepackage{colortbl}
+
+\usepackage{eso-pic}
+\graphicspath{{../assets/images/}}
+
+\newtcolorbox{advantagebox}{colback=successgreen!10,colframe=successgreen,boxrule=1pt,arc=3pt,left=5pt,right=5pt,top=5pt,bottom=5pt}
+\newtcolorbox{disadvantagebox}{colback=dangerred!10,colframe=dangerred,boxrule=1pt,arc=3pt,left=5pt,right=5pt,top=5pt,bottom=5pt}
+\newtcolorbox{infobox}{colback=primaryblue!10,colframe=primaryblue,boxrule=1pt,arc=3pt,left=5pt,right=5pt,top=5pt,bottom=5pt}
+\newtcolorbox{warningbox}{colback=warningorange!10,colframe=warningorange,boxrule=1pt,arc=3pt,left=5pt,right=5pt,top=5pt,bottom=5pt}
+\newtcolorbox{keybox}{colback=premiumgold!15,colframe=premiumgold!80!black,boxrule=1pt,arc=3pt,left=5pt,right=5pt,top=5pt,bottom=5pt}
+
+\title[Automatizaci\'on Python Desktop]{CLASE 3 --- pywinauto, Accessibility Insights y Localizadores}
+\subtitle{\faDesktop\ Curso de Automatizaci\'on Python para Aplicaciones Desktop}
+\author[Carlos Gamarra]{Ingeniero de Automatizaci\'on\\{\large \textbf{Carlos Gamarra}}\inst{1}}
+
+\begin{document}
+	\shorthandoff{"}
+	\date{\faCalendar\ 26 de Abril del 2026}
+	
+	%% PORTADA
+	\begin{frame}[plain]
+		\begin{tikzpicture}[remember picture,overlay]
+			\fill[white] (current page.south west) rectangle (current page.north east);
+			\fill[primaryblue!92!black]
+			(current page.north west) -- ([xshift=10cm]current page.north west) --
+			([xshift=5.5cm]current page.south west) -- (current page.south west) -- cycle;
+			\fill[premiumgold]
+			([xshift=10cm]current page.north west) -- ([xshift=10.5cm]current page.north west) --
+			([xshift=6.0cm]current page.south west) -- ([xshift=5.5cm]current page.south west) -- cycle;
+			\fill[accentgreen!85]
+			([xshift=10.5cm]current page.north west) -- ([xshift=11.0cm]current page.north west) --
+			([xshift=6.5cm]current page.south west) -- ([xshift=6.0cm]current page.south west) -- cycle;
+			\fill[deepgray!12] (current page.south west) rectangle ([yshift=1.0cm]current page.south east);
+			\node[text=premiumgold, font=\scriptsize\bfseries\sffamily, anchor=west]
+			at ([xshift=0.55cm, yshift=1.8cm]current page.west) {C\ L\ A\ S\ E};
+			\node[text=white, font=\fontsize{90}{90}\selectfont\bfseries, anchor=west]
+			at ([xshift=0.4cm, yshift=0.0cm]current page.west) {3};
+			\draw[premiumgold!70, line width=1.5pt]
+			([xshift=0.55cm, yshift=-1.5cm]current page.west) -- ([xshift=4.8cm, yshift=-1.5cm]current page.west);
+			\node[text=white!55, font=\tiny\sffamily, anchor=west]
+			at ([xshift=0.55cm, yshift=-1.9cm]current page.west) {\faDesktop\ PYTHON PARA APLICACIONES DESKTOP};
+			\node[text=deepgray!50, font=\tiny\bfseries\sffamily, anchor=west]
+			at ([xshift=11.8cm, yshift=2.5cm]current page.west) {CURSO DE AUTOMATIZACI\'ON DESKTOP --- PYTHON};
+			\node[text=primaryblue!90!black, font=\large\bfseries, anchor=west, text width=7.5cm]
+			at ([xshift=11.6cm, yshift=1.4cm]current page.west)
+			{pywinauto,\\ Accessibility Insights\\ y Localizadores};
+			\draw[accentgreen, line width=2pt]
+			([xshift=11.6cm, yshift=0.3cm]current page.west) -- ([xshift=16.0cm, yshift=0.3cm]current page.west);
+			\node[text=deepgray, font=\small, anchor=west]
+			at ([xshift=11.6cm, yshift=-0.35cm]current page.west) {\faUser\ Carlos Gamarra};
+			\node[text=deepgray!70, font=\scriptsize, anchor=west]
+			at ([xshift=11.6cm, yshift=-0.95cm]current page.west) {Ingeniero de Automatizaci\'on};
+			\node[text=deepgray!60, font=\scriptsize, anchor=west]
+			at ([xshift=11.6cm, yshift=-1.5cm]current page.west) {\faCalendar\ 26 de Abril del 2026};
+		\end{tikzpicture}
+	\end{frame}
+	
+	\begin{frame}{Contenido}
+		\tableofcontents
+	\end{frame}
+	\AtBeginSection[]{
+		\begin{frame}{Contenido}
+			\tableofcontents[currentsection, sectionstyle=show/shaded, subsectionstyle=show/show/shaded]
+		\end{frame}
+	}
+	\AtBeginSubsection[]{
+		\begin{frame}{Contenido}
+			\tableofcontents[currentsection, sectionstyle=show/shaded, subsectionstyle=show/shaded/hide]
+		\end{frame}
+	}
+	
+	%% SECCIÃ“N 1: PYWINAUTO
+	\section{\texorpdfstring{\faDesktop}{} 3.1 pywinauto: El Selenium del Desktop}
+	\subsection{\texorpdfstring{\faDesktop}{} 3.1.1 Backends y Conexi\'on a la App}
+	
+	\begin{frame}{\faDesktop\ pywinauto: Backends y Conexi\'on a la App}
+		\begin{infobox}
+			\textbf{\faLightbulbO\ pywinauto} es la librer\'ia Python para controlar apps Windows. Accede a elementos UI mediante la API de accesibilidad del sistema operativo --- sin imitar clics de rat\'on.
+		\end{infobox}
+		\begin{columns}[t]
+			\column{0.45\textwidth}
+			\textbf{\faCode\ Backends disponibles:}
+			\begin{keybox}
+				\textbf{uia} (UI Automation)\\
+				Apps modernas: UWP, WPF, WinForms.\\
+				\textbf{Recomendado para la Calculadora.}\\[6pt]
+				\textbf{win32}\\
+				Apps legacy Win32 / MFC.
+			\end{keybox}
+			\column{0.52\textwidth}
+			\textbf{\faCode\ C\'odigo de conexi\'on:}
+			\begin{keybox}
+				\small
+				\texttt{from pywinauto import Application}\\
+				\texttt{app = Application(backend="uia")}\\
+				\texttt{app.start("calc.exe")}\\
+				\texttt{win = app.window(title="Calculadora")}
+			\end{keybox}
+			\begin{advantagebox}
+				\small\textbf{\faCheckCircle\ start() vs connect():}\\
+				\texttt{app.start("calc.exe")} lanza la app.\\
+				\texttt{app.connect(title="Calculadora")} se adjunta a una ya abierta.
+			\end{advantagebox}
+		\end{columns}
+	\end{frame}
+	
+	\begin{frame}{\faDesktop\ Elegir Backend y Depurar la App}
+		\begin{columns}[t]
+			\column{0.55\textwidth}
+			\textbf{\faCode\ Primera herramienta de depuraci\'on:}
+			\begin{keybox}
+				\texttt{win.print\_control\_identifiers()}\\[4pt]
+				Imprime toda la jerarqu\'ia con sus propiedades: AutomationId, ControlType, ClassName y t\'itulo de cada elemento.
+			\end{keybox}
+			\begin{infobox}
+				\small\textbf{\faInfoCircle\ Flujo recomendado:} (1) conectar la app, (2) llamar \texttt{print\_control\_identifiers()}, (3) identificar el \texttt{auto\_id} del elemento, (4) usarlo en el Page Object.
+			\end{infobox}
+			\column{0.42\textwidth}
+			\begin{warningbox}
+				\textbf{\faExclamationTriangle\ Elegir backend:} Si \texttt{uia} no encuentra elementos, prueba \texttt{win32}. Una app WPF puede no responder a \texttt{win32}.
+			\end{warningbox}
+			\begin{keybox}
+				\small\textbf{\faLightbulbO\ Tip:} Abre Python en modo interactivo con la app abierta y ejecuta \texttt{print\_control\_identifiers()} para explorar en tiempo real.
+			\end{keybox}
+		\end{columns}
+	\end{frame}
+	
+	\subsection{\texorpdfstring{\faSearch}{} 3.1.2 Navegar la Jerarqu\'ia de Controles}
+	
+	\begin{frame}{\faSearch\ child\_window(): Navegar y Controlar Elementos}
+		\begin{columns}[t]
+			\column{0.55\textwidth}
+			\textbf{\faCode\ Navegar la jerarqu\'ia:}
+			\begin{keybox}
+				\scriptsize
+				\texttt{\# Navegar por child\_window}\\
+				\texttt{panel = win.child\_window(}\\
+				\texttt{\ \ auto\_id="NumberPad")}\\[4pt]
+				\texttt{btn5 = win.child\_window(}\\
+				\texttt{\ \ auto\_id="num5Button",}\\
+				\texttt{\ \ control\_type="Button")}\\[4pt]
+				\texttt{\# Verificar existencia}\\
+				\texttt{btn5.exists(timeout=3)}\\[4pt]
+				\texttt{\# Hacer clic}\\
+				\texttt{btn5.click\_input()}\\[4pt]
+				\texttt{\# Leer texto}\\
+				\texttt{resultado = win.child\_window(}\\
+				\texttt{\ \ auto\_id="CalculatorResults"}\\
+				\texttt{).window\_text()}
+			\end{keybox}
+			\column{0.42\textwidth}
+			\begin{advantagebox}
+				\textbf{\faCheckCircle\ child\_window()} acepta: \texttt{auto\_id}, \texttt{title}, \texttt{control\_type}, \texttt{class\_name}. Combinarlos aumenta la precisi\'on.
+			\end{advantagebox}
+			\begin{infobox}
+				\small\textbf{\faInfoCircle\ exists()} verifica si el elemento est\'a presente sin lanzar excepci\'on. Ideal para assertions condicionales antes de interactuar.
+			\end{infobox}
+		\end{columns}
+	\end{frame}
+	
+	\begin{frame}{\faSearch\ click() vs click\_input() y Profundidad de Controles}
+		\begin{columns}[t]
+			\column{0.55\textwidth}
+			\begin{infobox}
+				\textbf{\faInfoCircle\ click() vs click\_input():}\\[4pt]
+				\texttt{click()} --- invoca la API de Windows directamente. M\'as r\'apido, no requiere foco.\\[6pt]
+				\texttt{click\_input()} --- simula input real del mouse. Preferible para apps que requieren foco de ventana.\\[6pt]
+				\textbf{Regla:} usar \texttt{click\_input()} en producci\'on para mayor fidelidad con el usuario real.
+			\end{infobox}
+			\column{0.42\textwidth}
+			\begin{warningbox}
+				\textbf{\faExclamationTriangle\ Profundidad:} Algunos controles est\'an anidados varios niveles. Accessibility Insights muestra la jerarqu\'ia completa visualmente.
+			\end{warningbox}
+			\begin{keybox}
+				\small\textbf{\faLightbulbO\ window\_text()} lee el texto visible del control. Para campos de entrada usar \texttt{get\_value()} seg\'un el tipo de control.
+			\end{keybox}
+		\end{columns}
+	\end{frame}
+	
+	%% SECCIÃ“N 2: ACCESSIBILITY INSIGHTS
+	\section{\texorpdfstring{\faEye}{} 3.2 Accessibility Insights: DevTools del Desktop}
+	\subsection{\texorpdfstring{\faEye}{} 3.2.1 Propiedades UIA Clave}
+	
+	\begin{frame}{\faEye\ Accessibility Insights: Inspeccionando la UI Windows}
+		\begin{infobox}
+			\textbf{\faLightbulbO\ Accessibility Insights} es la herramienta Microsoft para inspeccionar elementos UI en Windows. Es el equivalente al Inspector de Chrome para el Desktop.
+		\end{infobox}
+		\vspace{0.4em}
+		\begin{columns}[t]
+			\column{0.55\textwidth}
+			\begin{keybox}
+				\textbf{\faDownload\ Instalaci\'on:}\\
+				\texttt{accessibilityinsights.io}\\[4pt]
+				Modo \textbf{FastPass}: hover sobre cualquier elemento para ver sus propiedades UIA en tiempo real.\\[4pt]
+				Muestra: AutomationId, Name, ControlType, ClassName y jerarqu\'ia padre-hijo.
+			\end{keybox}
+			\column{0.42\textwidth}
+			\begin{advantagebox}
+				\small\textbf{\faCheckCircle\ Calculadora Windows:} AutomationIds estables: \texttt{num0Button}--\texttt{num9Button}, \texttt{plusButton}, \texttt{equalButton}, \texttt{CalculatorResults}.
+			\end{advantagebox}
+			\begin{infobox}
+				\small\textbf{\faInfoCircle\ Regla:} Si la app tiene AutomationIds bien asignados, el mantenimiento del framework cae a casi cero.
+			\end{infobox}
+		\end{columns}
+	\end{frame}
+	
+	\begin{frame}{\faEye\ Jerarqu\'ia de Preferencia de Localizadores}
+		\begin{columns}[t]
+			\column{0.55\textwidth}
+			\textbf{\faSortAmountAsc\ Orden de preferencia:}
+			\begin{keybox}
+				\textbf{1. AutomationId} \faThumbsUp\\
+				Asignado por el dev. Estable y \'unico.\\
+				\texttt{auto\_id="num5Button"}\\[5pt]
+				\textbf{2. Name + ControlType}\\
+				Texto visible. Sensible al idioma de Windows.\\
+				\texttt{title="5", control\_type="Button"}\\[5pt]
+				\textbf{3. ClassName}\\
+				Nombre interno de clase Windows. Fr\'agil.\\[5pt]
+				\textbf{4. XPath / depth} \faTimes\\
+				Evitar siempre: se rompe ante cualquier cambio de layout.
+			\end{keybox}
+			\column{0.42\textwidth}
+			\begin{advantagebox}
+				\small\textbf{\faCheckCircle\ Regla de oro:} Siempre usar \texttt{AutomationId} cuando est\'a disponible. Es la propiedad m\'as robusta y resistente a cambios de UI.
+			\end{advantagebox}
+			\begin{warningbox}
+				\small\textbf{\faExclamationTriangle\ Name sensible al idioma:} Si Windows est\'a en ingl\'es, un bot\'on puede tener un nombre distinto. El AutomationId no cambia con el idioma.
+			\end{warningbox}
+		\end{columns}
+	\end{frame}
+	
+	%% SECCIÃ“N 3: ESTRATEGIAS Y ERRORES
+	\section{\texorpdfstring{\faSearch}{} 3.3 Estrategias de Localizaci\'on y Errores Comunes}
+	\subsection{\texorpdfstring{\faSearch}{} 3.3.1 M\'etodos y best\_match}
+	
+	\begin{frame}{\faSearch\ Estrategias de Localizaci\'on en pywinauto}
+		\begin{columns}[t]
+			\column{0.55\textwidth}
+			\textbf{\faCode\ M\'etodos de localizaci\'on:}
+			\begin{keybox}
+				\small
+				\texttt{\# Por AutomationId (preferido)}\\
+				\texttt{e = win.child\_window(}\\
+				\texttt{\ auto\_id="equalButton")}\\[4pt]
+				\texttt{\# Por t\'itulo + tipo}\\
+				\texttt{e = win.child\_window(}\\
+				\texttt{\ title="=",}\\
+				\texttt{\ control\_type="Button")}\\[4pt]
+				\texttt{\# best\_match (solo exploraci\'on)}\\
+				\texttt{e = win["="]\ \# acceso directo}\\[4pt]
+				\texttt{\# Por ClassName}\\
+				\texttt{e = win.child\_window(}\\
+				\texttt{\ class\_name="Button")}
+			\end{keybox}
+			\column{0.42\textwidth}
+			\begin{advantagebox}
+				\small\textbf{\faCheckCircle\ best\_match} usa algoritmo fuzzy. \'Util para explorar r\'apido en consola interactiva REPL.
+			\end{advantagebox}
+			\begin{warningbox}
+				\small\textbf{\faExclamationTriangle\ best\_match} puede dar falsos positivos. No usar en Page Objects de producci\'on.
+			\end{warningbox}
+		\end{columns}
+	\end{frame}
+	
+	\begin{frame}{\faExclamationTriangle\ Errores Comunes en pywinauto}
+		\begin{columns}[t]
+			\column{0.55\textwidth}
+			\begin{disadvantagebox}
+				\textbf{ElementNotFoundError}\\
+				El \texttt{auto\_id} no existe o la ventana no est\'a lista.\\[4pt]
+				\textbf{Soluci\'on:} Ejecutar \texttt{print\_control\_identifiers()} para ver los ids reales.
+			\end{disadvantagebox}
+			\begin{disadvantagebox}
+				\textbf{ElementAmbiguousError}\\
+				Varios elementos coinciden con los criterios.\\[4pt]
+				\textbf{Soluci\'on:} Agregar m\'as criterios: \texttt{control\_type}, \texttt{title} o \texttt{found\_index}.
+			\end{disadvantagebox}
+			\column{0.42\textwidth}
+			\begin{disadvantagebox}
+				\textbf{TimeoutError}\\
+				La app tarda en cargar el elemento.\\[4pt]
+				\textbf{Soluci\'on:} Usar \texttt{wait("exists", timeout=10)} antes de interactuar.
+			\end{disadvantagebox}
+			\begin{infobox}
+				\small\textbf{\faInfoCircle\ Patr\'on defensivo:}\\
+				\texttt{if btn.exists(timeout=5):}\\
+				\texttt{\ \ btn.click\_input()}\\
+				\texttt{else:}\\
+				\texttt{\ \ raise AssertionError(...)}
+			\end{infobox}
+		\end{columns}
+	\end{frame}
+	
+	%% SECCIÃ“N 4: PAGE OBJECTS
+	\section{\texorpdfstring{\faMap}{} 3.4 El Patr\'on Page Object en Desktop}
+	\subsection{\texorpdfstring{\faMap}{} 3.4.1 Modelar Localizadores como Page Objects}
+	
+	\begin{frame}{\faMap\ Page Objects: El Principio}
+		\begin{infobox}
+			\textbf{\faInfoCircle\ Principio:} Un Page Object agrupa \textbf{todos los localizadores de una ventana}. Los steps no conocen \texttt{auto\_id}s --- solo llaman m\'etodos del Page Object.
+		\end{infobox}
+		\vspace{-0.4em}
+		\begin{columns}[t]
+			\column{0.55\textwidth}
+			\textbf{\faCode\ main/page/CalculadoraPage.py:}
+			\begin{keybox}
+				\scriptsize
+				\texttt{class CalculadoraPage:}\\
+				\texttt{\ def \_\_init\_\_(self, ventana):}\\
+				\texttt{\ \ self.\_win = ventana}\\[2pt]
+				\texttt{\ @property}\\
+				\texttt{\ def boton\_5(self):}\\
+				\texttt{\ \ return self.\_win.child\_window(}\\
+				\texttt{\ \ \ auto\_id="num5Button",}\\
+				\texttt{\ \ \ control\_type="Button")}\\[2pt]
+				\texttt{\ @property}\\
+				\texttt{\ def resultado(self):}\\
+				\texttt{\ \ return self.\_win.child\_window(}\\
+				\texttt{\ \ \ auto\_id="CalculatorResults",}\\
+				\texttt{\ \ \ control\_type="Text")}
+			\end{keybox}
+			\column{0.42\textwidth}
+			\begin{advantagebox}
+				\small\textbf{\faCheckCircle\ @property} --- expone el localizador como atributo. Se llama igual que un atributo pero siempre devuelve un elemento fresco de la UI.
+			\end{advantagebox}
+			\begin{infobox}
+				\small\textbf{\faInfoCircle\ self.\_win} --- la ventana pywinauto se guarda en el constructor y se reutiliza en cada property, evitando reconexiones repetidas.
+			\end{infobox}
+		\end{columns}
+	\end{frame}
+	
+	\begin{frame}{\faMap\ Ventajas del Patr\'on Page Object}
+		\begin{columns}[t]
+			\column{0.55\textwidth}
+			\begin{advantagebox}
+				\textbf{\faCheckCircle\ Un solo punto de cambio:} Si el \texttt{auto\_id} cambia, solo se edita \texttt{CalculadoraPage.py}. Los steps y tasks no cambian.
+			\end{advantagebox}
+			\begin{advantagebox}
+				\textbf{\faCheckCircle\ Legibilidad:} \texttt{page.boton\_5.click\_input()} es claro.\\
+				{\scriptsize\texttt{win.child\_window(auto\_id="num5Button")}}\\
+				{\scriptsize\texttt{.click\_input()}} en el step es ilegible.
+			\end{advantagebox}
+			\column{0.42\textwidth}
+			\begin{keybox}
+				\textbf{\faArrowRight\ En Clase 4} las capas \texttt{interaction/}, \texttt{tasks/} y \texttt{question/} encapsulan estas llamadas al Page Object dentro del modelo ISTQB TAE.
+			\end{keybox}
+			\begin{infobox}
+				\small\textbf{\faInfoCircle\ Separaci\'on:} El Page Object conoce \textit{c\'omo} localizar. Las tasks conocen \textit{qu\'e} hacer. Los steps conocen \textit{cu\'ando} hacerlo.
+			\end{infobox}
+		\end{columns}
+	\end{frame}
+	
+	%% LECCIONES APRENDIDAS
+	\section{\texorpdfstring{\faCheckCircle}{} 3.5 Lecciones Aprendidas}
+	
+	\begin{frame}{\faCheckCircle\ Lecciones Aprendidas --- Clase 3}
+		\begin{infobox}
+			\textbf{\faGraduationCap\ En esta clase aprendimos:}
+			\begin{columns}
+				\column{0.5\textwidth}
+				\begin{itemize}[label=\textcolor{primaryblue}{\faCheckCircle}]
+					\item \textbf{pywinauto:} backends uia vs win32
+					\item \textbf{start() vs connect():} lanzar o adjuntarse
+					\item \textbf{Accessibility Insights:} inspeccionar UIA
+					\item \textbf{AutomationId:} la propiedad m\'as estable
+				\end{itemize}
+				\column{0.5\textwidth}
+				\begin{itemize}[label=\textcolor{primaryblue}{\faCheckCircle}]
+					\item \textbf{child\_window():} navegar la jerarqu\'ia
+					\item \textbf{Errores comunes:} NotFound, Ambiguous, Timeout
+					\item \textbf{Page Object:} centralizar localizadores
+					\item \textbf{best\_match:} solo para exploraci\'on
+				\end{itemize}
+			\end{columns}
+		\end{infobox}
+		\begin{keybox}
+			\textbf{\faArrowRight\ Pr\'oxima Clase:} \textbf{Clase 4 --- Capas ISTQB + C\'odigo}: c\'omo las capas interaction/, page/, tasks/ y question/ se mapean al modelo ISTQB TAE v2.0 y por qu\'e esta arquitectura escala.
+		\end{keybox}
+	\end{frame}
+	
+	\begin{frame}[plain]
+		\begin{tikzpicture}[remember picture,overlay]
+			\fill[deepgray!95!black] (current page.south west) rectangle (current page.north east);
+			\fill[premiumgold] (current page.north west) rectangle ([yshift=-0.45cm]current page.north east);
+			\fill[primaryblue!80] (current page.south west) rectangle ([yshift=0.45cm]current page.south east);
+			\draw[white!25, line width=1pt, rounded corners=8pt]
+			([xshift=1.5cm, yshift=1.2cm]current page.south west)
+			rectangle ([xshift=-1.5cm, yshift=-1.2cm]current page.north east);
+			\node[text=premiumgold, font=\fontsize{28}{28}\selectfont]
+			at ([yshift=1.9cm]current page.center) {\faDesktop};
+			\draw[premiumgold, line width=1.5pt]
+			([xshift=-3.5cm, yshift=0.9cm]current page.center) -- ([xshift=3.5cm, yshift=0.9cm]current page.center);
+			\node[text=white, font=\Large\bfseries, anchor=center]
+			at ([yshift=0.35cm]current page.center) {!`Hasta la Pr\'oxima Clase!};
+			\node[text=white, font=\normalsize\bfseries, anchor=center]
+			at ([yshift=-0.3cm]current page.center) {Clase 3 --- pywinauto y Localizadores};
+			\node[text=white!60, font=\small, anchor=center]
+			at ([yshift=-0.95cm]current page.center) {Automatizaci\'on Python para Aplicaciones Desktop};
+			\node[text=premiumgold!80, font=\footnotesize, anchor=center]
+			at ([yshift=-1.55cm]current page.center) {Ingeniero de Automatizaci\'on --- Carlos Gamarra};
+			\draw[premiumgold, line width=1.5pt]
+			([xshift=-3.5cm, yshift=-2.05cm]current page.center) -- ([xshift=3.5cm, yshift=-2.05cm]current page.center);
+			\node[text=accentgreen!70, font=\scriptsize, anchor=center]
+			at ([yshift=-2.5cm]current page.center) {\faStar\ !`Nos vemos en la Clase 4! \faStar};
+		\end{tikzpicture}
+	\end{frame}
+	
+\end{document}

@@ -1,0 +1,588 @@
+\documentclass[aspectratio=169]{beamer}
+
+\usetheme{Madrid}
+\usecolortheme{default}
+
+\definecolor{primaryblue}{RGB}{0,102,204}
+\definecolor{accentgreen}{RGB}{0,153,102}
+\definecolor{warningorange}{RGB}{255,153,51}
+\definecolor{premiumgold}{RGB}{255,193,7}
+\definecolor{deepgray}{RGB}{52,58,64}
+\definecolor{lightgray}{RGB}{248,249,250}
+\definecolor{successgreen}{RGB}{40,167,69}
+\definecolor{dangerred}{RGB}{220,53,69}
+\definecolor{purplecolor}{RGB}{153,51,255}
+\definecolor{cyancolor}{RGB}{0,172,193}
+
+\setbeamercolor{structure}{fg=primaryblue}
+\setbeamercolor{frametitle}{bg=primaryblue,fg=white}
+\setbeamercolor{title}{fg=primaryblue}
+\setbeamercolor{author}{fg=deepgray}
+\setbeamercolor{institute}{fg=deepgray}
+\setbeamercolor{date}{fg=deepgray}
+\setbeamercolor{item}{fg=primaryblue}
+\setbeamercolor{enumerate item}{fg=primaryblue}
+
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric,arrows,positioning,shadows,decorations.pathmorphing,backgrounds,calc}
+\usepackage{fontawesome}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{multicol}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\usepackage{colortbl}
+
+\usepackage{eso-pic}
+\graphicspath{{../assets/images/}}
+
+\newtcolorbox{advantagebox}{colback=successgreen!10,colframe=successgreen,boxrule=1pt,arc=3pt,left=5pt,right=5pt,top=5pt,bottom=5pt}
+\newtcolorbox{disadvantagebox}{colback=dangerred!10,colframe=dangerred,boxrule=1pt,arc=3pt,left=5pt,right=5pt,top=5pt,bottom=5pt}
+\newtcolorbox{infobox}{colback=primaryblue!10,colframe=primaryblue,boxrule=1pt,arc=3pt,left=5pt,right=5pt,top=5pt,bottom=5pt}
+\newtcolorbox{warningbox}{colback=warningorange!10,colframe=warningorange,boxrule=1pt,arc=3pt,left=5pt,right=5pt,top=5pt,bottom=5pt}
+\newtcolorbox{keybox}{colback=premiumgold!15,colframe=premiumgold!80!black,boxrule=1pt,arc=3pt,left=5pt,right=5pt,top=5pt,bottom=5pt}
+
+\title[Automatización Python Desktop]{CLASE 8 - Runner, Reportes, Logs y Buenas Prácticas}
+\subtitle{\faTrophy\ Curso de Automatización Python para Aplicaciones Desktop}
+\author[Carlos Gamarra]{Ingeniero de Automatización\\{\large \textbf{Carlos Gamarra}}\inst{1}}
+
+\begin{document}
+	\date{\faCalendar\ 25 de Febrero del 2026}
+
+	\begin{frame}[plain]
+		\begin{tikzpicture}[remember picture,overlay]
+			\fill[white] (current page.south west) rectangle (current page.north east);
+			\fill[primaryblue!92!black]
+			(current page.north west) -- ([xshift=10cm]current page.north west) --
+			([xshift=5.5cm]current page.south west) -- (current page.south west) -- cycle;
+			\fill[premiumgold]
+			([xshift=10cm]current page.north west) -- ([xshift=10.5cm]current page.north west) --
+			([xshift=6.0cm]current page.south west) -- ([xshift=5.5cm]current page.south west) -- cycle;
+			\fill[accentgreen!85]
+			([xshift=10.5cm]current page.north west) -- ([xshift=11.0cm]current page.north west) --
+			([xshift=6.5cm]current page.south west) -- ([xshift=6.0cm]current page.south west) -- cycle;
+			\fill[deepgray!12]
+			(current page.south west) rectangle ([yshift=1.0cm]current page.south east);
+			\node[text=premiumgold, font=\scriptsize\bfseries\sffamily, anchor=west]
+			at ([xshift=0.55cm, yshift=1.8cm]current page.west) {C\ L\ A\ S\ E};
+			\node[text=white, font=\fontsize{90}{90}\selectfont\bfseries, anchor=west]
+			at ([xshift=0.4cm, yshift=0.0cm]current page.west) {8};
+			\draw[premiumgold!70, line width=1.5pt]
+			([xshift=0.55cm, yshift=-1.5cm]current page.west) -- ([xshift=4.8cm, yshift=-1.5cm]current page.west);
+			\node[text=white!55, font=\tiny\sffamily, anchor=west]
+			at ([xshift=0.55cm, yshift=-1.9cm]current page.west) {\faTrophy\ AUTOMATIZACIÓN PYTHON PARA APLICACIONES DESKTOP};
+			\node[text=deepgray!50, font=\tiny\bfseries\sffamily, anchor=west]
+			at ([xshift=11.8cm, yshift=2.5cm]current page.west) {CURSO DE AUTOMATIZACIÓN DESKTOP};
+			\node[text=primaryblue!90!black, font=\large\bfseries, anchor=west, text width=7.5cm]
+			at ([xshift=11.6cm, yshift=1.4cm]current page.west)
+			{Runner, Reportes Allure,\\ Logs y Buenas Prácticas\\ SOLID y Clean Code};
+			\draw[accentgreen, line width=2pt]
+			([xshift=11.6cm, yshift=0.3cm]current page.west) -- ([xshift=16.0cm, yshift=0.3cm]current page.west);
+			\node[text=deepgray, font=\small, anchor=west]
+			at ([xshift=11.6cm, yshift=-0.35cm]current page.west) {\faUser\ Carlos Gamarra};
+			\node[text=deepgray!70, font=\scriptsize, anchor=west]
+			at ([xshift=11.6cm, yshift=-0.95cm]current page.west) {Ingeniero de Automatización};
+			\node[text=deepgray!60, font=\scriptsize, anchor=west]
+			at ([xshift=11.6cm, yshift=-1.5cm]current page.west) {\faCalendar\ 25 de Febrero del 2026};
+		\end{tikzpicture}
+	\end{frame}
+
+	\begin{frame}{Contenido}
+		\tableofcontents
+	\end{frame}
+	\AtBeginSection[]{
+		\begin{frame}{Contenido}
+			\tableofcontents[currentsection, sectionstyle=show/shaded, subsectionstyle=show/show/shaded]
+		\end{frame}
+	}
+	\AtBeginSubsection[]{
+		\begin{frame}{Contenido}
+			\tableofcontents[currentsection, sectionstyle=show/shaded, subsectionstyle=show/shaded/hide]
+		\end{frame}
+	}
+
+	%% ===========================
+	%% SECCIÓN 8.1
+	%% ===========================
+	\section{\texorpdfstring{\faPlay}{} 8.1 Ejecución, Control de Entornos y Reportes}
+
+	\subsection{\texorpdfstring{\faTerminal}{} 8.1.1 Runner y Configuración por Entorno}
+
+	\begin{frame}{\faTerminal\ El Runner: Cómo Ejecutar el Framework}
+		\begin{infobox}
+			\textbf{\faPlay\ Runner:} El sistema de ejecución permite correr todos los tests, filtrar por entorno, y controlar opciones de Behave desde un único punto de entrada.
+		\end{infobox}
+		\begin{columns}
+			\column{0.55\textwidth}
+			\textbf{\faCode\ \texttt{RunnerCalculadora.py}:}
+			\begin{keybox}
+				\texttt{import subprocess}\\
+				\texttt{import sys}\\
+				\texttt{from main.util.lector\_configuracion}\\
+				\texttt{\ \ import leer\_configuracion}\\[4pt]
+				\texttt{def ejecutar\_tests(entorno="dev"):}\\
+				\texttt{\ \ config = leer\_configuracion(entorno)}\\
+				\texttt{\ \ cmd = [}\\
+				\texttt{\ \ \ \ "behave",}\\
+				\texttt{\ \ \ \ "--no-capture",}\\
+				\texttt{\ \ \ \ f"--define", f"env=\{entorno\}",}\\
+				\texttt{\ \ \ \ "--format", "allure\_behave.formatter:}\\
+				\texttt{\ \ \ \ AllureFormatter",}\\
+				\texttt{\ \ \ \ "-o", "reports/allure-results"}\\
+				\texttt{\ \ ]}\\
+				\texttt{\ \ subprocess.run(cmd)}
+			\end{keybox}
+			\column{0.45\textwidth}
+			\textbf{\faFolderOpen\ \texttt{config/settings-dev.yaml}:}
+			\begin{keybox}
+				\texttt{app:}\\
+				\texttt{\ \ exe: "C:/Windows/System32/}\\
+				\texttt{\ \ \ \ \ \ \ \ calc.exe"}\\
+				\texttt{\ \ titulo: "Calculadora"}\\
+				\texttt{\ \ timeout: 5}\\[4pt]
+				\texttt{log:}\\
+				\texttt{\ \ nivel: "DEBUG"}\\
+				\texttt{\ \ archivo: "logs/dev.log"}\\[4pt]
+				\texttt{report:}\\
+				\texttt{\ \ directorio: "reports/allure-results"}
+			\end{keybox>
+			\begin{warningbox}
+				\textbf{\faExclamationTriangle\ Por qué YAML:} Permite cambiar la configuración (ruta del exe, timeouts) \textbf{sin tocar el código}. Solo cambias el archivo de configuración.
+			\end{warningbox}
+		\end{columns}
+	\end{frame}
+
+	\begin{frame}{\faGears\ Lector de Configuración y Control de Entornos}
+		\begin{infobox}
+			\textbf{\faGears\ \texttt{lector\_configuracion.py}:} Lee el YAML correcto según el entorno (dev, qa) y lo devuelve como diccionario Python. El entorno se pasa por parámetro al runner.
+		\end{infobox>
+		\begin{columns}
+			\column{0.5\textwidth}
+			\begin{keybox}
+				\texttt{import yaml}\\
+				\texttt{import os}\\[4pt]
+				\texttt{def leer\_configuracion(entorno="dev"):}\\
+				\texttt{\ \ ruta = os.path.join(}\\
+				\texttt{\ \ \ \ "config",}\\
+				\texttt{\ \ \ \ f"settings-\{entorno\}.yaml"}\\
+				\texttt{\ \ )}\\
+				\texttt{\ \ with open(ruta, "r",}\\
+				\texttt{\ \ \ \ \ \ \ encoding="utf-8") as f:}\\
+				\texttt{\ \ \ \ return yaml.safe\_load(f)}
+			\end{keybox}
+			\column{0.5\textwidth}
+			\begin{center}
+				\begin{tikzpicture}[scale=0.9]
+					\draw[fill=primaryblue!20, rounded corners=4pt] (0,5.5) rectangle (5.5,6.5);
+					\node[font=\scriptsize\bfseries] at (2.75,6.25) {\faTerminal\ Comando de Ejecución};
+					\node[font=\tiny] at (2.75,5.75) {\texttt{python -m test.runner dev}};
+
+					\draw[->, thick] (2.75,5.5) -- (2.75,5.0);
+
+					\draw[fill=accentgreen!20, rounded corners=4pt] (0,4.0) rectangle (5.5,5.0);
+					\node[font=\scriptsize\bfseries] at (2.75,4.7) {\faCode\ RunnerCalculadora.py};
+					\node[font=\tiny] at (2.75,4.25) {Llama a leer\_configuracion("dev")};
+
+					\draw[->, thick] (2.75,4.0) -- (2.75,3.5);
+
+					\draw[fill=warningorange!20, rounded corners=4pt] (0,2.5) rectangle (5.5,3.5);
+					\node[font=\scriptsize\bfseries] at (2.75,3.25) {\faFolderOpen\ settings-dev.yaml};
+					\node[font=\tiny] at (2.75,2.75) {Devuelve dict con configuración};
+
+					\draw[->, thick] (2.75,2.5) -- (2.75,2.0);
+
+					\draw[fill=purplecolor!10, rounded corners=4pt] (0,1.0) rectangle (5.5,2.0);
+					\node[font=\scriptsize\bfseries] at (2.75,1.7) {\faGears\ context.config en Behave};
+					\node[font=\tiny] at (2.75,1.25) {Disponible en todos los steps};
+				\end{tikzpicture}
+			\end{center}
+		\end{columns>
+	\end{frame}
+
+	\subsection{\texorpdfstring{\faBarChart}{} 8.1.2 Reportes Allure y Sistema de Logs}
+
+	\begin{frame}{\faBarChart\ Allure Reports: Reportes Profesionales}
+		\begin{infobox}
+			\textbf{\faBarChart\ Allure:} Framework de reportes que genera \textbf{HTML interactivo} con historial de ejecuciones, capturas de pantalla, pasos detallados, y categorización de fallos.
+		\end{infobox>
+		\begin{columns}
+			\column{0.5\textwidth}
+			\textbf{\faListOl\ Flujo de Generación:}
+			\begin{enumerate}[label=\textcolor{primaryblue}{\arabic*.}]
+				\item Ejecutar Behave con formatter de Allure:
+				\begin{keybox}
+					\texttt{behave --format allure\_behave.}\\
+					\texttt{formatter:AllureFormatter}\\
+					\texttt{-o reports/allure-results}
+				\end{keybox}
+				\item Los resultados se guardan como JSON en \texttt{reports/allure-results/}
+				\item Generar el reporte HTML:
+				\begin{keybox}
+					\texttt{allure serve reports/allure-results}
+				\end{keybox}
+				\item Se abre el navegador con el reporte interactivo
+			\end{enumerate}
+			\column{0.5\textwidth}
+			\begin{advantagebox}
+				\textbf{\faCheck\ Qué incluye Allure:}
+				\begin{itemize}[label=\textcolor{successgreen}{\faCheck}, leftmargin=*]
+					\item Dashboard con tasa de éxito/fallo
+					\item Detalle de cada escenario y paso
+					\item Capturas de pantalla en caso de fallo
+					\item Historial de tendencias entre ejecuciones
+					\item Categorización de tipos de fallo
+					\item Tiempo de ejecución por test
+				\end{itemize}
+			\end{advantagebox}
+			\begin{warningbox}
+				\textbf{\faPicture\ Screenshot en Fallos:} Configurado en \texttt{environment.py} (after\_scenario): si el escenario falla, captura pantalla y la adjunta a Allure automáticamente.
+			\end{warningbox}
+		\end{columns}
+	\end{frame}
+
+	\begin{frame}{\faFile\ Sistema de Logs: \texttt{registrador.py} y \texttt{FormatoConsola.py}}
+		\begin{infobox}
+			\textbf{\faFile\ Logs:} Un sistema de logs bien configurado \textbf{salva horas de depuración}. Cada acción importante queda registrada con timestamp, nivel y contexto.
+		\end{infobox}
+		\begin{columns}
+			\column{0.55\textwidth}
+			\textbf{\faCode\ \texttt{registrador.py}:}
+			\begin{keybox}
+				\texttt{import logging}\\
+				\texttt{from main.util.FormatoConsola}\\
+				\texttt{\ \ import FormatoConsola}\\[4pt]
+				\texttt{def obtener\_registrador(nombre="auto"):}\\
+				\texttt{\ \ logger = logging.getLogger(nombre)}\\
+				\texttt{\ \ if not logger.handlers:}\\
+				\texttt{\ \ \ \ handler = logging.StreamHandler()}\\
+				\texttt{\ \ \ \ handler.setFormatter(}\\
+				\texttt{\ \ \ \ \ \ FormatoConsola())}\\
+				\texttt{\ \ \ \ logger.addHandler(handler)}\\
+				\texttt{\ \ \ \ logger.setLevel(logging.DEBUG)}\\
+				\texttt{\ \ return logger}
+			\end{keybox>
+			\column{0.45\textwidth}
+			\begin{keybox}
+				\textbf{\faTerminal\ Salida en Consola:}\\[4pt]
+				\texttt{[2026-02-25 10:30:01]}\\
+				\texttt{[INFO]\ \ \ \ Abriendo Calculadora}\\[2pt]
+				\texttt{[2026-02-25 10:30:02]}\\
+				\texttt{[DEBUG]\ \ \ Clic en num5Button}\\[2pt]
+				\texttt{[2026-02-25 10:30:02]}\\
+				\texttt{[DEBUG]\ \ \ Clic en plusButton}\\[2pt]
+				\texttt{[2026-02-25 10:30:03]}\\
+				\texttt{[DEBUG]\ \ \ Clic en num3Button}\\[2pt]
+				\texttt{[2026-02-25 10:30:03]}\\
+				\texttt{[INFO]\ \ \ \ Resultado: 8}\\[2pt]
+				\texttt{[2026-02-25 10:30:03]}\\
+				\texttt{\textcolor{successgreen}{[PASS]\ \ \ \ Escenario superado}}
+			\end{keybox>
+		\end{columns}
+	\end{frame}
+
+	%% ===========================
+	%% SECCIÓN 8.2
+	%% ===========================
+	\section{\texorpdfstring{\faCode}{} 8.2 Clean Code, SOLID y Buenas Prácticas}
+
+	\subsection{\texorpdfstring{\faCogs}{} 8.2.1 Principios SOLID Aplicados a Automatización}
+
+	\begin{frame}{\faCogs\ Principios SOLID en el Framework}
+		\begin{infobox}
+			\textbf{\faCogs\ SOLID:} 5 principios de diseño de software que hacen el código \textbf{mantenible, extensible y legible}. Se aplican naturalmente en un framework de automatización bien diseñado.
+		\end{infobox}
+		\begin{center}
+			\begin{tikzpicture}[scale=1.0]
+				\foreach \i/\letra/\nombre/\aplicacion/\mycolor in {
+					1/S/{Single Responsibility}/{Cada clase hace UNA cosa: Page = localizadores, Interaction = una acción, Task = un flujo}/successgreen,
+					2/O/{Open/Closed}/{Agregar una nueva Page no modifica las existentes, solo extiendes o agregas}/primaryblue,
+					3/L/{Liskov Substitution}/{BasePage es substituible por CalculadoraPage sin romper el sistema}/accentgreen,
+					4/I/{Interface Segregation}/{Step definitions pequeños: un step = una responsabilidad, no pasos "multiusos"}/warningorange,
+					5/D/{Dependency Inversion}/{Steps dependen de abstracciones (funciones) no de implementaciones concretas}/purplecolor%
+				}{
+					\pgfmathsetmacro\y{5.5-\i*1.0}
+					\draw[fill=\mycolor!15, rounded corners=3pt] (0,\y) rectangle (13.5,\y+0.85);
+					\node[font=\footnotesize\bfseries, text=\mycolor!80!black, anchor=west] at (0.15,\y+0.6) {\textbf{\letra}};
+					\node[font=\scriptsize\bfseries, anchor=west] at (0.55,\y+0.6) {\nombre};
+					\node[font=\tiny, anchor=west, text width=11.5cm] at (0.55,\y+0.25) {\aplicacion};
+				}
+			\end{tikzpicture}
+		\end{center}
+	\end{frame}
+
+	\begin{frame}{\faSpellCheck\ Clean Code para Automatizadores}
+		\begin{infobox}
+			\textbf{\faSpellCheck\ Clean Code (Robert C. Martin):} El código de tests es código de producción. Un test sucio es tan peligroso como código de producción sucio. Los tests se leen más que se escriben.
+		\end{infobox>
+		\begin{columns}
+			\column{0.5\textwidth}
+			\begin{disadvantagebox}
+				\textbf{\faTimes\ Código Sucio}
+				\begin{keybox}
+					\texttt{\# Nombre sin sentido}\\
+					\texttt{def f(c, x, y):}\\
+					\texttt{\ \ c.v.child\_window(auto\_id=x).click\_input()}\\
+					\texttt{\ \ c.v.child\_window(auto\_id=y).click\_input()}\\[4pt]
+					\texttt{\# Step de 30 líneas con lógica mezclada}\\
+					\texttt{@when('hacer la suma')}\\
+					\texttt{def s(context):}\\
+					\texttt{\ \ # ... 30 líneas de código}
+				\end{keybox>
+			\end{disadvantagebox}
+			\column{0.5\textwidth}
+			\begin{advantagebox}
+				\textbf{\faCheck\ Código Limpio}
+				\begin{keybox}
+					\texttt{\# Nombres que explican la intención}\\
+					\texttt{def dar\_click(ventana, auto\_id):}\\
+					\texttt{\ \ """Hace clic en un elemento por su}\\
+					\texttt{\ \ \ \ AutomationId."""}\\
+					\texttt{\ \ ventana.child\_window(}\\
+					\texttt{\ \ \ \ auto\_id=auto\_id}\\
+					\texttt{\ \ ).click\_input()}\\[4pt]
+					\texttt{\# Step de 3 líneas}\\
+					\texttt{@when('sumo \{n1\} más \{n2\}')}\\
+					\texttt{def step\_sumar(context, n1, n2):}\\
+					\texttt{\ \ realizar\_suma(context.ventana, n1, n2)}
+				\end{keybox>
+			\end{advantagebox>
+		\end{columns}
+	\end{frame}
+
+	\subsection{\texorpdfstring{\faShield}{} 8.2.2 Hooks, Validaciones y Cierre del Curso}
+
+	\begin{frame}{\faHookIcon\ Hooks en \texttt{environment.py}}
+		\begin{infobox}
+			\textbf{\faHookIcon\ Hooks:} Funciones especiales de Behave que se ejecutan \textbf{antes y después} de cada escenario, feature o la suite completa. Son el lugar para setup/teardown.
+		\end{infobox>
+		\begin{columns}
+			\column{0.55\textwidth}
+			\begin{keybox}
+				\texttt{def before\_all(context):}\\
+				\texttt{\ \ context.config = leer\_configuracion(}\\
+				\texttt{\ \ \ \ os.getenv("ENTORNO", "dev"))}\\
+				\texttt{\ \ context.logger = obtener\_registrador()}\\[4pt]
+				\texttt{def before\_scenario(context, scenario):}\\
+				\texttt{\ \ context.app, context.ventana = \textbackslash}\\
+				\texttt{\ \ \ \ cargar\_driver(context.config)}\\
+				\texttt{\ \ context.logger.info(}\\
+				\texttt{\ \ \ \ f"Iniciando: \{scenario.name\}")}\\[4pt]
+				\texttt{def after\_scenario(context, scenario):}\\
+				\texttt{\ \ if scenario.status == "failed":}\\
+				\texttt{\ \ \ \ screenshot = capturar\_pantalla(}\\
+				\texttt{\ \ \ \ \ \ context.ventana, scenario.name)}\\
+				\texttt{\ \ \ \ allure.attach.file(screenshot)}\\
+				\texttt{\ \ context.app.kill()}
+			\end{keybox}
+			\column{0.45\textwidth}
+			\begin{center}
+				\begin{tikzpicture}[scale=0.88]
+					\draw[fill=primaryblue!20, rounded corners=3pt] (0,5.8) rectangle (5.5,6.6);
+					\node[font=\scriptsize\bfseries] at (2.75,6.35) {\texttt{before\_all}};
+					\node[font=\tiny] at (2.75,5.95) {Config + Logger globales};
+
+					\draw[->, thick] (2.75,5.8) -- (2.75,5.3);
+
+					\draw[fill=accentgreen!15, rounded corners=3pt] (0,4.5) rectangle (5.5,5.3);
+					\node[font=\scriptsize\bfseries] at (2.75,5.05) {\texttt{before\_scenario}};
+					\node[font=\tiny] at (2.75,4.65) {Abrir la app, limpiar estado};
+
+					\draw[->, thick] (2.75,4.5) -- (2.75,4.0);
+
+					\draw[fill=warningorange!15, rounded corners=3pt] (0,3.0) rectangle (5.5,4.0);
+					\node[font=\scriptsize\bfseries] at (2.75,3.7) {Pasos del Escenario};
+					\node[font=\tiny] at (2.75,3.3) {Given / When / Then};
+
+					\draw[->, thick] (2.75,3.0) -- (2.75,2.5);
+
+					\draw[fill=dangerred!15, rounded corners=3pt] (0,1.5) rectangle (5.5,2.5);
+					\node[font=\scriptsize\bfseries] at (2.75,2.25) {\texttt{after\_scenario}};
+					\node[font=\tiny] at (2.75,1.75) {Screenshot si falla + cerrar app};
+
+					\draw[->, thick] (2.75,1.5) -- (2.75,1.0);
+
+					\draw[fill=purplecolor!10, rounded corners=3pt] (0,0.1) rectangle (5.5,1.0);
+					\node[font=\scriptsize\bfseries] at (2.75,0.75) {\texttt{after\_all}};
+					\node[font=\tiny] at (2.75,0.35) {Generar reporte final};
+				\end{tikzpicture}
+			\end{center}
+		\end{columns}
+	\end{frame}
+
+	\begin{frame}{\faTrophy\ Cierre del Curso: El Framework Completo}
+		\begin{advantagebox}
+			\textbf{\faTrophy\ ¡Lo Construiste!} A lo largo de las 8 clases has aprendido todos los componentes de un framework de automatización Desktop profesional con Python.
+		\end{advantagebox>
+		\begin{center}
+			\begin{tikzpicture}[scale=0.92]
+				\draw[fill=primaryblue!15, rounded corners=4pt] (0,5.5) rectangle (3.2,6.8);
+				\node[font=\tiny\bfseries] at (1.6,6.55) {\faGraduationCap\ Clase 1};
+				\node[font=\tiny, align=center] at (1.6,6.05) {Instalación y\\configuración};
+
+				\draw[fill=accentgreen!15, rounded corners=4pt] (3.4,5.5) rectangle (6.6,6.8);
+				\node[font=\tiny\bfseries] at (5.0,6.55) {\faCode\ Clases 2--3};
+				\node[font=\tiny, align=center] at (5.0,6.05) {Python + POO\\fundamentos};
+
+				\draw[fill=warningorange!15, rounded corners=4pt] (6.8,5.5) rectangle (10.0,6.8);
+				\node[font=\tiny\bfseries] at (8.4,6.55) {\faBook\ Clase 4};
+				\node[font=\tiny, align=center] at (8.4,6.05) {ISTQB + BDD\\Gherkin};
+
+				\draw[fill=purplecolor!10, rounded corners=4pt] (10.2,5.5) rectangle (13.4,6.8);
+				\node[font=\tiny\bfseries] at (11.8,6.55) {\faSitemap\ Clase 5};
+				\node[font=\tiny, align=center] at (11.8,6.05) {Arquitectura\\por capas};
+
+				\draw[fill=cyancolor!15, rounded corners=4pt] (0,3.8) rectangle (3.2,5.1);
+				\node[font=\tiny\bfseries] at (1.6,4.85) {\faFileText\ Clase 6};
+				\node[font=\tiny, align=center] at (1.6,4.35) {Feature Files\\Steps + Pages};
+
+				\draw[fill=successgreen!15, rounded corners=4pt] (3.4,3.8) rectangle (6.6,5.1);
+				\node[font=\tiny\bfseries] at (5.0,4.85) {\faSearch\ Clase 7};
+				\node[font=\tiny, align=center] at (5.0,4.35) {Accessibility\\Insights};
+
+				\draw[fill=premiumgold!20, rounded corners=4pt] (6.8,3.8) rectangle (13.4,5.1);
+				\node[font=\tiny\bfseries] at (10.1,4.85) {\faTrophy\ Clase 8};
+				\node[font=\tiny, align=center] at (10.1,4.35) {Runner + Allure + Logs + SOLID + Clean Code = Framework Completo};
+
+				\draw[fill=primaryblue!25, rounded corners=5pt] (0,1.5) rectangle (13.4,3.4);
+				\node[font=\scriptsize\bfseries] at (6.7,3.1) {\faTrophy\ Eres un QA Automation Engineer con framework Python Desktop completo};
+				\node[font=\tiny, align=center] at (6.7,2.5) {Feature (Gherkin) → Steps (Behave) → Page Objects (pywinauto) → Allure Reports → Logs → Config YAML};
+				\node[font=\scriptsize, text=primaryblue] at (6.7,1.9) {\faStar\ Continúa: CI/CD con GitHub Actions, integración con Jira, framework multi-app};
+			\end{tikzpicture}
+		\end{center>
+	\end{frame}
+
+	%% ===========================
+	%% RESUMEN
+	%% ===========================
+	\section{\texorpdfstring{\faTrophy}{} Resumen del Curso}
+
+	\begin{frame}{\faTrophy\ Síntesis Final: Las 8 Clases del Curso}
+		\begin{columns}
+			\column{0.5\textwidth}
+			\begin{advantagebox}
+				\textbf{\faPlay\ Runner y Config}
+				\begin{itemize}[label=\textcolor{successgreen}{\faCheck}, leftmargin=*]
+					\item RunnerCalculadora.py ejecuta Behave con parámetros
+					\item YAML por entorno (dev/qa): sin tocar código
+					\item lector\_configuracion.py: carga el YAML correcto
+				\end{itemize}
+			\end{advantagebox}
+			\begin{infobox}
+				\textbf{\faBarChart\ Allure y Logs}
+				\begin{itemize}[label=\textcolor{primaryblue}{\faArrowRight}, leftmargin=*]
+					\item allure serve: reporte HTML interactivo
+					\item Screenshot automático en fallos
+					\item registrador.py: logs con nivel y formato
+				\end{itemize}
+			\end{infobox}
+			\column{0.5\textwidth}
+			\begin{warningbox}
+				\textbf{\faCogs\ SOLID y Clean Code}
+				\begin{itemize}[label=\textcolor{warningorange}{\faBullseye}, leftmargin=*]
+					\item S: cada clase/función tiene una responsabilidad
+					\item O: extender sin modificar lo existente
+					\item Nombres que explican la intención
+					\item Steps cortos que solo orquestan
+				\end{itemize}
+			\end{warningbox}
+			\begin{keybox}
+				\textbf{\faTrophy\ ¡Felicitaciones!}
+				\begin{itemize}[label=\textcolor{premiumgold!80!black}{\faStar}, leftmargin=*]
+					\item Completaste el curso de automatización Desktop
+					\item Tienes un framework Python profesional
+					\item Siguientes pasos: CI/CD, multi-app, reportes avanzados
+				\end{itemize}
+			\end{keybox}
+		\end{columns}
+	\end{frame}
+
+	\begin{frame}{\faGraduationCap\ Puntos Clave de la Clase 8 — Cierre del Curso}
+		\begin{center}
+			\begin{tikzpicture}[scale=1.1]
+				\draw[fill=accentgreen!20, rounded corners=4pt] (0,3.2) rectangle (5.8,5.5);
+				\node[font=\scriptsize\bfseries, text=accentgreen!80!black] at (2.9,5.25) {\faTag\ Ejecución y Reportes};
+				\node[font=\scriptsize, align=left, text width=5.3cm] at (2.9,4.25) {
+					\textbullet\ Runner llama a Behave con configuración YAML\\
+					\textbullet\ allure-behave genera JSONs durante la ejecución\\
+					\textbullet\ \texttt{allure serve} convierte JSONs en HTML\\
+					\textbullet\ Hooks (before/after) gestionan setup y teardown
+				};
+				\draw[fill=primaryblue!20, rounded corners=4pt] (6.1,3.2) rectangle (11.9,5.5);
+				\node[font=\scriptsize\bfseries, text=primaryblue] at (9.0,5.25) {\faTag\ Buenas Prácticas};
+				\node[font=\scriptsize, align=left, text width=5.3cm] at (9.0,4.25) {
+					\textbullet\ SOLID: SRP y OCP son los más relevantes en tests\\
+					\textbullet\ Nombres descriptivos: \texttt{dar\_click}, no \texttt{f}\\
+					\textbullet\ Steps cortos: si tiene más de 5 líneas, refactoriza\\
+					\textbullet\ DRY: un localizador un lugar — la clase Page
+				};
+				\draw[fill=premiumgold!25, rounded corners=4pt] (1.5,1.2) rectangle (10.4,2.9);
+				\node[font=\scriptsize\bfseries] at (5.95,2.65) {\faTrophy\ Un framework de automatización es software — aplica las mismas buenas prácticas};
+				\node[font=\scriptsize, align=center] at (5.95,2.15) {Has construido una base profesional: feature → step → page → interaction → reporte};
+				\node[font=\scriptsize, text=primaryblue] at (5.95,1.65) {\faStar\ Siguiente reto: integrar con CI/CD (GitHub Actions) y ejecutar en pipeline};
+			\end{tikzpicture}
+		\end{center}
+		\vspace{0.2cm}
+		\begin{center}
+			\colorbox{premiumgold!25}{\textbf{\faTrophy\ ¡Curso completado! Eres un QA Automation Engineer. ¡Sigue construyendo!}}
+		\end{center}
+	\end{frame}
+
+	%% Lecciones aprendidas
+	\begin{frame}{\faBookmark\ Lecciones Aprendidas}
+		\begin{infobox}
+			\textbf{\faStar\ En esta clase aprendimos:}
+			\vspace{0.1cm}
+			\begin{columns}
+				\column{0.5\textwidth}
+				\begin{itemize}[label=\textcolor{primaryblue}{\faCheckCircle}, leftmargin=*]
+					\item Ejecutar el framework con el \textbf{Runner} y controlar entornos
+					\item Configuración por YAML y el \texttt{lector\_configuracion.py}
+					\item Generar \textbf{reportes Allure} con pasos detallados y screenshots
+					\item El sistema de logs: \texttt{registrador.py} y \texttt{FormatoConsola.py}
+				\end{itemize}
+				\column{0.5\textwidth}
+				\begin{itemize}[label=\textcolor{primaryblue}{\faCheckCircle}, leftmargin=*]
+					\item Los 5 principios \textbf{SOLID} aplicados al framework
+					\item \textbf{Clean Code}: nombres descriptivos, funciones atómicas, sin duplicación
+					\item Los \textbf{Hooks} en \texttt{environment.py}: \texttt{before\_all}, \texttt{after\_scenario}
+				\end{itemize}
+			\end{columns}
+		\end{infobox}
+	\end{frame}
+
+	\begin{frame}[plain]
+		\begin{tikzpicture}[remember picture,overlay]
+			\fill[deepgray!95!black] (current page.south west) rectangle (current page.north east);
+			\fill[premiumgold] (current page.north west) rectangle ([yshift=-0.45cm]current page.north east);
+			\fill[accentgreen!80] (current page.south west) rectangle ([yshift=0.45cm]current page.south east);
+			\draw[white!25, line width=1pt, rounded corners=8pt]
+			([xshift=1.5cm, yshift=1.2cm]current page.south west)
+			rectangle ([xshift=-1.5cm, yshift=-1.2cm]current page.north east);
+			\node[text=premiumgold, font=\fontsize{32}{32}\selectfont]
+			at ([yshift=1.9cm]current page.center) {\faTrophy};
+			\draw[premiumgold, line width=1.5pt]
+			([xshift=-3.5cm, yshift=0.9cm]current page.center) -- ([xshift=3.5cm, yshift=0.9cm]current page.center);
+			\node[text=white, font=\Large\bfseries, anchor=center]
+			at ([yshift=0.35cm]current page.center) {¡Curso Completado!};
+			\node[text=white, font=\normalsize\bfseries, anchor=center]
+			at ([yshift=-0.3cm]current page.center) {Clase 8 — Runner, Reportes, Logs y Buenas Prácticas};
+			\node[text=white!60, font=\small, anchor=center]
+			at ([yshift=-0.95cm]current page.center)
+			{Automatización Python para Aplicaciones Desktop};
+			\node[text=premiumgold!80, font=\footnotesize, anchor=center]
+			at ([yshift=-1.55cm]current page.center)
+			{Ingeniero de Automatización — Carlos Gamarra};
+			\draw[premiumgold, line width=1.5pt]
+			([xshift=-3.5cm, yshift=-2.05cm]current page.center) -- ([xshift=3.5cm, yshift=-2.05cm]current page.center);
+			\node[text=accentgreen!70, font=\scriptsize, anchor=center]
+			at ([yshift=-2.5cm]current page.center)
+			{\faStar\ ¡Gracias por tu dedicación! Sigue automatizando. \faStar};
+		\end{tikzpicture}
+	\end{frame}
+
+\end{document}

@@ -1,0 +1,72 @@
+\documentclass[aspectratio=169]{beamer}
+
+% Tema y colores profesionales
+\usetheme{Madrid}
+\usecolortheme{default}
+
+\definecolor{tmiblue}{RGB}{0,102,204}
+\definecolor{tmigreen}{RGB}{0,153,102}
+\definecolor{tmiorange}{RGB}{255,153,51}
+\definecolor{tmipurple}{RGB}{153,51,255}
+\definecolor{tmicyan}{RGB}{0,204,204}
+\definecolor{tmigray}{RGB}{102,102,102}
+
+\setbeamercolor{structure}{fg=tmiblue}
+\setbeamercolor{frametitle}{bg=tmiblue,fg=white}
+\setbeamercolor{author}{fg=tmiblue}
+\setbeamercolor{institute}{fg=tmigray}
+\setbeamercolor{date}{fg=tmigray}
+
+% Paquetes necesarios
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric,arrows,positioning,shadows}
+\usepackage{fontawesome}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{multicol}
+\usepackage{enumitem}
+
+% Coloca el logo después de \begin{document}
+\logo{\includegraphics[width=3cm]{canvia.jpg}} 
+
+% Logos en las esquinas inferiores de cada slide
+\usepackage{eso-pic}
+
+\title{CAPÍTULO 2 - Preparación para la Automatización de la Prueba}
+\subtitle{Curso de Ingeniería de Automatización de la Prueba - ISTQB}
+\author{Ingeniero de Automatización - Carlos Gamarra\inst{1}}
+\date{31 de Diciembre del 2025}
+
+\begin{document}
+
+\frame{\titlepage}
+
+\begin{frame}
+		\maketitle
+	\end{frame}
+	\begin{frame}{Contenido}
+		\tableofcontents
+	\end{frame}
+	
+	\section{2.1 Comprender la configuración de una infraestructura para hacer posible la automatización de la prueba}
+    \subsection{2.1.1 Describir las necesidades de configuración de una infraestructura que posibilite la implementación de la automatización de la prueba (K2)}
+    \begin{frame}{2.1.1 Describir las necesidades de configuración de una infraestructura que posibilite la implementación de la automatización de la prueba (K2)}
+    Existen indicadores y parámetros que permiten saber si un sistema realmente puede ser sometido a prueba, sea una prueba manual o automatizada, por ejemplo, si no existen nodos en el Frontend para comprobar la existencia de un elemento, no se puede probar, o sólo imagina si una API no tenga endpoints, no se podría probar, que un sistema sujeto a prueba cumpla estas interfaces significa que este sistema posee la \textbf{capacidad de ser probado} \\ \vspace{0.5cm}
+    La capacidad de ser probado de un sistema sujeto a prueba es un requisito \textbf{no funcional}, a menudo esta implementación es realizada por un arquitecto de software con la participación de un ingeniero de automatización de prueba.
+    \end{frame}
+            
+
+
+
+    \subsection{2.1.2 Explicar cómo se utiliza la automatización de la prueba en diferentes entornos (K2)}
+    \section{2.2 Proceso de evaluación para seleccionar las herramientas y estrategias adecuadas}
+    \subsection{2.2.1 Analizar un sistema sujeto a prueba para determinar la solución de automatización de la prueba adecuada (K4)}
+    \subsection{2.2.2 Aportar ejemplos de hallazgos técnicos de la evaluación de una herramienta (K4)}
+    
+    
+
+\end{document}

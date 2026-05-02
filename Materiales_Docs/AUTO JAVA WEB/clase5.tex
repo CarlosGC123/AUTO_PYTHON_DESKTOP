@@ -1,0 +1,398 @@
+\documentclass[aspectratio=169]{beamer}
+\usetheme{Madrid}
+\usecolortheme{default}
+
+\definecolor{primaryorange}{RGB}{230,81,0}
+\definecolor{accentblue}{RGB}{21,101,192}
+\definecolor{warningorange}{RGB}{255,153,51}
+\definecolor{premiumgold}{RGB}{255,193,7}
+\definecolor{deepgray}{RGB}{52,58,64}
+\definecolor{lightgray}{RGB}{248,249,250}
+\definecolor{successgreen}{RGB}{40,167,69}
+\definecolor{dangerred}{RGB}{220,53,69}
+\definecolor{purplecolor}{RGB}{153,51,255}
+\definecolor{cyancolor}{RGB}{0,172,193}
+
+\setbeamercolor{structure}{fg=primaryorange}
+\setbeamercolor{frametitle}{bg=primaryorange,fg=white}
+\setbeamercolor{title}{fg=primaryorange}
+\setbeamercolor{author}{fg=deepgray}
+\setbeamercolor{institute}{fg=deepgray}
+\setbeamercolor{date}{fg=deepgray}
+\setbeamercolor{item}{fg=primaryorange}
+\setbeamercolor{enumerate item}{fg=primaryorange}
+
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric,arrows,positioning,shadows,decorations.pathmorphing,backgrounds,calc}
+\usepackage{fontawesome}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{multicol}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\usepackage{colortbl}
+\usepackage{eso-pic}
+\graphicspath{{../assets/images/}}
+
+\newtcolorbox{advantagebox}{colback=successgreen!10,colframe=successgreen,boxrule=1pt,arc=3pt,left=5pt,right=5pt,top=5pt,bottom=5pt}
+\newtcolorbox{disadvantagebox}{colback=dangerred!10,colframe=dangerred,boxrule=1pt,arc=3pt,left=5pt,right=5pt,top=5pt,bottom=5pt}
+\newtcolorbox{infobox}{colback=primaryorange!10,colframe=primaryorange,boxrule=1pt,arc=3pt,left=5pt,right=5pt,top=5pt,bottom=5pt}
+\newtcolorbox{warningbox}{colback=warningorange!10,colframe=warningorange,boxrule=1pt,arc=3pt,left=5pt,right=5pt,top=5pt,bottom=5pt}
+\newtcolorbox{keybox}{colback=premiumgold!15,colframe=premiumgold!80!black,boxrule=1pt,arc=3pt,left=5pt,right=5pt,top=5pt,bottom=5pt}
+
+\title[Auto Java Web]{CLASE 5 --- Targets, Questions y Step Definitions Avanzados}
+\subtitle{\faGlobe\ Curso de Automatizaci\'on Web con Java y Patr\'on Screenplay}
+\author[Carlos Gamarra]{Ingeniero de Automatizaci\'on\\{\large \textbf{Carlos Gamarra}}\inst{1}}
+
+\begin{document}
+\date{\faCalendar\ 2 de Noviembre del 2026}
+
+\begin{frame}[plain]
+	\begin{tikzpicture}[remember picture,overlay]
+		\fill[white] (current page.south west) rectangle (current page.north east);
+		\fill[primaryorange!92!black]
+		(current page.north west) -- ([xshift=10cm]current page.north west) --
+		([xshift=5.5cm]current page.south west) -- (current page.south west) -- cycle;
+		\fill[premiumgold]
+		([xshift=10cm]current page.north west) -- ([xshift=10.5cm]current page.north west) --
+		([xshift=6.0cm]current page.south west) -- ([xshift=5.5cm]current page.south west) -- cycle;
+		\fill[accentblue!75]
+		([xshift=10.5cm]current page.north west) -- ([xshift=11.0cm]current page.north west) --
+		([xshift=6.5cm]current page.south west) -- ([xshift=6.0cm]current page.south west) -- cycle;
+		\fill[deepgray!12] (current page.south west) rectangle ([yshift=1.0cm]current page.south east);
+		\node[text=premiumgold, font=\scriptsize\bfseries\sffamily, anchor=west]
+		at ([xshift=0.55cm, yshift=1.8cm]current page.west) {C\ L\ A\ S\ E};
+		\node[text=white, font=\fontsize{90}{90}\selectfont\bfseries, anchor=west]
+		at ([xshift=0.4cm, yshift=0.0cm]current page.west) {5};
+		\draw[premiumgold!70, line width=1.5pt]
+		([xshift=0.55cm, yshift=-1.5cm]current page.west) -- ([xshift=4.8cm, yshift=-1.5cm]current page.west);
+		\node[text=white!55, font=\tiny\sffamily, anchor=west]
+		at ([xshift=0.55cm, yshift=-1.9cm]current page.west) {\faGlobe\ AUTOMATIZACI\'ON WEB CON JAVA Y PATR\'ON SCREENPLAY};
+		\node[text=deepgray!50, font=\tiny\bfseries\sffamily, anchor=west]
+		at ([xshift=11.8cm, yshift=2.5cm]current page.west) {CURSO DE AUTOMATIZACI\'ON WEB --- JAVA SCREENPLAY};
+		\node[text=primaryorange!90!black, font=\large\bfseries, anchor=west, text width=7.5cm]
+		at ([xshift=11.6cm, yshift=1.4cm]current page.west)
+		{Targets, Questions\\ y Step Definitions\\ Avanzados con Serenity};
+		\draw[accentblue, line width=2pt]
+		([xshift=11.6cm, yshift=0.3cm]current page.west) -- ([xshift=16.0cm, yshift=0.3cm]current page.west);
+		\node[text=deepgray, font=\small, anchor=west]
+		at ([xshift=11.6cm, yshift=-0.35cm]current page.west) {\faUser\ Carlos Gamarra};
+		\node[text=deepgray!70, font=\scriptsize, anchor=west]
+		at ([xshift=11.6cm, yshift=-0.95cm]current page.west) {Ingeniero de Automatizaci\'on};
+		\node[text=deepgray!60, font=\scriptsize, anchor=west]
+		at ([xshift=11.6cm, yshift=-1.5cm]current page.west) {\faCalendar\ 2 de Noviembre del 2026};
+	\end{tikzpicture}
+\end{frame}
+
+\begin{frame}{Contenido}
+	\tableofcontents
+\end{frame}
+
+\AtBeginSection[]{
+	\begin{frame}{Contenido}
+		\tableofcontents[currentsection, sectionstyle=show/shaded, subsectionstyle=show/show/shaded]
+	\end{frame}
+}
+\AtBeginSubsection[]{
+	\begin{frame}{Contenido}
+		\tableofcontents[currentsection, sectionstyle=show/shaded, subsectionstyle=show/shaded/hide]
+	\end{frame}
+}
+
+%% ===========================
+%% SECCIÓN 1: TARGETS
+%% ===========================
+\section{\texorpdfstring{\faCrosshairs}{} 5.1 Targets: Localizadores en Screenplay}
+\subsection{\texorpdfstring{\faCrosshairs}{} 5.1.1 Definici\'on y uso de Targets}
+
+\begin{frame}{\faCrosshairs\ Target: El Localizador del Patr\'on Screenplay}
+	\begin{infobox}
+		\textbf{\faInfoCircle\ Target:} Encapsulaci\'on de un localizador Selenium (\texttt{By}) con un nombre descriptivo. Permiten que los reportes Serenity muestren nombres legibles en lugar de selectores CSS o XPath.
+	\end{infobox}
+	\begin{columns}
+		\column{0.5\textwidth}
+		\textbf{\faCode\ Definici\'on de Targets:}
+		\begin{keybox}
+			\texttt{// Por cadena CSS/XPath}\\
+			\texttt{Target CAMPO\_EMAIL = Target.the(}\\
+			\texttt{\ "campo email").locatedBy(}\\
+			\texttt{\ "#email");}\\[4pt]
+			\texttt{// Con By de Selenium}\\
+			\texttt{Target BTN\_INGRESAR = Target.the(}\\
+			\texttt{\ "bot\'on ingresar").located(}\\
+			\texttt{\ By.cssSelector(".btn-primary"));}\\[4pt]
+			\texttt{// Con XPath}\\
+			\texttt{Target MENSAJE\_ERROR = Target.the(}\\
+			\texttt{\ "mensaje de error").locatedBy(}\\
+			\texttt{\ "//div[@class='alert-danger']");}
+		\end{keybox}
+		\column{0.5\textwidth}
+		\textbf{\faCogs\ Organizaci\'on en clases de Targets:}
+		\begin{keybox}
+			\texttt{// Clase LoginPage (Solo Targets)}\\
+			\texttt{public class LoginPage \{}\\[4pt]
+			\texttt{\ public static Target CAMPO\_EMAIL}\\
+			\texttt{\ \ = Target.the("campo email")}\\
+			\texttt{\ \ .locatedBy("#email");}\\[4pt]
+			\texttt{\ public static Target CAMPO\_CLAVE}\\
+			\texttt{\ \ = Target.the("campo clave")}\\
+			\texttt{\ \ .locatedBy("#password");}\\[4pt]
+			\texttt{\ public static Target BTN\_LOGIN}\\
+			\texttt{\ \ = Target.the("bot\'on login")}\\
+			\texttt{\ \ .locatedBy("button[type='submit']");}\\
+			\texttt{\}}
+		\end{keybox}
+	\end{columns}
+\end{frame}
+
+\subsection{\texorpdfstring{\faCrosshairs}{} 5.1.2 Targets Din\'amicos}
+
+\begin{frame}{\faCrosshairs\ Targets Din\'amicos con Par\'ametros}
+	\begin{columns}
+		\column{0.5\textwidth}
+		\begin{infobox}
+			\textbf{\faInfoCircle\ Target din\'amico:} Cuando el localizador necesita un valor variable (por ejemplo, localizar una fila de tabla por nombre), se usa un \textbf{Target parametrizado} con \texttt{\{0\}} como placeholder.
+		\end{infobox}
+		\textbf{\faCode\ Definici\'on de Target din\'amico:}
+		\begin{keybox}
+			\texttt{Target FILA\_USUARIO = Target.the(}\\
+			\texttt{\ "fila del usuario \{0\}").locatedBy(}\\
+			\texttt{\ "//tr[td[text()='\{0\}']]");}
+		\end{keybox}
+		\textbf{\faCode\ Uso del Target din\'amico:}
+		\begin{keybox}
+			\texttt{actor.attemptsTo(}\\
+			\texttt{\ Click.on(TABLA.FILA\_USUARIO}\\
+			\texttt{\ \ .of("Carlos Gamarra"))}\\
+			\texttt{);}
+		\end{keybox}
+		\column{0.5\textwidth}
+		\begin{advantagebox}
+			\textbf{\faCheckCircle\ Ventaja:} El reporte Serenity mostrar\'a ``Click on fila del usuario Carlos Gamarra'' en lugar de un XPath complejo. Mejora enormemente la legibilidad del reporte.
+		\end{advantagebox}
+		\begin{keybox}
+			\textbf{\faTable\ Target de n-\'esimo elemento:}\\[4pt]
+			\texttt{Target ITEMS\_LISTA = Target.the(}\\
+			\texttt{\ "item \{0\} de la lista")}\\
+			\texttt{\ .locatedBy("ul.items li:nth-child(\{0\})");}\\[4pt]
+			\texttt{// Uso:}\\
+			\texttt{Click.on(ITEMS\_LISTA.of("3"))}
+		\end{keybox}
+	\end{columns}
+\end{frame}
+
+%% ===========================
+%% SECCIÓN 2: QUESTIONS
+%% ===========================
+\section{\texorpdfstring{\faQuestionCircle}{} 5.2 Questions: Verificaciones en Screenplay}
+\subsection{\texorpdfstring{\faQuestionCircle}{} 5.2.1 Questions incorporadas y personalizadas}
+
+\begin{frame}{\faQuestionCircle\ Questions: El Actor Pregunta al Sistema}
+	\begin{infobox}
+		\textbf{\faInfoCircle\ Question\textless T\textgreater:} Interfaz que retorna un valor del sistema para que el Actor lo verifique con \texttt{actor.should()} y Hamcrest Matchers. La respuesta es tipada (String, Boolean, List, etc.)
+	\end{infobox}
+	\begin{columns}
+		\column{0.5\textwidth}
+		\textbf{\faCode\ Questions incorporadas en Serenity:}
+		\begin{keybox}
+			\texttt{// Texto de un elemento}\\
+			\texttt{Text.of(PANEL.TITULO)}\\[4pt]
+			\texttt{// Visibilidad}\\
+			\texttt{Visibility.of(MENSAJE.EXITO)}\\[4pt]
+			\texttt{// T\'itulo de la p\'agina}\\
+			\texttt{CurrentPageTitle.displayed()}\\[4pt]
+			\texttt{// URL actual}\\
+			\texttt{TheCurrentUrl.displayed()}\\[4pt]
+			\texttt{// Atributo de un elemento}\\
+			\texttt{Attribute.of(CAMPO.EMAIL)}\\
+			\texttt{\ .named("value")}\\[4pt]
+			\texttt{// Lista de textos}\\
+			\texttt{Text.ofEach(TABLA.FILAS)}
+		\end{keybox}
+		\column{0.5\textwidth}
+		\textbf{\faCode\ Uso con actor.should():}
+		\begin{keybox}
+			\texttt{actor.should(}\\
+			\texttt{\ seeThat(}\\
+			\texttt{\ \ Text.of(PANEL.TITULO),}\\
+			\texttt{\ \ equalTo("Panel de Admin")))}\\
+			\texttt{);}\\[4pt]
+			\texttt{actor.should(}\\
+			\texttt{\ seeThat(}\\
+			\texttt{\ \ Visibility.of(MENSAJE.EXITO),}\\
+			\texttt{\ \ is(true)))}\\
+			\texttt{);}\\[4pt]
+			\texttt{actor.should(}\\
+			\texttt{\ seeThat(}\\
+			\texttt{\ \ CurrentPageTitle.displayed(),}\\
+			\texttt{\ \ containsString("Dashboard")))}\\
+			\texttt{);}
+		\end{keybox}
+	\end{columns}
+\end{frame}
+
+\subsection{\texorpdfstring{\faQuestionCircle}{} 5.2.2 Question Personalizada}
+
+\begin{frame}{\faQuestionCircle\ Question Personalizada: L\'ogica de Verificaci\'on}
+	\begin{columns}
+		\column{0.5\textwidth}
+		\textbf{\faCode\ Implementar una Question personalizada:}
+		\begin{keybox}
+			\texttt{public class ContadorDeItems}\\
+			\texttt{\ \ implements Question\textless Integer\textgreater \{}\\[4pt]
+			\texttt{\ public static ContadorDeItems}\\
+			\texttt{\ \ enLaTabla() \{}\\
+			\texttt{\ \ return new ContadorDeItems();}\\
+			\texttt{\ \}}\\[4pt]
+			\texttt{\ @Override}\\
+			\texttt{\ public Integer answeredBy(Actor actor) \{}\\
+			\texttt{\ \ return BrowseTheWeb.as(actor)}\\
+			\texttt{\ \ \ .findAll(TABLA.FILAS)}\\
+			\texttt{\ \ \ .size();}\\
+			\texttt{\ \}}\\
+			\texttt{\}}\\[4pt]
+			\texttt{// Uso:}\\
+			\texttt{actor.should(seeThat(}\\
+			\texttt{\ ContadorDeItems.enLaTabla(),}\\
+			\texttt{\ is(greaterThan(0))));}
+		\end{keybox}
+		\column{0.5\textwidth}
+		\begin{keybox}
+			\textbf{Step Definition con Question:}\\[4pt]
+			\texttt{@Then("ve \{int\} productos en la lista")}\\
+			\texttt{public void veProductos(int n) \{}\\
+			\texttt{\ actor.should(}\\
+			\texttt{\ \ seeThat(}\\
+			\texttt{\ \ \ ContadorDeItems.enLaTabla(),}\\
+			\texttt{\ \ \ equalTo(n)))}\\
+			\texttt{\ );}\\
+			\texttt{\}}
+		\end{keybox}
+		\begin{advantagebox}
+			\textbf{\faCheckCircle\ Matchers Hamcrest \'utiles:}\\
+			\texttt{equalTo(v)} --- igual a v\\
+			\texttt{is(true / false)} --- verdadero/falso\\
+			\texttt{containsString("txt")} --- contiene\\
+			\texttt{greaterThan(n)} --- mayor que n\\
+			\texttt{hasSize(n)} --- tama\~no de colecci\'on\\
+			\texttt{not(empty())} --- no vac\'io
+		\end{advantagebox}
+	\end{columns}
+\end{frame}
+
+%% ===========================
+%% SECCIÓN 3: STEP DEFINITIONS COMPLETOS
+%% ===========================
+\section{\texorpdfstring{\faCode}{} 5.3 Step Definitions Completos con Screenplay}
+\subsection{\texorpdfstring{\faCode}{} 5.3.1 Integraci\'on Gherkin con Screenplay}
+
+\begin{frame}{\faCode\ Step Definitions: Conectando Gherkin con Screenplay}
+	\begin{columns}
+		\column{0.5\textwidth}
+		\textbf{\faCode\ LoginSteps.java:}
+		\begin{keybox}
+			\texttt{public class LoginSteps \{}\\[4pt]
+			\texttt{\ @Before}\\
+			\texttt{\ public void setup() \{}\\
+			\texttt{\ \ OnStage.setTheStage(}\\
+			\texttt{\ \ \ new OnlineCast());}\\
+			\texttt{\ \}}\\[4pt]
+			\texttt{\ @Given("el actor navega al login")}\\
+			\texttt{\ public void navegaAlLogin() \{}\\
+			\texttt{\ \ OnStage.theActorCalled("Usuario")}\\
+			\texttt{\ \ .attemptsTo(}\\
+			\texttt{\ \ \ Open.browserOn(}\\
+			\texttt{\ \ \ \ new LoginPage()));}\\
+			\texttt{\ \}}\\[4pt]
+			\texttt{\ @When("ingresa usuario \{string\}"}\\
+			\texttt{\ + " y clave \{string\}")}\\
+			\texttt{\ public void ingresa(String u, String p) \{}\\
+			\texttt{\ \ OnStage.theActorInTheSpotlight()}\\
+			\texttt{\ \ .attemptsTo(IniciarSesion}\\
+			\texttt{\ \ .como(u, p));}\\
+			\texttt{\ \}}
+		\end{keybox}
+		\column{0.5\textwidth}
+		\begin{keybox}
+			\texttt{\ @Then("ve el panel de admin")}\\
+			\texttt{\ public void vePanelAdmin() \{}\\
+			\texttt{\ \ OnStage}\\
+			\texttt{\ \ .theActorInTheSpotlight()}\\
+			\texttt{\ \ .should(seeThat(}\\
+			\texttt{\ \ \ CurrentPageTitle.displayed(),}\\
+			\texttt{\ \ \ containsString("Admin")));}\\
+			\texttt{\ \}}\\[4pt]
+			\texttt{\ @After}\\
+			\texttt{\ public void tearDown() \{}\\
+			\texttt{\ \ OnStage.drawTheCurtain();}\\
+			\texttt{\ \}}\\
+			\texttt{\}}
+		\end{keybox}
+		\begin{infobox}
+			\textbf{\faInfoCircle\ OnStage:} Gestor global de actores en Serenity. \texttt{theActorCalled()} crea o recupera un actor por nombre. \texttt{theActorInTheSpotlight()} obtiene el actor activo.
+		\end{infobox}
+	\end{columns}
+\end{frame}
+
+%% ===========================
+%% LECCIONES APRENDIDAS
+%% ===========================
+\section{\texorpdfstring{\faCheckCircle}{} 5.4 Lecciones Aprendidas}
+
+\begin{frame}{\faCheckCircle\ Lecciones Aprendidas --- Clase 5}
+	\begin{infobox}
+		\textbf{\faGraduationCap\ En esta clase aprendimos:}
+		\begin{columns}
+			\column{0.5\textwidth}
+			\begin{itemize}[label=\textcolor{primaryorange}{\faCheckCircle}]
+				\item \textbf{Target.the().locatedBy():} definici\'on de localizadores Screenplay con CSS, XPath y \texttt{By.*}
+				\item \textbf{Targets din\'amicos} con placeholder \texttt{\{0\}} para localizadores parametrizados
+				\item \textbf{Organizaci\'on} de Targets en clases por p\'agina/componente
+			\end{itemize}
+			\column{0.5\textwidth}
+			\begin{itemize}[label=\textcolor{primaryorange}{\faCheckCircle}]
+				\item \textbf{Questions incorporadas:} \texttt{Text.of()}, \texttt{Visibility.of()}, \texttt{CurrentPageTitle}, \texttt{Attribute.of()}
+				\item \textbf{Question personalizada:} implementar \texttt{Question\textless T\textgreater} con \texttt{answeredBy(actor)}
+				\item \textbf{actor.should() + seeThat():} patr\'on de aserci\'on con Hamcrest Matchers
+				\item \textbf{OnStage:} gesti\'on de actores en Step Definitions
+			\end{itemize}
+		\end{columns}
+	\end{infobox}
+	\begin{keybox}
+		\textbf{\faLightbulbO\ Pr\'oxima Clase:} Analizaremos la \textbf{estructura completa del proyecto}: packages, convenciones, WebDriverManager con YAML, utilidades (logging, configuraci\'on), hooks de Cucumber y \texttt{serenity.conf}.
+	\end{keybox}
+\end{frame}
+
+\begin{frame}[plain]
+	\begin{tikzpicture}[remember picture,overlay]
+		\fill[deepgray!95!black] (current page.south west) rectangle (current page.north east);
+		\fill[premiumgold] (current page.north west) rectangle ([yshift=-0.45cm]current page.north east);
+		\fill[primaryorange!80] (current page.south west) rectangle ([yshift=0.45cm]current page.south east);
+		\draw[white!25, line width=1pt, rounded corners=8pt]
+		([xshift=1.5cm, yshift=1.2cm]current page.south west)
+		rectangle ([xshift=-1.5cm, yshift=-1.2cm]current page.north east);
+		\node[text=premiumgold, font=\fontsize{28}{28}\selectfont]
+		at ([yshift=1.9cm]current page.center) {\faGlobe};
+		\draw[premiumgold, line width=1.5pt]
+		([xshift=-3.5cm, yshift=0.9cm]current page.center) -- ([xshift=3.5cm, yshift=0.9cm]current page.center);
+		\node[text=white, font=\Large\bfseries, anchor=center]
+		at ([yshift=0.35cm]current page.center) {!`Hasta la Pr\'oxima Clase!};
+		\node[text=white, font=\normalsize\bfseries, anchor=center]
+		at ([yshift=-0.3cm]current page.center) {Clase 5 --- Targets, Questions y Steps Avanzados};
+		\node[text=white!60, font=\small, anchor=center]
+		at ([yshift=-0.95cm]current page.center) {Automatizaci\'on Web con Java y Patr\'on Screenplay};
+		\node[text=premiumgold!80, font=\footnotesize, anchor=center]
+		at ([yshift=-1.55cm]current page.center) {Ingeniero de Automatizaci\'on --- Carlos Gamarra};
+		\draw[premiumgold, line width=1.5pt]
+		([xshift=-3.5cm, yshift=-2.05cm]current page.center) -- ([xshift=3.5cm, yshift=-2.05cm]current page.center);
+		\node[text=primaryorange!60, font=\scriptsize, anchor=center]
+		at ([yshift=-2.5cm]current page.center) {\faStar\ !`Nos vemos en la Clase 6! \faStar};
+	\end{tikzpicture}
+\end{frame}
+
+\end{document}

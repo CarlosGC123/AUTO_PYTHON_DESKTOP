@@ -1,0 +1,240 @@
+\documentclass[13pt]{beamer}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{graphicx}
+\usepackage[spanish]{babel}
+\usetheme{Madrid}
+\newtheorem{Definicion}{Definici\'on}
+\newtheorem{Observacion}{Observaci\'on}
+\newtheorem{teor}{Teorema}
+\newtheorem{coro}{Corolario}
+\newtheorem{ole}{Conjetura}
+\newtheorem{Construccion script}{Construcci\'on de un script en JMeter}
+\usepackage{float}
+\usepackage{fancyhdr}
+
+\author{Prof : Carlos Kevin Gamarra Cajavilca\inst{1}}
+\title{Clase 2 : Componentes en JMeter y Configuración}
+\subtitle{Curso de Automatización de API's - Intermedio}
+\date{25 de Mayo del 2025}
+
+\AtBeginSection[]
+{ \begin{frame}<beamer>{Contenido}
+		\tableofcontents[currentsection,currentsubsection]
+	\end{frame}
+}
+%\subject{}
+%\setbeamercovered{transparent}
+%\setbeamertemplate{navigation symbols}{}
+\begin{document}
+	\begin{frame}
+		\maketitle
+	\end{frame}
+	\begin{frame}{Contenido}
+		\tableofcontents
+	\end{frame}
+	
+	\section{Samplers}
+    \begin{frame}{Samplers (Muestreadores)}
+    Son los elementos más básicos y funcionales de un Test Plan, ya que son los que realizan el trabajo real de enviar solicitudes a tu aplicación o servicio bajo prueba y recopilan las respuestas para su posterior análisis. Cada Sampler está diseñado para interactuar con un protocolo o tecnología específica.
+    Representan una acción única que un usuario virtual realizaría, como hacer una petición HTTP, ejecutar una consulta a una base de datos, o enviar un mensaje a una cola JMS.\\ \vspace{0.5cm}
+    \textbf{Propósito principal}: Enviar solicitudes al servidor constantemente, simulando el tráfico de usuarios y registrar métricas cruciales para cada solicitud, como el tiempo de respuesta, el código de estado, el tamaño de la respuesta, si hubo errores, etc.\\ \vspace{0.5cm}
+    El Sampler más utilizado es el \textbf{HTTP Request}.
+    \end{frame}
+    
+    \section{Listeners}
+     \begin{frame}{Listeners (Oyentes)}
+     Son los elementos que recopilan, agregan y visualizan los resultados de la ejecución de los Samplers. Estos componentes "escuchan" los eventos generados por los Samplers y presentan los datos recopilados en diferentes formatos (tablas, gráficos, archivos de log). \\ \vspace{0.5cm}
+     Listeners más comunes:
+     \begin{itemize}
+         \item \textbf{View Results Tree} (Ver Árbol de Resultados): Muestra el detalle completo de cada solicitud y respuesta, incluyendo cabeceras, cuerpo, tiempo, etc. Útil para depuración, pero no para pruebas de carga a gran escala debido al consumo de memoria.
+         \item \textbf{Aggregate Report} (Informe Agregado): Presenta un resumen tabular de métricas clave (promedio, mediana, percentiles, throughput, errores) por cada Sampler. Esencial para el análisis post-prueba.
+     \end{itemize} 
+         
+     \end{frame}
+     \begin{frame}{Listeners (Oyentes)}
+     \begin{itemize}
+         \item \textbf{Summary Report} (Informe Resumido): Una versión más concisa del Aggregate Report.
+         \item \textbf{Graph Results} (Resultados Gráficos): Muestra gráficos de rendimiento como el tiempo de respuesta a lo largo del tiempo.
+     \end{itemize}
+      \begin{Observacion}
+          Pueden colocarse en el Test Plan (para aplicar a toda la prueba), en un Thread Group (para ver solo los resultados de ese grupo) o debajo de un Sampler (para ver solo el resultado de ese Sampler específico).
+          \end{Observacion}
+     \end{frame}
+    \section{Config Element}
+    \begin{frame}{Config Element}
+        Son componentes que configuran los Samplers dentro de su alcance. No envían solicitudes por sí mismos, sino que proporcionan información o valores predeterminados a los Samplers. Son elementos que \textit{preparan} o \textit{configuran} el entorno para los Samplers. \\
+    Objetivos:
+    \begin{itemize}
+        \item Proporcionar datos dinámicos o estáticos a los Samplers.
+        \item Establecer valores comunes para múltiples Samplers para evitar la repetición y facilitar el mantenimiento.
+        \item Manejar cookies, cachés o credenciales.
+    \end{itemize}
+    Sus valores son procesados antes que los Samplers, y las configuraciones de los elementos más específicos (más abajo en el árbol) sobrescriben a las más generales.
+    \begin{Observacion}
+        Se colocan en el Test Plan, Thread Group, o Logic Controller, afectando a los elementos dentro de su alcance.
+    \end{Observacion}
+    \end{frame}
+    \begin{frame}{Config Element}
+    Config Element más comunes:
+    \begin{itemize}
+        \item \textbf{HTTP Request Defaults}: Permite definir un servidor/IP, puerto y protocolo por defecto para todos los HTTP Requests dentro de su alcance, lo que reduce la configuración repetitiva.
+\item \textbf{HTTP Header Manager}: Para añadir cabeceras HTTP personalizadas a las peticiones.
+\item \textbf{HTTP Cookie Manager}: Para gestionar automáticamente las cookies de la sesión.
+\item \textbf{User Defined Variables (UDV)}: Para definir variables estáticas que se pueden reutilizar en el Test Plan.
+\item \textbf{CSV Data Set Config}: Para leer datos de un archivo CSV y usarlos para parametrizar las peticiones.
+\item \textbf{Login Config Element}: Para configurar credenciales de usuario (nombre de usuario, contraseña).
+    \end{itemize}
+        
+    \end{frame}
+
+    \section{Logic Controller}
+    \begin{frame}{Logic Controller}
+        Son elementos que controlan el orden en que se ejecutan los Samplers y otros Logic Controllers dentro de su alcance. Permiten añadir lógica condicional, bucles, o agrupar peticiones para simular flujos de usuario más complejos y realistas. Influyen en el flujo de ejecución de los elementos hijos (Samplers, otros Logic Controllers, etc.) que se encuentran bajo ellos. \\ \vspace{0.5cm} Propósitos principales:
+        \begin{itemize}
+            \item Modelar escenarios donde la secuencia de acciones no es lineal (ej., solo un porcentaje de usuarios realiza una acción, o una acción se repite múltiples veces).
+            qzg    \item Agrupar samplers relacionados para una mejor legibilidad y mantenimiento del Test Plan.
+        
+        \end{itemize}
+    \end{frame}
+    \begin{frame}{Logic Controller}
+        \begin{itemize}
+        \item \textbf{Simple Controller}: Es el Logic Controller más básico. No añade ninguna lógica de control, pero es extremadamente útil para organizar y agrupar elementos de tu Test Plan. Se puede usar para crear módulos lógicos dentro del script, esto hace que un Test Plan sea más legible, manejable y modular.
+        \item \textbf{If Controller}: Ejecuta sus elementos hijos solo si una condición booleana es verdadera. Útil para bifurcaciones condicionales.
+        \item \textbf{Loop Controller}: Repite la ejecución de sus elementos hijos un número específico de veces o indefinidamente. Ideal para simular la navegación repetitiva.
+        \item \textbf{Interleave Controller}: De forma alternada, ejecuta solo uno de sus elementos hijos por cada iteración del controlador padre (Thread Group o Loop Controller). Útil para simular escenarios donde los usuarios no siempre realizan la misma secuencia de acciones, sino que alternan entre diferentes rutas (Ejemplo : A veces un usuario va a la sección A, otras veces a la sección B).
+        \end{itemize}
+    \end{frame}
+\begin{frame}{Logic Controller}
+ \begin{itemize}
+     \item \textbf{While Controller}: Ejecuta sus elementos hijos repetidamente mientras una condición específica sea verdadera. El bucle continúa hasta que la condición se evalúa como falsa. Por ejemplo al validar condiciones vacías (por ejemplo un bucle que se detiene cuando el último Sampler en el bucle falla) o para evaluar booleanos (por ejemplo que se evalúa a false para detener el bucle.
+\item \textbf{Once Only Controller}: Ejecuta sus elementos hijos solo una vez por cada hilo de usuario, incluso si está dentro de un bucle. Útil para acciones de configuración de un solo uso por hilo.
+\item \textbf{Throughput Controller}: Permite controlar la proporción de ejecuciones de sus elementos hijos (ej., el 20\% de las veces se ejecuta este bloque).
+\item \textbf{Transaction Controller}: Agrupa una serie de Samplers en una \textit{transacción lógica} y reporta el tiempo de respuesta combinado de todos ellos como si fuera una sola operación. Esencial para medir flujos de negocio completos.
+ \end{itemize}   
+\end{frame}
+\begin{frame}{Logic Controller}
+    \begin{itemize}
+        \item \textbf{Random Controller}: Ejecuta solo uno de sus elementos hijos, seleccionado al azar, por cada iteración del controlador padre. Similar al Interleave Controller, pero la elección es aleatoria. Es bueno para simular usuarios que navegan de forma impredecible (Ejemplo un usuario va aleatoriamente a la página de Productos, Contacto o Acerca de).
+        \item \textbf{Switch Controller}: Ejecuta solo uno de sus elementos hijos basándose en un valor de índice o un nombre de elemento. Permite un control condicional más estructurado que el If Controller cuando tienes varias opciones posibles. Puedes tener una variable que contenga el caso a ejecutar (Ejemplo, caso de un login, caso de un registro ) y el Switch Controller selecciona el Sampler o Logic Controller hijo que tiene ese nombre o índice. Para usarlo se le pasa un valor que puede ser un índice numérico o el nombre del elemento hijo a ejecutar.
+    
+    \end{itemize}
+\end{frame}
+\begin{frame}{Logic Controller}
+    \begin{itemize}
+        \item \textbf{Module Controller}: Permite reutilizar una parte de un Test Plan que ya has definido en otro lugar (a menudo dentro de un Simple Controller).
+    Es muy útil para crear \textit{funciones} o \textit{módulos} reutilizables en tu script. Por ejemplo, si tienes una secuencia de peticiones de Login que se usa en múltiples partes de tu prueba, puedes definirla una vez en un Simple Controller (o Test Fragment) y luego referenciarla con un Module Controller donde la necesites.
+    \item \textbf{Include Controller}: Permite incluir un Test Plan completo almacenado en un archivo .jmx externo dentro de tu Test Plan actual. Sirve para modularizar pruebas muy grandes, donde diferentes partes del Test Plan están en archivos separados. Es útil en proyectos grandes donde varios equipos contribuyen con diferentes componentes de prueba.
+    \end{itemize}
+\end{frame}
+    
+\section{Pre Processors}
+\begin{frame}{Pre Processors : Scripting}
+    Los PreProcessors son elementos que se ejecutan justo antes de que un Sampler sea ejecutado. Su función principal es preparar, modificar o generar datos que el Sampler utilizará en la solicitud que va a enviar al servidor. 
+    Piensa en ellos como la \textit{última revisión} o la \textit{última preparación} antes de que la petición salga de JMeter. Son cruciales para manejar escenarios donde la solicitud necesita datos dinámicos o transformaciones que no pueden ser manejadas directamente por el Sampler o un Config Element estático. 
+    \begin{Observacion}
+        Un PreProcessor se ejecuta después de los Config Elements y antes del Sampler al que está asociado. Si tienes múltiples PreProcessors bajo un Sampler, se ejecutarán en el orden en que aparecen en el árbol. Si un PreProcessor se coloca en un Thread Group o en un Logic Controller, se ejecutará antes de cada Sampler dentro del alcance de ese Thread Group o Logic Controller.
+    \end{Observacion}
+    
+    
+\end{frame}
+\begin{frame}{Pre Processors : Casos de Uso}
+     Sus usos principales incluyen:
+    \begin{itemize}
+        \item \textbf{Generación de Datos Dinámicos}: Crear valores únicos para cada petición o iteración (ej., IDs de sesión, marcas de tiempo, datos de usuario aleatorios, números de tarjeta de crédito ficticios).
+        \item \textbf{Manipulación de Datos Existentes}: Transformar valores de variables ya existentes (ej., formatear una fecha, codificar una URL).
+
+        \item \textbf{Modificación de Parámetros de Solicitud}: Cambiar dinámicamente los parámetros de un Sampler justo antes de que se envíe.
+\item \textbf{Control de Flujo Adicional}: Aunque no son Logic Controllers, pueden influir en el comportamiento del Sampler al que están asociados.
+\item \textbf{Manejo de Prerrequisitos}: Asegurarse de que ciertas condiciones se cumplan antes de enviar la solicitud.
+\end{itemize}
+    
+\end{frame}
+\begin{frame}{Pre Processors : JSR223 PreProcessor}
+    Permite ejecutar código escrito en varios lenguajes de scripting (Groovy, JavaScript, Python, etc.) justo antes de que un Sampler se ejecute. Es el PreProcessor más potente y flexible. Groovy es el lenguaje recomendado por su rendimiento, permite acceso completo a las variables de JMeter (vars), propiedades (props), contexto de la prueba (ctx), etc. \begin{itemize}
+        \item Generar cadenas complejas o fechas dinámicas.
+\item  Realizar cálculos complejos.
+\item  Modificar parámetros de un Sampler programáticamente.
+\item Implementar lógica personalizada para preparar la solicitud.
+    \end{itemize}
+\end{frame}
+
+\section{Post Processors}
+\begin{frame}{Post Processors}
+ Los PostProcessors son elementos que se ejecutan justo después de que un Sampler ha sido ejecutado y se ha recibido la respuesta completa del servidor. Su función principal es procesar la respuesta obtenida, siendo su uso más crítico la extracción de datos de esa respuesta para su uso posterior. Piensa en ellos como la \textit{interpretación} de la respuesta que el servidor te ha dado.
+ \begin{Observacion}
+     Un PostProcessor se ejecuta después de que el Sampler ha recibido y procesado su respuesta, y antes de que se ejecuten las Assertions asociadas al Sampler. Si tienes múltiples PostProcessors bajo un Sampler, se ejecutarán en el orden en que aparecen en el árbol.
+Si un PostProcessor se coloca en un Thread Group o en un Logic Controller, se ejecutará después de cada Sampler dentro del alcance de ese Thread Group o Logic Controller.
+ \end{Observacion}
+\end{frame}
+\begin{frame}{Post Processors : Casos de Uso}
+    Sus usos principales incluyen:
+\begin{itemize}
+    \item \textbf{Extracción de Datos} (Correlación): Este es el uso más importante. Permite capturar valores dinámicos de la respuesta del servidor (ej., tokens de sesión, IDs de recursos creados, mensajes de error, URLs de redirección) y almacenarlos en variables de JMeter para ser utilizados en Samplers subsiguientes. Este proceso se conoce como Correlación.
+    \item \textbf{Procesamiento de Respuestas}: Analizar el contenido de la respuesta para realizar validaciones personalizadas o transformaciones de datos.
+    \item \textbf{Depuración y Logging}: Imprimir información específica de la respuesta en el log para ayudar en la depuración.
+\end{itemize}
+\end{frame}
+\begin{frame}{Post Processors : JSON Extractor}
+    Extrae valores de respuestas en formato JSON utilizando la sintaxis de JSONPath. Es ideal para APIs RESTful que devuelven JSON. Permite extraer fácilmente un solo valor, un array de valores, o valores anidados. \\ \vspace{0.5cm} Comprende los siguientes campos :
+    \begin{itemize}
+        \item \textbf{Variable names}: El nombre de la variable de JMeter donde se almacenará el valor extraído.
+\item \textbf{JSONPath expressions}: La expresión JSONPath para encontrar el valor (Ejemplos : \$.token, \$.user.id, \$.products[0].name).
+\item \textbf{Match No.}: Para extraer una ocurrencia específica (ej., 1 para la primera, -1 para todas las ocurrencias, 0 para una al azar).
+\item \textbf{Default Value}: Un valor que se usará si la extracción falla (útil para evitar errores en el script).
+    \end{itemize}
+\end{frame}
+\begin{frame}{Post Processors : Regular Expression Extractor}
+Extrae cualquier patrón de texto de la respuesta del Sampler utilizando expresiones regulares. Es extremadamente versátil, esoecialmente cuando la respuesta no es JSON o XML estructurado, o cuando necesitas extraer datos de cadenas complejas. Es el extractor \textit{todoterreno}. \\ \vspace{0.5cm}
+Comprende los siguientes campos:
+\begin{itemize}
+    \item \textbf{Reference Name}: Nombre de la variable.
+\item \textbf{Regular Expression}: La expresión regular con un grupo de captura (ej., token=(.+?)").
+    \item \textbf{Template}: Cómo se formatea la variable (Ejemplo, \$1\$ para el primer grupo de captura).
+\item \textbf{Match No.}: Similar a JSON Extractor.
+\item \textbf{Default Value}: Valor por defecto.
+\end{itemize}
+    
+\end{frame}
+\begin{frame}{Post Processors : JSR223 Post Processor}
+    Permite ejecutar código (Groovy, JavaScript, Python, etc.) después de que un Sampler se ha ejecutado y la respuesta ha sido recibida. Es el PostProcessor más potente y flexible. Ideal para lógica de extracción de datos muy compleja, transformaciones, validaciones personalizadas o manipulación de múltiples variables. \\ \vspace{0.5cm}
+    Casos de Uso:
+    \begin{itemize}
+        \item Realizar validaciones personalizadas sobre la respuesta antes de una Assertion.
+\item Combinar o transformar datos extraídos de múltiples extractores.
+\item Implementar lógica compleja para la correlación que los extractores estándar no pueden manejar.
+    \end{itemize}
+\end{frame}
+\begin{frame}{Post Processors : Importancia en las pruebas}
+En las pruebas de APIs, los PostProcessors son absolutamente indispensables para:
+\begin{itemize}
+    \item \textbf{Autenticación y Autorización}: Capturar tokens JWT, cookies de sesión u otros identificadores de sesión después de un login.
+ \item \textbf{Creación y Manipulación de Recursos}: Si creas un recurso (ej., un usuario, un pedido) en una API y la respuesta te devuelve su ID, debes extraer ese ID para poder consultarlo, actualizarlo o eliminarlo en peticiones subsiguientes.
+\item \textbf{Manejo de Paginación}: Extraer enlaces a la siguiente página o un cursor para paginación.
+\item \textbf{Validación Avanzada}: Realizar validaciones de la respuesta que van más allá de las Assertions simples, o transformar los datos extraídos antes de que las Assertions los evalúen.
+\end{itemize}
+\end{frame}
+\begin{frame}{Post Processors : Consideraciones importantes}
+    Sin los PostProcessors, tus pruebas de API se limitarían a peticiones estáticas o flujos muy básicos, lo que es poco realista y no cubre la complejidad de la mayoría de las aplicaciones modernas. La correlación, hecha a través de los PostProcessors, es uno de los conceptos más importantes en la automatización de pruebas de performance.
+\end{frame}
+\section{Assertion}
+\begin{frame}{Assertion}
+Son elementos de JMeter que te permiten verificar la validez de la respuesta del servidor a una solicitud (Sampler). Funcionan como puntos de control que aseguran que el sistema no solo responde, sino que lo hace de la manera esperada. Son cruciales tanto para las pruebas funcionales dentro de un script de rendimiento como para validar el rendimiento mismo. 
+\begin{Observacion}
+    Las Assertions se ejecutan después de los PostProcessors y antes de que los resultados se envíen a los Listeners. Esto significa que las Assertions tienen acceso a todas las variables que hayan sido extraídas o modificadas por los PostProcessors.
+Si una Assertion falla, el Sampler al que está asociada se marcará como \textbf{fallido} en los resultados de JMeter. Esto es vital, ya que un Sampler puede responder con un código 200 OK, pero si el contenido de la respuesta es incorrecto (ej., 'usuario no autorizado' en lugar de datos esperados), la prueba debe marcarse como fallida.
+\end{Observacion}
+
+\end{frame}
+\begin{frame}{Assertion}
+Sus propósitos principales incluyen:
+\begin{itemize}
+    \item \textbf{Validación Funcional} (bajo carga): Asegurar que la aplicación devuelve el contenido o el estado esperado incluso cuando está bajo una carga pesada. Esto verifica que la funcionalidad básica no se rompe debido al rendimiento.
+Ejemplo: Un login es exitoso (código 200), y el cuerpo de la respuesta contiene "Bienvenido, usuario".
+\item \textbf{Validación de Rendimiento}: Comprobar que ciertas métricas de rendimiento (como el tiempo de respuesta o el tamaño de la respuesta) están dentro de límites aceptables.
+Ejemplo: El tiempo de respuesta de una API es menor a 500 milisegundos.
+\item \textbf{Detección de Errores Lógicos}: Identificar si la aplicación está devolviendo respuestas incorrectas (ej., un mensaje de error inesperado, datos incompletos o mal formados).
+\item \textbf{Asegurar la Integridad de la Respuesta}: Confirmar que la respuesta tiene la estructura o el formato correcto (ej., es un JSON válido o cumple con un esquema XML).
+\end{itemize}
+\end{frame}
+\end{document}

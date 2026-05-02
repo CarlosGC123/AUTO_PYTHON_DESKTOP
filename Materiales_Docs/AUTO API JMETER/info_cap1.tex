@@ -1,0 +1,381 @@
+\documentclass[13pt]{beamer}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{graphicx}
+\usepackage[spanish]{babel}
+\usetheme{Madrid}
+\newtheorem{Definicion}{Definici\'on}
+\newtheorem{Observacion}{Observaci\'on}
+\newtheorem{teor}{Teorema}
+\newtheorem{coro}{Corolario}
+\newtheorem{ole}{Conjetura}
+\newtheorem{Construccion script}{Construcci\'on de un script en JMeter}
+\usepackage{float}
+\usepackage{fancyhdr}
+
+\author{Prof : Carlos Kevin Gamarra Cajavilca\inst{1}}
+\title{Clase 1 : Fundamentos de Automatización de API's y Pruebas No Funcionales}
+\subtitle{Curso de Automatización de API's - Intermedio}
+\date{24 de Mayo del 2025}
+
+\AtBeginSection[]
+{ \begin{frame}<beamer>{Contenido}
+		\tableofcontents[currentsection,currentsubsection]
+	\end{frame}
+}
+%\subject{}
+%\setbeamercovered{transparent}
+%\setbeamertemplate{navigation symbols}{}
+\begin{document}
+	\begin{frame}
+		\maketitle
+	\end{frame}
+	\begin{frame}{Contenido}
+		\tableofcontents
+	\end{frame}
+	
+	\section{Introducción a Java}
+
+\begin{frame}{Java}
+	\textbf{Java} es un lenguaje de programación de alto nivel, orientado a objetos y multiplataforma. Es ampliamente utilizado en diversas áreas, incluyendo la automatización de pruebas de software no funcionales, sirve como el \textbf{cerebro} detrás de las interacciones con el navegador. \\ \vspace{0.5cm}
+    Es la columna vertebral programática que permite construir, ejecutar y mantener soluciones de automatización de pruebas de API's robustas, escalables y eficientes.
+    \begin{figure}
+		\centering
+		\includegraphics[scale=0.25]{CURSO AUTO-JAVA/Clase 1/logojava.png}
+		\caption{Logo de Java}
+	\end{figure}
+\end{frame}
+\subsection{¿Qué es Automatización en el mundo QA?}
+\begin{frame}{Automatización en el mundo QA}
+    Automatización en QA se refiere al uso de herramientas de software, scripts y marcos de trabajo para ejecutar tareas de prueba repetitivas y predefinidas, con una intervención humana mínima o nula. Su objetivo principal es aumentar la eficiencia, velocidad, cobertura y fiabilidad del proceso de pruebas, permitiendo que los equipos de QA se centren en tareas más complejas y exploratorias.
+    \\ \vspace{0.2cm}
+    La automatización no reemplaza a los testers humanos, sino que los potencia. Algunas de las razones clave para implementarla incluyen: \vspace{0.2cm}
+    \begin{itemize}
+        \item Velocidad y Eficiencia: Las pruebas automatizadas se ejecutan mucho más rápido que las manuales, lo que acelera el ciclo de retroalimentación en el desarrollo.
+        \item Repetibilidad y Consistencia: Las pruebas automatizadas ejecutan los mismos pasos de forma idéntica cada vez, eliminando el error humano y garantizando resultados consistentes. Esto es crucial para las pruebas de regresión.
+        
+    \end{itemize}
+\end{frame}
+\begin{frame}{Automatización en el mundo QA}
+\begin{itemize}
+    \item \textbf{Cobertura}: Permite ejecutar un mayor número de pruebas y escenarios en menos tiempo, aumentando la cobertura del software.
+    \item \textbf{Detección Temprana de Defectos}: Al poder ejecutarse frecuentemente (por ejemplo, después de cada cambio de código), ayuda a identificar defectos más temprano en el ciclo de desarrollo, cuando son más baratos de corregir.
+    \item \textbf{Reducción de Costos a Largo Plazo}: Aunque la inversión inicial puede ser alta, a largo plazo, la automatización reduce los costos al disminuir el tiempo y el esfuerzo manual en pruebas repetitivas.
+    \item \textbf{Libera a los QA}: Permite que los testers manuales dediquen su tiempo a pruebas más exploratorias, de usabilidad, de experiencia de usuario y a la creación de escenarios complejos que requieren juicio humano.
+    \item \textbf{Integración Continua (CI/CD)}: Es un pilar fundamental de las prácticas de desarrollo moderno (DevOps), permitiendo la ejecución automática de pruebas como parte de cada integración o despliegue.
+\end{itemize}
+\end{frame}
+\section{Herramientas para Automatización de API's con Java}
+
+\begin{frame}{Herramientas para Automatización de API's con JMeter}
+	Existen varias bibliotecas y herramientas en Java que facilitan la automatización de pruebas, algunas de ellas son:
+    \\ \vspace{0.5cm}
+	\begin{enumerate}
+		\item \textbf{Java Development Kit (JDK)} : El Motor de Ejecución
+    \item \textbf{Apache JMeter 5.6.3}: Aplicación de software de código abierto, escrita 100\% en Java, diseñada para realizar pruebas de carga y medir el rendimiento.
+		\item \textbf{Maven}: Herramientas de Gestión de Proyectos y Dependencias
+		\item \textbf{Jmeter Plugin Manager}: Herramienta que es el "gestor de paquetes" para JMeter, permitiendo a los usuarios instalar, actualizar y desinstalar fácilmente las numerosas extensiones y funcionalidades adicionales que la comunidad de JMeter ha desarrollado.
+        
+	\end{enumerate}
+    \vspace{0.5cm}
+    Vamos a detallar cada una de ellas para una mejor comprensión e instalación de la herramienta de Automatización.
+    
+\end{frame}
+
+\begin{frame}{1) Java Development Kit (JDK) - Motor de Ejecución}
+El JDK es el conjunto de herramientas de desarrollo para Java. Incluye el Java Runtime Environment (JRE), que sirve para ejecutar aplicaciones Java, y el compilador (javac), que sirve para transformar tu código Java en bytecode ejecutable.
+\\ \vspace{0.5cm}
+Este paquete la base, sin un JDK instalado, no se podrá compilar ni ejecutar scripts de automatización escritos en Java. 
+\\ \vspace{0.5cm} La versión actual del Java es el 24, pero para efectos de Automatización, la versión más estable que se recomienda es Java JDK 17.
+
+\begin{figure}
+		\centering
+		\includegraphics[scale=0.35]{CURSO AUTO-JAVA/Clase 1/jdk17.png}
+		\caption{Java JDK 17}
+\end{figure}
+    
+\end{frame}
+
+\begin{frame}{1) Java Development Kit (JDK) - Instalación}
+    Para instalar JDK 17, ingresamos al link https://www.oracle.com/java/technologies/javase/jdk17-0-13-later-archive-downloads.html, luego damos click en :
+    \begin{figure}
+		\centering
+		\includegraphics[scale=0.5]{CURSO AUTO-JAVA/Clase 1/link_descarga.png}
+		\caption{Link de descarga}
+	\end{figure}
+    
+\end{frame}
+
+\begin{frame}{1) Java Development Kit (JDK) - Instalación}
+Validar que tengan los siguientes valores las variables de entorno del sistema (de no existir, se debe crear):
+\begin{figure}
+		\centering
+		\includegraphics[scale=0.5]{CURSO AUTO-JAVA/Clase 1/javahome.png}
+		\caption{Variable de entorno JAVA\_HOME}
+	\end{figure}
+
+Y también en la variable de entorno del sistema PATH:
+\begin{figure}
+		\centering
+		\includegraphics[scale=0.5]{CURSO AUTO-JAVA/Clase 1/path.png}
+		\caption{Variable de entorno PATH}
+	\end{figure}
+\end{frame}
+
+\begin{frame}{2) Apache JMeter - Instalación}
+Visitamos el siguiente link https://jmeter.apache.org/download\_jmeter.cgi, luego click a este: 
+
+\begin{figure}
+		\centering
+		\includegraphics[scale=0.7]{CURSO JMETER - PERFORMANCE/Clase 1/descargar jmeter.jpg}
+		\caption{Descargando JMeter}
+	\end{figure}
+
+El ejecutable del JMeter está en la ruta relativa \textbf{apache-jmeter-5.6.3/bin/ApacheJMeter.jar}, se recomienda llevarlo al escritorio.
+\end{frame}
+
+\begin{frame}{3) JMeter Plugins Manager : Instalación}
+\begin{itemize}
+    \item Ir a la siguiente ruta: https://jmeter-plugins.org/wiki/PluginsManager/ , en ella damos click en el campo de \textbf{Installation and Usage} el texto en azul de \textbf{JAR file}
+    \item El archivo descargado lo pegaremos en la ruta relativa a \textbf{apache-jmeter-5.6.3/lib/ext} 
+    \item Abrimos JMeter y validar que en la sección de Options encontraremos la opción \textbf{Plugins Manager}
+    \item En la sección \textbf{Available Plugins} debe marcar los checkbox de \textbf{Custom JMeter functions} y \textbf{Custom Thread Groups}
+    \item Click al boton \textbf{Apply Changes and restart JMeter}, puede que no aparezca, en ese caso debe encoger la ventana de Plugins.
+\end{itemize}
+\end{frame}
+
+\section{Pruebas de Performance}
+\begin{frame}{Pruebas de Performance : Definición}
+    \begin{Definicion}
+    También llamada \textbf{Prueba de Rendimiento}, es un tipo de prueba de software no funcional cuyo objetivo principal es evaluar el comportamiento de una aplicación o sistema bajo una carga de trabajo determinada.
+    \end{Definicion}
+     Su finalidad no es comprobar si la aplicación funciona correctamente, sino qué tan bien funciona en términos de velocidad, capacidad de respuesta, estabilidad y escalabilidad, responden las siguientes preguntas:
+    \begin{itemize}
+        \item ¿Qué tan rápido responde la aplicación cuando 100 usuarios están usándola simultáneamente?
+        \item ¿Cuántos usuarios puede manejar la aplicación antes de que su rendimiento se degrade inaceptablemente?
+        \item ¿La aplicación se mantiene estable y responde consistentemente durante un período prolongado de uso intenso?
+        \item ¿Qué componentes del sistema (base de datos, servidor de aplicaciones, red) son el cuello de botella cuando la carga aumenta?
+    \end{itemize}
+\end{frame}
+\subsection{Objetivos de las Pruebas de Performance}
+\begin{frame}{Objetivos de las Pruebas de Performance}
+\begin{itemize}
+    \item \textbf{Validar Requisitos de Rendimiento}: Asegura que la aplicación cumple con los requisitos no funcionales definidos (por ejemplo el tiempo de respuesta para el login debe ser menor a 5 segundos).
+    \item \textbf{Identificar Cuellos de Botella}: Descubre qué partes del sistema (código, base de datos, hardware, red) están causando lentitud.
+    \item \textbf{Medir la Estabilidad y Confiabilidad}: Evaluar cómo se comporta la aplicación durante un uso continuo y prolongado, detectando posibles fugas de memoria o degradación de rendimiento.
+    \item \textbf{Determinar la Escalabilidad}: Entender la capacidad máxima de usuarios o transacciones que el sistema puede soportar antes de degradarse o fallar. Esto puede ayudar a planificar la infraestructura.
+    \item \textbf{Comparar Rendimiento}: Evalua el rendimiento entre diferentes versiones de software o configuraciones de hardware.
+    \item \textbf{Reducir Riesgos}: Identifica problemas de rendimiento antes de que la aplicación salga a producción, evitando impactos negativos en la experiencia del usuario, la reputación de la marca y las ventas.  
+\end{itemize}
+
+\subsection{Tipos de Pruebas de Performance}
+\end{frame}
+\begin{frame}{Tipos de Pruebas de Performance}
+\begin{itemize}
+    \item \textbf{Pruebas de Carga (Load Testing)}: Consisten en someter el sistema a una carga esperada de usuarios o transacciones para verificar que cumple con los requisitos de rendimiento en condiciones normales.
+    \item \textbf{Pruebas de Estrés (Stress Testing)}: Llevan el sistema más allá de sus límites normales de operación para ver cómo se comporta bajo cargas extremas. El objetivo es encontrar el \textit{punto de quiebre} y cómo el sistema se recupera después de la saturación.
+    \item \textbf{Pruebas de Resistencia/Soak (Endurance/Soak Testing)}: Implican someter el sistema a una carga sostenida durante un período prolongado (horas o días) para detectar problemas relacionados con el uso a largo plazo, como fugas de memoria o degradación de rendimiento.
+\end{itemize}
+\end{frame}
+\begin{frame}{Tipos de Pruebas de Performance}
+\begin{itemize}
+        \item \textbf{Pruebas de Escalabilidad (Scalability Testing)}: Evalúan la capacidad del sistema para \textit{escalar} (manejar un número creciente de usuarios o transacciones) añadiendo recursos (hardware) o distribuyendo la carga.
+    \item \textbf{Pruebas de Volumen (Volume Testing)}: Se centran en el rendimiento del sistema cuando se manejan grandes volúmenes de datos (por ejemplo una base de datos con millones de registros).
+    \item \textbf{Pruebas de Picos (Spike Testing)}: Simulan un aumento repentino y masivo de usuarios en un corto período de tiempo para ver cómo el sistema maneja estos picos.
+\end{itemize}
+\end{frame}
+\subsection{Métricas en las Pruebas de Performance}
+\begin{frame}{Métricas en las Pruebas de Performance}
+\begin{itemize}
+    \item \textbf{Tiempo de Respuesta (Response Time)}: El tiempo que tarda el sistema en responder a una solicitud del usuario.
+    \item \textbf{Rendimiento (Throughput)}: El número de transacciones o solicitudes que el sistema puede manejar por unidad de tiempo (ej., transacciones por segundo).
+    \item \textbf{Latencia (Latency)}: El tiempo que tarda una solicitud en llegar al servidor y la primera respuesta en volver al cliente.
+    \item \textbf{Errores (Errors)}: El número o porcentaje de solicitudes que resultaron en un error.
+    \item \textbf{Utilización de Recursos}: Monitoreo de CPU, memoria, E/S de disco y red en los servidores y bases de datos.
+    \item \textbf{Concurrencia (Concurrency)}: El número de usuarios o solicitudes simultáneas que el sistema puede manejar.
+\end{itemize}
+    
+\end{frame}
+
+\section{Nociones previas de Automatización}
+\subsection{Comprensión de la Automatización}
+    \begin{frame}{Comprensión de la Automatización}
+        En la práctica para poder automatizar un proceso, se tiene que tener en cuenta los siguientes consejos :
+        \begin{itemize}
+        \item Ordenar tus pasos específicos porque la inteligencia humana no es la misma que la de una computadora, requiere el apoyo y soporte.
+            \item Variables que use usarán, se debe definir lo que uso, no es recomendable trabajar en el aire.
+            \item La Automatización es una optimización de una validación, no una facilidad, siempre va acompañado de un monitoreo por el QA.
+            \item Las Matemáticas nos acompañarán siempre en la programación, como los cálculos aritméticos, úsala con sabiduría.
+            \item Cuando algo falla, se debe revisar los logs o en su defecto hacer impresiones de lo que se está realizando.
+        \end{itemize}
+        \end{frame}    
+            
+ \begin{frame}{Comprensión de la Automatización}           
+    \begin{itemize}
+       \item Consideraciones de existencias porque todo lo que hagas tiene que existir y ser real.
+            \item Validaciones, porque se debe comprobar que los componentes del software funcionen como se espera.
+            \item Clasifica adecuadamente las prioridades que deben ser atendidas para Automatización
+            \item Esperar el turno de mi compañero sin adelantarme, siempre cada acción va asociada a un paso anterior.
+            \item Entender el proceso y lógica de negocio.
+            \item El Reporte de pruebas puede proporcionarte mucha información.
+            \item ¡No se debe automatizar todo lo que ves!.
+        \end{itemize}
+ \end{frame}
+
+
+\subsection{Declaración de variables en JMeter}
+\begin{frame}{Declaración de variables}
+    Declarar una variable es de suma importancia porque podemos utilizarla en cualquier parte de nuestro flujo.
+    \\ \vspace{0.5cm}
+En JMeter, la declaración de la \textbf{variable usual para campos de elementos de JMeter} es :
+    \begin{center}
+\textbf{\$\{NOMBRE DE TU VARIABLE\}}
+    \end{center}
+    \begin{itemize}
+        \item Al definir una variable en JMeter por defecto se asigna como una variable de tipo \textbf{String} (variable que contiene una cadena de texto). 
+        \item Para obtener el valor de una variable de JMeter en scripts de cálculos o procesamientos, se utiliza \textbf{vars.get("NOMBRE DE TU VARIABLE")}
+        \item Para llamar la variable y asignarle el contenido en un Body Data, se debe utilizar \textbf{\$\{NOMBRE DE TU VARIABLE\}}, hay casos donde se pide como valor y casos en los que se ingresa como cadena.
+    \end{itemize}
+
+\end{frame}
+
+\begin{frame}{Declaración de variables en JMeter}
+Veamos un ejemplo, se declara una variable llamada \textbf{variable} cuyo contenido es de 123. Existen 2 formas de invocarlas, según el cuerpo de solicitud de la API:
+    \begin{figure}
+		\centering
+		\includegraphics[scale=0.5]{CURSO JMETER - PERFORMANCE/Clase 1/variables.jpg}
+		\caption{Declaración de "variable"}
+	\end{figure}
+Las \textbf{User Defined Variables (UDV)} son elementos de configuración que permiten definir un conjunto de variables estáticas.
+\end{frame}
+
+\begin{frame}{Declaración de variales en JMeter}
+    \begin{figure}
+		\centering
+		\includegraphics[scale=0.5]{CURSO JMETER - PERFORMANCE/Clase 1/uso de variable.jpg}
+		\caption{Uso de variable en 2 casos principales}
+	\end{figure}
+    \begin{itemize}
+        \item Cuando se tratan de campos de JMeter se coloca únicamente \textbf{\$\{variable1\}}.
+        \item Cuando se tratan de scripts, se debe colocar \textbf{\$\{variable1\}} cuando se trata de valores y \textbf{"\$\{variable1\}"} cuando se trata de cadenas de texto.
+    \end{itemize}
+\end{frame}
+
+\subsection{Estructura If - Else - While - Try }
+\begin{frame}{Estructura If - Else}
+La estructura \textbf{If} es uno de los pilares de existencia que existe en el mundo de la programación, nos asegura que una condición sea cumplida para que ejecute cierta acción que le vamos a asignar. Su nomenclatura es así : \\ \vspace{0.5cm}
+
+    if (\textbf{Condición que debe ser verdadera para que se ejecute el siguiente bloque de código}) \{ \\ \vspace{0.5cm}
+    \ \ PASOS QUE SE HARÁN SI LA ACCIÓN SE CUMPLE \\ \vspace{0.5cm} 
+    \}
+    \textbf{else}: \\ \vspace{0.5cm} 
+    \ \ PASOS QUE SE HARÁN SI LA ACCIÓN NO SE CUMPLE
+
+\end{frame}
+
+\begin{frame}{Estructura While}
+La estructura \textbf{While} es de igual importancia en las validaciones porque nos permite reintentar una acción pese a que no se cumpla en un primer intento, es como un \textbf{If} pero de manera continua. La nomenclatura es la siguiente:
+\\ \vspace{0.5cm}
+while (\textbf{Condición que debe ser verdadera para que se ejecute el siguiente bloque de código hasta que la condición deje de ser verdadera}) \{ \\ \vspace{0.5cm}
+    \ \ PASOS QUE SE HARÁN SI LA ACCIÓN SE CUMPLE \\ \vspace{0.5cm} 
+    \}
+   \\ \vspace{0.5cm} 
+
+\textbf{OBSERVACIÓN} : Mediante el while podemos crear bucles infinitos.
+\end{frame}
+
+\begin{frame}{Bloque Try - Catch}
+Es el mecanismo fundamental para el manejo de excepciones, permite que un programa maneje errores inesperados (excepciones) de manera elegante sin que la aplicación se caiga o termine abruptamente. La nomenclatura es la siguiente :\\ \vspace{0.5cm} 
+
+try \{  \\  \textbf{Código que podría generar una excepción} \\
+Por ejemplo: una operación de red, lectura de archivo,
+     o interacción con un elemento web que no existe.
+    \\ \vspace{0.5cm} 
+\} catch (TipoDeExcepcion e) \{ 
+     \textbf{Código para manejar la excepción si ocurre o intentar una acción alternativa.}
+    \\ \vspace{0.5cm} 
+\}
+\end{frame}
+
+\section{Términos básicos de componentes en JMeter}
+\subsection{TestPlan}
+\begin{frame}{TestPlan}
+El \textbf{Test Plan} es el punto de partida y el contenedor raíz de toda una prueba en JMeter. Es, en esencia, el proyecto de prueba completo. \\ \vspace{0.3cm}
+Es el lienzo donde defines y organizas todos los elementos de tu simulación. Imagina que es el documento maestro que describe qué vas a probar, cómo lo vas a probar y qué resultados esperas obtener. \\ \vspace{0.3cm}
+Propósitos:
+\begin{itemize}
+    \item \textbf{Organización}: Contiene todos los demás elementos de la prueba: grupos de hilos, controladores lógicos, samplers, listeners, elementos de configuración, etc.
+    \item \textbf{Variables Globales}: Permite definir variables que son accesibles desde cualquier parte de tu script.
+    \item \textbf{Configuración General}: Aquí puedes establecer propiedades globales del Test Plan, como la inclusión de archivos de propiedades o librerías externas.
+\end{itemize}
+\end{frame}
+\begin{frame}{Test Plan}
+    \begin{Observacion}
+        Sin un Test Plan, no hay prueba. Es el archivo .jmx que se guarda a la hora de guardar tu proyecto. 
+    \end{Observacion}
+El proceso de construcción de un script en JMeter es el siguiente: 
+\begin{Construccion script}
+La prueba se construye en el Test Plan, se define la cantidad y el comportamiento de tus usuarios con los \textbf{Threads Groups}, luego se especifica las interacciones de esos usuarios con los \textbf{Samplers}, y finalmente, el análisis y visualización de los resultados serán mostrados a través de los \textbf{Listeners}    
+\end{Construccion script}
+Cada concepto se irá explicando todo para luego prepararlo en uno solo.
+\end{frame}
+
+
+\subsection{Threads Groups}
+\begin{frame}{Thread Groups (Grupos de Hilos)}
+Son los responsables de simular a los usuarios virtuales en tu prueba de carga. Cada \textbf{hilo} dentro de un grupo representa a un usuario individual que ejecuta el plan de prueba definido dentro de ese grupo. \\ Es como el contenedor para los \textbf{usuarios} que van a interactuar con tu aplicación. Se puede tener múltiples Thread Groups en un Test Plan, cada uno simulando un tipo diferente de usuario o un escenario específico. \\ Tiene los siguientes propósitos:
+\begin{itemize}
+    \item \textbf{Definir Usuarios Virtuales}: Configurar cuántos usuarios simultáneos (hilos) quieres simular
+    \item \textbf{Controlar el Inicio de Usuarios}: Establecer el \textit{Ramp-up period}, que es el tiempo que tarda JMeter en iniciar todos los hilos.
+    \item \textbf{Duración de la Prueba}: Determinar cuántas veces cada hilo ejecutará el script (Loop Count) o por cuánto tiempo (Duration).
+    \item \textbf{Escenarios Concurrentes}: Permite ejecutar diferentes escenarios de usuario o diferentes tipos de tráfico de forma simultánea.
+\end{itemize}
+\end{frame}
+\begin{frame}{Thread Group (Estándar)}
+Este es el Thread Group básico y predeterminado de JMeter. Te permite definir un número fijo de usuarios virtuales (\textit{Number of Threads}), cuánto tiempo tardarán en iniciar (\textit{Ramp-up period}) y cuántas veces repetirán sus acciones (\textit{Loop Count}) o por cuánto tiempo (\textit{Duration}). Es ideal para pruebas de carga simples donde los usuarios se inician gradualmente y ejecutan un escenario predefinido.
+\end{frame}
+ \begin{frame}{setUp Thread Group}
+     Es un tipo especial de Thread Group diseñado para ejecutar acciones una única vez antes de que comience la prueba principal. Piensa en él como la sección de \textit{preparación} de tu script.
+     \\ \vspace{0.5cm}
+     Propósitos:
+     \begin{itemize}
+         \item Crear datos de prueba en una base de datos.
+         \item Generar tokens de autenticación para todos los usuarios.
+         \item Reiniciar un servicio o limpiar un entorno antes de la prueba.
+     \end{itemize}
+     Sus samplers se ejecutan antes que los de cualquier otro Thread Group regular, y lo hacen solo una vez.
+ \end{frame}
+ \begin{frame}{Concurrency Thread Group}
+ Este es un Thread Group avanzado, disponible a través del JMeter Plugin Manager. Su enfoque principal es mantener un número específico de usuarios concurrentes activos durante toda la duración de la prueba.
+\begin{itemize}
+    \item \textbf{Propósito}: Es ideal para escenarios donde necesitas una carga constante y estable, lo que te permite medir el rendimiento de manera precisa bajo condiciones de concurrencia controlada.
+    \item \textbf{Diferencia clave}: A diferencia del Thread Group estándar, que simplemente inicia hilos, el Concurrency Thread Group se asegura de que haya siempre un número X de hilos ejecutándose activamente, ajustando la velocidad de inicio de nuevos hilos si alguno finaliza su ejecución.
+\end{itemize}
+ \end{frame}
+
+\begin{frame}{Síntesis}
+Conocer estos distintos tipos de componentes en el TestPlan, como los Thread Groups en particular, te da una flexibilidad enorme para modelar escenarios de carga que son mucho más cercanos a la realidad. No todas las pruebas necesitan un flujo de usuarios que simplemente \textbf{entra y sale}. \\ \vspace{0.5cm}
+En algunas ocasiones necesitarás preparar el entorno, mantener una carga sostenida o simular aumentos y disminuciones graduales. Dominar estas opciones permite diseñar pruebas más efectivas y obtener información de rendimiento más precisa.
+    
+\end{frame}
+
+\section{Lecciones aprendidas}
+
+\begin{frame}{Lecciones aprendidas}
+	\begin{itemize}
+		\item Se conoció sobre Java, herramientas de JMeter y su instalación.
+        \item Comprendimos lo que es una prueba de performance
+		\item Conocimos algunas de las formas de declarar una variable.
+        \item Revisamos algunas estructuras de control.
+        \item Vimos algunos componentes básicos que se usan en JMeter
+	\end{itemize}
+\end{frame}
+
+\begin{frame}{¡Gracias!}
+	\begin{center}
+		¡ GRACIAS !
+	\end{center}
+\end{frame}
+	
+	
+\end{document}

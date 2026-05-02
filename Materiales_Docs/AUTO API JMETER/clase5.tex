@@ -1,0 +1,413 @@
+\documentclass[aspectratio=169]{beamer}
+\usetheme{Madrid}
+\usecolortheme{default}
+
+\definecolor{primaryred}{RGB}{183,28,28}
+\definecolor{accentgold}{RGB}{230,119,0}
+\definecolor{warningorange}{RGB}{255,153,51}
+\definecolor{premiumgold}{RGB}{255,193,7}
+\definecolor{deepgray}{RGB}{52,58,64}
+\definecolor{lightgray}{RGB}{248,249,250}
+\definecolor{successgreen}{RGB}{40,167,69}
+\definecolor{dangerred}{RGB}{220,53,69}
+\definecolor{purplecolor}{RGB}{153,51,255}
+\definecolor{cyancolor}{RGB}{0,172,193}
+
+\setbeamercolor{structure}{fg=primaryred}
+\setbeamercolor{frametitle}{bg=primaryred,fg=white}
+\setbeamercolor{title}{fg=primaryred}
+\setbeamercolor{author}{fg=deepgray}
+\setbeamercolor{institute}{fg=deepgray}
+\setbeamercolor{date}{fg=deepgray}
+\setbeamercolor{item}{fg=primaryred}
+\setbeamercolor{enumerate item}{fg=primaryred}
+
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric,arrows,positioning,shadows,decorations.pathmorphing,backgrounds,calc}
+\usepackage{fontawesome}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{multicol}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\usepackage{colortbl}
+\usepackage{eso-pic}
+\graphicspath{{../assets/images/}}
+
+\newtcolorbox{advantagebox}{colback=successgreen!10,colframe=successgreen,boxrule=1pt,arc=3pt,left=5pt,right=5pt,top=5pt,bottom=5pt}
+\newtcolorbox{disadvantagebox}{colback=dangerred!10,colframe=dangerred,boxrule=1pt,arc=3pt,left=5pt,right=5pt,top=5pt,bottom=5pt}
+\newtcolorbox{infobox}{colback=primaryred!10,colframe=primaryred,boxrule=1pt,arc=3pt,left=5pt,right=5pt,top=5pt,bottom=5pt}
+\newtcolorbox{warningbox}{colback=warningorange!10,colframe=warningorange,boxrule=1pt,arc=3pt,left=5pt,right=5pt,top=5pt,bottom=5pt}
+\newtcolorbox{keybox}{colback=premiumgold!15,colframe=premiumgold!80!black,boxrule=1pt,arc=3pt,left=5pt,right=5pt,top=5pt,bottom=5pt}
+
+\title[Auto API JMeter]{CLASE 5 --- Pruebas de Carga y Estrategias de Performance}
+\subtitle{\faLineChart\ Curso de Automatizaci\'on de APIs con Apache JMeter}
+\author[Carlos Gamarra]{Ingeniero de Automatizaci\'on\\{\large \textbf{Carlos Gamarra}}\inst{1}}
+
+\begin{document}
+\date{\faCalendar\ 29 de Junio del 2026}
+
+\begin{frame}[plain]
+	\begin{tikzpicture}[remember picture,overlay]
+		\fill[white] (current page.south west) rectangle (current page.north east);
+		\fill[primaryred!92!black]
+		(current page.north west) -- ([xshift=10cm]current page.north west) --
+		([xshift=5.5cm]current page.south west) -- (current page.south west) -- cycle;
+		\fill[premiumgold]
+		([xshift=10cm]current page.north west) -- ([xshift=10.5cm]current page.north west) --
+		([xshift=6.0cm]current page.south west) -- ([xshift=5.5cm]current page.south west) -- cycle;
+		\fill[accentgold!85]
+		([xshift=10.5cm]current page.north west) -- ([xshift=11.0cm]current page.north west) --
+		([xshift=6.5cm]current page.south west) -- ([xshift=6.0cm]current page.south west) -- cycle;
+		\fill[deepgray!12] (current page.south west) rectangle ([yshift=1.0cm]current page.south east);
+		\node[text=premiumgold, font=\scriptsize\bfseries\sffamily, anchor=west]
+		at ([xshift=0.55cm, yshift=1.8cm]current page.west) {C\ L\ A\ S\ E};
+		\node[text=white, font=\fontsize{90}{90}\selectfont\bfseries, anchor=west]
+		at ([xshift=0.4cm, yshift=0.0cm]current page.west) {5};
+		\draw[premiumgold!70, line width=1.5pt]
+		([xshift=0.55cm, yshift=-1.5cm]current page.west) -- ([xshift=4.8cm, yshift=-1.5cm]current page.west);
+		\node[text=white!55, font=\tiny\sffamily, anchor=west]
+		at ([xshift=0.55cm, yshift=-1.9cm]current page.west) {\faLineChart\ AUTOMATIZACI\'ON DE APIs CON APACHE JMETER};
+		\node[text=deepgray!50, font=\tiny\bfseries\sffamily, anchor=west]
+		at ([xshift=11.8cm, yshift=2.5cm]current page.west) {CURSO DE AUTOMATIZACI\'ON API --- JMETER};
+		\node[text=primaryred!90!black, font=\large\bfseries, anchor=west, text width=7.5cm]
+		at ([xshift=11.6cm, yshift=1.4cm]current page.west)
+		{Pruebas de Carga:\\ Load, Stress, Endurance\\ y Spike Testing};
+		\draw[accentgold, line width=2pt]
+		([xshift=11.6cm, yshift=0.3cm]current page.west) -- ([xshift=16.0cm, yshift=0.3cm]current page.west);
+		\node[text=deepgray, font=\small, anchor=west]
+		at ([xshift=11.6cm, yshift=-0.35cm]current page.west) {\faUser\ Carlos Gamarra};
+		\node[text=deepgray!70, font=\scriptsize, anchor=west]
+		at ([xshift=11.6cm, yshift=-0.95cm]current page.west) {Ingeniero de Automatizaci\'on};
+		\node[text=deepgray!60, font=\scriptsize, anchor=west]
+		at ([xshift=11.6cm, yshift=-1.5cm]current page.west) {\faCalendar\ 29 de Junio del 2026};
+	\end{tikzpicture}
+\end{frame}
+
+\begin{frame}{Contenido}
+	\tableofcontents
+\end{frame}
+
+\AtBeginSection[]{
+	\begin{frame}{Contenido}
+		\tableofcontents[currentsection, sectionstyle=show/shaded, subsectionstyle=show/show/shaded]
+	\end{frame}
+}
+\AtBeginSubsection[]{
+	\begin{frame}{Contenido}
+		\tableofcontents[currentsection, sectionstyle=show/shaded, subsectionstyle=show/shaded/hide]
+	\end{frame}
+}
+
+%% ===========================
+%% SECCIÓN 1: PLANIFICACIÓN
+%% ===========================
+\section{\texorpdfstring{\faClipboard}{} 5.1 Planificaci\'on de Pruebas de Carga}
+\subsection{\texorpdfstring{\faClipboard}{} 5.1.1 Definici\'on de Objetivos y Escenarios}
+
+\begin{frame}{\faClipboard\ Antes de Ejecutar: Definir Objetivos y Contexto}
+	\begin{infobox}
+		\textbf{\faInfoCircle\ ISTQB CT-PT:} Una prueba de performance sin objetivos claros no es una prueba profesional. Siempre se debe partir de los \textbf{Criterios de Aceptaci\'on de Rendimiento (Performance Acceptance Criteria)}.
+	\end{infobox}
+	\begin{columns}
+		\column{0.5\textwidth}
+		\textbf{\faTasks\ Preguntas de planificaci\'on:}
+		\begin{itemize}[label=\textcolor{primaryred}{\faQuestionCircle}]
+			\item ¿Cu\'antos usuarios concurrentes esperamos?
+			\item ¿Cu\'al es el tiempo de respuesta m\'aximo aceptable?
+			\item ¿Cu\'al es el throughput m\'inimo requerido?
+			\item ¿Por cu\'anto tiempo debe soportar la carga?
+			\item ¿Qu\'e endpoints son cr\'iticos para el negocio?
+		\end{itemize}
+		\column{0.5\textwidth}
+		\begin{keybox}
+			\textbf{Ejemplo de SLA definido:}
+			\begin{itemize}
+				\item \textbf{Usuarios concurrentes:} 500
+				\item \textbf{Response Time P95:} $\leq$ 2000 ms
+				\item \textbf{Error Rate:} $\leq$ 1\%
+				\item \textbf{Throughput m\'inimo:} 100 TPS
+				\item \textbf{Duraci\'on:} 30 minutos de carga sostenida
+			\end{itemize}
+		\end{keybox}
+	\end{columns}
+	\begin{warningbox}
+		\textbf{\faExclamationTriangle\ Importante:} Las pruebas de performance deben ejecutarse en un entorno lo m\'as cercano posible a producci\'on. Los resultados en entornos menores solo son orientativos.
+	\end{warningbox}
+\end{frame}
+
+%% ===========================
+%% SECCIÓN 2: LOAD TESTING
+%% ===========================
+\section{\texorpdfstring{\faUsers}{} 5.2 Load Testing --- Prueba de Carga Est\'andar}
+\subsection{\texorpdfstring{\faUsers}{} 5.2.1 Configuraci\'on del Load Test}
+
+\begin{frame}{\faUsers\ Load Testing: Configuraci\'on en JMeter}
+	\begin{infobox}
+		\textbf{\faBook\ Load Testing (ISTQB CT-PT):} Someter el sistema a la carga \textbf{esperada en producci\'on} para verificar que cumple los requisitos de rendimiento en condiciones normales. Es la prueba base del performance testing.
+	\end{infobox}
+	\begin{columns}
+		\column{0.5\textwidth}
+		\textbf{\faCogs\ Thread Group Configuraci\'on t\'ipica:}
+		\begin{keybox}
+			\textbf{N\'umero de hilos:} 500 (usuarios virtuales)\\
+			\textbf{Ramp-up Period:} 300 s (5 min para alcanzar 500 usuarios)\\
+			\textbf{Loop Count:} 1 (o activar Duration)\\
+			\textbf{Duration:} 1800 s (30 minutos)\\
+			\textbf{Startup Delay:} 0 s
+		\end{keybox}
+		\begin{infobox}
+			\textbf{F\'ormula Ramp-up:}\\
+			$\text{Ramp-up} = \frac{\text{N\'umero de Hilos}}{1 \text{ usuario/seg}}$\\[4pt]
+			Con 500 usuarios y ramp-up 300s: 1 usuario nuevo cada 0.6 segundos.
+		\end{infobox}
+		\column{0.5\textwidth}
+		\begin{center}
+			\begin{tikzpicture}[scale=0.8]
+				\draw[->] (0,0) -- (5.5,0) node[right, font=\tiny] {Tiempo (min)};
+				\draw[->] (0,0) -- (0,4.5) node[above, font=\tiny] {Usuarios};
+				% Ramp up
+				\draw[thick, primaryred] (0,0) -- (1.5,3.5);
+				% Steady state
+				\draw[thick, primaryred] (1.5,3.5) -- (4.5,3.5);
+				% Ramp down
+				\draw[thick, primaryred] (4.5,3.5) -- (5,0);
+				% Labels
+				\node[font=\tiny, text=deepgray] at (0.75,1.5) {Ramp-up};
+				\node[font=\tiny, text=deepgray] at (3,3.75) {Carga sostenida};
+				\node[font=\tiny, text=deepgray] at (4.75,1.5) {Ramp-down};
+				\draw[dashed, gray] (0,3.5) -- (5,3.5);
+				\node[font=\tiny, text=deepgray, left] at (0,3.5) {500u};
+				\draw[dashed, gray] (1.5,0) -- (1.5,3.5);
+				\node[font=\tiny, below] at (1.5,0) {5m};
+				\draw[dashed, gray] (4.5,0) -- (4.5,3.5);
+				\node[font=\tiny, below] at (4.5,0) {35m};
+			\end{tikzpicture}
+		\end{center}
+	\end{columns}
+\end{frame}
+
+%% ===========================
+%% SECCIÓN 3: STRESS TESTING
+%% ===========================
+\section{\texorpdfstring{\faBolt}{} 5.3 Stress Testing --- Buscando el L\'imite}
+\subsection{\texorpdfstring{\faBolt}{} 5.3.1 Configuraci\'on de Prueba de Estr\'es}
+
+\begin{frame}{\faBolt\ Stress Testing: Encontrando el Punto de Quiebre}
+	\begin{infobox}
+		\textbf{\faBook\ Stress Testing (ISTQB CT-PT):} Llevar el sistema \textbf{m\'as all\'a de sus l\'imites normales} para encontrar el punto de quiebre (\textit{breaking point}) y observar c\'omo se degrada y recupera el sistema.
+	\end{infobox}
+	\begin{columns}
+		\column{0.5\textwidth}
+		\textbf{\faCogs\ Estrategia de Escalado Progresivo:}
+		\begin{keybox}
+			\textbf{Pasos de carga:}\\
+			100 usuarios $\rightarrow$ 5 min\\
+			200 usuarios $\rightarrow$ 5 min\\
+			500 usuarios $\rightarrow$ 5 min\\
+			1000 usuarios $\rightarrow$ 5 min\\
+			2000 usuarios $\rightarrow$ 5 min\\
+			\textit{(hasta detectar degradaci\'on)}
+		\end{keybox}
+		\begin{advantagebox}
+			\textbf{\faCheckCircle\ Ultimate Thread Group} (Plugin) es ideal para Stress Testing: permite definir escalones de carga con tiempos precisos.
+		\end{advantagebox}
+		\column{0.5\textwidth}
+		\begin{center}
+			\begin{tikzpicture}[scale=0.75]
+				\draw[->] (0,0) -- (5.5,0) node[right, font=\tiny] {Tiempo};
+				\draw[->] (0,0) -- (0,4.5) node[above, font=\tiny] {Usuarios};
+				\draw[thick, primaryred] (0,0) -- (0.8,1.0) -- (0.8,1.0) -- (1.2,1.0) -- (1.2,2.0) -- (1.6,2.0) -- (1.6,3.0) -- (2.2,3.0) -- (2.2,4.0) -- (2.8,4.0);
+				\draw[dashed, dangerred, thick] (2.8,4.3) -- (5,4.3);
+				\node[font=\tiny, text=dangerred, right] at (3.5,4.3) {\textbf{PUNTO DE QUIEBRE}};
+				\node[font=\tiny, text=deepgray] at (0.4,0.3) {100u};
+				\node[font=\tiny, text=deepgray] at (1.0,1.3) {200u};
+				\node[font=\tiny, text=deepgray] at (1.4,2.3) {500u};
+				\node[font=\tiny, text=deepgray] at (2.0,3.3) {1ku};
+				\node[font=\tiny, text=deepgray] at (2.6,4.2) {2ku};
+			\end{tikzpicture}
+		\end{center}
+	\end{columns}
+\end{frame}
+
+%% ===========================
+%% SECCIÓN 4: ENDURANCE Y SPIKE
+%% ===========================
+\section{\texorpdfstring{\faClock}{} 5.4 Endurance, Spike y Scalability Testing}
+\subsection{\texorpdfstring{\faClock}{} 5.4.1 Pruebas de Larga Duraci\'on}
+
+\begin{frame}{\faClock\ Endurance/Soak Testing: Estabilidad a Largo Plazo}
+	\begin{infobox}
+		\textbf{\faBook\ Endurance Testing (ISTQB CT-PT):} Aplicar una carga sostenida durante un \textbf{per\'iodo prolongado} (horas o d\'ias) para detectar problemas que solo emergen con el tiempo: fugas de memoria, agotamiento de conexiones, degradaci\'on progresiva.
+	\end{infobox}
+	\begin{columns}
+		\column{0.5\textwidth}
+		\textbf{\faCogs\ Configuraci\'on t\'ipica (4-8 horas):}
+		\begin{keybox}
+			\textbf{Hilos:} 200 usuarios (carga moderada)\\
+			\textbf{Ramp-up:} 600 s (10 min)\\
+			\textbf{Duration:} 14400 s (4 horas)\\
+			\textbf{Listeners:} Solo Aggregate Report\\
+			(desactivar View Results Tree)
+		\end{keybox}
+		\textbf{\faSearch\ Indicadores de fuga de memoria:}
+		\begin{itemize}[label=\textcolor{dangerred}{\faTimes}]
+			\item Response time aumenta progresivamente
+			\item Error rate sube con el tiempo
+			\item Memoria del servidor crece sin liberar
+			\item Conexiones a BD no se cierran
+		\end{itemize}
+		\column{0.5\textwidth}
+		\begin{keybox}
+			\textbf{\faBolt\ Spike Testing:}\\[4pt]
+			Simula un aumento repentino y masivo de usuarios en pocos segundos.\\[4pt]
+			\textbf{Configuraci\'on:}\\
+			Carga base: 100 usuarios\\
+			Pico: 2000 usuarios en 30 segundos\\
+			Retorno: 100 usuarios\\[4pt]
+			\textbf{Observar:}
+			\begin{itemize}
+				\item ¿Responde el sistema al pico?
+				\item ¿Se recupera al bajar la carga?
+				\item ¿Hay errores 503 durante el pico?
+			\end{itemize}
+		\end{keybox}
+	\end{columns}
+\end{frame}
+
+\subsection{\texorpdfstring{\faArrowUp}{} 5.4.2 Concurrency Thread Group y Ramp-up Patterns}
+
+\begin{frame}{\faArrowUp\ Concurrency Thread Group: Estrategias de Ramp-up}
+	\begin{columns}
+		\column{0.52\textwidth}
+		\textbf{\faCogs\ Concurrency Thread Group --- Patr\'on Escalonado:}
+		\begin{keybox}
+			\textbf{Target Concurrency:} 500\\
+			\textbf{Ramp Up Time:} 300 s\\
+			\textbf{Steps:} 5 (100u, 200u, 300u, 400u, 500u)\\
+			\textbf{Hold Target Rate Time:} 1200 s\\
+			\textbf{Ramp-down Time:} 120 s\\[4pt]
+			Cada escal\'on dura: 300/5 = 60 segundos
+		\end{keybox}
+		\begin{advantagebox}
+			\textbf{\faCheckCircle\ Ventaja del patr\'on escalonado:} Permite identificar en qu\'e nivel de carga el rendimiento comienza a degradarse, ya que puedes analizar las m\'etricas por escalones.
+		\end{advantagebox}
+		\column{0.48\textwidth}
+		\begin{center}
+			\begin{tikzpicture}[scale=0.78]
+				\draw[->] (0,0) -- (5.5,0) node[right, font=\tiny] {Tiempo};
+				\draw[->] (0,0) -- (0,4.5) node[above, font=\tiny] {Usuarios};
+				% Steps
+				\draw[thick, primaryred] (0,0) -- (0,0.7) -- (0.6,0.7) -- (0.6,1.4) -- (1.2,1.4) -- (1.2,2.1) -- (1.8,2.1) -- (1.8,2.8) -- (2.4,2.8) -- (2.4,3.5);
+				% Hold
+				\draw[thick, primaryred] (2.4,3.5) -- (4.5,3.5);
+				% Ramp down
+				\draw[thick, primaryred] (4.5,3.5) -- (4.8,0);
+				\draw[dashed, gray] (0,3.5) node[left, font=\tiny] {500u} -- (4.5,3.5);
+				\node[font=\tiny, text=accentgold, above] at (0.3,0.7) {100u};
+				\node[font=\tiny, text=accentgold, above] at (0.9,1.4) {200u};
+				\node[font=\tiny, text=accentgold, above] at (1.5,2.1) {300u};
+				\node[font=\tiny, text=accentgold, above] at (2.1,2.8) {400u};
+			\end{tikzpicture}
+		\end{center}
+		\begin{infobox}
+			\textbf{\faTachometer\ Patr\'on escalonado} = mejor visibilidad del punto de degradaci\'on vs. ramp-up lineal.
+		\end{infobox}
+	\end{columns}
+\end{frame}
+
+%% ===========================
+%% SECCIÓN 5: MONITOREO
+%% ===========================
+\section{\texorpdfstring{\faDesktop}{} 5.5 Monitoreo Durante la Ejecuci\'on}
+\subsection{\texorpdfstring{\faDesktop}{} 5.5.1 Qu\'e Monitorear y C\'omo}
+
+\begin{frame}{\faDesktop\ Monitoreo de la Prueba en Tiempo Real}
+	\begin{infobox}
+		\textbf{\faLightbulbO\ ISTQB CT-PT:} El monitoreo simultáneo de JMeter Y del servidor es fundamental. JMeter mide el \textit{lado del cliente}, pero los cuellos de botella suelen estar en el servidor. Se necesitan ambas perspectivas.
+	\end{infobox}
+	\begin{columns}
+		\column{0.5\textwidth}
+		\textbf{\faEye\ Monitoreo desde JMeter:}
+		\begin{itemize}[label=\textcolor{primaryred}{\faCircle}]
+			\item \textbf{Response Times Over Time} (Plugin): ver si el tiempo sube progresivamente
+			\item \textbf{Transactions Per Second} (Plugin): detectar ca\'idas en throughput
+			\item \textbf{Active Threads Over Time} (Plugin): confirmar que los hilos est\'an activos
+			\item \textbf{Summary Report} actualiz\'andose en vivo: error rate
+		\end{itemize}
+		\column{0.5\textwidth}
+		\textbf{\faServer\ Monitoreo del Servidor:}
+		\begin{keybox}
+			\textbf{Herramientas:}
+			\begin{itemize}
+				\item \textbf{Server Agent Plugin (PerfMon):} recopila CPU, memoria, I/O del servidor durante la prueba
+				\item \textbf{htop / top} en Linux
+				\item \textbf{Task Manager / Resource Monitor} en Windows
+				\item \textbf{New Relic / Datadog / Prometheus:} APM profesional
+			\end{itemize}
+		\end{keybox}
+	\end{columns}
+\end{frame}
+
+%% ===========================
+%% LECCIONES APRENDIDAS
+%% ===========================
+\section{\texorpdfstring{\faCheckCircle}{} 5.6 Lecciones Aprendidas}
+
+\begin{frame}{\faCheckCircle\ Lecciones Aprendidas --- Clase 5}
+	\begin{infobox}
+		\textbf{\faGraduationCap\ En esta clase aprendimos:}
+		\begin{columns}
+			\column{0.5\textwidth}
+			\begin{itemize}[label=\textcolor{primaryred}{\faCheckCircle}]
+				\item Importancia de definir \textbf{SLA y criterios de aceptaci\'on} antes de ejecutar
+				\item \textbf{Load Testing:} configuraci\'on, ramp-up, steady state con Thread Group est\'andar
+				\item \textbf{Stress Testing:} escalado progresivo y detecci\'on del punto de quiebre
+			\end{itemize}
+			\column{0.5\textwidth}
+			\begin{itemize}[label=\textcolor{primaryred}{\faCheckCircle}]
+				\item \textbf{Endurance Testing:} pruebas de larga duraci\'on para fugas de memoria
+				\item \textbf{Spike Testing:} picos repentinos de carga
+				\item \textbf{Concurrency Thread Group:} patr\'on escalonado (steps) para Load profesional
+				\item \textbf{Monitoreo dual:} JMeter + servidor para diagn\'ostico completo
+			\end{itemize}
+		\end{columns}
+	\end{infobox}
+	\begin{keybox}
+		\textbf{\faLightbulbO\ Pr\'oxima Clase:} Profundizaremos en \textbf{Assertions avanzadas y definici\'on de SLA}: Response Assertion, JSON Assertion, Duration Assertion y los criterios de aceptaci\'on seg\'un ISTQB CT-PT.
+	\end{keybox}
+\end{frame}
+
+\begin{frame}[plain]
+	\begin{tikzpicture}[remember picture,overlay]
+		\fill[deepgray!95!black] (current page.south west) rectangle (current page.north east);
+		\fill[premiumgold] (current page.north west) rectangle ([yshift=-0.45cm]current page.north east);
+		\fill[primaryred!80] (current page.south west) rectangle ([yshift=0.45cm]current page.south east);
+		\draw[white!25, line width=1pt, rounded corners=8pt]
+		([xshift=1.5cm, yshift=1.2cm]current page.south west)
+		rectangle ([xshift=-1.5cm, yshift=-1.2cm]current page.north east);
+		\node[text=premiumgold, font=\fontsize{28}{28}\selectfont]
+		at ([yshift=1.9cm]current page.center) {\faLineChart};
+		\draw[premiumgold, line width=1.5pt]
+		([xshift=-3.5cm, yshift=0.9cm]current page.center) -- ([xshift=3.5cm, yshift=0.9cm]current page.center);
+		\node[text=white, font=\Large\bfseries, anchor=center]
+		at ([yshift=0.35cm]current page.center) {!`Hasta la Pr\'oxima Clase!};
+		\node[text=white, font=\normalsize\bfseries, anchor=center]
+		at ([yshift=-0.3cm]current page.center) {Clase 5 --- Pruebas de Carga y Estrategias de Performance};
+		\node[text=white!60, font=\small, anchor=center]
+		at ([yshift=-0.95cm]current page.center) {Automatizaci\'on de APIs con Apache JMeter};
+		\node[text=premiumgold!80, font=\footnotesize, anchor=center]
+		at ([yshift=-1.55cm]current page.center) {Ingeniero de Automatizaci\'on --- Carlos Gamarra};
+		\draw[premiumgold, line width=1.5pt]
+		([xshift=-3.5cm, yshift=-2.05cm]current page.center) -- ([xshift=3.5cm, yshift=-2.05cm]current page.center);
+		\node[text=primaryred!60, font=\scriptsize, anchor=center]
+		at ([yshift=-2.5cm]current page.center) {\faStar\ !`Nos vemos en la Clase 6! \faStar};
+	\end{tikzpicture}
+\end{frame}
+
+\end{document}

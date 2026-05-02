@@ -1,0 +1,474 @@
+\documentclass[aspectratio=169]{beamer}
+\usetheme{Madrid}
+\usecolortheme{default}
+
+\definecolor{primaryred}{RGB}{183,28,28}
+\definecolor{accentgold}{RGB}{230,119,0}
+\definecolor{warningorange}{RGB}{255,153,51}
+\definecolor{premiumgold}{RGB}{255,193,7}
+\definecolor{deepgray}{RGB}{52,58,64}
+\definecolor{lightgray}{RGB}{248,249,250}
+\definecolor{successgreen}{RGB}{40,167,69}
+\definecolor{dangerred}{RGB}{220,53,69}
+\definecolor{purplecolor}{RGB}{153,51,255}
+\definecolor{cyancolor}{RGB}{0,172,193}
+
+\setbeamercolor{structure}{fg=primaryred}
+\setbeamercolor{frametitle}{bg=primaryred,fg=white}
+\setbeamercolor{title}{fg=primaryred}
+\setbeamercolor{author}{fg=deepgray}
+\setbeamercolor{institute}{fg=deepgray}
+\setbeamercolor{date}{fg=deepgray}
+\setbeamercolor{item}{fg=primaryred}
+\setbeamercolor{enumerate item}{fg=primaryred}
+
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric,arrows,positioning,shadows,decorations.pathmorphing,backgrounds,calc}
+\usepackage{fontawesome}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{multicol}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\usepackage{colortbl}
+\usepackage{eso-pic}
+\graphicspath{{../assets/images/}}
+
+\newtcolorbox{advantagebox}{colback=successgreen!10,colframe=successgreen,boxrule=1pt,arc=3pt,left=5pt,right=5pt,top=5pt,bottom=5pt}
+\newtcolorbox{disadvantagebox}{colback=dangerred!10,colframe=dangerred,boxrule=1pt,arc=3pt,left=5pt,right=5pt,top=5pt,bottom=5pt}
+\newtcolorbox{infobox}{colback=primaryred!10,colframe=primaryred,boxrule=1pt,arc=3pt,left=5pt,right=5pt,top=5pt,bottom=5pt}
+\newtcolorbox{warningbox}{colback=warningorange!10,colframe=warningorange,boxrule=1pt,arc=3pt,left=5pt,right=5pt,top=5pt,bottom=5pt}
+\newtcolorbox{keybox}{colback=premiumgold!15,colframe=premiumgold!80!black,boxrule=1pt,arc=3pt,left=5pt,right=5pt,top=5pt,bottom=5pt}
+
+\title[Auto API JMeter]{CLASE 3 --- Mi Primer Script HTTP: API Testing CRUD}
+\subtitle{\faLineChart\ Curso de Automatizaci\'on de APIs con Apache JMeter}
+\author[Carlos Gamarra]{Ingeniero de Automatizaci\'on\\{\large \textbf{Carlos Gamarra}}\inst{1}}
+
+\begin{document}
+\date{\faCalendar\ 1 de Junio del 2026}
+
+\begin{frame}[plain]
+	\begin{tikzpicture}[remember picture,overlay]
+		\fill[white] (current page.south west) rectangle (current page.north east);
+		\fill[primaryred!92!black]
+		(current page.north west) -- ([xshift=10cm]current page.north west) --
+		([xshift=5.5cm]current page.south west) -- (current page.south west) -- cycle;
+		\fill[premiumgold]
+		([xshift=10cm]current page.north west) -- ([xshift=10.5cm]current page.north west) --
+		([xshift=6.0cm]current page.south west) -- ([xshift=5.5cm]current page.south west) -- cycle;
+		\fill[accentgold!85]
+		([xshift=10.5cm]current page.north west) -- ([xshift=11.0cm]current page.north west) --
+		([xshift=6.5cm]current page.south west) -- ([xshift=6.0cm]current page.south west) -- cycle;
+		\fill[deepgray!12] (current page.south west) rectangle ([yshift=1.0cm]current page.south east);
+		\node[text=premiumgold, font=\scriptsize\bfseries\sffamily, anchor=west]
+		at ([xshift=0.55cm, yshift=1.8cm]current page.west) {C\ L\ A\ S\ E};
+		\node[text=white, font=\fontsize{90}{90}\selectfont\bfseries, anchor=west]
+		at ([xshift=0.4cm, yshift=0.0cm]current page.west) {3};
+		\draw[premiumgold!70, line width=1.5pt]
+		([xshift=0.55cm, yshift=-1.5cm]current page.west) -- ([xshift=4.8cm, yshift=-1.5cm]current page.west);
+		\node[text=white!55, font=\tiny\sffamily, anchor=west]
+		at ([xshift=0.55cm, yshift=-1.9cm]current page.west) {\faLineChart\ AUTOMATIZACI\'ON DE APIs CON APACHE JMETER};
+		\node[text=deepgray!50, font=\tiny\bfseries\sffamily, anchor=west]
+		at ([xshift=11.8cm, yshift=2.5cm]current page.west) {CURSO DE AUTOMATIZACI\'ON API --- JMETER};
+		\node[text=primaryred!90!black, font=\large\bfseries, anchor=west, text width=7.5cm]
+		at ([xshift=11.6cm, yshift=1.4cm]current page.west)
+		{Mi Primer Script HTTP:\\API Testing CRUD\\ con JMeter};
+		\draw[accentgold, line width=2pt]
+		([xshift=11.6cm, yshift=0.3cm]current page.west) -- ([xshift=16.0cm, yshift=0.3cm]current page.west);
+		\node[text=deepgray, font=\small, anchor=west]
+		at ([xshift=11.6cm, yshift=-0.35cm]current page.west) {\faUser\ Carlos Gamarra};
+		\node[text=deepgray!70, font=\scriptsize, anchor=west]
+		at ([xshift=11.6cm, yshift=-0.95cm]current page.west) {Ingeniero de Automatizaci\'on};
+		\node[text=deepgray!60, font=\scriptsize, anchor=west]
+		at ([xshift=11.6cm, yshift=-1.5cm]current page.west) {\faCalendar\ 1 de Junio del 2026};
+	\end{tikzpicture}
+\end{frame}
+
+\begin{frame}{Contenido}
+	\tableofcontents
+\end{frame}
+
+\AtBeginSection[]{
+	\begin{frame}{Contenido}
+		\tableofcontents[currentsection, sectionstyle=show/shaded, subsectionstyle=show/show/shaded]
+	\end{frame}
+}
+\AtBeginSubsection[]{
+	\begin{frame}{Contenido}
+		\tableofcontents[currentsection, sectionstyle=show/shaded, subsectionstyle=show/shaded/hide]
+	\end{frame}
+}
+
+%% ===========================
+%% SECCIÓN 1: HTTP METHODS
+%% ===========================
+\section{\texorpdfstring{\faGlobe}{} 3.1 M\'etodos HTTP y Estructura de APIs REST}
+\subsection{\texorpdfstring{\faGlobe}{} 3.1.1 M\'etodos HTTP en una API CRUD}
+
+\begin{frame}{\faGlobe\ M\'etodos HTTP: El Vocabulario de las APIs REST}
+	\begin{infobox}
+		\textbf{\faInfoCircle\ REST (Representational State Transfer):} Las APIs REST utilizan los m\'etodos HTTP como verbos que expresan la intenci\'on de la operaci\'on sobre un recurso identificado por su URL.
+	\end{infobox}
+	\begin{columns}
+		\column{0.5\textwidth}
+		\begin{itemize}[label=\textcolor{primaryred}{\faCircle}]
+			\item \textbf{GET:} Obtener un recurso o lista de recursos. No modifica datos. Idempotente.
+			\item \textbf{POST:} Crear un nuevo recurso. El servidor define la URL del nuevo recurso. No idempotente.
+			\item \textbf{PUT:} Reemplazar completamente un recurso existente. Idempotente.
+			\item \textbf{PATCH:} Modificar parcialmente un recurso. Solo los campos enviados cambian.
+			\item \textbf{DELETE:} Eliminar un recurso. Idempotente.
+		\end{itemize}
+		\column{0.5\textwidth}
+		\begin{center}
+			\begin{tikzpicture}[scale=0.78]
+				\draw[fill=successgreen!20, rounded corners=4pt] (0,5.2) rectangle (5,5.9);
+				\node[font=\footnotesize\bfseries, text=deepgray] at (2.5,5.55) {GET /api/users --- Listar usuarios};
+				\draw[fill=accentgold!25, rounded corners=4pt] (0,4.3) rectangle (5,5.0);
+				\node[font=\footnotesize\bfseries, text=deepgray] at (2.5,4.65) {POST /api/users --- Crear usuario};
+				\draw[fill=cyancolor!25, rounded corners=4pt] (0,3.4) rectangle (5,4.1);
+				\node[font=\footnotesize\bfseries, text=deepgray] at (2.5,3.75) {PUT /api/users/\{id\} --- Actualizar};
+				\draw[fill=purplecolor!20, rounded corners=4pt] (0,2.5) rectangle (5,3.2);
+				\node[font=\footnotesize\bfseries, text=deepgray] at (2.5,2.85) {PATCH /api/users/\{id\} --- Modificar};
+				\draw[fill=dangerred!20, rounded corners=4pt] (0,1.6) rectangle (5,2.3);
+				\node[font=\footnotesize\bfseries, text=deepgray] at (2.5,1.95) {DELETE /api/users/\{id\} --- Eliminar};
+			\end{tikzpicture}
+		\end{center}
+	\end{columns}
+\end{frame}
+
+\subsection{\texorpdfstring{\faLock}{} 3.1.2 Headers y Autenticaci\'on}
+
+\begin{frame}{\faLock\ Headers HTTP y Autenticaci\'on en APIs}
+	\begin{columns}
+		\column{0.5\textwidth}
+		\textbf{\faList\ Headers m\'as importantes:}
+		\begin{itemize}[label=\textcolor{primaryred}{\faCircle}]
+			\item \textbf{Content-Type:} Tipo del cuerpo enviado\\
+			\texttt{application/json} | \texttt{application/xml}
+			\item \textbf{Accept:} Tipo de respuesta esperada\\
+			\texttt{application/json}
+			\item \textbf{Authorization:} Token de autenticaci\'on\\
+			\texttt{Bearer \$\{jwtToken\}}\\
+			\texttt{Basic BASE64(user:pass)}
+			\item \textbf{X-Request-ID:} ID \'unico por petici\'on (trazabilidad)
+		\end{itemize}
+		\begin{keybox}
+			\textbf{\faCogs\ En JMeter:} Agregar un \textbf{HTTP Header Manager} al Thread Group para aplicar headers a todos los Samplers del grupo.
+		\end{keybox}
+		\column{0.5\textwidth}
+		\textbf{\faKey\ Flujo de Autenticaci\'on con JWT:}
+		\begin{center}
+			\begin{tikzpicture}[scale=0.75, node distance=0.6cm]
+				\node[draw, fill=primaryred!15, rounded corners, minimum width=4cm, font=\tiny\bfseries] (login) {1. POST /api/auth/login \{user, pass\}};
+				\node[draw, fill=successgreen!15, rounded corners, minimum width=4cm, font=\tiny\bfseries, below=0.4cm of login] (token) {2. Respuesta: \{"token": "eyJhb..."\}};
+				\node[draw, fill=accentgold!20, rounded corners, minimum width=4cm, font=\tiny\bfseries, below=0.4cm of token] (extract) {3. JSON Extractor: vars.put("jwtToken")};
+				\node[draw, fill=cyancolor!20, rounded corners, minimum width=4cm, font=\tiny\bfseries, below=0.4cm of extract] (use) {4. Header: Authorization: Bearer \$\{jwtToken\}};
+				\draw[->, thick] (login) -- (token);
+				\draw[->, thick] (token) -- (extract);
+				\draw[->, thick] (extract) -- (use);
+			\end{tikzpicture}
+		\end{center}
+	\end{columns}
+\end{frame}
+
+%% ===========================
+%% SECCIÓN 2: CONSTRUIR SCRIPT
+%% ===========================
+\section{\texorpdfstring{\faWrench}{} 3.2 Construyendo el Script HTTP Completo}
+\subsection{\texorpdfstring{\faCode}{} 3.2.1 Configuraci\'on del Ambiente}
+
+\begin{frame}{\faWrench\ Estructura del Script HTTP Completo}
+	\begin{infobox}
+		\textbf{\faLightbulbO\ Objetivo:} Construir un script JMeter que automatice el flujo completo CRUD de una API REST: autenticaci\'on, creaci\'on, lectura, actualizaci\'on y eliminaci\'on de un recurso.
+	\end{infobox}
+	\begin{columns}
+		\column{0.5\textwidth}
+		\textbf{\faSitemap\ Estructura del Test Plan:}
+		\begin{itemize}[label=\textcolor{primaryred}{\faCircle}]
+			\item \textbf{Test Plan}
+			\begin{itemize}
+				\item User Defined Variables: \texttt{baseUrl}
+				\item HTTP Request Defaults
+				\item HTTP Header Manager
+				\item Thread Group (1 usuario, 1 loop)
+				\begin{itemize}
+					\item \textbf{setUp:} POST Login $\rightarrow$ extraer JWT
+					\item \textbf{Main:} GET Listar, POST Crear, GET por ID, PUT Actualizar, DELETE Eliminar
+				\end{itemize}
+				\item View Results Tree
+			\end{itemize}
+		\end{itemize}
+		\column{0.5\textwidth}
+		\begin{keybox}
+			\textbf{\faCogs\ User Defined Variables:}\\[4pt]
+			\texttt{baseUrl = https://reqres.in}\\
+			\texttt{email = eve.holt@reqres.in}\\
+			\texttt{password = cityslicka}\\[6pt]
+			\textbf{HTTP Request Defaults:}\\
+			\texttt{Server: reqres.in}\\
+			\texttt{Port: 443}\\
+			\texttt{Protocol: https}\\[6pt]
+			\textbf{HTTP Header Manager:}\\
+			\texttt{Content-Type: application/json}\\
+			\texttt{Accept: application/json}
+		\end{keybox}
+	\end{columns}
+\end{frame}
+
+\subsection{\texorpdfstring{\faCode}{} 3.2.2 Implementaci\'on de Cada Petici\'on}
+
+\begin{frame}{\faCode\ Petici\'on 1: POST Login --- Autenticaci\'on y Correlaci\'on}
+	\begin{columns}
+		\column{0.52\textwidth}
+		\textbf{\faCogs\ HTTP Request --- Login:}
+		\begin{keybox}
+			\textbf{Method:} POST\\
+			\textbf{Path:} \texttt{/api/login}\\[4pt]
+			\textbf{Body Data (JSON):}\\
+			\texttt{\{}\\
+			\texttt{\ "email": "\$\{email\}",}\\
+			\texttt{\ "password": "\$\{password\}"}\\
+			\texttt{\}}
+		\end{keybox}
+		\textbf{Respuesta esperada (200):}
+		\begin{keybox}
+			\texttt{\{}\\
+			\texttt{\ "token": "QpwL5tpe83ilfN2"}\\
+			\texttt{\}}
+		\end{keybox}
+		\column{0.48\textwidth}
+		\textbf{\faSearch\ JSON Extractor (Post Processor):}
+		\begin{keybox}
+			\textbf{Variable names:} \texttt{token}\\
+			\textbf{JSONPath:} \texttt{\$.token}\\
+			\textbf{Match No:} \texttt{1}\\
+			\textbf{Default:} \texttt{NOT\_FOUND}
+		\end{keybox}
+		\textbf{\faCheckSquareO\ Assertions:}
+		\begin{keybox}
+			\textbf{Response Assertion:}\\
+			Campo: Response Code\\
+			Modo: Equals\\
+			Valor: \texttt{200}
+		\end{keybox}
+		\begin{advantagebox}
+			El token extra\'ido en \texttt{\$\{token\}} estar\'a disponible para todas las peticiones posteriores del mismo hilo.
+		\end{advantagebox}
+	\end{columns}
+\end{frame}
+
+\begin{frame}{\faCode\ Peticiones GET, POST y DELETE}
+	\begin{columns}
+		\column{0.5\textwidth}
+		\textbf{\faCode\ GET Listar Usuarios:}
+		\begin{keybox}
+			\textbf{Method:} GET\\
+			\textbf{Path:} \texttt{/api/users?page=2}\\
+			\textbf{Assertions:} Response Code = 200\\
+			\textbf{JSON Extractor:}\\
+			Variable: \texttt{userId}\\
+			JSONPath: \texttt{\$.data[0].id}
+		\end{keybox}
+		\textbf{\faCode\ POST Crear Usuario:}
+		\begin{keybox}
+			\textbf{Method:} POST\\
+			\textbf{Path:} \texttt{/api/users}\\
+			\textbf{Body:} \texttt{\{"name":"Carlos","job":"QA"\}}\\
+			\textbf{Assertion:} Response Code = 201\\
+			\textbf{JSON Extractor:}\\
+			Variable: \texttt{newUserId}\\
+			JSONPath: \texttt{\$.id}
+		\end{keybox}
+		\column{0.5\textwidth}
+		\textbf{\faCode\ PUT Actualizar Usuario:}
+		\begin{keybox}
+			\textbf{Method:} PUT\\
+			\textbf{Path:} \texttt{/api/users/\$\{newUserId\}}\\
+			\textbf{Body:} \texttt{\{"name":"Carlos","job":"SQA"\}}\\
+			\textbf{Assertion:} Response Code = 200\\
+			\textbf{Assertion Body:} Contains \texttt{"updatedAt"}
+		\end{keybox}
+		\textbf{\faCode\ DELETE Eliminar Usuario:}
+		\begin{keybox}
+			\textbf{Method:} DELETE\\
+			\textbf{Path:} \texttt{/api/users/\$\{newUserId\}}\\
+			\textbf{Assertion:} Response Code = 204\\
+			(Sin cuerpo de respuesta)
+		\end{keybox}
+	\end{columns}
+\end{frame}
+
+%% ===========================
+%% SECCIÓN 3: EJECUCIÓN Y VALIDACIÓN
+%% ===========================
+\section{\texorpdfstring{\faPlay}{} 3.3 Ejecuci\'on y Validaci\'on del Script}
+\subsection{\texorpdfstring{\faPlay}{} 3.3.1 Depuraci\'on y Buenas Pr\'acticas}
+
+\begin{frame}{\faPlay\ Ejecutar y Depurar el Script en JMeter}
+	\begin{columns}
+		\column{0.52\textwidth}
+		\textbf{\faPlay\ Proceso de ejecuci\'on:}
+		\begin{enumerate}[label=\textcolor{primaryred}{\arabic*.}]
+			\item Guardar el script: \textbf{Ctrl+S} $\rightarrow$ \texttt{script\_crud.jmx}
+			\item Limpiar resultados previos: \textbf{Ctrl+E}
+			\item Ejecutar: \textbf{Ctrl+R} o bot\'on verde Play
+			\item Verificar en \textbf{View Results Tree} cada petici\'on
+			\item Revisar que todas las Assertions pasen (verde)
+			\item Confirmar correlaci\'on: el token se propaga
+		\end{enumerate}
+		\begin{warningbox}
+			\textbf{\faExclamationTriangle\ Debug Sampler:} Agregar un Debug Sampler despu\'es del Login para verificar en el View Results Tree que la variable \texttt{\$\{token\}} tiene el valor correcto.
+		\end{warningbox}
+		\column{0.48\textwidth}
+		\textbf{\faCogs\ Buenas Pr\'acticas del Script:}
+		\begin{advantagebox}
+			\begin{itemize}
+				\item \textbf{Nombra} descriptivamente cada Sampler: ``POST Login API'', no ``HTTP Request''
+				\item \textbf{Centraliza} la URL base en UDV
+				\item \textbf{Usa Transaction Controller} para agrupar flujos l\'ogicos (ej: Flujo Login, Flujo CRUD)
+				\item \textbf{Siempre incluye Assertions} en cada Sampler
+				\item \textbf{Documenta} con Comment (clic derecho $\rightarrow$ Add Note)
+			\end{itemize}
+		\end{advantagebox}
+	\end{columns}
+\end{frame}
+
+\begin{frame}{\faBug\ Errores Comunes y C\'omo Resolverlos}
+	\begin{columns}
+		\column{0.5\textwidth}
+		\begin{disadvantagebox}
+			\textbf{\faTimes\ Error: Variable NOT\_FOUND}\\
+			\textit{Causa:} JSONPath incorrecto o respuesta inesperada.\\
+			\textit{Soluci\'on:} Verificar JSONPath en \textbf{View Results Tree} copiando la respuesta real y test\'ando en \texttt{jsonpath.com}.
+		\end{disadvantagebox}
+		\begin{disadvantagebox}
+			\textbf{\faTimes\ Error: Connection refused}\\
+			\textit{Causa:} URL incorrecta, servidor no disponible.\\
+			\textit{Soluci\'on:} Verificar \textbf{HTTP Request Defaults}, probar URL en navegador/Postman.
+		\end{disadvantagebox}
+		\column{0.5\textwidth}
+		\begin{disadvantagebox}
+			\textbf{\faTimes\ Error: Assertion Failed en Response Code}\\
+			\textit{Causa:} El servidor retorna un c\'odigo distinto al esperado (4xx/5xx).\\
+			\textit{Soluci\'on:} Revisar el body de la solicitud en View Results Tree, verificar los datos de entrada.
+		\end{disadvantagebox}
+		\begin{advantagebox}
+			\textbf{\faCheckCircle\ Patr\'on de Diagn\'ostico:}
+			\begin{enumerate}
+				\item Ver el Sampler en View Results Tree
+				\item Revisar Request (headers, body enviado)
+				\item Revisar Response (c\'odigo, body recibido)
+				\item Validar variables con Debug Sampler
+			\end{enumerate}
+		\end{advantagebox}
+	\end{columns}
+\end{frame}
+
+%% ===========================
+%% SECCIÓN 4: CÓDIGOS HTTP
+%% ===========================
+\section{\texorpdfstring{\faInfoCircle}{} 3.4 C\'odigos de Respuesta HTTP}
+\subsection{\texorpdfstring{\faInfoCircle}{} 3.4.1 C\'odigos Relevantes para API Testing}
+
+\begin{frame}{\faInfoCircle\ C\'odigos de Respuesta HTTP --- Referencia Esencial}
+	\begin{columns}
+		\column{0.5\textwidth}
+		\begin{advantagebox}
+			\textbf{\faCheck\ 2xx --- \'Exito:}
+			\begin{itemize}
+				\item \textbf{200 OK:} Solicitud exitosa (GET, PUT, PATCH)
+				\item \textbf{201 Created:} Recurso creado (POST)
+				\item \textbf{204 No Content:} \'Exito sin cuerpo (DELETE)
+			\end{itemize}
+		\end{advantagebox}
+		\begin{warningbox}
+			\textbf{\faExclamationTriangle\ 3xx --- Redirecci\'on:}
+			\begin{itemize}
+				\item \textbf{301 Moved Permanently:} URL cambi\'o permanentemente
+				\item \textbf{302 Found:} Redirecci\'on temporal
+			\end{itemize}
+		\end{warningbox}
+		\column{0.5\textwidth}
+		\begin{disadvantagebox}
+			\textbf{\faTimes\ 4xx --- Error del cliente:}
+			\begin{itemize}
+				\item \textbf{400 Bad Request:} Cuerpo mal formado
+				\item \textbf{401 Unauthorized:} Token inv\'alido o ausente
+				\item \textbf{403 Forbidden:} Sin permisos
+				\item \textbf{404 Not Found:} Recurso no existe
+				\item \textbf{422 Unprocessable:} Validaci\'on de negocio fallida
+			\end{itemize}
+		\end{disadvantagebox}
+		\begin{disadvantagebox}
+			\textbf{\faTimes\ 5xx --- Error del servidor:}
+			\begin{itemize}
+				\item \textbf{500 Internal Server Error}
+				\item \textbf{503 Service Unavailable}
+			\end{itemize}
+		\end{disadvantagebox}
+	\end{columns}
+\end{frame}
+
+%% ===========================
+%% LECCIONES APRENDIDAS
+%% ===========================
+\section{\texorpdfstring{\faCheckCircle}{} 3.5 Lecciones Aprendidas}
+
+\begin{frame}{\faCheckCircle\ Lecciones Aprendidas --- Clase 3}
+	\begin{infobox}
+		\textbf{\faGraduationCap\ En esta clase aprendimos:}
+		\begin{columns}
+			\column{0.5\textwidth}
+			\begin{itemize}[label=\textcolor{primaryred}{\faCheckCircle}]
+				\item Los \textbf{m\'etodos HTTP} (GET/POST/PUT/PATCH/DELETE) y su rol en una API REST CRUD
+				\item Configuraci\'on de \textbf{Headers} (Content-Type, Authorization) mediante HTTP Header Manager
+				\item Flujo completo de \textbf{autenticaci\'on JWT}: login, extracci\'on y uso del token
+			\end{itemize}
+			\column{0.5\textwidth}
+			\begin{itemize}[label=\textcolor{primaryred}{\faCheckCircle}]
+				\item Construcci\'on de un \textbf{script HTTP CRUD} completo en JMeter
+				\item \textbf{Correlaci\'on} de IDs y tokens entre peticiones con JSON Extractor
+				\item \textbf{Assertions} por cada Sampler para validaci\'on funcional
+				\item \textbf{C\'odigos HTTP} clave: 200, 201, 204, 4xx, 5xx
+				\item T\'ecnicas de \textbf{depuraci\'on} con View Results Tree y Debug Sampler
+			\end{itemize}
+		\end{columns}
+	\end{infobox}
+	\begin{keybox}
+		\textbf{\faLightbulbO\ Pr\'oxima Clase:} Profundizaremos en \textbf{parametrizaci\'on avanzada}: CSV Data Set Config, funciones integradas de JMeter (\texttt{\$\{\_\_Random()\}}, \texttt{\$\{\_\_UUID()\}}, \texttt{\$\{\_\_time()\}}) y t\'ecnicas avanzadas de correlaci\'on.
+	\end{keybox}
+\end{frame}
+
+\begin{frame}[plain]
+	\begin{tikzpicture}[remember picture,overlay]
+		\fill[deepgray!95!black] (current page.south west) rectangle (current page.north east);
+		\fill[premiumgold] (current page.north west) rectangle ([yshift=-0.45cm]current page.north east);
+		\fill[primaryred!80] (current page.south west) rectangle ([yshift=0.45cm]current page.south east);
+		\draw[white!25, line width=1pt, rounded corners=8pt]
+		([xshift=1.5cm, yshift=1.2cm]current page.south west)
+		rectangle ([xshift=-1.5cm, yshift=-1.2cm]current page.north east);
+		\node[text=premiumgold, font=\fontsize{28}{28}\selectfont]
+		at ([yshift=1.9cm]current page.center) {\faLineChart};
+		\draw[premiumgold, line width=1.5pt]
+		([xshift=-3.5cm, yshift=0.9cm]current page.center) -- ([xshift=3.5cm, yshift=0.9cm]current page.center);
+		\node[text=white, font=\Large\bfseries, anchor=center]
+		at ([yshift=0.35cm]current page.center) {!`Hasta la Pr\'oxima Clase!};
+		\node[text=white, font=\normalsize\bfseries, anchor=center]
+		at ([yshift=-0.3cm]current page.center) {Clase 3 --- Mi Primer Script HTTP: API Testing CRUD};
+		\node[text=white!60, font=\small, anchor=center]
+		at ([yshift=-0.95cm]current page.center) {Automatizaci\'on de APIs con Apache JMeter};
+		\node[text=premiumgold!80, font=\footnotesize, anchor=center]
+		at ([yshift=-1.55cm]current page.center) {Ingeniero de Automatizaci\'on --- Carlos Gamarra};
+		\draw[premiumgold, line width=1.5pt]
+		([xshift=-3.5cm, yshift=-2.05cm]current page.center) -- ([xshift=3.5cm, yshift=-2.05cm]current page.center);
+		\node[text=primaryred!60, font=\scriptsize, anchor=center]
+		at ([yshift=-2.5cm]current page.center) {\faStar\ !`Nos vemos en la Clase 4! \faStar};
+	\end{tikzpicture}
+\end{frame}
+
+\end{document}

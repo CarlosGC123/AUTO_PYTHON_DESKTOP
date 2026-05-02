@@ -1,0 +1,870 @@
+\documentclass[aspectratio=169]{beamer}
+\usetheme{Madrid}
+\usecolortheme{default}
+
+\definecolor{primaryorange}{RGB}{230,81,0}
+\definecolor{accentblue}{RGB}{21,101,192}
+\definecolor{warningorange}{RGB}{255,153,51}
+\definecolor{premiumgold}{RGB}{255,193,7}
+\definecolor{deepgray}{RGB}{52,58,64}
+\definecolor{lightgray}{RGB}{248,249,250}
+\definecolor{successgreen}{RGB}{40,167,69}
+\definecolor{dangerred}{RGB}{220,53,69}
+\definecolor{purplecolor}{RGB}{153,51,255}
+\definecolor{cyancolor}{RGB}{0,172,193}
+
+\setbeamercolor{structure}{fg=primaryorange}
+\setbeamercolor{frametitle}{bg=primaryorange,fg=white}
+\setbeamercolor{title}{fg=primaryorange}
+\setbeamercolor{author}{fg=deepgray}
+\setbeamercolor{institute}{fg=deepgray}
+\setbeamercolor{date}{fg=deepgray}
+\setbeamercolor{item}{fg=primaryorange}
+\setbeamercolor{enumerate item}{fg=primaryorange}
+
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric,arrows,positioning,shadows,decorations.pathmorphing,backgrounds,calc}
+\usepackage{fontawesome}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{multicol}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\usepackage{colortbl}
+\usepackage{eso-pic}
+\graphicspath{{../assets/images/}}
+
+\newtcolorbox{advantagebox}{colback=successgreen!10,colframe=successgreen,boxrule=1pt,arc=3pt,left=5pt,right=5pt,top=5pt,bottom=5pt}
+\newtcolorbox{disadvantagebox}{colback=dangerred!10,colframe=dangerred,boxrule=1pt,arc=3pt,left=5pt,right=5pt,top=5pt,bottom=5pt}
+\newtcolorbox{infobox}{colback=primaryorange!10,colframe=primaryorange,boxrule=1pt,arc=3pt,left=5pt,right=5pt,top=5pt,bottom=5pt}
+\newtcolorbox{warningbox}{colback=warningorange!10,colframe=warningorange,boxrule=1pt,arc=3pt,left=5pt,right=5pt,top=5pt,bottom=5pt}
+\newtcolorbox{keybox}{colback=premiumgold!15,colframe=premiumgold!80!black,boxrule=1pt,arc=3pt,left=5pt,right=5pt,top=5pt,bottom=5pt}
+
+\title[Automatización Web con Java]{CLASE 1 --- Introducci\'on y Configuraci\'on del Entorno}
+\subtitle{\faGlobe\ Curso de Automatizaci\'on Web con Java y Patr\'on Screenplay}
+\author[Carlos Gamarra]{Ingeniero de Automatizaci\'on\\{\large \textbf{Carlos Gamarra}}\inst{1}}
+
+\begin{document}
+	\shorthandoff{"}
+	\date{\faCalendar\ 25 de Abril del 2026}
+	
+	\begin{frame}[plain]
+		\begin{tikzpicture}[remember picture,overlay]
+			\fill[white] (current page.south west) rectangle (current page.north east);
+			\fill[primaryorange!92!black]
+			(current page.north west) -- ([xshift=10cm]current page.north west) --
+			([xshift=5.5cm]current page.south west) -- (current page.south west) -- cycle;
+			\fill[premiumgold]
+			([xshift=10cm]current page.north west) -- ([xshift=10.5cm]current page.north west) --
+			([xshift=6.0cm]current page.south west) -- ([xshift=5.5cm]current page.south west) -- cycle;
+			\fill[accentblue!75]
+			([xshift=10.5cm]current page.north west) -- ([xshift=11.0cm]current page.north west) --
+			([xshift=6.5cm]current page.south west) -- ([xshift=6.0cm]current page.south west) -- cycle;
+			\fill[deepgray!12] (current page.south west) rectangle ([yshift=1.0cm]current page.south east);
+			\node[text=premiumgold, font=\scriptsize\bfseries\sffamily, anchor=west]
+			at ([xshift=0.55cm, yshift=1.8cm]current page.west) {C\ L\ A\ S\ E};
+			\node[text=white, font=\fontsize{90}{90}\selectfont\bfseries, anchor=west]
+			at ([xshift=0.4cm, yshift=0.0cm]current page.west) {1};
+			\draw[premiumgold!70, line width=1.5pt]
+			([xshift=0.55cm, yshift=-1.5cm]current page.west) -- ([xshift=4.8cm, yshift=-1.5cm]current page.west);
+			\node[text=white!55, font=\tiny\sffamily, anchor=west]
+			at ([xshift=0.55cm, yshift=-1.9cm]current page.west) {\faGlobe\ AUTOMATIZACI\'ON WEB CON JAVA};
+			\node[text=deepgray!50, font=\tiny\bfseries\sffamily, anchor=west]
+			at ([xshift=11.8cm, yshift=2.5cm]current page.west) {CURSO DE AUTOMATIZACI\'ON WEB};
+			\node[text=primaryorange!90!black, font=\large\bfseries, anchor=west, text width=7.5cm]
+			at ([xshift=11.6cm, yshift=1.4cm]current page.west)
+			{Introducci\'on a la \\ Automatización de \\ Pruebas en Java};
+			\draw[accentblue, line width=2pt]
+			([xshift=11.6cm, yshift=0.3cm]current page.west) -- ([xshift=16.0cm, yshift=0.3cm]current page.west);
+			\node[text=deepgray, font=\small, anchor=west]
+			at ([xshift=11.6cm, yshift=-0.35cm]current page.west) {\faUser\ Carlos Gamarra};
+			\node[text=deepgray!70, font=\scriptsize, anchor=west]
+			at ([xshift=11.6cm, yshift=-0.95cm]current page.west) {Ingeniero de Automatizaci\'on};
+			\node[text=deepgray!60, font=\scriptsize, anchor=west]
+			at ([xshift=11.6cm, yshift=-1.5cm]current page.west) {\faCalendar\ 25 de Abril del 2026};
+		\end{tikzpicture}
+	\end{frame}
+	
+	\begin{frame}{Contenido}
+		\tableofcontents
+	\end{frame}
+	
+	\AtBeginSection[]{
+		\begin{frame}{Contenido}
+			\tableofcontents[currentsection, sectionstyle=show/shaded, subsectionstyle=show/show/shaded]
+		\end{frame}
+	}
+	\AtBeginSubsection[]{
+		\begin{frame}{Contenido}
+			\tableofcontents[currentsection, sectionstyle=show/shaded, subsectionstyle=show/shaded/hide]
+		\end{frame}
+	}
+	
+	%% ===========================
+	%% SECCIÃ“N 1.1
+	%% ===========================
+	\section{\texorpdfstring{\faRocket}{} 1.1 Bienvenida y Visi\'on General del Curso}
+	
+	\subsection{\texorpdfstring{\faInfoCircle}{} 1.1.1 \textquestiondown Qu\'e aprender\'as en este curso?}
+	
+	\begin{frame}{\faRocket\ Bienvenida al Curso de Automatizaci\'on Web}
+		\begin{infobox}
+			\textbf{\faLightbulbO\ Objetivo del Curso:} Construir un \textbf{framework de automatizaci\'on web profesional} con Java + Serenity BDD + Cucumber + Screenplay Pattern, aplicando principios SOLID y buenas pr\'acticas de la industria.
+		\end{infobox}
+		\begin{columns}
+			\column{0.5\textwidth}
+			\textbf{\faUsers\ \textquestiondown A qui\'en est\'a dirigido?}
+			\begin{itemize}[label=\textcolor{accentblue}{\faCheckCircle}]
+				\item QA Testers \textbf{manuales} que quieren automatizar
+				\item Personas con nociones b\'asicas de programaci\'on
+				\item Profesionales que quieren agregar valor a su equipo
+			\end{itemize}
+			\column{0.5\textwidth}
+			\vspace{-1.2em}
+			\begin{center}
+				\begin{tikzpicture}[scale=0.85]
+					\draw[fill=primaryorange!20, rounded corners=5pt] (0,4.5) rectangle (5,5.5);
+					\node[font=\footnotesize\bfseries] at (2.5,5.0) {\faGraduationCap\ QA Manual Tester};
+					\draw[->, thick, primaryorange] (2.5,4.5) -- (2.5,4.0);
+					\draw[fill=accentblue!20, rounded corners=5pt] (0,3.0) rectangle (5,4.0);
+					\node[font=\footnotesize\bfseries] at (2.5,3.5) {\faCode\ 8 Clases de 2 horas};
+					\draw[->, thick, accentblue] (2.5,3.0) -- (2.5,2.5);
+					\draw[fill=premiumgold!30, rounded corners=5pt] (0,1.5) rectangle (5,2.5);
+					\node[font=\footnotesize\bfseries] at (2.5,2.0) {\faGears\ Automatizador Web Java};
+					\draw[->, thick, premiumgold!80!black] (2.5,1.5) -- (2.5,1.0);
+					\draw[fill=successgreen!25, rounded corners=5pt] (0,0.0) rectangle (5,1.0);
+					\node[font=\footnotesize\bfseries] at (2.5,0.5) {\faTrophy\ Framework Screenplay};
+				\end{tikzpicture}
+			\end{center}
+		\end{columns}
+	\end{frame}
+	
+	\begin{frame}{\faListOl\ Estructura del Curso: 8 Clases}
+		\begin{center}
+			\begin{tikzpicture}[scale=1.0]
+				\foreach \i/\titulo/\mycolor in {
+					1/{Intro e Instalaci\'on}/primaryorange,
+					2/{Arquitectura del Framework}/accentblue,
+					3/{Selenium y Localizadores}/warningorange,
+					4/{Capas ISTQB + C\'odigo}/purplecolor,
+					5/{T\'ecnicas ISTQB}/cyancolor,
+					6/{Logs y Reportes}/successgreen,
+					7/{IA y Copilot}/dangerred,
+					8/{Mejora Continua}/premiumgold%
+				}{
+					\pgfmathsetmacro\xpos{mod(\i-1,4)*3.1}
+					\pgfmathsetmacro\ypos{(1-floor((\i-1)/4))*2.1}
+					\draw[fill=\mycolor!20, rounded corners=4pt] (\xpos,\ypos) rectangle (\xpos+2.9,\ypos+1.85);
+					\node[font=\scriptsize\bfseries, text=\mycolor!80!black] at (\xpos+1.45,\ypos+1.5) {Clase \i};
+					\node[font=\scriptsize, align=center, text width=2.7cm] at (\xpos+1.45,\ypos+0.8) {\titulo};
+				}
+			\end{tikzpicture}
+		\end{center}
+		\begin{keybox}
+			\textbf{\faKey\ Metodolog\'ia:} Cada clase combina \textbf{teor\'ia} + \textbf{demostraci\'on en vivo} + \textbf{pr\'actica guiada}. El framework base ya est\'a creado; lo entenderemos y construiremos juntos.
+		\end{keybox}
+	\end{frame}
+	
+	\subsection{\texorpdfstring{\faCogs}{} 1.1.2 \textquestiondown Qu\'e es la Automatizaci\'on de Pruebas Web?}
+	
+	\begin{frame}{\faGlobe\ \textquestiondown Qu\'e es la Automatizaci\'on de Pruebas Web?}
+		\vspace{-1.2em}
+		\begin{infobox}
+			\textbf{\faLightbulbO\ Definici\'on:} La automatizaci\'on de pruebas web es el uso de \textbf{c\'odigo Java y Selenium WebDriver} para controlar y probar un navegador web \textbf{sin intervenci\'on humana manual}.
+		\end{infobox}
+		\begin{columns}
+			\column{0.5\textwidth}
+			\textbf{\faQuestion\ \textquestiondown Qu\'e hace un QA manual hoy?}
+			\begin{itemize}[label=\textcolor{dangerred}{\faTimes}]
+				\item Abrir el navegador manualmente
+				\item Hacer clic en elementos uno a uno
+				\item Verificar resultados con sus ojos
+				\item Repetir el proceso en cada versi\'on
+			\end{itemize}
+			\textbf{\faCheckCircle\ \textquestiondown Qu\'e hace la automatizaci\'on?}
+			\begin{itemize}[label=\textcolor{successgreen}{\faCheck}]
+				\item El \textbf{c\'odigo} abre el navegador
+				\item El \textbf{script} hace los clics
+				\item El \textbf{framework} verifica resultados
+				\item Repite \textbf{cada vez que hay un cambio}
+			\end{itemize}
+			\vspace{-1.2em}
+			\column{0.5\textwidth}
+			\begin{center}
+				\begin{tikzpicture}[scale=0.9]
+					\draw[fill=primaryorange!20, rounded corners=4pt] (0,4.0) rectangle (4.5,5.2);
+					\node[font=\footnotesize\bfseries] at (2.25,4.9) {\faCode\ Script de Prueba};
+					\node[font=\scriptsize] at (2.25,4.4) {(Java + Serenity + Cucumber)};
+					\draw[->, thick, primaryorange] (2.25,4.0) -- (2.25,3.5);
+					\draw[fill=accentblue!20, rounded corners=4pt] (0,2.5) rectangle (4.5,3.5);
+					\node[font=\footnotesize\bfseries] at (2.25,3.2) {\faGlobe\ Aplicaci\'on Web};
+					\node[font=\scriptsize] at (2.25,2.75) {(Chrome / Firefox / Edge)};
+					\draw[->, thick, accentblue] (2.25,2.5) -- (2.25,2.0);
+					\draw[fill=successgreen!20, rounded corners=4pt] (0,1.0) rectangle (4.5,2.0);
+					\node[font=\footnotesize\bfseries] at (2.25,1.7) {\faCheckCircle\ Resultado};
+					\node[font=\scriptsize] at (2.25,1.25) {Pass / Fail + Reporte Serenity};
+				\end{tikzpicture}
+			\end{center}
+		\end{columns}
+	\end{frame}
+	
+	\begin{frame}{\faBolt\ Ventajas de Automatizar vs. Probar Manualmente}
+		\begin{columns}
+			\column{0.5\textwidth}
+			\begin{advantagebox}
+				\textbf{\faThumbsUp\ Ventajas de la Automatizaci\'on}
+				\begin{itemize}[label=\textcolor{successgreen}{\faCheck}, leftmargin=*]
+					\item \textbf{Velocidad}: corre 100 casos en minutos
+					\item \textbf{Repetibilidad}: mismo resultado cada vez
+					\item \textbf{Cobertura}: ejecuta m\'as escenarios
+					\item \textbf{Regresi\'on}: detecta defectos por cambios
+					\item \textbf{Disponibilidad}: ejecuta en CI/CD sin intervenci\'on
+				\end{itemize}
+			\end{advantagebox}
+			\column{0.5\textwidth}
+			\begin{disadvantagebox}
+				\textbf{\faThumbsDown\ Cu\'ando NO automatizar}
+				\begin{itemize}[label=\textcolor{dangerred}{\faTimes}, leftmargin=*]
+					\item Pruebas de usabilidad (requieren criterio humano)
+					\item Funcionalidades muy cambiantes (alto costo mantenimiento)
+					\item Pruebas \'unicas que no se repetir\'an
+					\item Aplicaciones sin localizadores estables (sin ID/CSS)
+				\end{itemize}
+			\end{disadvantagebox}
+		\end{columns}
+		\begin{keybox}
+			\textbf{\faKey\ Regla de Oro:} Automatiza pruebas que se \textbf{repiten frecuentemente}, son \textbf{estables} y que son \textbf{costosas de ejecutar manualmente}.
+		\end{keybox}
+	\end{frame}
+	
+	%% ===========================
+	%% SECCIÃ“N 1.2
+	%% ===========================
+	\section{\texorpdfstring{\faGraduationCap}{} 1.2 Nociones Previas de Programaci\'on}
+	
+	\subsection{\texorpdfstring{\faLightbulbO}{} 1.2.1 Comprensi\'on de la Automatizaci\'on}
+	
+	\begin{frame}{\faLightbulbO\ Comprensi\'on de la Automatizaci\'on: Antes de Codificar}
+		\begin{infobox}
+			\textbf{\faQuoteLeft\ Consejo:} Antes de escribir una sola l\'inea de c\'odigo, un buen automatizador \textbf{entiende el proceso} y \textbf{planifica sus pasos}. El c\'odigo solo ejecuta lo que t\'u defines.
+		\end{infobox}
+		\begin{columns}
+			\column{0.5\textwidth}
+			\begin{advantagebox}
+				\textbf{\faCheckCircle\ Buenas Pr\'acticas}
+				\begin{itemize}[label=\textcolor{successgreen}{\faCheck}, leftmargin=*]
+					\item \textbf{Documenta} los pasos del escenario en papel antes de codificarlos
+					\item \textbf{Define} los localizadores en las clases Target antes de usarlos
+					\item Entiende la \textbf{l\'ogica de negocio}
+					\item Clasifica y \textbf{prioriza} qu\'e escenarios merecen automatizaci\'on
+				\end{itemize}
+			\end{advantagebox}
+			\column{0.5\textwidth}
+			\begin{disadvantagebox}
+				\textbf{\faTimes\ Errores Comunes}
+				\begin{itemize}[label=\textcolor{dangerred}{\faTimes}, leftmargin=*]
+					\item Automatizar \textbf{todo lo que ves} sin analizar si vale la pena
+					\item Codificar sin entender el \textbf{flujo de la aplicaci\'on}
+					\item Ignorar los \textbf{logs} cuando algo falla
+					\item No esperar que el elemento \textbf{exista y sea visible}
+				\end{itemize}
+			\end{disadvantagebox}
+		\end{columns}
+	\end{frame}
+	
+	\begin{frame}{\faListOl\ Reglas de Oro para Automatizaci\'on Web}
+		\begin{keybox}
+			\textbf{\faKey\ Principio Fundamental:} La automatizaci\'on es una \textbf{optimizaci\'on de la validaci\'on}, no un reemplazo del QA. Siempre va acompa\~nada de monitoreo y criterio humano.
+		\end{keybox}
+		\begin{columns}
+			\column{0.5\textwidth}
+			\begin{itemize}[label=\textcolor{primaryorange}{\faArrowRight}]
+				\item \textbf{Ordena los pasos}: el navegador ejecuta exactamente lo que le dices, no infiere nada
+				\item \textbf{Espera el turno}: cada acci\'on requiere que la anterior haya completado
+				\item \textbf{Valida existencia}: verifica que el elemento es visible antes de interactuar
+				\item \textbf{Usa los reportes}: Serenity BDD te da m\'as informaci\'on que la consola
+			\end{itemize}
+			\column{0.5\textwidth}
+			\begin{warningbox}
+				\textbf{\faExclamationTriangle\ Recuerda siempre:}
+				\begin{itemize}[label=\textcolor{warningorange}{\faBullseye}, leftmargin=*]
+					\item Cuando algo falla \textrightarrow\ revisa \textbf{logs}, no adivines
+					\item Elemento no encontrado \textrightarrow\ revisa el localizador con DevTools
+					\item Automatiza pruebas \textbf{repetibles y estables}
+					\item \textbf{\'Dise\~na primero}, codifica despu\'es
+				\end{itemize}
+			\end{warningbox}
+		\end{columns}
+	\end{frame}
+	
+	\subsection{\texorpdfstring{\faCode}{} 1.2.2 Java B\'asico: Variables, Control y M\'etodos}
+	
+	\begin{frame}{\faDatabase\ Declaraci\'on de Variables en Java}
+		\begin{infobox}
+			\textbf{\faLightbulbO\ Java} es un lenguaje \textbf{estrictamente tipado}. Cada variable debe declararse con su tipo: \texttt{tipo nombre = valor;}. El compilador verifica los tipos en tiempo de compilaci\'on.
+		\end{infobox}
+		\vspace{0.2cm}
+		\textbf{\faCode\ Tipos m\'as usados en el framework:}
+		\vspace{0.1cm}
+		\begin{columns}
+			\column{0.5\textwidth}
+			\begin{keybox}
+				\texttt{// Texto (String)}\\
+				\texttt{String titulo = "Login";}\\[6pt]
+				\texttt{// Entero (int)}\\
+				\texttt{int timeout = 5;}\\[6pt]
+				\texttt{// Decimal (double)}\\
+				\texttt{double espera = 0.5;}
+			\end{keybox}
+			\column{0.5\textwidth}
+			\begin{keybox}
+				\texttt{// Booleano (boolean)}\\
+				\texttt{boolean visible = true;}\\[6pt]
+				\texttt{// Constante (final)}\\
+				\texttt{final String BTN\_LOGIN =}\\
+				\texttt{\ \ "loginButton";}
+			\end{keybox}
+		\end{columns}
+	\end{frame}
+	
+	\begin{frame}{\faDatabase\ Declaraci\'on de Variables en Java -- En el Framework}
+		\begin{advantagebox}
+			\textbf{\faStar\ Variables que usamos en el Framework:}
+			\begin{itemize}[label=\textcolor{successgreen}{\faCheck}, leftmargin=*]
+				\item \texttt{String username} --- nombre de usuario para el login
+				\item \texttt{String locator} --- selector CSS o XPath del elemento
+				\item \texttt{int timeout} --- segundos m\'aximos de espera (WebDriver)
+				\item \texttt{String actualResult} --- valor obtenido de la aplicaci\'on web
+			\end{itemize}
+		\end{advantagebox}
+		\vspace{0.3cm}
+		\begin{warningbox}
+			\textbf{\faExclamationTriangle\ Regla de Nombrado:} Usa nombres \textbf{descriptivos y en camelCase}.\\
+			\texttt{String expectedTitle = "Dashboard";} es mejor que \texttt{String t = "Dashboard"}.\\
+			\texttt{int waitTimeout = 10;} es mejor que \texttt{int x = 10;}.
+		\end{warningbox}
+	\end{frame}
+	
+	\begin{frame}{\faDatabase\ Declaraci\'on de Variables en Java -- Convenciones}
+		\begin{keybox}
+			\textbf{\faKey\ Regla Java:} Las variables en Java son \textbf{sensibles a may\'usculas}. \texttt{Timeout} y \texttt{timeout} son variables distintas. Por convenci\'on las constantes van en \texttt{MAYUSCULAS\_CON\_GUION}.
+		\end{keybox}
+		\vspace{0.3cm}
+		\begin{columns}
+			\column{0.5\textwidth}
+			\begin{infobox}
+				\textbf{\faCode\ Convenciones de Nomenclatura:}
+				\begin{itemize}[label=\textcolor{primaryorange}{\faArrowRight}, leftmargin=*]
+					\item \textbf{camelCase} \textrightarrow\ variables y m\'etodos\\
+					\texttt{loginButton}, \texttt{clickOn}
+					\item \textbf{UPPER\_SNAKE\_CASE} \textrightarrow\ constantes\\
+					\texttt{BTN\_LOGIN}, \texttt{APP\_URL}
+					\item \textbf{PascalCase} \textrightarrow\ clases\\
+					\texttt{LoginPage}, \texttt{ClickOn}
+				\end{itemize}
+			\end{infobox}
+			\column{0.5\textwidth}
+			\begin{disadvantagebox}
+				\textbf{\faTimes\ Nombres a Evitar:}
+				\begin{itemize}[label=\textcolor{dangerred}{\faTimes}, leftmargin=*]
+					\item \texttt{x}, \texttt{y}, \texttt{a}, \texttt{b} \textrightarrow\ no describen nada
+					\item \texttt{dato1}, \texttt{dato2} \textrightarrow\ no indican qu\'e contienen
+					\item \texttt{Timeout} vs \texttt{timeout} \textrightarrow\ son distintos; elige uno
+					\item Mezclar idiomas: \texttt{ventanaName} \textrightarrow\ evitar
+				\end{itemize}
+			\end{disadvantagebox}
+		\end{columns}
+	\end{frame}
+	
+	\begin{frame}{\faCode\ Estructuras de Control y Bucles en Java}
+		\begin{columns}
+			\column{0.5\textwidth}
+			\textbf{\faArrowRight\ \texttt{if} / \texttt{else if} / \texttt{else} --- Condici\'on:}
+			\begin{keybox}
+				\texttt{if (element.isVisible()) \{}\\
+				\texttt{\ \ element.click();}\\
+				\texttt{\} else if (page.isReady()) \{}\\
+				\texttt{\ \ page.open();}\\
+				\texttt{\} else \{}\\
+				\texttt{\ \ throw new Exception();}\\
+				\texttt{\}}
+			\end{keybox}
+			\begin{keybox}
+				\texttt{// Bucle for}\\
+				\texttt{for (int n : numbers) \{}\\
+				\texttt{\ \ enterNumber(n);}\\
+				\texttt{\}}
+			\end{keybox}
+			\column{0.5\textwidth}
+			\begin{keybox}
+				\textbf{\faRepeat\ \texttt{while} --- Repetir mientras:}\vspace{3pt}\\
+				\texttt{int tries = 0;}\\
+				\texttt{while (!page.isReady()) \{}\\
+				\texttt{\ \ tries++;}\\
+				\texttt{\ \ if (tries > 5) break;}\\
+				\texttt{\}}
+			\end{keybox}
+			\begin{warningbox}
+				\textbf{\faExclamationTriangle\ Llaves obligatorias:} Java usa \textbf{llaves \{\}} para definir bloques, no indentaci\'on. Omitirlas en bloques de m\'as de una l\'inea es un error com\'un.
+			\end{warningbox}
+		\end{columns}
+	\end{frame}
+	
+	\begin{frame}{\faCogs\ M\'etodos en Java: Funci\'on vs Procedimiento}
+		\begin{infobox}
+			\textbf{\faLightbulbO\ En Java todos son ``m\'etodos'', pero hay dos tipos:} un \textbf{procedimiento} declara \texttt{void} y solo ejecuta acciones; una \textbf{funci\'on} declara el tipo de retorno y devuelve un valor con \texttt{return}.
+		\end{infobox}
+		\vspace{0.15cm}
+		\begin{columns}
+			\column{0.5\textwidth}
+			\textbf{\faCogs\ Procedimiento --- \texttt{void} (solo ejecuta):}
+			\begin{keybox}
+				\texttt{public void clickOn(}\\
+				\texttt{\ \ Actor actor, Target t) \{}\\
+				\texttt{\ \ actor.attemptsTo(}\\
+				\texttt{\ \ \ \ Click.on(t));}\\
+				\texttt{\} // no retorna nada}
+			\end{keybox}
+			\column{0.5\textwidth}
+			\textbf{\faCode\ Funci\'on --- tipo de retorno (devuelve):}
+			\begin{keybox}
+				\texttt{public String getText(}\\
+				\texttt{\ \ Target t, Actor actor) \{}\\
+				\texttt{\ \ return Text.of(t)}\\
+				\texttt{\ \ \ \ .answeredBy(actor);}\\
+				\texttt{\} // retorna un String}
+			\end{keybox}
+		\end{columns}
+	\end{frame}
+	
+	\begin{frame}{\faCogs\ M\'etodos en Java: Principio DRY}
+		\begin{keybox}
+			\textbf{\faKey\ Principio DRY \textemdash\ \textit{Don't Repeat Yourself}:} Si una acci\'on se repite m\'as de una vez, conv\'iertela en m\'etodo. Esto reduce errores y facilita el mantenimiento del framework.
+		\end{keybox}
+		\vspace{0.3cm}
+		\begin{columns}
+			\column{0.5\textwidth}
+			\begin{disadvantagebox}
+				\textbf{\faTimes\ SIN DRY --- C\'odigo repetido:}
+				\begin{itemize}[label=\textcolor{dangerred}{\faTimes}, leftmargin=*]
+					\item Repites 10 l\'ineas para cada clic
+					\item Si cambia la API WebDriver, modificas 20 lugares
+					\item Alta probabilidad de errores al copiar
+					\item Mantenimiento costoso y riesgoso
+				\end{itemize}
+			\end{disadvantagebox}
+			\column{0.5\textwidth}
+			\begin{advantagebox}
+				\textbf{\faCheck\ CON DRY --- M\'etodo reutilizable:}
+				\begin{itemize}[label=\textcolor{successgreen}{\faCheck}, leftmargin=*]
+					\item Un solo m\'etodo \texttt{clickOn()}
+					\item Cambias en un solo lugar
+					\item Tests claros y legibles
+					\item Framework f\'acil de mantener
+				\end{itemize}
+			\end{advantagebox}
+		\end{columns}
+	\end{frame}
+	
+	\begin{frame}{\faCogs\ M\'etodos en Java -- Ejemplo Real}
+		\begin{columns}
+			\column{0.55\textwidth}
+			\begin{keybox}
+				\textbf{\faCode\ Implementaci\'on y uso:}\\[4pt]
+				\texttt{public static void clickOn(}\\
+				\texttt{\ \ Actor actor, Target target) \{}\\
+				\texttt{\ \ actor.attemptsTo(}\\
+				\texttt{\ \ \ \ Click.on(target));}\\
+				\texttt{\}}\\[6pt]
+				\texttt{clickOn(actor, LOGIN\_BTN);}\\
+				\texttt{clickOn(actor, SUBMIT\_BTN);}\\
+				\texttt{clickOn(actor, LOGOUT\_BTN);}
+			\end{keybox}
+			\column{0.45\textwidth}
+			\begin{warningbox}
+				\textbf{\faExclamationTriangle\ Sin m\'etodo:} repites la l\'ogica de interacci\'on en cada step, aumentando errores y costo de mantenimiento.
+			\end{warningbox}
+			\begin{advantagebox}
+				\textbf{\faCheckCircle\ Con m\'etodo:} si cambia la forma de hacer clic en Serenity, solo se modifica \texttt{clickOn()} y todos los steps se actualizan autom\'aticamente.
+			\end{advantagebox}
+		\end{columns}
+	\end{frame}
+	
+	%% ===========================
+	%% SECCIÃ“N 1.3
+	%% ===========================
+	\section{\texorpdfstring{\faDownload}{} 1.3 Manual de Instalaci\'on de Herramientas}
+	
+	\subsection{\texorpdfstring{\faCode}{} 1.3.1 Instalaci\'on de JDK 17 e IntelliJ IDEA}
+	
+	\begin{frame}{\faCode\ Paso 1: Instalar JDK 17}
+		\begin{warningbox}
+			\textbf{\faExclamationTriangle\ Versi\'on Requerida:} Java \textbf{17 JDK}. Descarga desde la página de Oracle.
+		\end{warningbox}
+		\begin{columns}
+			\column{0.55\textwidth}
+			\textbf{\faListOl\ Pasos de Instalaci\'on:}
+			\begin{enumerate}[label=\textcolor{primaryorange}{\arabic*.}]
+				\item Descargar el instalador para Windows Java 17 Development Kit
+				\item \textbf{IMPORTANTE}: Marcar \textit{``Set JAVA\_HOME variable''}
+				\item Configurar variables de entorno:\\
+				\texttt{JAVA\_HOME = ...jdk-17}\\
+				\texttt{PATH += \%JAVA\_HOME\%\textbackslash bin}
+				\item Verificar en terminal: \texttt{java -version}
+			\end{enumerate}
+			\column{0.45\textwidth}
+			\begin{center}
+				\begin{tikzpicture}[scale=0.95]
+					\draw[fill=warningorange!20, rounded corners=5pt] (0,4.5) rectangle (5,5.5);
+					\node[font=\footnotesize\bfseries] at (2.5,5.0) {\faDownload\ JDK 17};
+					\draw[->, thick] (2.5,4.5) -- (2.5,4.0);
+					\draw[fill=dangerred!20, rounded corners=5pt] (0,3.0) rectangle (5,4.0);
+					\node[font=\footnotesize\bfseries] at (2.5,3.6) {\faCheckSquare\ Set JAVA\_HOME};
+					\node[font=\scriptsize, text=dangerred] at (2.5,3.2) {\textexclamdown Paso cr\'itico!};
+					\draw[->, thick] (2.5,3.0) -- (2.5,2.5);
+					\draw[fill=successgreen!20, rounded corners=5pt] (0,1.5) rectangle (5,2.5);
+					\node[font=\footnotesize\bfseries] at (2.5,2.0) {\faTerminal\ Verificar en CMD};
+					\draw[->, thick] (2.5,1.5) -- (2.5,1.0);
+					\draw[fill=accentblue!20, rounded corners=5pt] (0,0.0) rectangle (5,1.0);
+					\node[font=\footnotesize\bfseries] at (2.5,0.5) {\faCheck\ Java 17 listo};
+				\end{tikzpicture}
+			\end{center}
+		\end{columns}
+	\end{frame}
+	
+	\begin{frame}{\faCode\ Paso 2: Instalar IntelliJ IDEA Community}
+		\begin{infobox}
+			\textbf{\faCode\ IntelliJ IDEA Community Edition:} IDE gratuito y profesional de JetBrains, optimizado para Java. Descarga desde \texttt{jetbrains.com/idea}
+		\end{infobox}
+		\begin{columns}
+			\column{0.55\textwidth}
+			\textbf{\faListOl\ Plugins Necesarios:}
+			\begin{enumerate}[label=\textcolor{primaryorange}{\arabic*.}]
+				\item \textbf{Java} --- soporte completo (incluido en Community)
+				\item \textbf{Cucumber for Java} --- soporte .feature + steps
+				\item \textbf{Gherkin} --- resaltado de archivos \texttt{.feature}
+				\item \textbf{Lombok} --- reducci\'on de boilerplate Java
+				\item \textbf{Maven Helper} --- an\'alisis de dependencias
+			\end{enumerate}
+			\column{0.45\textwidth}
+			\begin{center}
+				\begin{tikzpicture}[scale=1.2]
+					\draw[fill=primaryorange!25, rounded corners=6pt] (0.5,3.0) rectangle (5.0,5.0);
+					\node[font=\normalsize\bfseries, text=primaryorange] at (2.75,4.6) {\faCode\ IntelliJ IDEA};
+					\draw[fill=white, rounded corners=3pt] (0.7,3.2) rectangle (4.8,4.3);
+					\node[font=\scriptsize] at (2.75,3.95) {Project Tree | Editor | Maven};
+					\node[font=\scriptsize] at (2.75,3.6) {Plugins | Debug | Run};
+					\node[font=\scriptsize] at (2.75,3.3) {Terminal Integrado};
+					\draw[fill=accentblue!20, rounded corners=4pt] (0.5,1.5) rectangle (5.0,2.8);
+					\node[font=\scriptsize\bfseries] at (2.75,2.5) {\faPuzzlePiece\ Plugins};
+					\node[font=\scriptsize] at (2.75,2.1) {Cucumber + Gherkin};
+					\node[font=\scriptsize] at (2.75,1.75) {Lombok + Maven Helper};
+				\end{tikzpicture}
+			\end{center}
+		\end{columns}
+	\end{frame}
+	
+	\begin{frame}{\faCogs\ Paso 3: Project Structure Amazon Corretto 21}
+		\begin{infobox}
+			\textbf{\faInfoCircle\ Project Structure} define el \textbf{SDK} que usar\'a el proyecto. Amazon Corretto 21 es la distribuci\'on recomendada de Java para este curso.
+		\end{infobox}
+		\begin{columns}[t]
+			\column{0.5\textwidth}
+			\textbf{\faListOl\ Configurar el SDK en IntelliJ:}
+			\begin{keybox}
+				1. File $\rightarrow$ Project Structure\\
+				[4pt]
+				2. \textbf{Project} $\rightarrow$ \textbf{SDK} $\rightarrow$ \texttt{+ Add SDK}\\[4pt]
+				3. \textbf{Download JDK...}\\
+				\quad Vendor: \texttt{Amazon Corretto}\\
+				\quad Version: \texttt{21}\\[4pt]
+				4. \textbf{Language Level:} \texttt{21}\\[4pt]
+				5. \textbf{Apply} $\rightarrow$ \textbf{OK}
+			\end{keybox}
+			\column{0.5\textwidth}
+			\begin{advantagebox}
+				\textbf{\faCheckCircle\ Amazon Corretto 21:}
+				\begin{itemize}[label=\textcolor{successgreen}{\faCheck}]
+					\item Distribuci\'on gratuita de OpenJDK por AWS
+					\item Versi\'on LTS --- soporte de larga duraci\'on
+					\item Certificada para producci\'on
+					\item 100\% compatible con Java SE 21
+				\end{itemize}
+			\end{advantagebox}
+			\begin{keybox}
+				\textbf{\faTerminal\ Verificar en terminal:}\\
+				\texttt{java -version}\\[4pt]
+				Esperado:\\
+				\texttt{openjdk version "21" ...}\\
+				\texttt{Amazon Corretto 21.x.x}
+			\end{keybox}
+		\end{columns}
+	\end{frame}
+	
+	\begin{frame}{\faWrench\ Paso 4: Apache Maven - Instalaci\'on y Configuraci\'on}
+		\begin{infobox}
+			\textbf{\faInfoCircle\ Apache Maven} es la herramienta que \textbf{compila el proyecto, resuelve dependencias y ejecuta los tests}. El archivo \texttt{pom.xml} es su configuraci\'on central. La terminal lo usa con \texttt{mvn}.
+		\end{infobox}
+		\begin{columns}[t]
+			\column{0.5\textwidth}
+			\textbf{\faListOl\ Instalar Maven en Windows:}
+			\begin{keybox}
+				1. Descargar desde \texttt{maven.apache.org}\\
+				\quad (Binary zip archive)\\[4pt]
+				2. Extraer en \texttt{C:\textbackslash apache-maven-3.x}\\[4pt]
+				3. Variables de entorno del sistema:\\
+				\quad \texttt{M2\_HOME = C:\textbackslash apache-maven-3.x}\\
+				\quad \texttt{PATH += \%M2\_HOME\%\textbackslash bin}\\[4pt]
+				4. Verificar con mvn -version
+			\end{keybox}
+			\column{0.5\textwidth}
+			\begin{warningbox}
+				\textbf{\faTerminal\ Salida esperada de \texttt{mvn -version}:}\\[4pt]
+				\texttt{Apache Maven 3.9.x}\\
+				\texttt{Maven home: C:\textbackslash apache-maven-3.x}\\
+				\texttt{Java version: 21, vendor: Amazon}\\
+				\texttt{Java home: C:\textbackslash Corretto-21}
+			\end{warningbox}
+		\end{columns}
+	\end{frame}
+	
+	\begin{frame}{\faWrench\ Paso 5 : Apache Maven - Configuraci\'on en IntelliJ}
+		\begin{columns}[t]
+			\column{0.5\textwidth}
+			\textbf{\faCogs\ Configurar Maven en IntelliJ:}
+			\begin{keybox}
+				\texttt{File} $\rightarrow$ \texttt{Settings} (Ctrl+Alt+S)\\[4pt]
+				\textbf{Build, Execution, Deployment}\\
+				$\rightarrow$ \textbf{Build Tools} $\rightarrow$ \textbf{Maven}\\[4pt]
+				\textbf{Maven home path:}\\
+				\quad Seleccionar la carpeta de instalaci\'on\\
+				\quad o usar \texttt{Bundled (Maven 3.x)}\\[4pt]
+				\textbf{User settings file:}\\
+				\quad \texttt{\%USERPROFILE\%/.m2/settings.xml}\\[4pt]
+				\textbf{Local repository:}\\
+				\quad \texttt{\%USERPROFILE\%/.m2/repository}
+			\end{keybox}
+			\column{0.5\textwidth}
+			\begin{keybox}
+				\textbf{\faCode\ Comandos Maven esenciales:}\\[6pt]
+				\texttt{mvn verify}\\
+				\quad Compila + ejecuta tests + reportes\\[4pt]
+				\texttt{mvn clean}\\
+				\quad Elimina la carpeta \texttt{target/}\\[4pt]
+				\texttt{mvn clean verify}\\
+				\quad Limpia y ejecuta desde cero\\[4pt]
+				\texttt{mvn dependency:resolve}\\
+				\quad Descarga todas las librer\'ias\\[4pt]
+				\texttt{mvn -version}\\
+				\quad Verifica instalaci\'on
+			\end{keybox}
+			\begin{advantagebox}
+				\textbf{\faCheckCircle\ Flujo t\'ipico del curso:}\\
+				\texttt{mvn clean verify} $\rightarrow$ abre\\
+				\texttt{target/site/serenity/index.html}
+			\end{advantagebox}
+		\end{columns}
+	\end{frame}
+	
+	\subsection{\texorpdfstring{\faWrench}{} 1.3.2 Instalaci\'on de Dependencias del Proyecto}
+	
+	\begin{frame}[shrink=10]{\faCogs\ Paso 5: pom.xml --- Dependencias del Framework}
+		\begin{warningbox}
+			\textbf{\faExclamationTriangle\ Buena Pr\'actica:} El \texttt{pom.xml} define todas las dependencias. IntelliJ las descarga autom\'aticamente al abrir el proyecto. Verifica que Maven est\'e configurado: \texttt{mvn -version}.
+		\end{warningbox}
+		\begin{columns}
+			\column{0.52\textwidth}
+			\begin{keybox}
+				\texttt{<dependencies>}\\
+				\texttt{\ <dependency>}\\
+				\texttt{\ \ <groupId>net.serenity-bdd</groupId>}\\
+				\texttt{\ \ <artifactId>serenity-core</artifactId>}\\
+				\texttt{\ </dependency>}\\
+				\texttt{\ <dependency>}\\
+				\texttt{\ \ <groupId>net.serenity-bdd</groupId>}
+			\end{keybox}
+			\column{0.48\textwidth}
+			\begin{advantagebox}
+				\textbf{\faCheckCircle\ Ejecutar:}\\
+				\texttt{mvn verify}\\[4pt]
+				Ejecuta todos los tests y genera el reporte Serenity en \texttt{target/site/serenity/}
+			\end{advantagebox}
+			\begin{infobox}
+				\textbf{\faDownload\ Descargar dependencias:}\\
+				\texttt{mvn dependency:resolve}\\[4pt]
+				Descarga todas las librer\'ias del repositorio Maven Central.
+			\end{infobox}
+		\end{columns}
+	\end{frame}
+	
+	\begin{frame}{\faGlobe\ Paso 6: Configurar WebDriver (ChromeDriver)}
+		\begin{infobox}
+			\textbf{\faGlobe\ WebDriver:} Para descargar el WebDriver debemos dirigirnos a ChromeDriver.
+		\end{infobox}
+		\begin{columns}
+			\column{0.55\textwidth}
+			\textbf{\faListOl\ Configuraci\'on en \texttt{serenity.conf}:}
+			\begin{keybox}
+				\texttt{webdriver \{}\\
+				\texttt{\ driver = chrome}\\
+				\texttt{\ autodownload = true}\\
+				\texttt{\}}\\[4pt]
+				\texttt{headless.mode = false}\\[4pt]
+				\texttt{chrome.switches =}\\
+				\texttt{\ "{-}{-}no-sandbox,}\\
+				\texttt{\ {-}{-}disable-dev-shm-usage"}
+			\end{keybox}
+			\column{0.45\textwidth}
+			\begin{center}
+				\begin{tikzpicture}[scale=0.9]
+					\draw[fill=primaryorange!20, rounded corners=5pt] (0,3.5) rectangle (5,5.5);
+					\node[font=\scriptsize\bfseries] at (2.5,5.15) {\faGlobe\ WebDriver};
+					\node[font=\tiny] at (2.5,4.8) {Serenity BDD lo gestiona autom\'aticamente};
+					\draw[fill=white, rounded corners=3pt] (0.3,3.7) rectangle (4.7,4.6);
+					\node[font=\tiny\bfseries] at (2.5,4.35) {Navegadores soportados:};
+					\node[font=\tiny, align=left] at (2.5,3.95) {
+						Chrome \quad Firefox \quad Edge \quad Safari
+					};
+					\draw[fill=accentblue!20, rounded corners=4pt] (0,2.1) rectangle (5,3.3);
+					\node[font=\scriptsize\bfseries] at (2.5,3.0) {\faCheckCircle\ Verificar Browser};
+					\node[font=\scriptsize] at (2.5,2.6) {Chrome instalado en el sistema};
+				\end{tikzpicture}
+			\end{center}
+		\end{columns}
+	\end{frame}
+	
+	
+	%% ===========================
+	%% RESUMEN
+	%% ===========================
+	\section{\texorpdfstring{\faStar}{} 1.4 Resumen de la Clase 1}
+	
+	\begin{frame}{\faStar\ S\'intesis: Lo Esencial de la Clase 1}
+		\begin{columns}
+			\column{0.5\textwidth}
+			\begin{advantagebox}
+				\textbf{\faRocket\ Conceptos Aprendidos}
+				\begin{itemize}[label=\textcolor{successgreen}{\faCheck}, leftmargin=*]
+					\item Qu\'e es la automatizaci\'on de pruebas web
+					\item Ventajas vs.\ prueba manual
+					\item Cu\'ando s\'i y cu\'ando no automatizar
+					\item Estructura del curso (8 clases)
+				\end{itemize}
+			\end{advantagebox}
+			\begin{warningbox}
+				\textbf{\faExclamationTriangle\ Tareas para Casa}
+				\begin{itemize}[label=\textcolor{warningorange}{\faBullseye}, leftmargin=*]
+					\item Verificar que \texttt{mvn -version} funciona
+					\item Abrir DevTools en Chrome y explorar el inspector de elementos
+				\end{itemize}
+			\end{warningbox}
+			
+			\column{0.5\textwidth}
+			\begin{infobox}
+				\textbf{\faDownload\ Herramientas Instaladas}
+				\begin{itemize}[label=\textcolor{primaryorange}{\faArrowRight}, leftmargin=*]
+					\item JDK 17 con JAVA\_HOME configurado
+					\item IntelliJ IDEA Community con plugins
+					\item Maven configurado y verificado
+					\item Dependencias del proyecto (pom.xml)
+					\item WebDriver
+				\end{itemize}
+			\end{infobox}
+			\begin{keybox}
+				\textbf{\faArrowRight\ Pr\'oxima Clase}
+				\begin{itemize}[label=\textcolor{premiumgold!80!black}{\faStar}, leftmargin=*]
+					\item \textbf{Clase 2}: Estructura del Framework
+					\item Estructura, BDD vs.\ Gherkin vs.\ Cucumber, \texttt{mvn verify}
+				\end{itemize}
+			\end{keybox}
+		\end{columns}
+	\end{frame}
+	
+	\begin{frame}{\faGraduationCap\ Puntos Clave de la Clase 1}
+		\begin{center}
+			\begin{tikzpicture}[scale=1.1]
+				\draw[fill=accentblue!20, rounded corners=4pt] (0,3.2) rectangle (5.8,5.5);
+				\node[font=\scriptsize\bfseries, text=accentblue!80!black] at (2.9,5.25) {\faTag\ Conceptos Fundamentales};
+				\node[font=\scriptsize, align=left, text width=5.3cm] at (2.9,4.25) {
+					\textbullet\ Automatizaci\'on = c\'odigo que reemplaza acciones manuales\\
+					\textbullet\ Java es tipado est\'atico\\
+					\textbullet\ \texttt{pom.xml} define las librer\'ias necesarias\\
+					\textbullet\ WebDriver 
+				};
+				\draw[fill=primaryorange!20, rounded corners=4pt] (6.1,3.2) rectangle (11.9,5.5);
+				\node[font=\scriptsize\bfseries, text=primaryorange] at (9.0,5.25) {\faTag\ Comandos Esenciales};
+				\node[font=\scriptsize, align=left, text width=5.3cm] at (9.0,4.25) {
+					\textbullet\ \texttt{java -version} --- verificar JDK\\
+					\textbullet\ \texttt{mvn -version} --- verificar Maven\\
+					\textbullet\ \texttt{mvn dependency:resolve} --- descargar libs\\
+					\textbullet\ \texttt{mvn verify} --- ejecutar tests
+				};
+				\draw[fill=premiumgold!25, rounded corners=4pt] (1.5,1.2) rectangle (10.4,2.9);
+				\node[font=\scriptsize\bfseries] at (5.95,2.65) {\faLightbulbO\ Recuerda: Automatizar no es reemplazar al QA, es potenciarlo};
+				\node[font=\scriptsize, align=center] at (5.95,2.15) {El QA que sabe automatizar tiene m\'as tiempo para dise\~nar mejores pruebas};
+				\node[font=\scriptsize] at (5.95,1.65) {\faArrowRight\ Clase 2: Estructura del Framework --- BDD, Gherkin y Primera Ejecuci\'on};
+			\end{tikzpicture}
+		\end{center}
+		\vspace{0.2cm}
+		\begin{center}
+			\colorbox{primaryorange!15}{\textbf{\faRocket\ \textexclamdown Entorno configurado! En la Clase 2 ejecutamos el primer test}}
+		\end{center}
+	\end{frame}
+	
+	\begin{frame}{\faBookmark\ Lecciones Aprendidas}
+		\begin{infobox}
+			\textbf{\faStar\ En esta clase aprendimos:}
+			\vspace{0.1cm}
+			\begin{columns}
+				\column{0.5\textwidth}
+				\begin{itemize}[label=\textcolor{primaryorange}{\faCheckCircle}, leftmargin=*]
+					\item Qu\'e es la \textbf{automatizaci\'on de pruebas Web} y sus ventajas
+					\item La diferencia entre prueba \textbf{manual} y \textbf{automatizada}
+					\item Cu\'ando s\'i automatizar y cu\'ando \textbf{no} automatizar
+					\item Declarar \textbf{variables} y usar \textbf{if/while/for} en Java
+					\item Crear \textbf{m\'etodos} y el principio \textbf{DRY}
+				\end{itemize}
+				\column{0.5\textwidth}
+				\begin{itemize}[label=\textcolor{primaryorange}{\faCheckCircle}, leftmargin=*]
+					\item Instalar JDK 17 con \textbf{JAVA\_HOME configurado}
+					\item Configurar \textbf{IntelliJ IDEA} con plugins Cucumber y Gherkin
+					\item Gestionar dependencias con \textbf{Maven} y \texttt{pom.xml}
+					\item Configurar \textbf{WebDriver} con \texttt{serenity.conf}
+				\end{itemize}
+			\end{columns}
+		\end{infobox}
+	\end{frame}
+	
+	\begin{frame}[plain]
+		\begin{tikzpicture}[remember picture,overlay]
+			\fill[deepgray!95!black] (current page.south west) rectangle (current page.north east);
+			\fill[premiumgold] (current page.north west) rectangle ([yshift=-0.45cm]current page.north east);
+			\fill[primaryorange!80] (current page.south west) rectangle ([yshift=0.45cm]current page.south east);
+			\draw[white!25, line width=1pt, rounded corners=8pt]
+			([xshift=1.5cm, yshift=1.2cm]current page.south west)
+			rectangle ([xshift=-1.5cm, yshift=-1.2cm]current page.north east);
+			\node[text=premiumgold, font=\fontsize{28}{28}\selectfont]
+			at ([yshift=1.9cm]current page.center) {\faGlobe};
+			\draw[premiumgold, line width=1.5pt]
+			([xshift=-3.5cm, yshift=0.9cm]current page.center) -- ([xshift=3.5cm, yshift=0.9cm]current page.center);
+			\node[text=white, font=\Large\bfseries, anchor=center]
+			at ([yshift=0.35cm]current page.center) {!`Hasta la Pr\'oxima Clase!};
+			\node[text=white, font=\normalsize\bfseries, anchor=center]
+			at ([yshift=-0.3cm]current page.center) {Clase 1 --- Introducci\'on a la Automatización de Pruebas en Java};
+			\node[text=white!60, font=\small, anchor=center]
+			at ([yshift=-0.95cm]current page.center) {Automatizaci\'on Web con Java y Patr\'on Screenplay};
+			\node[text=premiumgold!80, font=\footnotesize, anchor=center]
+			at ([yshift=-1.55cm]current page.center) {Ingeniero de Automatizaci\'on --- Carlos Gamarra};
+			\draw[premiumgold, line width=1.5pt]
+			([xshift=-3.5cm, yshift=-2.05cm]current page.center) -- ([xshift=3.5cm, yshift=-2.05cm]current page.center);
+			\node[text=primaryorange!60, font=\scriptsize, anchor=center]
+			at ([yshift=-2.5cm]current page.center) {\faStar\ !`Nos vemos en la Clase 2! \faStar};
+		\end{tikzpicture}
+	\end{frame}
+	
+\end{document}

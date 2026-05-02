@@ -1,0 +1,15 @@
+\babel@toc {spanish}{}\relax 
+\beamer@sectionintoc {1}{{{{\FAone \symbol {62}}}} 2.1 Samplers --- Los Enviadores de Solicitudes}{3}{0}{1}
+\beamer@subsectionintoc {1}{1}{{{\FAtwo \symbol {140}}} 2.1.1 HTTP Request Sampler}{4}{0}{1}
+\beamer@sectionintoc {2}{{{\FAtwo \symbol {89}}} 2.2 Listeners --- Visualizaci\'on de Resultados}{7}{0}{2}
+\beamer@subsectionintoc {2}{1}{{{\FAone \symbol {255}}} 2.2.1 Tipos de Listeners}{8}{0}{2}
+\beamer@sectionintoc {3}{{{\FAtwo \symbol {51}}} 2.3 Config Elements --- Configuraci\'on Global}{11}{0}{3}
+\beamer@subsectionintoc {3}{1}{{{\FAtwo \symbol {51}}} 2.3.1 Principales Config Elements}{12}{0}{3}
+\beamer@sectionintoc {4}{{{\FAtwo \symbol {48}}} 2.4 Logic Controllers --- Control de Flujo}{18}{0}{4}
+\beamer@subsectionintoc {4}{1}{{{\FAtwo \symbol {48}}} 2.4.1 Logic Controllers Fundamentales}{19}{0}{4}
+\beamer@sectionintoc {5}{{{\FAtwo \symbol {84}}} 2.5 Pre y Post Processors}{23}{0}{5}
+\beamer@subsectionintoc {5}{1}{{{\FAone \symbol {249}}} 2.5.1 Pre Processors}{24}{0}{5}
+\beamer@subsectionintoc {5}{2}{{{\FAone \symbol {250}}} 2.5.2 Post Processors y Correlaci\'on}{27}{0}{5}
+\beamer@sectionintoc {6}{{{\FAtwo \symbol {26}}} 2.6 Assertions --- Validaciones de Respuesta}{30}{0}{6}
+\beamer@subsectionintoc {6}{1}{{{\FAtwo \symbol {26}}} 2.6.1 Tipos de Assertions}{31}{0}{6}
+\beamer@sectionintoc {7}{{{\FAtwo \symbol {205}}} 2.7 Lecciones Aprendidas}{34}{0}{7}

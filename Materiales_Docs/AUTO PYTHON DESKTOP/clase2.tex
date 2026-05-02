@@ -1,0 +1,879 @@
+\documentclass[aspectratio=169]{beamer}
+
+\usetheme{Madrid}
+\usecolortheme{default}
+
+\definecolor{primaryblue}{RGB}{0,102,204}
+\definecolor{accentgreen}{RGB}{0,153,102}
+\definecolor{warningorange}{RGB}{255,153,51}
+\definecolor{premiumgold}{RGB}{255,193,7}
+\definecolor{deepgray}{RGB}{52,58,64}
+\definecolor{lightgray}{RGB}{248,249,250}
+\definecolor{successgreen}{RGB}{40,167,69}
+\definecolor{dangerred}{RGB}{220,53,69}
+\definecolor{purplecolor}{RGB}{153,51,255}
+\definecolor{cyancolor}{RGB}{0,172,193}
+
+\setbeamercolor{structure}{fg=primaryblue}
+\setbeamercolor{frametitle}{bg=primaryblue,fg=white}
+\setbeamercolor{title}{fg=primaryblue}
+\setbeamercolor{author}{fg=deepgray}
+\setbeamercolor{institute}{fg=deepgray}
+\setbeamercolor{date}{fg=deepgray}
+\setbeamercolor{item}{fg=primaryblue}
+\setbeamercolor{enumerate item}{fg=primaryblue}
+
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric,arrows,positioning,shadows,decorations.pathmorphing,backgrounds,calc}
+\usepackage{fontawesome}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{multicol}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\usepackage{colortbl}
+
+\usepackage{eso-pic}
+\graphicspath{{../assets/images/}}
+
+\newtcolorbox{advantagebox}{
+	colback=successgreen!10,
+	colframe=successgreen,
+	boxrule=1pt, arc=3pt,
+	left=5pt, right=5pt, top=5pt, bottom=5pt
+}
+\newtcolorbox{disadvantagebox}{
+	colback=dangerred!10,
+	colframe=dangerred,
+	boxrule=1pt, arc=3pt,
+	left=5pt, right=5pt, top=5pt, bottom=5pt
+}
+\newtcolorbox{infobox}{
+	colback=primaryblue!10,
+	colframe=primaryblue,
+	boxrule=1pt, arc=3pt,
+	left=5pt, right=5pt, top=5pt, bottom=5pt
+}
+\newtcolorbox{warningbox}{
+	colback=warningorange!10,
+	colframe=warningorange,
+	boxrule=1pt, arc=3pt,
+	left=5pt, right=5pt, top=5pt, bottom=5pt
+}
+\newtcolorbox{keybox}{
+	colback=premiumgold!15,
+	colframe=premiumgold!80!black,
+	boxrule=1pt, arc=3pt,
+	left=5pt, right=5pt, top=5pt, bottom=5pt
+}
+
+\title[Automatizaci\'on Python Desktop]{CLASE 2 --- Arquitectura del Framework, BDD y Primera Ejecuci\'on}
+\subtitle{\faDesktop\ Curso de Automatizaci\'on Python para Aplicaciones Desktop}
+\author[Carlos Gamarra]{Ingeniero de Automatizaci\'on\\{\large \textbf{Carlos Gamarra}}\inst{1}}
+
+\begin{document}
+	\shorthandoff{"}
+	\date{\faCalendar\ 2 de Mayo del 2026}
+	
+	%% ===========================
+	%% PORTADA
+	%% ===========================
+	\begin{frame}[plain]
+		\begin{tikzpicture}[remember picture,overlay]
+			\fill[white] (current page.south west) rectangle (current page.north east);
+			\fill[primaryblue!92!black]
+			(current page.north west) -- ([xshift=10cm]current page.north west) --
+			([xshift=5.5cm]current page.south west) -- (current page.south west) -- cycle;
+			\fill[premiumgold]
+			([xshift=10cm]current page.north west) -- ([xshift=10.5cm]current page.north west) --
+			([xshift=6.0cm]current page.south west) -- ([xshift=5.5cm]current page.south west) -- cycle;
+			\fill[accentgreen!85]
+			([xshift=10.5cm]current page.north west) -- ([xshift=11.0cm]current page.north west) --
+			([xshift=6.5cm]current page.south west) -- ([xshift=6.0cm]current page.south west) -- cycle;
+			\fill[deepgray!12] (current page.south west) rectangle ([yshift=1.0cm]current page.south east);
+			\node[text=premiumgold, font=\scriptsize\bfseries\sffamily, anchor=west]
+			at ([xshift=0.55cm, yshift=1.8cm]current page.west) {C\ L\ A\ S\ E};
+			\node[text=white, font=\fontsize{90}{90}\selectfont\bfseries, anchor=west]
+			at ([xshift=0.4cm, yshift=0.0cm]current page.west) {2};
+			\draw[premiumgold!70, line width=1.5pt]
+			([xshift=0.55cm, yshift=-1.5cm]current page.west) -- ([xshift=4.8cm, yshift=-1.5cm]current page.west);
+			\node[text=white!55, font=\tiny\sffamily, anchor=west]
+			at ([xshift=0.55cm, yshift=-1.9cm]current page.west) {\faDesktop\ PYTHON PARA APLICACIONES DESKTOP};
+			\node[text=deepgray!50, font=\tiny\bfseries\sffamily, anchor=west]
+			at ([xshift=11.8cm, yshift=2.5cm]current page.west) {CURSO DE AUTOMATIZACI\'ON};
+			\node[text=primaryblue!90!black, font=\large\bfseries, anchor=west, text width=7.5cm]
+			at ([xshift=11.6cm, yshift=1.4cm]current page.west)
+			{Estructura del\\ Framework, BDD\\ y Primera Ejecuci\'on};
+			\draw[accentgreen, line width=2pt]
+			([xshift=11.6cm, yshift=0.3cm]current page.west) -- ([xshift=16.0cm, yshift=0.3cm]current page.west);
+			\node[text=deepgray, font=\small, anchor=west]
+			at ([xshift=11.6cm, yshift=-0.35cm]current page.west) {\faUser\ Carlos Gamarra};
+			\node[text=deepgray!70, font=\scriptsize, anchor=west]
+			at ([xshift=11.6cm, yshift=-0.95cm]current page.west) {Ingeniero de Automatizaci\'on};
+			\node[text=deepgray!60, font=\scriptsize, anchor=west]
+			at ([xshift=11.6cm, yshift=-1.5cm]current page.west) {\faCalendar\ 2 de Mayo del 2026};
+		\end{tikzpicture}
+	\end{frame}
+	
+	\begin{frame}{Contenido}
+		\tableofcontents
+	\end{frame}
+	
+	\AtBeginSection[]{
+		\begin{frame}{Contenido}
+			\tableofcontents[currentsection, sectionstyle=show/shaded, subsectionstyle=show/show/shaded]
+		\end{frame}
+	}
+	\AtBeginSubsection[]{
+		\begin{frame}{Contenido}
+			\tableofcontents[currentsection, sectionstyle=show/shaded, subsectionstyle=show/shaded/hide]
+		\end{frame}
+	}
+	
+	%% ===========================
+	%% SECCIÓN 1: ARQUITECTURA DEL FRAMEWORK
+	%% ===========================
+	\section{\texorpdfstring{\faFolderOpen}{} 2.1 Arquitectura del Framework Python Desktop}
+	\subsection{\texorpdfstring{\faFolderOpen}{} 2.1.1 Estructura de Carpetas y Packages}
+	
+	\begin{frame}{\faFolderOpen\ Estructura de Carpetas: main/}
+		\vspace{-1.8em}
+		\begin{columns}[t]
+			\column{0.40\textwidth}
+			\begin{keybox}
+				\small
+				\texttt{main/}\\
+				\texttt{\ interaction/}\\
+				\texttt{\ \ DarClick.py}\\
+				\texttt{\ \ elemento\_es\_visible.py}\\
+				\texttt{\ page/}\\
+				\texttt{\ \ CalculadoraPage.py}\\
+				\texttt{\ question/}\\
+				\texttt{\ \ ElementoEsVisible.py}\\
+				\texttt{\ tasks/}\\
+				\texttt{\ \ CargarDriver.py}\\
+				\texttt{\ util/}\\
+				\texttt{\ \ registrador.py}\\
+				\texttt{\ \ lector\_configuracion.py}
+			\end{keybox}
+			\column{0.56\textwidth}
+			\begin{advantagebox}
+				\small\textbf{\faMousePointer\ interaction/}\\
+				\small Acciones espec\'ificas y reutilizables sobre la UI del SUT. Pueden derivar de Tasks o de Questions para evitar duplicar c\'odigo.
+			\end{advantagebox}
+			\begin{advantagebox}
+				\small\textbf{\faMap\ page/}\\
+				\small Localizadores de elementos UI. Cada Page mapea una ventana o panel de la aplicaci\'on.
+			\end{advantagebox}
+			\begin{keybox}
+				\small\textbf{\faWrench\ util/registrador.py} --- logging configurado.\\[2pt]
+				\small\textbf{\faCog\ util/lector\_configuracion.py} --- lee settings.yaml.
+			\end{keybox}
+			\vspace{4pt}
+			{\footnotesize\color{deepgray}\faInfoCircle\ Cada carpeta tiene \textbf{una sola responsabilidad}. Ver capas ISTQB en Clase 4.}
+		\end{columns}
+	\end{frame}
+	
+	\begin{frame}{\faFolderOpen\ Estructura de Carpetas: test/ y capas}
+		\vspace{-1em}
+		\begin{columns}[t]
+			\column{0.48\textwidth}
+			\begin{advantagebox}
+				\small\textbf{\faGears\ tasks/}\\
+				\small Acciones generales sobre el SUT. Representan qu\'e hace el usuario a nivel funcional. Ej: \texttt{CargarDriver}.
+			\end{advantagebox}
+			\begin{advantagebox}
+				\small\textbf{\faSearch\ question/}\\
+				\small Verificaciones de estado: \texttt{ElementoEsVisible}. Responden \textbf{¿el sistema est\'a correcto?}
+			\end{advantagebox}
+			\begin{keybox}
+				\small\textbf{\faWrench\ util/}\\
+				\small Helpers transversales: logging, lectura de config, constantes.
+			\end{keybox}
+			\column{0.48\textwidth}
+			\begin{advantagebox}
+				\small\textbf{\faFileText\ test/features/}\\
+				\small Archivos \texttt{.feature} en Gherkin. El lenguaje del negocio que QA y cliente entienden.
+			\end{advantagebox}
+			\begin{advantagebox}
+				\small\textbf{\faCode\ test/steps/}\\
+				\small Step definitions en Python. Mapean cada paso Gherkin a c\'odigo del framework.
+			\end{advantagebox}
+			\begin{infobox}
+				\small\textbf{\faInfoCircle\ Patr\'on de capas:} steps llaman tasks; tasks e interactions acceden a page/ para actuar sobre la UI; questions verifican el resultado.
+			\end{infobox}
+		\end{columns}
+	\end{frame}
+	
+	\subsection{\texorpdfstring{\faCog}{} 2.1.2 Configuraci\'on: settings.yaml y requirements.txt}
+	
+	\begin{frame}{\faCog\ Archivos de Configuraci\'on Clave}
+		\begin{columns}[t]
+			\column{0.5\textwidth}
+			\textbf{\faCog\ config/settings.yaml:}
+			\begin{keybox}
+				\texttt{app:}\\
+				\texttt{\ name: Calculadora}\\
+				\texttt{\ backend: uia}\\
+				\texttt{\ timeout: 10}\\[4pt]
+				\texttt{reports:}\\
+				\texttt{\ screenshots\_dir: reports/screenshots}\\
+				\texttt{\ allure\_dir: reports/allure-results}\\[4pt]
+				\texttt{log:}\\
+				\texttt{\ level: INFO}\\
+				\texttt{\ file: reports/ejecucion.log}
+			\end{keybox}
+			\column{0.5\textwidth}
+			\textbf{\faCode\ requirements.txt clave:}
+			\begin{keybox}
+				\texttt{pywinauto}\\
+				\texttt{behave}\\
+				\texttt{allure-behave}\\
+				\texttt{PyYAML}\\
+				\texttt{pytest}\\[4pt]
+				\texttt{\# Instalar:}\\
+				\texttt{pip install -r requirements.txt}
+			\end{keybox}
+			\begin{infobox}
+				\textbf{\faInfoCircle\ settings.yaml} centraliza toda la configuraci\'on. Cambiar de app o entorno no requiere tocar c\'odigo Python.
+			\end{infobox}
+		\end{columns}
+	\end{frame}
+	
+	\subsection{\texorpdfstring{\faGears}{} 2.1.3 Responsabilidades de \texttt{main/}: Tasks e Interactions}
+	
+	\begin{frame}{\faGears\ \texttt{main/} --- Tasks e Interactions}
+		\vspace{-1.8em}
+		\begin{columns}[t]
+			\column{0.5\textwidth}
+			\begin{keybox}
+				\textbf{\faGears\ tasks/}\\
+				Acciones generales que se pueden realizar sobre el sistema sujeto a prueba. Representan qu\'e hace el usuario a nivel funcional.\\
+				Ej: \texttt{CargarDriver.iniciar()}
+			\end{keybox}
+			\begin{keybox}
+				\textbf{\faMousePointer\ interactions/}\\
+				Acciones espec\'ificas y reutilizables sobre la UI del SUT. Evitan duplicar c\'odigo. Pueden derivar de una Task o de una Question.\\
+				Ej: \texttt{DarClick.en(localizador)}
+			\end{keybox}
+			\column{0.46\textwidth}
+			\begin{infobox}
+				\textbf{\faGears\ Task vs Interaction:}\\
+				\textbf{Task} --- acci\'on general sobre el SUT:\\
+				\textit{``cargar driver''}, \textit{``dar click''}.\\
+				\textbf{Interaction} --- acci\'on espec\'ifica reutilizable:\\
+				\textit{``click en bot\'on Suma''},\\
+				\textit{``verificar campo visible''}.\\
+				Los Steps llaman \textbf{Tasks}.\\
+				Las Tasks y las Questions generan \textbf{Interactions}.
+			\end{infobox}
+			\begin{advantagebox}
+				\small\textbf{\faLightbulbO\ Regla:} \textbf{Task} = \textit{qu\'e} hace el usuario sobre el sistema. \textbf{Interaction} = \textit{c\'omo} se ejecuta de forma espec\'ifica y reutilizable.
+			\end{advantagebox}
+		\end{columns}
+	\end{frame}
+	
+	\begin{frame}{\faSearch\ \texttt{main/} --- Question, page/ y util/}
+		\vspace{-1.8em}
+		\begin{columns}[t]
+			\column{0.5\textwidth}
+			\begin{keybox}
+				\textbf{\faSearch\ question/}\\
+				Verificaciones que preguntan el estado de la UI. Retornan un valor (\texttt{bool}, \texttt{str}, etc.) usado en la aserci\'on del step.\\
+				Ej: \texttt{ElementoEsVisible.en(localizador)}
+			\end{keybox}
+			\begin{keybox}
+				\textbf{\faMap\ page/}\\
+				Clases que centralizan los localizadores de cada ventana o panel. Si el localizador cambia, se actualiza en un \'unico lugar.\\
+				Ej: \texttt{CalculadoraPage.BTN\_SUMA}
+			\end{keybox}
+			\column{0.46\textwidth}
+			\begin{advantagebox}
+				\textbf{\faSearch\ Question retorna:}\\
+				\texttt{bool} \faArrowRight\ \textit{¿el elemento es visible?}\\
+				\texttt{str} \faArrowRight\ \textit{¿qu\'e texto tiene el campo?}\\
+				\texttt{list} \faArrowRight\ \textit{¿cu\'ales \'items aparecen?}
+			\end{advantagebox}
+			\begin{infobox}
+				\small\textbf{\faWrench\ util/} es transversal a todas las capas: logging, lectura de configuraci\'on y helpers. No pertenece a ning\'un flujo en particular --- es infraestructura del framework.
+			\end{infobox}
+		\end{columns}
+	\end{frame}
+	
+	%% ===========================
+	%% SECCIÓN 2: BDD, GHERKIN, BEHAVE
+	%% ===========================
+	\section{\texorpdfstring{\faComments}{} 2.2 BDD, Gherkin y Behave: Las Diferencias}
+	\subsection{\texorpdfstring{\faComments}{} 2.2.1 El Tri\'angulo BDD / Gherkin / Behave}
+	
+	\begin{frame}{\faComments\ BDD, Gherkin y Behave: ¿Son lo mismo?}
+		\begin{center}
+			\begin{tikzpicture}[scale=1.0]
+				%% BDD
+				\draw[fill=primaryblue!20, draw=primaryblue, rounded corners=6pt, line width=1pt]
+				(0,0) rectangle (4.2,4.8);
+				\node[font=\normalsize\bfseries, text=primaryblue!80!black]
+				at (2.1,4.45) {\faComments\ BDD};
+				\draw[primaryblue!40, line width=0.6pt] (0.2,3.95) -- (4.0,3.95);
+				\node[font=\small, align=center, text width=3.9cm]
+				at (2.1,2.1) {
+					\textbf{Metodolog\'ia}\\[6pt]
+					Behavior-Driven\\Development.\\[6pt]
+					Negocio + QA + Dev\\definen juntos los\\criterios de aceptaci\'on.
+				};
+				%% Flecha 1→2
+				\draw[->, line width=2.5pt, primaryblue!70] (4.2,2.4) -- (4.7,2.4);
+				%% Gherkin
+				\draw[fill=accentgreen!15, draw=accentgreen, rounded corners=6pt, line width=1pt]
+				(4.7,0) rectangle (8.9,4.8);
+				\node[font=\normalsize\bfseries, text=accentgreen!80!black]
+				at (6.8,4.45) {\faCode\ Gherkin};
+				\draw[accentgreen!40, line width=0.6pt] (4.9,3.95) -- (8.7,3.95);
+				\node[font=\small, align=center, text width=3.9cm]
+				at (6.8,2.1) {
+					\textbf{Lenguaje}\\[6pt]
+					Sintaxis estructurada\\para escenarios:\\[6pt]
+					\texttt{Given / When / Then}\\[4pt]
+					Legible por el cliente.
+				};
+				%% Flecha 2→3
+				\draw[->, line width=2.5pt, accentgreen!70] (8.9,2.4) -- (9.4,2.4);
+				%% Behave
+				\draw[fill=primaryblue!10, draw=premiumgold!80!black, rounded corners=6pt, line width=1pt]
+				(9.4,0) rectangle (13.6,4.8);
+				\node[font=\normalsize\bfseries, text=premiumgold!80!black]
+				at (11.5,4.45) {\faCogs\ Behave};
+				\draw[premiumgold!60, line width=0.6pt] (9.6,3.95) -- (13.4,3.95);
+				\node[font=\small, align=center, text width=3.9cm]
+				at (11.5,2.1) {
+					\textbf{Herramienta}\\[6pt]
+					Framework Python\\que lee \texttt{.feature}\\y ejecuta steps.\\[6pt]
+					Integra con Allure\\para reportes.
+				};
+			\end{tikzpicture}
+		\end{center}
+		\vspace{0.3em}
+		\begin{infobox}
+			\small\textbf{\faLightbulbO\ Clave:} BDD \textbf{inspira} los escenarios Gherkin, que Behave \textbf{ejecuta}. BDD es metodolog\'ia --- Gherkin y Behave son los artefactos t\'ecnicos.
+		\end{infobox}
+	\end{frame}
+	
+	\subsection{\texorpdfstring{\faCubes}{} 2.2.2 Behave con el Framework Desktop}
+	
+	\begin{frame}{\faCubes\ Behave: ¿Qu\'e agrega al Framework Desktop?}
+		\begin{columns}[t]
+			\column{0.55\textwidth}
+			\begin{infobox}
+				\textbf{\faCubes\ Behave} es el runner BDD de Python. En nuestro framework agrega:\\[4pt]
+				\begin{itemize}[label=\textcolor{primaryblue}{\faPlus}]
+					\item Ejecuta archivos \texttt{.feature} con Given/When/Then
+					\item Genera JSON para reportes Allure
+					\item Soporta hooks: \texttt{before/after\_scenario}
+					\item Filtra ejecuci\'on por \texttt{@tags}
+				\end{itemize}
+			\end{infobox}
+			\column{0.42\textwidth}
+			\begin{advantagebox}
+				\textbf{\faCheckCircle\ before\_scenario} inicializa pywinauto y abre la app antes de cada test. Garantiza aislamiento entre escenarios.
+			\end{advantagebox}
+			\begin{warningbox}
+				\textbf{\faExclamationTriangle\ after\_scenario:} Cierra la app siempre, incluso si falla. Sin esto, procesos Windows quedan colgados entre tests.
+			\end{warningbox}
+		\end{columns}
+	\end{frame}
+	
+	\begin{frame}{\faCode\ \texttt{environment.py}: Hooks en Acci\'on}
+		\begin{columns}[t]
+			\column{0.55\textwidth}
+			\textbf{\faCode\ C\'odigo del environment.py:}
+			\begin{keybox}
+				\texttt{def before\_scenario(context, scenario):}\\
+				\texttt{\ \ context.driver = CargarDriver()}\\
+				\texttt{\ \ context.driver.iniciar()}\\[6pt]
+				\texttt{def after\_scenario(context, scenario):}\\
+				\texttt{\ \ if scenario.status == "failed":}\\
+				\texttt{\ \ \ \ tomar\_screenshot(context)}\\
+				\texttt{\ \ context.driver.cerrar()}
+			\end{keybox}
+			\column{0.42\textwidth}
+			\begin{keybox}
+				\textbf{\faRocket\ Generar reporte Allure:}\\[4pt]
+				\texttt{behave -f allure\_behave}\\
+				\texttt{.formatter:AllureFormatter}\\
+				\texttt{-o reports/allure-results}\\[4pt]
+				\texttt{allure serve}\\
+				\texttt{reports/allure-results}
+			\end{keybox}
+			\begin{infobox}
+				\small\textbf{\faInfoCircle\ context} es el objeto compartido entre pasos. Permite transferir el driver desde \texttt{before\_scenario} hasta cada step definition.
+			\end{infobox}
+		\end{columns}
+	\end{frame}
+	
+	%% ===========================
+	%% SECCIÓN 3: GHERKIN Y EL .FEATURE
+	%% ===========================
+	\section{\texorpdfstring{\faFileText}{} 2.3 El Lenguaje Gherkin y el Archivo .feature}
+	\subsection{\texorpdfstring{\faFileText}{} 2.3.1 Feature, Scenario y Given/When/Then}
+	
+	\begin{frame}{\faFileText\ Archivo .feature: Feature, Background y Scenario}
+		\begin{columns}[t]
+			\column{0.55\textwidth}
+			\textbf{\faCode\ calculadora.feature:}
+			\begin{keybox}
+				\small
+				\texttt{\# language: es}\\[2pt]
+				\texttt{Feature: Calculadora Windows}\\
+				\texttt{\ \ Como QA}\\
+				\texttt{\ \ Quiero automatizar la calculadora}\\
+				\texttt{\ \ Para verificar operaciones b\'asicas}\\[4pt]
+				\texttt{\ \ Background:}\\
+				\texttt{\ \ \ \ Given la calculadora est\'a abierta}\\[4pt]
+				\texttt{\ \ Scenario: Suma exitosa}\\
+				\texttt{\ \ \ \ When ingreso "5" y "3"}\\
+				\texttt{\ \ \ \ And presiono suma}\\
+				\texttt{\ \ \ \ Then el resultado es "8"}
+			\end{keybox}
+			\column{0.42\textwidth}
+			\begin{advantagebox}
+				\textbf{\faCheckCircle\ Feature:} Nombre de la funcionalidad y contexto del negocio. Todo el archivo pertenece a una Feature.
+			\end{advantagebox}
+			\begin{advantagebox}
+				\textbf{\faCheckCircle\ Background:} Pasos comunes a todos los Scenarios. Se ejecuta antes de cada uno autom\'aticamente.
+			\end{advantagebox}
+			\begin{infobox}
+				\small\textbf{\faInfoCircle\ Buena pr\'actica:} Un Scenario = una funcionalidad. Evitar m\'as de 5--7 pasos por escenario.
+			\end{infobox}
+		\end{columns}
+	\end{frame}
+	
+	\begin{frame}{\faFileText\ Gherkin: Given, When y Then}
+		\begin{columns}[t]
+			\column{0.55\textwidth}
+			\textbf{\faCode\ Pasos Gherkin en la calculadora:}
+			\begin{keybox}
+				\small
+				\texttt{\ \ Scenario: Suma exitosa}\\
+				\texttt{\ \ \ \ Given la calculadora est\'a abierta}\\
+				\texttt{\ \ \ \ When ingreso "5" y "3"}\\
+				\texttt{\ \ \ \ And presiono suma}\\
+				\texttt{\ \ \ \ Then el resultado es "8"}\\[4pt]
+				\texttt{\ \ Scenario: Divisi\'on por cero}\\
+				\texttt{\ \ \ \ When divido "5" entre "0"}\\
+				\texttt{\ \ \ \ Then veo mensaje de error}
+			\end{keybox}
+			\begin{warningbox}
+				\small\textbf{\faCode\ And / But:} Extienden el paso anterior. \texttt{And} agrega una acci\'on; \texttt{But} agrega una excepci\'on al resultado.
+			\end{warningbox}
+			\column{0.42\textwidth}
+			\begin{advantagebox}
+				\textbf{\faCheckCircle\ Given:} Precondici\'on --- estado inicial del sistema. La app ya est\'a abierta.
+			\end{advantagebox}
+			\begin{advantagebox}
+				\textbf{\faCheckCircle\ When:} Acci\'on del usuario --- presionar bot\'on, ingresar dato.
+			\end{advantagebox}
+			\begin{advantagebox}
+				\textbf{\faCheckCircle\ Then:} Resultado esperado --- la aserci\'on del test.
+			\end{advantagebox}
+		\end{columns}
+	\end{frame}
+	
+	\subsection{\texorpdfstring{\faTag}{} 2.3.2 Tags y Scenario Outline}
+	
+	\begin{frame}{\faTag\ Tags: Organizar y Filtrar Escenarios}
+		\vspace{-1.5em}
+		\begin{columns}[t]
+			\column{0.55\textwidth}
+			\begin{keybox}
+				\texttt{@smoke @regression}\\
+				\texttt{Scenario: Suma exitosa}\\
+				\texttt{\ \ ...}\\[4pt]
+				\texttt{@wip}\\
+				\texttt{Scenario: Raiz cuadrada}\\
+				\texttt{\ \ ...}
+			\end{keybox}
+			\begin{infobox}
+				\textbf{\faInfoCircle\ Ejecutar por tag desde terminal:}\\[4pt]
+				\texttt{behave --tags=@smoke}\\[4pt]
+				\texttt{behave --tags=@regression}\\[4pt]
+				\texttt{behave --tags=\textasciitilde@wip}\\
+				{\scriptsize (excluir el tag wip de la ejecuci\'on)}
+			\end{infobox}
+			\column{0.42\textwidth}
+			\begin{advantagebox}
+				\small\textbf{\faLightbulbO\ Convenci\'on del proyecto:}\\
+				\textbf{@smoke} --- pruebas r\'apidas de humo.\\
+				\textbf{@regression} --- suite completa.\\
+				\textbf{@wip} --- en desarrollo, excluir de CI.
+			\end{advantagebox}
+			\begin{keybox}
+				\small\textbf{\faRocket\ Desde el Runner:}\\
+				\texttt{python test/runner/}\\
+				\texttt{RunnerCalculadora.py}\\
+				\texttt{\ \ --tags @smoke}
+			\end{keybox}
+		\end{columns}
+	\end{frame}
+	
+	\begin{frame}{\faTable\ Scenario Outline: Pruebas Orientadas a Datos}
+		\begin{columns}[t]
+			\column{0.55\textwidth}
+			\textbf{\faTable\ Ejemplo data-driven:}
+			\begin{keybox}
+				\texttt{Scenario Outline: Suma datos}\\
+				\texttt{\ \ When ingreso "<a>" y "<b>"}\\
+				\texttt{\ \ Then el resultado es "<res>"}\\[4pt]
+				\texttt{\ \ Examples:}\\
+				\texttt{\ \ | a | b | res |}\\
+				\texttt{\ \ | 2 | 3 | 5   |}\\
+				\texttt{\ \ | 0 | 0 | 0   |}\\
+				\texttt{\ \ | 9 | 1 | 10  |}
+			\end{keybox}
+			\column{0.42\textwidth}
+			\begin{advantagebox}
+				\textbf{\faCheckCircle\ C\'omo funciona:} Behave ejecuta el Scenario una vez por cada fila de \texttt{Examples}, reemplazando \texttt{<a>}, \texttt{<b>} y \texttt{<res>} con los valores de la fila.
+			\end{advantagebox}
+			\begin{warningbox}
+				\textbf{\faExclamationTriangle\ Buena pr\'actica:} 2--4 filas de datos. M\'as de 10 sugiere un test unitario o de carga, no funcional.
+			\end{warningbox}
+		\end{columns}
+	\end{frame}
+	
+	%% ===========================
+	%% SECCIÓN 4: PRIMERA EJECUCIÓN
+	%% ===========================
+	\section{\texorpdfstring{\faPlayCircle}{} 2.4 Primera Ejecuci\'on: behave}
+	\subsection{\texorpdfstring{\faPlayCircle}{} 2.4.1 El Ciclo de Ejecuci\'on Behave}
+	
+	\begin{frame}{\faPlayCircle\ El Ciclo de Ejecuci\'on de \texttt{behave}}
+		\begin{infobox}
+			\textbf{\faInfoCircle\ behave} lee los \texttt{.feature}, carga los steps, ejecuta hooks y genera reportes JSON/Allure en el directorio configurado.
+		\end{infobox}
+		\vspace{0.3em}
+		\begin{center}
+			\begin{tikzpicture}[scale=0.85]
+				\draw[fill=primaryblue!20, rounded corners=4pt] (0,0) rectangle (2.8,1.0);
+				\node[font=\scriptsize\bfseries] at (1.4,0.5) {\faFileText\ .feature};
+				\draw[->, line width=1.5pt, primaryblue!70] (2.8,0.5) -- (3.2,0.5);
+				\draw[fill=warningorange!20, rounded corners=4pt] (3.2,0) rectangle (6.2,1.0);
+				\node[font=\scriptsize\bfseries] at (4.7,0.5) {\faCode\ steps + hooks};
+				\draw[->, line width=1.5pt, warningorange!70] (6.2,0.5) -- (6.6,0.5);
+				\draw[fill=accentgreen!20, rounded corners=4pt] (6.6,0) rectangle (9.6,1.0);
+				\node[font=\scriptsize\bfseries] at (8.1,0.5) {\faDesktop\ pywinauto};
+				\draw[->, line width=1.5pt, accentgreen!70] (9.6,0.5) -- (10.0,0.5);
+				\draw[fill=primaryblue!20, rounded corners=4pt] (10.0,0) rectangle (13.0,1.0);
+				\node[font=\scriptsize\bfseries] at (11.5,0.5) {\faBarChart\ Allure};
+			\end{tikzpicture}
+		\end{center}
+		\vspace{0.4em}
+		\begin{columns}[t]
+			\column{0.5\textwidth}
+			\begin{advantagebox}
+				\small\textbf{\faFileText\ .feature} \textbf{\faArrowRight} Behave lee el archivo Gherkin.
+			\end{advantagebox}
+			\begin{advantagebox}
+				\small\textbf{\faCode\ steps + hooks} \textbf{\faArrowRight} Ejecuta step defs y environment.py.
+			\end{advantagebox}
+			\column{0.5\textwidth}
+			\begin{advantagebox}
+				\small\textbf{\faDesktop\ pywinauto} \textbf{\faArrowRight} Interact\'ua con la app Windows.
+			\end{advantagebox}
+			\begin{advantagebox}
+				\small\textbf{\faBarChart\ Allure} \textbf{\faArrowRight} Genera el reporte JSON por paso.
+			\end{advantagebox}
+		\end{columns}
+	\end{frame}
+	
+	\begin{frame}{\faTerminal\ Comandos \texttt{behave} y Reporte Allure}
+		\begin{columns}[t]
+			\column{0.55\textwidth}
+			\textbf{\faTerminal\ Comandos esenciales:}
+			\begin{keybox}
+				\texttt{\# Ejecutar todos los tests}\\
+				\texttt{behave}\\[4pt]
+				\texttt{\# Ejecutar por tag}\\
+				\texttt{behave --tags=@smoke}\\[4pt]
+				\texttt{\# Con reporte Allure}\\
+				\texttt{behave -f allure\_behave.formatter:}\\
+				\texttt{AllureFormatter -o reports/allure-results}
+			\end{keybox}
+			\column{0.42\textwidth}
+			\begin{advantagebox}
+				\textbf{\faCheckCircle\ Ver reporte:}\\
+				\texttt{allure serve}\\
+				\texttt{reports/allure-results}\\[4pt]
+				Abre el dashboard con screenshots y pasos en el navegador.
+			\end{advantagebox}
+			\begin{warningbox}
+				\small\textbf{\faExclamationTriangle\ Step not found:} El texto del \texttt{.feature} no coincide con el decorador \texttt{@given/@when/@then}. Verifica may\'usculas y espacios.
+			\end{warningbox}
+		\end{columns}
+	\end{frame}
+	
+	\subsection{\texorpdfstring{\faTerminal}{} 2.4.2 Interpretar la Salida de Consola}
+	
+	\begin{frame}{\faTerminal\ Salida de Consola: Ejecuci\'on Exitosa}
+		\begin{columns}[t]
+			\column{0.55\textwidth}
+			\textbf{\faCheckCircle\ Consola cuando todo pasa:}
+			\begin{keybox}
+				\texttt{Feature: Calculadora Windows}\\
+				\texttt{\ Scenario: Suma exitosa}\\
+				\texttt{\ \ Given calculadora abierta ... passed}\\
+				\texttt{\ \ When ingreso 5 y 3 ... passed}\\
+				\texttt{\ \ Then resultado es 8 ... passed}\\[4pt]
+				\texttt{1 feature passed, 0 failed}\\
+				\texttt{1 scenario passed, 0 failed}\\
+				\texttt{3 steps passed, 0 failed}
+			\end{keybox}
+			\column{0.42\textwidth}
+			\begin{advantagebox}
+				\textbf{\faCheckCircle\ passed} (verde): el assert fue correcto y pywinauto encontr\'o el elemento sin errores.
+			\end{advantagebox}
+			\begin{infobox}
+				\small\textbf{\faInfoCircle\ Resumen final:} Behave imprime cu\'antas features, scenarios y steps pasaron o fallaron. Es el KPI r\'apido del ciclo.
+			\end{infobox}
+		\end{columns}
+	\end{frame}
+	
+	\begin{frame}{\faTerminal\ Salida de Consola: Fallo y C\'omo Depurar}
+		\begin{columns}[t]
+			\column{0.55\textwidth}
+			\textbf{\faTimes\ Consola cuando hay fallo:}
+			\begin{keybox}
+				\texttt{\ Scenario: Suma exitosa ... failed}\\
+				\texttt{\ \ Then resultado es 8 ... failed}\\[4pt]
+				\texttt{AssertionError: Expected 8,}\\
+				\texttt{\ got 9}\\[4pt]
+				\texttt{0 features passed, 1 failed}\\
+				\texttt{0 scenarios passed, 1 failed}
+			\end{keybox}
+			\column{0.42\textwidth}
+			\begin{warningbox}
+				\textbf{\faSearch\ C\'omo depurar:} Verifica el localizador en \texttt{page/}, el valor le\'ido por \texttt{question/} y el dato esperado en el \texttt{.feature}.
+			\end{warningbox}
+			\begin{keybox}
+				\textbf{\faLightbulbO\ Tip:} Usa \texttt{behave --tags=@wip} para aislar el escenario fallido y reducir el ruido en consola.
+			\end{keybox}
+		\end{columns}
+	\end{frame}
+	
+	%% ===========================
+	%% SECCIÓN 5: ESTRUCTURA DE UNA CLASE PYTHON
+	%% ===========================
+	\section{\texorpdfstring{\faCode}{} 2.5 Estructura de una Clase Python}
+	\subsection{\texorpdfstring{\faCode}{} 2.5.1 Partes de una Clase: M\'odulo, Imports y Atributos}
+	
+	\begin{frame}{\faCode\ M\'odulo e Imports en Python}
+		\begin{columns}[t]
+			\column{0.55\textwidth}
+			\textbf{\faCode\ Cabecera del archivo:}
+			\begin{keybox}
+				\small
+				\texttt{\# main/question/ElementoEsVisible.py}\\[4pt]
+				\texttt{import time}\\
+				\texttt{from main.util.registrador import log}\\[8pt]
+				\texttt{class ElementoEsVisible:}\\
+				\texttt{\ \ ...}
+			\end{keybox}
+			\column{0.42\textwidth}
+			\begin{infobox}
+				\small\textbf{M\'odulo} --- cada archivo \texttt{.py} es un m\'odulo. Su ruta determina desde d\'onde se importa con \texttt{from ... import ...}.
+			\end{infobox}
+			\begin{keybox}
+				\small\textbf{import} --- trae funciones o clases externas al alcance. Sin import, Python no reconoce \texttt{time} ni \texttt{log}.
+			\end{keybox}
+			\begin{advantagebox}
+				\small\textbf{Java vs Python:} En Java es \texttt{package com.empresa.question;} + \texttt{import}. En Python s\'olo se usa \texttt{from ruta import Clase}.
+			\end{advantagebox}
+		\end{columns}
+	\end{frame}
+	
+	\begin{frame}{\faCode\ Declaraci\'on de Clase y \texttt{self}}
+		\begin{columns}[t]
+			\column{0.55\textwidth}
+			\textbf{\faCode\ Estructura de la clase:}
+			\begin{keybox}
+				\small
+				\texttt{class ElementoEsVisible:}\\
+				\texttt{\ \ \# Atributos de instancia}\\
+				\texttt{\ \ def \_\_init\_\_(self, localizador,}\\
+				\texttt{\ \ \ \ \ \ reintentos\_max,}\\
+				\texttt{\ \ \ \ \ \ tiempo\_espera):}\\
+				\texttt{\ \ \ \ self.localizador = localizador}\\
+				\texttt{\ \ \ \ self.reintentos\_max = reintentos\_max}\\
+				\texttt{\ \ \ \ self.tiempo\_espera = tiempo\_espera}\\
+				\texttt{\ \ ...}
+			\end{keybox}
+			\column{0.42\textwidth}
+			\begin{keybox}
+				\small\textbf{class Nombre:} --- declara la clase. En Python no hay \texttt{public/private}: la convenci\'on \texttt{\_atributo} indica uso interno.
+			\end{keybox}
+			\begin{advantagebox}
+				\small\textbf{self} --- referencia a la instancia actual. Equivale a \texttt{this} en Java. Es obligatorio como primer par\'ametro en todo m\'etodo de instancia.
+			\end{advantagebox}
+		\end{columns}
+	\end{frame}
+	
+	\subsection{\texorpdfstring{\faCode}{} 2.5.2 Constructor \texttt{\_\_init\_\_} y M\'etodo Factory \texttt{@staticmethod}}
+	
+	\begin{frame}{\faCode\ Constructor \texttt{\_\_init\_\_}: Inicializando los Atributos}
+		\vspace{-1.8em}
+		\begin{columns}[t]
+			\column{0.52\textwidth}
+			\begin{keybox}
+				\small
+				\texttt{\# Constructor: inicializa atributos}\\
+				\texttt{def \_\_init\_\_(self,}\\
+				\texttt{\ \ \ \ \ \ \ \ \ \ \ \ \ localizador,}\\
+				\texttt{\ \ \ \ \ \ \ \ \ \ \ \ \ reintentos\_max=3,}\\
+				\texttt{\ \ \ \ \ \ \ \ \ \ \ \ \ tiempo\_espera=1):}\\
+				\texttt{\ \ self.localizador = localizador}\\
+				\texttt{\ \ self.reintentos\_max = reintentos\_max}\\
+				\texttt{\ \ self.tiempo\_espera = tiempo\_espera}
+			\end{keybox}
+			\begin{keybox}
+				\textbf{Valores por defecto:} Python permite \texttt{reintentos\_max=3}. Si al llamar la clase no se pasa ese argumento, usa 3 autom\'aticamente.
+			\end{keybox}
+			\column{0.45\textwidth}
+			\begin{infobox}
+				\textbf{\_\_init\_\_} --- m\'etodo especial de inicializaci\'on. Se invoca autom\'aticamente cuando se escribe \texttt{ElementoEsVisible(...)}.\\
+				Equivale al constructor de Java.
+			\end{infobox}
+			\begin{keybox}
+				\textbf{self.atributo = parametro} --- guarda el valor en la instancia. Sin \texttt{self}, el valor s\'olo existir\'ia dentro del m\'etodo y se perder\'ia.
+			\end{keybox}
+		\end{columns}
+	\end{frame}
+	
+	\begin{frame}{\faCode\ M\'etodo Factory \texttt{@staticmethod}: El Est\'andar del Proyecto}
+		\vspace{-2em}
+		\begin{columns}[t]
+			\column{0.52\textwidth}
+			\begin{keybox}
+				\small
+				\texttt{@staticmethod}\\
+				\texttt{def en(localizador,}\\
+				\texttt{\ \ \ \ \ \ reintentos\_max=3,}\\
+				\texttt{\ \ \ \ \ \ tiempo\_espera=1):}\\
+				\texttt{\ \ return ElementoEsVisible(}\\
+				\texttt{\ \ \ \ localizador,}\\
+				\texttt{\ \ \ \ reintentos\_max,}\\
+				\texttt{\ \ \ \ tiempo\_espera)}\\[4pt]
+				\texttt{\# Uso desde un step:}\\
+				\texttt{ElementoEsVisible.en(}\\
+				\texttt{\ \ CalculadoraPage.DISPLAY)}
+			\end{keybox}
+			\begin{keybox}
+				\textbf{@staticmethod} --- decorador que convierte el m\'etodo en est\'atico: se llama desde el nombre de la clase sin crear una instancia primero.
+			\end{keybox}
+			\column{0.45\textwidth}
+			\begin{keybox}
+				\textbf{return ElementoEsVisible(...)} --- internamente s\'i llama al constructor, pero esconde ese detalle. El step solo ve: \texttt{ElementoEsVisible.en(...)}.
+			\end{keybox}
+			\begin{advantagebox}
+				\textbf{\faLightbulbO\ Est\'andar del proyecto:} Cada clase expone un factory con nombre descriptivo --- \texttt{ElementoEsVisible.en}, \texttt{DarClick.en} --- para que los steps se lean como frases en espa\~nol.
+			\end{advantagebox}
+		\end{columns}
+	\end{frame}
+	
+	\subsection{\texorpdfstring{\faCode}{} 2.5.3 M\'etodo de Instancia: L\'ogica y \texttt{try/except}}
+	
+	\begin{frame}{\faCode\ M\'etodo de Instancia: \texttt{responder} y \texttt{try/except}}
+		\vspace{-1.8em}
+		\begin{columns}[t]
+			\column{0.55\textwidth}
+			\begin{keybox}
+				\scriptsize
+				\texttt{def responder(self, ventana):}\\
+				\texttt{\ \ contador = 0}\\
+				\texttt{\ \ while contador < self.reintentos\_max:}\\
+				\texttt{\ \ \ \ try:}\\
+				\texttt{\ \ \ \ \ \ elem = ventana.child\_window(}\\
+				\texttt{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ **self.localizador)}\\
+				\texttt{\ \ \ \ \ \ if elem.exists():}\\
+				\texttt{\ \ \ \ \ \ \ \ return True}\\
+				\texttt{\ \ \ \ except Exception:}\\
+				\texttt{\ \ \ \ \ \ pass \# reintenta}\\
+				\texttt{\ \ \ \ contador += 1}\\
+				\texttt{\ \ \ \ time.sleep(self.tiempo\_espera)}\\
+				\texttt{\ \ return False}
+			\end{keybox}
+				\begin{advantagebox}
+				\small\textbf{Robustez:} El bucle \texttt{while} + \texttt{sleep} hace que la Question sea tolerante a carga lenta, evitando falsos negativos.
+			\end{advantagebox}
+			\column{0.42\textwidth}
+			\begin{infobox}
+				\small\textbf{M\'etodo de instancia} --- usa \texttt{self} para acceder a los atributos del objeto (\texttt{self.localizador}, \texttt{self.reintentos\_max}). Es el equivalente del m\'etodo \texttt{answeredBy} de Java.
+			\end{infobox}
+			\begin{keybox}
+				\small\textbf{try/except} --- captura errores en tiempo de ejecuci\'on. Si \texttt{child\_window} falla (elemento a\'un no aparece), \texttt{except} lo captura y el bucle reintenta.\\
+				Equivale a \texttt{try/catch} en Java.
+			\end{keybox}
+		\end{columns}
+	\end{frame}
+	
+	%% ===========================
+	%% LECCIONES APRENDIDAS
+	%% ===========================
+	\section{\texorpdfstring{\faCheckCircle}{} 2.6 Lecciones Aprendidas}
+	
+	\begin{frame}{\faCheckCircle\ Lecciones Aprendidas --- Clase 2}
+		\vspace{-1.3em}
+		\begin{infobox}
+			\begin{columns}
+				\column{0.5\textwidth}
+				\begin{itemize}[label=\textcolor{primaryblue}{\faCheckCircle}]
+					\item \textbf{Estructura del framework:} main/, test/, config/
+					\item \textbf{Packages main/:} tasks, interactions, question, page, util
+					\item \textbf{Task vs Interaction:} general vs espec\'ifica reutilizable
+					\item \textbf{BDD:} metodolog\'ia negocio--QA--dev
+					\item \textbf{try/except + while:} robustez en Questions
+				\end{itemize}
+				\column{0.5\textwidth}
+				\begin{itemize}[label=\textcolor{primaryblue}{\faCheckCircle}]
+					\item \textbf{Gherkin:} Given/When/Then para Desktop
+					\item \textbf{Behave:} runner Python + hooks environment.py
+					\item \textbf{Clase Python:} m\'odulo, class, \_\_init\_\_, self
+					\item \textbf{Factory @staticmethod:} est\'andar del proyecto
+				\end{itemize}
+			\end{columns}
+		\end{infobox}
+		\begin{keybox}
+			\textbf{\faArrowRight\ Pr\'oxima Clase:} \textbf{Clase 3 --- pywinauto y Localizadores}: c\'omo conectar pywinauto a una app Windows, Accessibility Insights para encontrar elementos, estrategias de localizaci\'on y modelar un Page Object.
+		\end{keybox}
+	\end{frame}
+	
+	\begin{frame}[plain]
+		\begin{tikzpicture}[remember picture,overlay]
+			\fill[deepgray!95!black] (current page.south west) rectangle (current page.north east);
+			\fill[premiumgold] (current page.north west) rectangle ([yshift=-0.45cm]current page.north east);
+			\fill[primaryblue!80] (current page.south west) rectangle ([yshift=0.45cm]current page.south east);
+			\draw[white!25, line width=1pt, rounded corners=8pt]
+			([xshift=1.5cm, yshift=1.2cm]current page.south west)
+			rectangle ([xshift=-1.5cm, yshift=-1.2cm]current page.north east);
+			\node[text=premiumgold, font=\fontsize{28}{28}\selectfont]
+			at ([yshift=1.9cm]current page.center) {\faDesktop};
+			\draw[premiumgold, line width=1.5pt]
+			([xshift=-3.5cm, yshift=0.9cm]current page.center) -- ([xshift=3.5cm, yshift=0.9cm]current page.center);
+			\node[text=white, font=\Large\bfseries, anchor=center]
+			at ([yshift=0.35cm]current page.center) {!`Hasta la Pr\'oxima Clase!};
+			\node[text=white, font=\normalsize\bfseries, anchor=center]
+			at ([yshift=-0.3cm]current page.center) {Clase 2 --- Arquitectura del Framework y Primera Ejecuci\'on};
+			\node[text=white!60, font=\small, anchor=center]
+			at ([yshift=-0.95cm]current page.center) {Automatizaci\'on Python para Aplicaciones Desktop};
+			\node[text=premiumgold!80, font=\footnotesize, anchor=center]
+			at ([yshift=-1.55cm]current page.center) {Ingeniero de Automatizaci\'on --- Carlos Gamarra};
+			\draw[premiumgold, line width=1.5pt]
+			([xshift=-3.5cm, yshift=-2.05cm]current page.center) -- ([xshift=3.5cm, yshift=-2.05cm]current page.center);
+			\node[text=accentgreen!70, font=\scriptsize, anchor=center]
+			at ([yshift=-2.5cm]current page.center) {\faStar\ !`Nos vemos en la Clase 3! \faStar};
+		\end{tikzpicture}
+	\end{frame}
+	
+\end{document}

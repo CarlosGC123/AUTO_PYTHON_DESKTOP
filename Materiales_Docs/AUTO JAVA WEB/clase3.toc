@@ -1,0 +1,12 @@
+\babel@toc {spanish}{}\relax 
+\beamer@sectionintoc {1}{{{\FAone \symbol {43}}} 3.1 El DOM y DevTools}{3}{0}{1}
+\beamer@subsectionintoc {1}{1}{{{\FAone \symbol {43}}} 3.1.1 \textquestiondown Qu\'e es el DOM?}{4}{0}{1}
+\beamer@sectionintoc {2}{{{\FAtwo \symbol {252}}} 3.2 Estrategias de Localizaci\'on}{7}{0}{2}
+\beamer@subsectionintoc {2}{1}{{{\FAtwo \symbol {252}}} 3.2.1 ID, Name, ClassName, TagName, LinkText}{8}{0}{2}
+\beamer@subsectionintoc {2}{2}{{{\FAtwo \symbol {47}}} 3.2.2 CSS Selector y XPath Relativo}{11}{0}{2}
+\beamer@sectionintoc {3}{{{\FAtwo \symbol {189}}} 3.3 Target en el Patr\'on Screenplay}{15}{0}{3}
+\beamer@subsectionintoc {3}{1}{{{\FAtwo \symbol {189}}} 3.3.1 Target.the() --- Localizadores con Nombre}{16}{0}{3}
+\beamer@subsectionintoc {3}{2}{{{\FAtwo \symbol {47}}} 3.3.2 Tipos de Localizadores en Target}{20}{0}{3}
+\beamer@sectionintoc {4}{{{\FAthree \symbol {47}}} 3.4 Sincronizaci\'on con Waits}{23}{0}{4}
+\beamer@subsectionintoc {4}{1}{{{\FAthree \symbol {47}}} 3.4.1 El Problema de la Asincron\'ia}{24}{0}{4}
+\beamer@sectionintoc {5}{{{\FAtwo \symbol {205}}} 3.5 Lecciones Aprendidas}{30}{0}{5}

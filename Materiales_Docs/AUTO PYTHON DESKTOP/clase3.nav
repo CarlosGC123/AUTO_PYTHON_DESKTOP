@@ -1,0 +1,78 @@
+\headcommand {\slideentry {0}{0}{1}{1/1}{}{0}}
+\headcommand {\beamer@framepages {1}{1}}
+\headcommand {\slideentry {0}{0}{2}{2/2}{}{0}}
+\headcommand {\beamer@framepages {2}{2}}
+\headcommand {\beamer@sectionpages {1}{2}}
+\headcommand {\beamer@subsectionpages {1}{2}}
+\headcommand {\sectionentry {1}{{{\FAtwo \symbol {66}}} 3.1 pywinauto: El Selenium del Desktop}{3}{{{\FAtwo \symbol {66}}} 3.1 pywinauto: El Selenium del Desktop}{0}}
+\headcommand {\slideentry {1}{0}{1}{3/3}{}{0}}
+\headcommand {\beamer@framepages {3}{3}}
+\headcommand {\beamer@subsectionpages {3}{3}}
+\headcommand {\beamer@subsectionentry {0}{1}{1}{4}{{{\FAtwo \symbol {66}}} 3.1.1 Backends y Conexi\'on a la App}}
+\headcommand {\slideentry {1}{1}{1}{4/4}{{{\FAtwo \symbol {66}}} 3.1.1 Backends y Conexi\'on a la App}{0}}
+\headcommand {\beamer@framepages {4}{4}}
+\headcommand {\slideentry {1}{1}{2}{5/5}{{{\FAtwo \symbol {66}}} 3.1.1 Backends y Conexi\'on a la App}{0}}
+\headcommand {\beamer@framepages {5}{5}}
+\headcommand {\slideentry {1}{1}{3}{6/6}{{{\FAtwo \symbol {66}}} 3.1.1 Backends y Conexi\'on a la App}{0}}
+\headcommand {\beamer@framepages {6}{6}}
+\headcommand {\beamer@subsectionpages {4}{6}}
+\headcommand {\beamer@subsectionentry {0}{1}{2}{7}{{{\FAtwo \symbol {252}}} 3.1.2 Navegar la Jerarqu\'ia de Controles}}
+\headcommand {\slideentry {1}{2}{1}{7/7}{{{\FAtwo \symbol {252}}} 3.1.2 Navegar la Jerarqu\'ia de Controles}{0}}
+\headcommand {\beamer@framepages {7}{7}}
+\headcommand {\slideentry {1}{2}{2}{8/8}{{{\FAtwo \symbol {252}}} 3.1.2 Navegar la Jerarqu\'ia de Controles}{0}}
+\headcommand {\beamer@framepages {8}{8}}
+\headcommand {\slideentry {1}{2}{3}{9/9}{{{\FAtwo \symbol {252}}} 3.1.2 Navegar la Jerarqu\'ia de Controles}{0}}
+\headcommand {\beamer@framepages {9}{9}}
+\headcommand {\beamer@sectionpages {3}{9}}
+\headcommand {\beamer@subsectionpages {7}{9}}
+\headcommand {\sectionentry {2}{{{\FAtwo \symbol {89}}} 3.2 Accessibility Insights: DevTools del Desktop}{10}{{{\FAtwo \symbol {89}}} 3.2 Accessibility Insights: DevTools del Desktop}{0}}
+\headcommand {\slideentry {2}{0}{1}{10/10}{}{0}}
+\headcommand {\beamer@framepages {10}{10}}
+\headcommand {\beamer@subsectionpages {10}{10}}
+\headcommand {\beamer@subsectionentry {0}{2}{1}{11}{{{\FAtwo \symbol {89}}} 3.2.1 Propiedades UIA Clave}}
+\headcommand {\slideentry {2}{1}{1}{11/11}{{{\FAtwo \symbol {89}}} 3.2.1 Propiedades UIA Clave}{0}}
+\headcommand {\beamer@framepages {11}{11}}
+\headcommand {\slideentry {2}{1}{2}{12/12}{{{\FAtwo \symbol {89}}} 3.2.1 Propiedades UIA Clave}{0}}
+\headcommand {\beamer@framepages {12}{12}}
+\headcommand {\slideentry {2}{1}{3}{13/13}{{{\FAtwo \symbol {89}}} 3.2.1 Propiedades UIA Clave}{0}}
+\headcommand {\beamer@framepages {13}{13}}
+\headcommand {\beamer@sectionpages {10}{13}}
+\headcommand {\beamer@subsectionpages {11}{13}}
+\headcommand {\sectionentry {3}{{{\FAtwo \symbol {252}}} 3.3 Estrategias de Localizaci\'on y Errores Comunes}{14}{{{\FAtwo \symbol {252}}} 3.3 Estrategias de Localizaci\'on y Errores Comunes}{0}}
+\headcommand {\slideentry {3}{0}{1}{14/14}{}{0}}
+\headcommand {\beamer@framepages {14}{14}}
+\headcommand {\beamer@subsectionpages {14}{14}}
+\headcommand {\beamer@subsectionentry {0}{3}{1}{15}{{{\FAtwo \symbol {252}}} 3.3.1 M\'etodos y best\_match}}
+\headcommand {\slideentry {3}{1}{1}{15/15}{{{\FAtwo \symbol {252}}} 3.3.1 M\'etodos y best\_match}{0}}
+\headcommand {\beamer@framepages {15}{15}}
+\headcommand {\slideentry {3}{1}{2}{16/16}{{{\FAtwo \symbol {252}}} 3.3.1 M\'etodos y best\_match}{0}}
+\headcommand {\beamer@framepages {16}{16}}
+\headcommand {\slideentry {3}{1}{3}{17/17}{{{\FAtwo \symbol {252}}} 3.3.1 M\'etodos y best\_match}{0}}
+\headcommand {\beamer@framepages {17}{17}}
+\headcommand {\beamer@sectionpages {14}{17}}
+\headcommand {\beamer@subsectionpages {15}{17}}
+\headcommand {\sectionentry {4}{{{\FAone \symbol {201}}} 3.4 El Patr\'on Page Object en Desktop}{18}{{{\FAone \symbol {201}}} 3.4 El Patr\'on Page Object en Desktop}{0}}
+\headcommand {\slideentry {4}{0}{1}{18/18}{}{0}}
+\headcommand {\beamer@framepages {18}{18}}
+\headcommand {\beamer@subsectionpages {18}{18}}
+\headcommand {\beamer@subsectionentry {0}{4}{1}{19}{{{\FAone \symbol {201}}} 3.4.1 Modelar Localizadores como Page Objects}}
+\headcommand {\slideentry {4}{1}{1}{19/19}{{{\FAone \symbol {201}}} 3.4.1 Modelar Localizadores como Page Objects}{0}}
+\headcommand {\beamer@framepages {19}{19}}
+\headcommand {\slideentry {4}{1}{2}{20/20}{{{\FAone \symbol {201}}} 3.4.1 Modelar Localizadores como Page Objects}{0}}
+\headcommand {\beamer@framepages {20}{20}}
+\headcommand {\slideentry {4}{1}{3}{21/21}{{{\FAone \symbol {201}}} 3.4.1 Modelar Localizadores como Page Objects}{0}}
+\headcommand {\beamer@framepages {21}{21}}
+\headcommand {\beamer@sectionpages {18}{21}}
+\headcommand {\beamer@subsectionpages {19}{21}}
+\headcommand {\sectionentry {5}{{{\FAtwo \symbol {205}}} 3.5 Lecciones Aprendidas}{22}{{{\FAtwo \symbol {205}}} 3.5 Lecciones Aprendidas}{0}}
+\headcommand {\slideentry {5}{0}{1}{22/22}{}{0}}
+\headcommand {\beamer@framepages {22}{22}}
+\headcommand {\slideentry {5}{0}{2}{23/23}{}{0}}
+\headcommand {\beamer@framepages {23}{23}}
+\headcommand {\slideentry {5}{0}{3}{24/24}{}{0}}
+\headcommand {\beamer@framepages {24}{24}}
+\headcommand {\beamer@partpages {1}{24}}
+\headcommand {\beamer@subsectionpages {22}{24}}
+\headcommand {\beamer@sectionpages {22}{24}}
+\headcommand {\beamer@documentpages {24}}
+\headcommand {\gdef \inserttotalframenumber {24}}

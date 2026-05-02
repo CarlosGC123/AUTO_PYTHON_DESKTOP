@@ -1,0 +1,816 @@
+\documentclass[aspectratio=169]{beamer}
+
+% Tema moderno y profesional
+\usetheme{Madrid}
+\usecolortheme{default}
+
+% Colores corporativos profesionales
+\definecolor{primaryblue}{RGB}{0,102,204}
+\definecolor{accentgreen}{RGB}{0,153,102}
+\definecolor{warningorange}{RGB}{255,153,51}
+\definecolor{premiumgold}{RGB}{255,193,7}
+\definecolor{deepgray}{RGB}{52,58,64}
+\definecolor{lightgray}{RGB}{248,249,250}
+\definecolor{successgreen}{RGB}{40,167,69}
+\definecolor{dangerred}{RGB}{220,53,69}
+\definecolor{purplecolor}{RGB}{153,51,255}
+\definecolor{cyancolor}{RGB}{0,172,193}
+
+% Configuración de colores del tema
+\setbeamercolor{structure}{fg=primaryblue}
+\setbeamercolor{frametitle}{bg=primaryblue,fg=white}
+\setbeamercolor{title}{fg=primaryblue}
+\setbeamercolor{author}{fg=deepgray}
+\setbeamercolor{institute}{fg=deepgray}
+\setbeamercolor{date}{fg=deepgray}
+\setbeamercolor{item}{fg=primaryblue}
+\setbeamercolor{enumerate item}{fg=primaryblue}
+
+% Paquetes esenciales
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric,arrows,positioning,shadows,decorations.pathmorphing,backgrounds,calc}
+\usepackage{fontawesome}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{multicol}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\usepackage{colortbl}
+
+% Configuración para logos e imágenes
+\usepackage{eso-pic}
+\graphicspath{{../assets/images/}}
+
+% Estilos personalizados para cajas de contenido
+\newtcolorbox{advantagebox}{
+	colback=successgreen!10,
+	colframe=successgreen,
+	boxrule=1pt,
+	arc=3pt,
+	left=5pt, right=5pt, top=5pt, bottom=5pt
+}
+
+\newtcolorbox{disadvantagebox}{
+	colback=dangerred!10,
+	colframe=dangerred,
+	boxrule=1pt,
+	arc=3pt,
+	left=5pt, right=5pt, top=5pt, bottom=5pt
+}
+
+\newtcolorbox{infobox}{
+	colback=primaryblue!10,
+	colframe=primaryblue,
+	boxrule=1pt,
+	arc=3pt,
+	left=5pt, right=5pt, top=5pt, bottom=5pt
+}
+
+\newtcolorbox{warningbox}{
+	colback=warningorange!10,
+	colframe=warningorange,
+	boxrule=1pt,
+	arc=3pt,
+	left=5pt, right=5pt, top=5pt, bottom=5pt
+}
+
+\newtcolorbox{keybox}{
+	colback=premiumgold!15,
+	colframe=premiumgold!80!black,
+	boxrule=1pt,
+	arc=3pt,
+	left=5pt, right=5pt, top=5pt, bottom=5pt
+}
+
+% Información del documento
+\title[Automatización Python Desktop]{CLASE 1 - Introducción y Manual de Instalación}
+\subtitle{\faDesktop\ Curso de Automatización Python para Aplicaciones Desktop}
+\author[Carlos Gamarra]{Ingeniero de Automatización\\{\large \textbf{Carlos Gamarra}}\inst{1}}
+
+\begin{document}
+	\date{\faCalendar\ 7 de Enero del 2026}
+	%% ===========================
+	%% PORTADA
+	%% ===========================
+	\begin{frame}[plain]
+		\begin{tikzpicture}[remember picture,overlay]
+			\fill[white] (current page.south west) rectangle (current page.north east);
+			\fill[primaryblue!92!black]
+			(current page.north west) --
+			([xshift=10cm]current page.north west) --
+			([xshift=5.5cm]current page.south west) --
+			(current page.south west) -- cycle;
+			\fill[premiumgold]
+			([xshift=10cm]current page.north west) --
+			([xshift=10.5cm]current page.north west) --
+			([xshift=6.0cm]current page.south west) --
+			([xshift=5.5cm]current page.south west) -- cycle;
+			\fill[accentgreen!85]
+			([xshift=10.5cm]current page.north west) --
+			([xshift=11.0cm]current page.north west) --
+			([xshift=6.5cm]current page.south west) --
+			([xshift=6.0cm]current page.south west) -- cycle;
+			\fill[deepgray!12]
+			(current page.south west) rectangle ([yshift=1.0cm]current page.south east);
+			\node[text=premiumgold, font=\scriptsize\bfseries\sffamily, anchor=west]
+			at ([xshift=0.55cm, yshift=1.8cm]current page.west)
+			{C\ L\ A\ S\ E};
+			\node[text=white, font=\fontsize{90}{90}\selectfont\bfseries, anchor=west]
+			at ([xshift=0.4cm, yshift=0.0cm]current page.west) {1};
+			\draw[premiumgold!70, line width=1.5pt]
+			([xshift=0.55cm, yshift=-1.5cm]current page.west) -- ([xshift=4.8cm, yshift=-1.5cm]current page.west);
+			\node[text=white!55, font=\tiny\sffamily, anchor=west]
+			at ([xshift=0.55cm, yshift=-1.9cm]current page.west) {\faDesktop\ PYTHON PARA APLICACIONES DESKTOP};
+			\node[text=deepgray!50, font=\tiny\bfseries\sffamily, anchor=west]
+			at ([xshift=11.8cm, yshift=2.5cm]current page.west)
+			{CURSO DE AUTOMATIZACIÓN DESKTOP};
+			\node[text=primaryblue!90!black, font=\large\bfseries, anchor=west, text width=7.5cm]
+			at ([xshift=11.6cm, yshift=1.4cm]current page.west)
+			{Introducción a la\\ Automatización de \\ Pruebas con Python};
+			\draw[accentgreen, line width=2pt]
+			([xshift=11.6cm, yshift=0.3cm]current page.west) --
+			([xshift=16.0cm, yshift=0.3cm]current page.west);
+			\node[text=deepgray, font=\small, anchor=west]
+			at ([xshift=11.6cm, yshift=-0.35cm]current page.west)
+			{\faUser\ Carlos Gamarra};
+			\node[text=deepgray!70, font=\scriptsize, anchor=west]
+			at ([xshift=11.6cm, yshift=-0.95cm]current page.west)
+			{Ingeniero de Automatización};
+			\node[text=deepgray!60, font=\scriptsize, anchor=west]
+			at ([xshift=11.6cm, yshift=-1.5cm]current page.west)
+			{\faCalendar\ 25 de Abril del 2026};
+		\end{tikzpicture}
+	\end{frame}
+	
+	%% ===========================
+	%% TABLA DE CONTENIDOS
+	%% ===========================
+	\begin{frame}{Contenido}
+		\tableofcontents
+	\end{frame}
+	
+	\AtBeginSection[]{
+		\begin{frame}{Contenido}
+			\tableofcontents[currentsection, sectionstyle=show/shaded, subsectionstyle=show/show/shaded]
+		\end{frame}
+	}
+	
+	\AtBeginSubsection[]{
+		\begin{frame}{Contenido}
+			\tableofcontents[currentsection, sectionstyle=show/shaded, subsectionstyle=show/shaded/hide]
+		\end{frame}
+	}
+	
+	%% ===========================
+	%% SECCIÓN 1.1
+	%% ===========================
+	\section{\texorpdfstring{\faRocket}{} 1.1 Bienvenida y Visión General del Curso}
+	
+	\subsection{\texorpdfstring{\faInfoCircle}{} 1.1.1 ¿Qué aprenderás en este curso?}
+	
+	\begin{frame}{\faRocket\ Bienvenida al Curso de Automatización Desktop}
+		\begin{infobox}
+			\textbf{\faLightbulbO\ Objetivo del Curso:} Aprender a construir un \textbf{framework de automatización de pruebas} para aplicaciones de escritorio usando Python, desde cero, con buenas prácticas profesionales.
+		\end{infobox}
+		\begin{columns}
+			\column{0.5\textwidth}
+			\textbf{\faUsers\ ¿A quién está dirigido?}
+			\begin{itemize}[label=\textcolor{accentgreen}{\faCheckCircle}]
+				\item QA Testers \textbf{manuales}
+				\item Personas sin experiencia previa en automatización
+				\item Profesionales que quieren agregar valor a su equipo
+			\end{itemize}
+			\begin{warningbox}
+				\textbf{\faExclamationTriangle\ Prerequisito:} Ganas de aprender y \textbf{acceso a una PC con Windows}. No se requiere conocimiento previo de programación.
+			\end{warningbox}
+			\column{0.5\textwidth}
+			\begin{center}
+				\begin{tikzpicture}[scale=0.85]
+					\draw[fill=primaryblue!20, rounded corners=5pt] (0,4.5) rectangle (5,5.5);
+					\node[font=\footnotesize\bfseries] at (2.5,5.0) {\faGraduationCap\ QA Manual Tester};
+					\draw[->, thick, primaryblue] (2.5,4.5) -- (2.5,4.0);
+					\draw[fill=accentgreen!20, rounded corners=5pt] (0,3.0) rectangle (5,4.0);
+					\node[font=\footnotesize\bfseries] at (2.5,3.5) {\faCode\ 8 Clases de 2 horas};
+					\draw[->, thick, accentgreen] (2.5,3.0) -- (2.5,2.5);
+					\draw[fill=premiumgold!30, rounded corners=5pt] (0,1.5) rectangle (5,2.5);
+					\node[font=\footnotesize\bfseries] at (2.5,2.0) {\faGears\ Automatizador Desktop};
+					\draw[->, thick, premiumgold!80!black] (2.5,1.5) -- (2.5,1.0);
+					\draw[fill=successgreen!25, rounded corners=5pt] (0,0.0) rectangle (5,1.0);
+					\node[font=\footnotesize\bfseries] at (2.5,0.5) {\faTrophy\ Framework Completo};
+				\end{tikzpicture}
+			\end{center}
+		\end{columns}
+	\end{frame}
+	
+	\begin{frame}{\faListOl\ Estructura del Curso: 8 Clases}
+		\begin{center}
+			\begin{tikzpicture}[scale=0.8]
+				\foreach \i/\titulo/\mycolor in {
+					1/{Intro e Instalaci\'on}/primaryblue,
+					2/{Estructura + Primera Ejecuci\'on}/accentgreen,
+					3/{pywinauto y Localizadores}/warningorange,
+					4/{Capas ISTQB}/purplecolor,
+					5/{Técnicas BDD}/cyancolor,
+					6/{Logs y Reportes}/successgreen,
+					7/{IA y Copilot}/dangerred,
+					8/{SOLID y Mejora Continua}/premiumgold%
+				}{
+					\pgfmathsetmacro\xpos{mod(\i-1,4)*4.1}
+					\pgfmathsetmacro\ypos{(1-floor((\i-1)/4))*2.6}
+					\draw[fill=\mycolor!20, draw=\mycolor!60!black, rounded corners=4pt, line width=0.8pt]
+					(\xpos,\ypos) rectangle (\xpos+3.9,\ypos+2.3);
+					\node[font=\small\bfseries, text=\mycolor!80!black]
+					at (\xpos+1.95,\ypos+1.9) {Clase \i};
+					\node[font=\small, align=center, text width=3.7cm]
+					at (\xpos+1.95,\ypos+1.0) {\titulo};
+				}
+			\end{tikzpicture}
+		\end{center}
+		\begin{keybox}
+			\textbf{\faKey\ Metodolog\'ia:} Cada clase combina \textbf{teor\'ia} + \textbf{demostraci\'on en vivo} + \textbf{pr\'actica guiada}. El framework base ya est\'a creado; lo entenderemos y construiremos juntos.
+		\end{keybox}
+	\end{frame}
+	
+	\subsection{\texorpdfstring{\faCogs}{} 1.1.2 ¿Qué es la Automatización de Pruebas Desktop?}
+	
+	\begin{frame}{\faDesktop\ ¿Qué es la Automatización de Pruebas Desktop?}
+		\begin{infobox}
+			\textbf{\faLightbulbO\ Definición:} La automatización de pruebas desktop es el uso de \textbf{software y código} para controlar una aplicación de escritorio (Windows), ejecutar acciones y verificar resultados, \textbf{sin intervención humana manual}.
+		\end{infobox}
+		\begin{columns}
+			\column{0.5\textwidth}
+			\textbf{\faQuestion\ ¿Qué hace un QA manual hoy?}
+			\begin{itemize}[label=\textcolor{dangerred}{\faTimes}]
+				\item Abrir la app manualmente
+				\item Hacer clic en botones uno a uno
+				\item Verificar resultados con sus ojos
+				\item Repetir el proceso en cada versión
+			\end{itemize}
+			\textbf{\faCheckCircle\ ¿Qué hace la automatización?}
+			\begin{itemize}[label=\textcolor{successgreen}{\faCheck}]
+				\item El \textbf{código} abre la app
+				\item El \textbf{script} hace los clics
+				\item El \textbf{framework} verifica resultados
+				\item Repite \textbf{cada vez que hay un cambio}
+			\end{itemize}
+			\column{0.5\textwidth}
+			\vspace{-1.8em}
+			\begin{center}
+				\begin{tikzpicture}[scale=0.9]
+					\draw[fill=primaryblue!20, rounded corners=4pt] (0,4.2) rectangle (4.5,5.2);
+					\node[font=\footnotesize\bfseries] at (2.25,4.9) {\faCode\ Script de Prueba};
+					\node[font=\scriptsize] at (2.25,4.5) {(Python + Behave)};
+					\draw[->, thick, primaryblue] (2.25,4.2) -- (2.25,3.5);
+					\draw[fill=accentgreen!20, rounded corners=4pt] (0,2.5) rectangle (4.5,3.5);
+					\node[font=\footnotesize\bfseries] at (2.25,3.2) {\faDesktop\ Aplicación Desktop};
+					\node[font=\scriptsize] at (2.25,2.75) {(Calculadora, ERP, etc.)};
+					\draw[->, thick, accentgreen] (2.25,2.5) -- (2.25,2.0);
+					\draw[fill=successgreen!20, rounded corners=4pt] (0,1.0) rectangle (4.5,2.0);
+					\node[font=\footnotesize\bfseries] at (2.25,1.7) {\faCheckCircle\ Resultado};
+					\node[font=\scriptsize] at (2.25,1.25) {Pass / Fail + Reporte};
+				\end{tikzpicture}
+			\end{center}
+		\end{columns}
+	\end{frame}
+	
+	\begin{frame}{\faBolt\ Ventajas de Automatizar vs. Probar Manualmente}
+		\begin{columns}
+			\column{0.5\textwidth}
+			\begin{advantagebox}
+				\textbf{\faThumbsUp\ Ventajas de la Automatización}
+				\begin{itemize}[label=\textcolor{successgreen}{\faCheck}, leftmargin=*]
+					\item \textbf{Velocidad}: corre 100 casos en minutos
+					\item \textbf{Repetibilidad}: mismo resultado cada vez
+					\item \textbf{Cobertura}: ejecuta más escenarios
+					\item \textbf{Regresión}: detecta defectos por cambios
+					\item \textbf{Disponibilidad}: corre de noche o en CI/CD
+				\end{itemize}
+			\end{advantagebox}
+			\column{0.5\textwidth}
+			\begin{disadvantagebox}
+				\textbf{\faThumbsDown\ Cuándo NO automatizar}
+				\begin{itemize}[label=\textcolor{dangerred}{\faTimes}, leftmargin=*]
+					\item Pruebas de usabilidad (requieren criterio humano)
+					\item Funcionalidades muy cambiantes (alto costo mantenimiento)
+					\item Pruebas únicas que no se repetirán
+					\item Aplicaciones sin identificadores de accesibilidad
+				\end{itemize}
+			\end{disadvantagebox}
+		\end{columns}
+		\begin{keybox}
+			\textbf{\faKey\ Regla de Oro:} Automatiza pruebas que se \textbf{repiten frecuentemente}, son \textbf{estables} y que son \textbf{costosas de ejecutar manualmente}.
+		\end{keybox}
+	\end{frame}
+	
+	%% ===========================
+	%% SECCIÓN 1.2
+	%% ===========================
+	\section{\texorpdfstring{\faGraduationCap}{} 1.2 Nociones Previas de Programación}
+	
+	\subsection{\texorpdfstring{\faLightbulbO}{} 1.2.1 Comprensión de la Automatización}
+	
+	\begin{frame}{\faLightbulbO\ Comprensión de la Automatización: Antes de Codificar}
+		\begin{infobox}
+			\textbf{\faQuoteLeft\ Consejo:} Antes de escribir una sola línea de código, un buen automatizador \textbf{entiende el proceso} y \textbf{planifica sus pasos}. El código solo ejecuta lo que tú defines.
+		\end{infobox}
+		\begin{columns}
+			\column{0.5\textwidth}
+			\begin{advantagebox}
+				\textbf{\faCheckCircle\ Buenas Prácticas}
+				\begin{itemize}[label=\textcolor{successgreen}{\faCheck}, leftmargin=*]
+					\item \textbf{Documenta} los pasos del escenario en papel antes de codificarlos
+					\item \textbf{Define} todos los localizadores en la clase Page antes de usarlos
+					\item Entiende la \textbf{lógica de negocio}
+					\item Clasifica y \textbf{prioriza} qué escenarios merecen automatización
+				\end{itemize}
+			\end{advantagebox}
+			\column{0.5\textwidth}
+			\begin{disadvantagebox}
+				\textbf{\faTimes\ Errores Comunes}
+				\begin{itemize}[label=\textcolor{dangerred}{\faTimes}, leftmargin=*]
+					\item Automatizar \textbf{todo lo que ves} sin analizar si vale la pena
+					\item Codificar sin entender el \textbf{flujo de la aplicación}
+					\item Ignorar los \textbf{logs} cuando algo falla
+					\item No esperar que el elemento \textbf{exista y sea visible}
+				\end{itemize}
+			\end{disadvantagebox}
+		\end{columns}
+	\end{frame}
+	\begin{frame}{\faListOl\ Reglas de Oro para Automatización Desktop}
+		\begin{keybox}
+			\textbf{\faKey\ Principio Fundamental:} La automatización es una \textbf{optimización de la validación}, no un reemplazo del QA. Siempre va acompañada de monitoreo y criterio humano.
+		\end{keybox}
+		\begin{columns}
+			\column{0.5\textwidth}
+			\begin{itemize}[label=\textcolor{primaryblue}{\faArrowRight}]
+				\item \textbf{Ordena los pasos} del escenario: la computadora ejecuta exactamente lo que le dices, no infiere nada
+				\item \textbf{Espera el turno}: cada acción requiere que la anterior haya completado
+				\item \textbf{Valida existencia}: verifica que el elemento existe y es visible
+				\item \textbf{Usa los reportes}: el reporte Allure te da más información que la consola
+			\end{itemize}
+			\column{0.5\textwidth}
+			\begin{warningbox}
+				\textbf{\faExclamationTriangle\ Recuerda siempre:}
+				\begin{itemize}[label=\textcolor{warningorange}{\faBullseye}, leftmargin=*]
+					\item Cuando algo falla → revisa \textbf{logs}, no adivines
+					\item El elemento no encontrado → abre Accessibility Insights
+					\item Automatiza pruebas \textbf{repetibles}
+					\item \textbf{¡No automatices todo!} Diseña primero, codifica después
+				\end{itemize}
+			\end{warningbox}
+		\end{columns}
+	\end{frame}
+	
+	\subsection{\texorpdfstring{\faCode}{} 1.2.2 Python Básico: Variables, Control y Funciones}
+	
+	\begin{frame}{\faDatabase\ Declaración de Variables en Python}
+		\begin{infobox}
+			\textbf{\faLightbulbO\ Python} no requiere declarar el tipo. La sintaxis es \texttt{nombre = valor}. El intérprete infiere el tipo automáticamente a partir del valor asignado.
+		\end{infobox}
+		\vspace{0.2cm}
+		\textbf{\faCode\ Tipos más usados en el framework:}
+		\vspace{0.1cm}
+		\begin{columns}
+			\column{0.5\textwidth}
+			\begin{keybox}
+				\texttt{\# Texto (str)}\\
+				\texttt{titulo = 'Calculadora'}\\[6pt]
+				\texttt{\# Entero (int)}\\
+				\texttt{timeout = 5}\\[6pt]
+				\texttt{\# Decimal (float)}\\
+				\texttt{espera = 0.5}
+			\end{keybox}
+			\column{0.5\textwidth}
+			\begin{keybox}
+				\texttt{\# Booleano (bool)}\\
+				\texttt{visible = True}\\[6pt]
+				\texttt{\# Constante (convencion)}\\
+				\texttt{BTN\_IGUAL = "equalButton"}
+			\end{keybox}
+		\end{columns}
+	\end{frame}
+	
+	\begin{frame}{\faDatabase\ Declaración de Variables en Python en el Framework}
+		\begin{advantagebox}
+			\textbf{\faStar\ Variables que usamos en el Framework:}
+			\begin{itemize}[label=\textcolor{successgreen}{\faCheck}, leftmargin=*]
+				\item \texttt{titulo\_ventana} — nombre de la ventana a buscar
+				\item \texttt{auto\_id} — identificador del elemento en la UI
+				\item \texttt{timeout} — segundos máximos de espera
+				\item \texttt{resultado} — valor obtenido de la aplicación
+			\end{itemize}
+		\end{advantagebox}
+		\vspace{0.3cm}
+		\begin{warningbox}
+			\textbf{\faExclamationTriangle\ Regla de Nombrado:} Usa nombres \textbf{descriptivos y en snake\_case}. \\
+			\texttt{resultado\_esperado = 8} es mucho mejor que \texttt{r = 8}.\\
+			\texttt{titulo\_ventana = 'Calculadora'} es mejor que \texttt{t = 'Calculadora'}.
+		\end{warningbox}
+	\end{frame}
+	
+	\begin{frame}{\faDatabase\ Declaración de Variables en Python — Convenciones}
+		\begin{keybox}
+			\textbf{\faKey\ Regla Python:} Las variables en Python son \textbf{sensibles a mayúsculas}. \texttt{Timeout} y \texttt{timeout} son variables distintas. Por convención las constantes van en \texttt{MAYUSCULAS}.
+		\end{keybox}
+		\vspace{0.3cm}
+		\begin{columns}
+			\column{0.5\textwidth}
+			\begin{infobox}
+				\textbf{\faCode\ Convenciones de Nomenclatura:}
+				\begin{itemize}[label=\textcolor{primaryblue}{\faArrowRight}, leftmargin=*]
+					\item \textbf{snake\_case} → variables y funciones\\
+					\texttt{titulo\_ventana}, \texttt{dar\_click}
+					\item \textbf{MAYUSCULAS} → constantes\\
+					\texttt{BTN\_IGUAL}, \texttt{APP\_NAME}
+					\item \textbf{CamelCase} → clases\\
+					\texttt{CalculadoraPage}, \texttt{DarClick}
+				\end{itemize}
+			\end{infobox}
+			\column{0.5\textwidth}
+			\begin{disadvantagebox}
+				\textbf{\faTimes\ Nombres a Evitar:}
+				\begin{itemize}[label=\textcolor{dangerred}{\faTimes}, leftmargin=*]
+					\item \texttt{x}, \texttt{y}, \texttt{a}, \texttt{b} → no describen nada
+					\item \texttt{dato1}, \texttt{dato2} → no indican qué contienen
+					\item \texttt{Timeout} vs \texttt{timeout} → son distintos; elige uno
+					\item Mezclar idiomas: \texttt{ventanaName} → evitar
+				\end{itemize}
+			\end{disadvantagebox}
+		\end{columns}
+	\end{frame}
+	
+	\begin{frame}{\faCode\ Estructuras de Control y Bucles}
+		\begin{columns}
+			\column{0.5\textwidth}
+			\textbf{\faArrowRight\ \texttt{if} / \texttt{elif} / \texttt{else} — Condición:}
+			\begin{keybox}
+				\texttt{if elemento.is\_visible():}\\
+				\texttt{\ \ \ elemento.click\_input()}\\
+				\texttt{elif app.is\_ready():}\\
+				\texttt{\ \ \ app.connect()}\\
+				\texttt{else: raise Exception()}
+			\end{keybox}
+			\begin{keybox}
+				\texttt{\# Bucle for}\\
+				\texttt{for num in [1, 2, 3]:}\\
+				\texttt{\ \ \ ingresar\_numero(num)}
+			\end{keybox}
+			\column{0.5\textwidth}
+			\begin{keybox}
+				\textbf{\faRepeat\ \texttt{while} — Repetir mientras:}\vspace{3pt}\\
+				\texttt{intentos = 0}\\
+				\texttt{while not app.ready():}\\
+				\texttt{\ \ \ intentos += 1}\\
+				\texttt{\ \ \ if intentos > 5: break}
+			\end{keybox}
+			\begin{warningbox}
+				\textbf{\faExclamationTriangle\ Indentación:} Python usa \textbf{4 espacios} para definir bloques, no llaves \texttt{\{\}}. Un error de indentación genera un \texttt{IndentationError}.
+			\end{warningbox}
+		\end{columns}
+	\end{frame}
+	
+	\begin{frame}{\faCogs\ Funciones en Python: Funci\'on vs Procedimiento}
+		\begin{infobox}
+			\textbf{\faLightbulbO\ En Python todo se define con \texttt{def}, pero hay dos comportamientos:} si incluye \texttt{return} es una \textbf{funci\'on} (devuelve un valor); si no tiene \texttt{return} act\'ua como \textbf{procedimiento} (solo ejecuta acciones).
+		\end{infobox}
+		\vspace{0.15cm}
+		\begin{columns}
+			\column{0.5\textwidth}
+			\textbf{\faCogs\ Procedimiento --- sin \texttt{return} (solo ejecuta):}
+			\begin{keybox}
+				\texttt{def dar\_click(ventana, auto\_id):}\\
+				\texttt{\ \ \ elem = ventana.child\_window(}\\
+				\texttt{\ \ \ \ \ auto\_id=auto\_id)}\\
+				\texttt{\ \ \ elem.click\_input()}\\
+				\texttt{\ \ \ \# no retorna nada}
+			\end{keybox}
+			\column{0.5\textwidth}
+			\textbf{\faCode\ Funci\'on --- con \texttt{return} (devuelve valor):}
+			\begin{keybox}
+				\texttt{def obtener\_texto(ventana, aid):}\\
+				\texttt{\ \ \ elem = ventana.child\_window(}\\
+				\texttt{\ \ \ \ \ auto\_id=aid)}\\
+				\texttt{\ \ \ return elem.window\_text()}\\
+				\texttt{\ \ \ \# retorna un string}
+			\end{keybox}
+		\end{columns}
+	\end{frame}
+	
+	\begin{frame}{\faCogs\ Funciones en Python: Principio DRY}
+		\begin{keybox}
+			\textbf{\faKey\ Principio DRY \textemdash\ \textit{Don't Repeat Yourself}:} Si una acción se repite más de una vez, conviértela en función. Esto reduce errores y facilita el mantenimiento del framework.
+		\end{keybox}
+		\vspace{0.3cm}
+		\begin{columns}
+			\column{0.5\textwidth}
+			\begin{disadvantagebox}
+				\textbf{\faTimes\ SIN DRY — Código repetido:}
+				\begin{itemize}[label=\textcolor{dangerred}{\faTimes}, leftmargin=*]
+					\item Repites 10 líneas para cada clic
+					\item Si cambia la API, modificas 20 lugares
+					\item Alta probabilidad de errores al copiar
+					\item Mantenimiento costoso y riesgoso
+				\end{itemize}
+			\end{disadvantagebox}
+			\column{0.5\textwidth}
+			\begin{advantagebox}
+				\textbf{\faCheck\ CON DRY — Función reutilizable:}
+				\begin{itemize}[label=\textcolor{successgreen}{\faCheck}, leftmargin=*]
+					\item Una sola función \texttt{dar\_click()}
+					\item Cambias en un solo lugar
+					\item Tests claros y legibles
+					\item Framework fácil de mantener
+				\end{itemize}
+			\end{advantagebox}
+		\end{columns}
+	\end{frame}
+	
+	\begin{frame}{\faCogs\ Funciones en Python — Ejemplo Real}
+		\begin{columns}
+			\column{0.55\textwidth}
+			\begin{keybox}
+				\textbf{\faCode\ Implementación y uso:}\\[4pt]
+				\texttt{def dar\_click(ventana, auto\_id):}\\
+				\texttt{\ \ \ elem = ventana.child\_window(}\\
+				\texttt{\ \ \ \ \ \ auto\_id=auto\_id)}\\
+				\texttt{\ \ \ elem.click\_input()}\\[6pt]
+				\texttt{dar\_click(ventana, "num5")}\\
+				\texttt{dar\_click(ventana, "plus")}\\
+				\texttt{dar\_click(ventana, "num3")}\\
+				\texttt{dar\_click(ventana, "button")}
+			\end{keybox}
+			\column{0.45\textwidth}
+			\begin{warningbox}
+				\textbf{\faExclamationTriangle\ Sin función:} repites la lógica de búsqueda en cada step, aumentando errores y costo de mantenimiento.
+			\end{warningbox}
+			\begin{advantagebox}
+				\textbf{\faCheckCircle\ Con función:} si el método de clic cambia, solo se modifica \texttt{dar\_click()} y todos los steps se actualizan automáticamente.
+			\end{advantagebox}
+		\end{columns}
+	\end{frame}
+	
+	%% ===========================
+	%% SECCIÓN 1.3 (antes 1.2)
+	%% ===========================
+	\section{\texorpdfstring{\faDownload}{} 1.3 Manual de Instalación de Herramientas}
+	
+	\subsection{\texorpdfstring{\faCode}{} 1.3.1 Instalación de Python y Pycharm}
+	
+	\begin{frame}{\faCode\ Paso 1: Instalar Python 3.11+}
+		\begin{warningbox}
+			\textbf{\faExclamationTriangle\ Versión Requerida:} Python \textbf{3.11 o superior}. Descarga desde \texttt{python.org/downloads}
+		\end{warningbox}
+		\begin{columns}[t]
+			\column{0.55\textwidth}
+			\textbf{\faListOl\ Pasos de Instalación:}
+			\begin{enumerate}[label=\textcolor{primaryblue}{\arabic*.}]
+				\item Descargar el instalador para Windows
+				\item \textbf{IMPORTANTE}: Marcar \textit{Add Python to PATH}
+				\item Hacer clic en \textit{Install Now}
+				\item Verificar: \texttt{python --version}
+				\item Verificar pip: \texttt{pip --version}
+			\end{enumerate}
+			\vspace{-1.9em}
+			\column{0.45\textwidth}
+			\begin{keybox}
+				\textbf{\faExclamationTriangle\ Paso Crítico:}\\[4pt]
+				Marcar \textit{``Add Python to PATH''} \textbf{antes} de hacer clic en Install Now.
+			\end{keybox}
+			\begin{advantagebox}
+				\textbf{\faTerminal\ Resultado esperado:}\\[4pt]
+				\texttt{python --version}\\\texttt{Python 3.11.x}
+			\end{advantagebox}
+		\end{columns}
+	\end{frame}
+	
+	\begin{frame}{\faCode\ Paso 2: Instalar PyCharm Community}
+		\begin{infobox}
+			\textbf{\faCode\ PyCharm Community:} IDE gratuito y profesional de JetBrains, optimizado para Python. Descarga desde \texttt{jetbrains.com/pycharm/download}
+		\end{infobox}
+		\begin{columns}[t]
+			\column{0.55\textwidth}
+			\textbf{\faListOl\ Plugins Necesarios:}
+			\begin{enumerate}[label=\textcolor{primaryblue}{\arabic*.}]
+				\item \textbf{Python} --- soporte completo (incluido)
+				\item \textbf{Gherkin} --- resaltado de \texttt{.feature}
+				\item \textbf{Git} --- control de versiones (integrado)
+				\item \textbf{Rainbow Brackets} --- indentación visual
+				\item \textbf{.env files support} --- variables de entorno
+			\end{enumerate}
+			\vspace{-1.8em}
+			\column{0.45\textwidth}
+			\begin{advantagebox}
+				\textbf{\faLightbulbO\ Tip:} El plugin \textbf{Gherkin} es el más importante: habilita el autocompletado en archivos \texttt{.feature}.
+			\end{advantagebox}
+		\end{columns}
+	\end{frame}
+	
+	\subsection{\texorpdfstring{\faWrench}{} 1.3.2 Instalación de Dependencias del Proyecto}
+	
+	\begin{frame}{\faCogs\ Paso 3: Crear Entorno Virtual e Instalar Dependencias}
+		\begin{warningbox}
+			\textbf{\faExclamationTriangle\ Buena Práctica:} Siempre usar un \textbf{entorno virtual} (venv) para aislar las dependencias del proyecto de las del sistema.
+		\end{warningbox}
+		\begin{columns}
+			\column{0.55\textwidth}
+			\textbf{\faTerminal\ Comandos en orden:}
+			\begin{enumerate}[label=\textcolor{primaryblue}{\arabic*.}]
+				\item Crear el entorno virtual:\\
+				\texttt{python -m venv .venv}
+				\item Activar (Windows PowerShell):\\
+				\texttt{.venv\textbackslash Scripts\textbackslash Activate.ps1}
+				\item Instalar dependencias:\\
+				\texttt{pip install -r requirements.txt}
+				\item Verificar instalación:\\
+				\texttt{pip list}
+			\end{enumerate}
+			\column{0.45\textwidth}
+			\begin{keybox}
+				\textbf{\faFileText\ requirements.txt:}\\[4pt]
+				\texttt{behave==1.2.6}\\[2pt]
+				\texttt{pywinauto==0.6.8}\\[2pt]
+				\texttt{allure-behave==2.13.x}\\[2pt]
+				\texttt{PyYAML==6.0.x}\\[2pt]
+				\texttt{pytest==7.x.x}
+			\end{keybox}
+		\end{columns}
+	\end{frame}
+	
+	\begin{frame}{\faEye\ Paso 4: Instalar Accessibility Insights for Windows}
+		\begin{infobox}
+			\textbf{\faEye\ Accessibility Insights:} Herramienta gratuita de Microsoft que permite \textbf{inspeccionar los elementos} de cualquier aplicación de escritorio Windows para obtener sus propiedades de automatización.
+		\end{infobox}
+		\begin{columns}
+			\column{0.55\textwidth}
+			\textbf{\faListOl\ Instalación:}
+			\begin{enumerate}[label=\textcolor{primaryblue}{\arabic*.}]
+				\item Ir a \texttt{accessibilityinsights.io}
+				\item Descargar la versión para Windows
+				\item Instalar el \texttt{.msi} como administrador
+				\item Abrir la app e ir a \textbf{FastPass}
+				\item Pasar el cursor sobre un elemento de una app
+				\item Ver las propiedades: \texttt{AutomationId}, \texttt{Name}, \texttt{ControlType}
+			\end{enumerate}
+			\column{0.45\textwidth}
+			\begin{center}
+				\begin{tikzpicture}[scale=0.88]
+					\draw[fill=primaryblue!20, rounded corners=5pt] (0,4.0) rectangle (5.2,6.2);
+					\node[font=\scriptsize\bfseries] at (2.6,5.9) {\faEye\ Accessibility Insights};
+					\node[font=\tiny] at (2.6,5.55) {accessibilityinsights.io};
+					\draw[fill=white, rounded corners=3pt] (0.3,4.2) rectangle (4.9,5.2);
+					\node[font=\tiny\bfseries] at (2.6,4.95) {Propiedades del Elemento:};
+					\node[font=\tiny, align=left] at (2.6,4.55) {
+						AutomationId: \texttt{btn\_equal}\\
+						Name: \texttt{Igual}\ \ ClassName: \texttt{Button}
+					};
+					\draw[fill=accentgreen!20, rounded corners=4pt] (0,1.8) rectangle (5.2,3.7);
+					\node[font=\scriptsize\bfseries] at (2.6,3.4) {\faMousePointer\ Inspector de Elementos};
+					\node[font=\scriptsize] at (2.6,2.95) {Seleccionar elemento};
+					\node[font=\scriptsize] at (2.6,2.5) {Ver todas sus propiedades};
+					\node[font=\scriptsize] at (2.6,2.1) {Copiar para el framework};
+				\end{tikzpicture}
+			\end{center}
+		\end{columns}
+	\end{frame}
+	
+	%% ===========================
+	%% RESUMEN
+	%% ===========================
+	\section{\texorpdfstring{\faStar}{} Resumen de la Clase 1}
+	
+	\begin{frame}{\faStar\ Síntesis: Lo Esencial de la Clase 1}
+		\begin{columns}
+			\column{0.5\textwidth}
+			\begin{advantagebox}
+				\textbf{\faRocket\ Conceptos Aprendidos}
+				\begin{itemize}[label=\textcolor{successgreen}{\faCheck}, leftmargin=*]
+					\item Qué es la automatización de pruebas desktop
+					\item Ventajas vs. prueba manual
+					\item Cuándo sí y cuándo no automatizar
+					\item Estructura del curso (8 clases)
+				\end{itemize}
+			\end{advantagebox}
+			\begin{warningbox}
+				\textbf{\faExclamationTriangle\ Tareas para Casa}
+				\begin{itemize}[label=\textcolor{warningorange}{\faBullseye}, leftmargin=*]
+					\item Verificar que \texttt{behave --version} funciona
+					\item Abrir Accessibility Insights y explorar la Calculadora de Windows
+				\end{itemize}
+			\end{warningbox}
+			\column{0.5\textwidth}
+			\begin{infobox}
+				\textbf{\faDownload\ Herramientas Instaladas}
+				\begin{itemize}[label=\textcolor{primaryblue}{\faArrowRight}, leftmargin=*]
+					\item Python 3.11+ con PATH configurado
+					\item PyCharm Community con plugins
+					\item Entorno virtual (.venv) activo
+					\item Dependencias del proyecto (pip)
+					\item Accessibility Insights for Windows
+				\end{itemize}
+			\end{infobox}
+			\begin{keybox}
+				\textbf{\faArrowRight\ Pr\'oxima Clase}
+				\begin{itemize}[label=\textcolor{premiumgold!80!black}{\faStar}, leftmargin=*]
+					\item \textbf{Clase 2}: Arquitectura del Framework, BDD y Primera Ejecuci\'on
+					\item Estructura de carpetas, archivo .feature y primer test con behave
+				\end{itemize}
+			\end{keybox}
+		\end{columns}
+	\end{frame}
+	
+	\begin{frame}{\faGraduationCap\ Puntos Clave de la Clase 1}
+		\begin{center}
+			\begin{tikzpicture}[scale=1.1]
+				\draw[fill=accentgreen!20, rounded corners=4pt] (0,3.2) rectangle (5.8,5.5);
+				\node[font=\scriptsize\bfseries, text=accentgreen!80!black] at (2.9,5.25) {\faTag\ Conceptos Fundamentales};
+				\node[font=\scriptsize, align=left, text width=5.3cm] at (2.9,4.25) {
+					\textbullet\ Automatización = código que prueba\\
+					\textbullet\ Entorno virtual aísla dependencias\\
+					\textbullet\ \texttt{requirements.txt} define las librerías \\
+					\textbullet\ Accessibility Insights inspecciona elementos de la app
+				};
+				\draw[fill=primaryblue!20, rounded corners=4pt] (6.1,3.2) rectangle (11.9,5.5);
+				\node[font=\scriptsize\bfseries, text=primaryblue] at (9.0,5.25) {\faTag\ Comandos Esenciales};
+				\node[font=\scriptsize, align=left, text width=5.3cm] at (9.0,4.25) {
+					\textbullet\ \texttt{python -m venv .venv} — crear entorno\\
+					\textbullet\ \texttt{Activate.ps1} — activar entorno Windows\\
+					\textbullet\ \texttt{pip install -r requirements.txt}
+				};
+				\draw[fill=premiumgold!25, rounded corners=4pt] (1.5,1.2) rectangle (10.4,2.9);
+				\node[font=\scriptsize\bfseries] at (5.95,2.65) {\faLightbulbO\ Recuerda: Automatizar no es reemplazar al QA, es potenciarlo};
+				\node[font=\scriptsize, align=center] at (5.95,2.15) {El QA que sabe automatizar tiene más tiempo para diseñar mejores pruebas};
+				\node[font=\scriptsize] at (5.95,1.65) {\faArrowRight\ Clase 2: Arquitectura del Framework, BDD y Primera Ejecuci\'on};
+			\end{tikzpicture}
+		\end{center}
+		\vspace{0.2cm}
+		\begin{center}
+			\colorbox{primaryblue!15}{\textbf{\faRocket\ ¡Entorno configurado! Comenzamos a programar en la Clase 2}}
+		\end{center}
+	\end{frame}
+	
+	%% Lecciones aprendidas
+	\begin{frame}{\faBookmark\ Lecciones Aprendidas}
+		\begin{infobox}
+			\textbf{\faStar\ En esta clase aprendimos:}
+			\vspace{0.1cm}
+			\begin{columns}
+				\column{0.5\textwidth}
+				\begin{itemize}[label=\textcolor{primaryblue}{\faCheckCircle}, leftmargin=*]
+					\item Qué es la \textbf{automatización de pruebas Desktop} y sus ventajas
+					\item La diferencia entre prueba \textbf{manual} y \textbf{automatizada}
+					\item Cuándo sí automatizar y cuándo \textbf{no} automatizar
+					\item Declarar \textbf{variables} y usar \textbf{if/while/for} en Python
+					\item Crear \textbf{funciones} con \texttt{def} y el principio \textbf{DRY}
+				\end{itemize}
+				\column{0.5\textwidth}
+				\begin{itemize}[label=\textcolor{primaryblue}{\faCheckCircle}, leftmargin=*]
+					\item Instalar Python 3.11+ con el \textbf{PATH configurado}
+					\item Crear un \textbf{entorno virtual} con \texttt{python -m venv .venv}
+					\item Instalar dependencias con \texttt{pip install -r requirements.txt}
+					\item Instalar y visualizar la herramienta \textbf{Accessibility Insights}
+				\end{itemize}
+			\end{columns}
+		\end{infobox}
+	\end{frame}
+	
+	%% Slide de cierre visual
+	\begin{frame}[plain]
+		\begin{tikzpicture}[remember picture,overlay]
+			\fill[deepgray!95!black] (current page.south west) rectangle (current page.north east);
+			\fill[premiumgold]
+			(current page.north west) rectangle ([yshift=-0.45cm]current page.north east);
+			\fill[accentgreen!80]
+			(current page.south west) rectangle ([yshift=0.45cm]current page.south east);
+			\draw[white!25, line width=1pt, rounded corners=8pt]
+			([xshift=1.5cm, yshift=1.2cm]current page.south west)
+			rectangle
+			([xshift=-1.5cm, yshift=-1.2cm]current page.north east);
+			\node[text=accentgreen!70, font=\fontsize{38}{38}\selectfont]
+			at ([yshift=1.6cm]current page.center) {\faCheckCircle};
+			\draw[premiumgold, line width=1.5pt]
+			([xshift=-3.5cm, yshift=0.6cm]current page.center) --
+			([xshift=3.5cm, yshift=0.6cm]current page.center);
+			\node[text=white, font=\Large\bfseries, anchor=center]
+			at ([yshift=0.0cm]current page.center)
+			{Clase 1 Completada};
+			\node[text=white!60, font=\small, anchor=center]
+			at ([yshift=-0.65cm]current page.center)
+			{Introducción y Manual de Instalación de Herramientas};
+			\node[text=premiumgold!80, font=\footnotesize, anchor=center]
+			at ([yshift=-1.25cm]current page.center)
+			{Curso de Automatización Python Desktop};
+			\draw[premiumgold, line width=1.5pt]
+			([xshift=-3.5cm, yshift=-1.8cm]current page.center) --
+			([xshift=3.5cm, yshift=-1.8cm]current page.center);
+			\node[text=white!45, font=\scriptsize, anchor=center]
+			at ([yshift=-2.3cm]current page.center)
+			{\faArrowRight\ Siguiente: Clase 2 --- Arquitectura del Framework, BDD y Primera Ejecuci\'on};
+		\end{tikzpicture}
+	\end{frame}
+	
+\end{document}

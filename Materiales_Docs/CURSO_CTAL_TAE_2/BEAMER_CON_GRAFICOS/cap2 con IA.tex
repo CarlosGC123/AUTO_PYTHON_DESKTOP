@@ -1,0 +1,1384 @@
+\documentclass[aspectratio=169]{beamer}
+
+% Tema moderno y profesional
+\usetheme{Madrid}
+\usecolortheme{default}
+
+% Colores corporativos profesionales
+\definecolor{primaryblue}{RGB}{0,102,204}
+\definecolor{accentgreen}{RGB}{0,153,102}
+\definecolor{warningorange}{RGB}{255,153,51}
+\definecolor{premiumgold}{RGB}{255,193,7}
+\definecolor{deepgray}{RGB}{52,58,64}
+\definecolor{lightgray}{RGB}{248,249,250}
+\definecolor{successgreen}{RGB}{40,167,69}
+\definecolor{dangerred}{RGB}{220,53,69}
+\definecolor{purplecolor}{RGB}{153,51,255}
+\definecolor{cyancolor}{RGB}{0,172,193}
+
+% Configuración de colores del tema
+\setbeamercolor{structure}{fg=primaryblue}
+\setbeamercolor{frametitle}{bg=primaryblue,fg=white}
+\setbeamercolor{title}{fg=primaryblue}
+\setbeamercolor{author}{fg=deepgray}
+\setbeamercolor{institute}{fg=deepgray}
+\setbeamercolor{date}{fg=deepgray}
+\setbeamercolor{item}{fg=primaryblue}
+\setbeamercolor{enumerate item}{fg=primaryblue}
+
+% Paquetes esenciales
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric,arrows,positioning,shadows,decorations.pathmorphing,backgrounds,calc}
+\usepackage{fontawesome}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{multicol}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\usepackage{colortbl}
+
+% Configuración para logos e imágenes
+\usepackage{eso-pic}
+\graphicspath{{../assets/images/}}
+
+% Estilos personalizados para cajas de contenido
+\newtcolorbox{advantagebox}{
+	colback=successgreen!10,
+	colframe=successgreen,
+	boxrule=1pt,
+	arc=3pt,
+	left=5pt, right=5pt, top=5pt, bottom=5pt
+}
+
+\newtcolorbox{disadvantagebox}{
+	colback=dangerred!10,
+	colframe=dangerred,
+	boxrule=1pt,
+	arc=3pt,
+	left=5pt, right=5pt, top=5pt, bottom=5pt
+}
+
+\newtcolorbox{infobox}{
+	colback=primaryblue!10,
+	colframe=primaryblue,
+	boxrule=1pt,
+	arc=3pt,
+	left=5pt, right=5pt, top=5pt, bottom=5pt
+}
+
+\newtcolorbox{warningbox}{
+	colback=warningorange!10,
+	colframe=warningorange,
+	boxrule=1pt,
+	arc=3pt,
+	left=5pt, right=5pt, top=5pt, bottom=5pt
+}
+
+\newtcolorbox{keybox}{
+	colback=premiumgold!15,
+	colframe=premiumgold!80!black,
+	boxrule=1pt,
+	arc=3pt,
+	left=5pt, right=5pt, top=5pt, bottom=5pt
+}
+
+% Información del documento
+\title[Ingeniería de Automatización de la Prueba]{CAPÍTULO 2 - Preparación para la Automatización de la Prueba}
+\subtitle{\faGears\ Curso de Ingeniería de Automatización de la Prueba}
+\author[Carlos Gamarra]{Ingeniero de Automatización\\{\large \textbf{Carlos Gamarra}}\inst{1}}
+
+\begin{document}
+	\date{\faCalendar\ 7 de Enero del 2026}
+	%% ===========================
+	%% PORTADA - Diseño diagonal con franjas
+	%% ===========================
+	\begin{frame}[plain]
+		\begin{tikzpicture}[remember picture,overlay]
+			% Fondo base blanco
+			\fill[white] (current page.south west) rectangle (current page.north east);
+			% Franja diagonal superior-izquierda azul oscuro
+			\fill[primaryblue!92!black]
+			(current page.north west) --
+			([xshift=10cm]current page.north west) --
+			([xshift=5.5cm]current page.south west) --
+			(current page.south west) -- cycle;
+			% Franja dorada diagonal (separadora)
+			\fill[premiumgold]
+			([xshift=10cm]current page.north west) --
+			([xshift=10.5cm]current page.north west) --
+			([xshift=6.0cm]current page.south west) --
+			([xshift=5.5cm]current page.south west) -- cycle;
+			% Franja verde delgada
+			\fill[accentgreen!85]
+			([xshift=10.5cm]current page.north west) --
+			([xshift=11.0cm]current page.north west) --
+			([xshift=6.5cm]current page.south west) --
+			([xshift=6.0cm]current page.south west) -- cycle;
+			% Banda inferior gris claro
+			\fill[deepgray!12]
+			(current page.south west) rectangle ([yshift=1.0cm]current page.south east);
+			% ---- Contenido lado izquierdo (sobre franja azul) ----
+			% Etiqueta CAPÍTULO
+			\node[text=premiumgold, font=\scriptsize\bfseries\sffamily, anchor=west]
+			at ([xshift=0.55cm, yshift=1.8cm]current page.west)
+			{C\ A\ P\ Í\ T\ U\ L\ O};
+			% Número grande
+			\node[text=white, font=\fontsize{90}{90}\selectfont\bfseries, anchor=west]
+			at ([xshift=0.4cm, yshift=0.0cm]current page.west) {2};
+			% Línea bajo número
+			\draw[premiumgold!70, line width=1.5pt]
+			([xshift=0.55cm, yshift=-1.5cm]current page.west) -- ([xshift=4.8cm, yshift=-1.5cm]current page.west);
+			% ISTQB badge
+			\node[text=white!55, font=\tiny\sffamily, anchor=west]
+			at ([xshift=0.55cm, yshift=-1.9cm]current page.west) {\faGears\ INGENIERÍA DE AUTOMATIZACIÓN DE LA PRUEBA};
+			% ---- Contenido lado derecho (sobre fondo blanco) ----
+			% Etiqueta superior
+			\node[text=deepgray!50, font=\tiny\bfseries\sffamily, anchor=west]
+			at ([xshift=11.8cm, yshift=2.5cm]current page.west)
+			{CURSO ISTQB CTAL-TAE v2.0};
+			% Título principal
+			\node[text=primaryblue!90!black, font=\large\bfseries, anchor=west, text width=7.5cm]
+			at ([xshift=11.6cm, yshift=1.4cm]current page.west)
+			{Preparación para la \\ Automatización\\ de la Prueba};
+			% Línea decorativa
+			\draw[accentgreen, line width=2pt]
+			([xshift=11.6cm, yshift=0.3cm]current page.west) --
+			([xshift=16.0cm, yshift=0.3cm]current page.west);
+			% Autor y fecha
+			\node[text=deepgray, font=\small, anchor=west]
+			at ([xshift=11.6cm, yshift=-0.35cm]current page.west)
+			{\faUser\ Carlos Gamarra};
+			\node[text=deepgray!70, font=\scriptsize, anchor=west]
+			at ([xshift=11.6cm, yshift=-0.95cm]current page.west)
+			{Ingeniero de Automatización};
+			\node[text=deepgray!60, font=\scriptsize, anchor=west]
+			at ([xshift=11.6cm, yshift=-1.5cm]current page.west)
+			{\faCalendar\ 7 de Enero del 2026};
+		\end{tikzpicture}
+	\end{frame}
+	
+	%% ===========================
+	%% TABLA DE CONTENIDOS
+	%% ===========================
+	\begin{frame}{Contenido}
+		\tableofcontents
+	\end{frame}
+	
+	%% Slide de transición automático al inicio de cada sección
+	\AtBeginSection[]{
+		\begin{frame}{Contenido}
+			\tableofcontents[currentsection, sectionstyle=show/shaded, subsectionstyle=show/show/shaded]
+		\end{frame}
+	}
+	
+	%% Slide de transición automático al inicio de cada subsección
+	\AtBeginSubsection[]{
+		\begin{frame}{Contenido}
+			\tableofcontents[currentsection, sectionstyle=show/shaded, subsectionstyle=show/shaded/hide]
+		\end{frame}
+	}
+	
+	%% ===========================
+	%% SECCIÓN 2.1
+	%% ===========================
+	\section{\texorpdfstring{\faServer}{} 2.1 Comprender la configuración de una infraestructura para hacer posible la automatización de la prueba}
+	
+	\subsection{\texorpdfstring{\faCogs}{} 2.1.1 Describir las necesidades de configuración de una infraestructura que posibilite la implementación de la automatización de la prueba (K2)}
+	
+	%% Slide introductorio 2.1.1 - Parte A: Concepto + Diagrama
+	\begin{frame}{\faCogs\ ¿Qué es la Capacidad de ser Probado?}
+		\begin{infobox}
+			\textbf{\faLightbulbO\ Concepto Clave:} La \textbf{capacidad de ser probado (testability)} del SSP es la disponibilidad de interfaces de software que permiten la realización de pruebas: \textbf{controlar} y \textbf{observar} el sistema.
+		\end{infobox}
+		\begin{columns}
+			\column{0.5\textwidth}
+			\begin{warningbox}
+				\textbf{\faExclamationTriangle\ Requisito No Funcional:}\\
+				La testabilidad es un requisito \textbf{no funcional} del sistema, usualmente hecho por un \textbf{arquitecto de software} con un \textbf{IAP}.
+			\end{warningbox}
+			\begin{keybox}
+				\textbf{\faKey\ K2:} Debe diseñarse \textbf{en paralelo} con las funcionalidades del SSP, no como una fase posterior.
+			\end{keybox}
+			\column{0.5\textwidth}
+			\begin{center}
+				\begin{tikzpicture}[scale=1.00]
+					% SSP en el centro
+					\draw[fill=primaryblue!20, rounded corners=5pt] (0.5,1.5) rectangle (4.5,3.5);
+					\node at (2.5,2.8) {\faDesktop};
+					\node[font=\bfseries] at (2.5,2.15) {SSP};
+					\node[font=\scriptsize] at (2.5,1.7) {Sistema Sujeto a Prueba};
+					% Interfaces
+					\draw[fill=accentgreen!25, rounded corners=3pt] (-0.2,4) rectangle (2.2,4.7);
+					\node[font=\scriptsize] at (1,4.35) {\faEye\ Observabilidad};
+					\draw[fill=warningorange!25, rounded corners=3pt] (2.8,4) rectangle (5.3,4.7);
+					\node[font=\scriptsize] at (4,4.35) {\faGamepad\ Controlabilidad};
+					% Flechas interfaces -> SSP
+					\draw[->, thick, accentgreen] (1,4) -- (1.5,3.5);
+					\draw[->, thick, warningorange] (4,4) -- (3.5,3.5);
+					% IAP
+					\draw[fill=premiumgold!30, rounded corners=3pt] (-1,0.2) rectangle (5.9,1);
+					\node[font=\scriptsize] at (2.5,0.6) {\faUser\ Ingeniero de Automatización + Arquitecto de SW};
+					\draw[->, thick, deepgray] (2.5,1) -- (2.5,1.5);
+				\end{tikzpicture}
+			\end{center}
+		\end{columns}
+	\end{frame}
+	
+	%% Slide introductorio 2.1.1 - Parte B: ¿Por qué es crucial?
+	\begin{frame}{\faCogs\ Capacidad de ser Probado: ¿Por qué es crucial?}
+		\begin{infobox}
+			\textbf{\faInfo\ Contexto:} Si el SSP no expone interfaces adecuadas, la automatización es \textbf{imposible}. Algunos ejemplos concretos:
+		\end{infobox}
+		\begin{columns}
+			\column{0.5\textwidth}
+			\textbf{\faQuestion\ Casos donde falla la testabilidad:}
+			\begin{itemize}[label=\textcolor{dangerred}{\faTimes}]
+				\item Sin nodos/elementos en el \textbf{Frontend}: la prueba de UI no puede localizar elementos
+				\item Sin \textbf{endpoints} en una API: no hay forma de invocar funcionalidades
+				\item Sin \textbf{logs observables}: imposible verificar resultados internos
+			\end{itemize}
+			\column{0.5\textwidth}
+			\textbf{\faCheckCircle\ Con buena testabilidad:}
+			\begin{itemize}[label=\textcolor{successgreen}{\faCheck}]
+				\item Identificadores de accesibilidad \textbf{disponibles}
+				\item Endpoints de API \textbf{documentados}
+				\item Variables de entorno \textbf{configurables}
+				\item Arquitectura \textbf{transparente} para el IAP
+			\end{itemize}
+		\end{columns}
+		\vspace{0.1cm}
+		\begin{advantagebox}
+			\textbf{\faRocket\ Conclusión:} La testabilidad es un \textbf{requisito no funcional} que el arquitecto de software debe planificar con participación del IAP desde el inicio del proyecto.
+		\end{advantagebox}
+	\end{frame}
+	
+	%% Slide: Diseño en paralelo
+	\begin{frame}{\faSitemap\ Diseño en Paralelo: SSP y Testabilidad}
+		\begin{infobox}
+			\textbf{\faInfo\ Principio:} La capacidad de ser probado debe diseñarse e implementarse \textbf{en paralelo} con el diseño y la implementación de las demás prestaciones del SSP.
+		\end{infobox}
+		\vspace{0.15cm}
+		\begin{center}
+			\begin{tikzpicture}[scale=0.72]
+				% Eje de tiempo
+				\draw[->, thick, deepgray] (0,0) -- (12,0) node[right] {\footnotesize Tiempo};
+				% Barra SSP funcionalidades
+				\draw[fill=primaryblue!30, rounded corners=3pt] (0.5,0.8) rectangle (11,1.8);
+				\node[font=\small\bfseries] at (5.75,1.3) {\faCode\ Diseño e Implementación del SSP};
+				% Barra testabilidad
+				\draw[fill=accentgreen!30, rounded corners=3pt] (0.5,-1.8) rectangle (11,-0.8);
+				\node[font=\small\bfseries] at (5.75,-1.3) {\faGears\ Diseño e Implementación de Testabilidad};
+				% Flechas de sincronía
+				\foreach \x in {2, 4.5, 7, 9.5} {
+					\draw[<->, thick, premiumgold!80!black] (\x,0.8) -- (\x,-0.8);
+				}
+				\node[font=\tiny, text=deepgray] at (5.75,-0.3) {Sincronización continua};
+			\end{tikzpicture}
+		\end{center}
+		\vspace{0.1cm}
+		\begin{center}
+			\colorbox{premiumgold!25}{\textbf{\faKey\ Punto Examen K2: La testabilidad NO es una fase posterior, es un proceso paralelo}}
+		\end{center}
+	\end{frame}
+	
+	%% Slide: Soluciones para la testabilidad
+	\begin{frame}{\faWrench\ Soluciones para mejorar la Testabilidad}
+		\begin{warningbox}
+			\textbf{\faBullseye\ Distintas soluciones requieren distintas configuraciones.}
+		\end{warningbox}
+		\vspace{0.3cm}
+		\begin{columns}
+			\column{0.33\textwidth}
+			\begin{center}
+				\begin{tikzpicture}[scale=1.1]
+					\draw[fill=primaryblue!25, rounded corners=5pt] (0,0) rectangle (3.5,3.5);
+					\node at (1.75,3.1) {\textbf{\faTag}};
+					\node[font=\footnotesize\bfseries] at (1.75,2.7) {Identificadores de};
+					\node[font=\footnotesize\bfseries] at (1.75,2.3) {Accesibilidad};
+					\draw[fill=white, rounded corners=2pt] (0.2,0.3) rectangle (3.3,2.0);
+					\node[font=\scriptsize] at (1.75,1.65) {Frameworks los generan};
+					\node[font=\scriptsize] at (1.75,1.35) {automáticamente o};
+					\node[font=\scriptsize] at (1.75,1.05) {desarrolladores los};
+					\node[font=\scriptsize] at (1.75,0.75) {establecen manualmente};
+				\end{tikzpicture}
+			\end{center}
+			
+			\column{0.33\textwidth}
+			\begin{center}
+				\begin{tikzpicture}[scale=1.1]
+					\draw[fill=accentgreen!25, rounded corners=5pt] (0,0) rectangle (3.5,3.5);
+					\node at (1.75,3.1) {\textbf{\faTerminal}};
+					\node[font=\footnotesize\bfseries] at (1.75,2.7) {Variables de};
+					\node[font=\footnotesize\bfseries] at (1.75,2.3) {Entorno del Sistema};
+					\draw[fill=white, rounded corners=2pt] (0.2,0.3) rectangle (3.3,2.0);
+					\node[font=\scriptsize] at (1.75,1.65) {Parámetros de la};
+					\node[font=\scriptsize] at (1.75,1.35) {aplicación modificables};
+					\node[font=\scriptsize] at (1.75,1.05) {para prueba más sencilla};
+					\node[font=\scriptsize] at (1.75,0.75) {vía administración};
+				\end{tikzpicture}
+			\end{center}
+			
+			\column{0.33\textwidth}
+			\begin{center}
+				\begin{tikzpicture}[scale=1.1]
+					\draw[fill=warningorange!25, rounded corners=5pt] (0,0) rectangle (3.5,3.5);
+					\node at (1.75,3.1) {\textbf{\faCloud}};
+					\node[font=\footnotesize\bfseries] at (1.75,2.7) {Variables de};
+					\node[font=\footnotesize\bfseries] at (1.75,2.3) {Despliegue};
+					\draw[fill=white, rounded corners=2pt] (0.2,0.3) rectangle (3.3,2.0);
+					\node[font=\scriptsize] at (1.75,1.65) {Similares a variables};
+					\node[font=\scriptsize] at (1.75,1.35) {del sistema, pero se};
+					\node[font=\scriptsize] at (1.75,1.05) {establecen \textbf{antes} de};
+					\node[font=\scriptsize] at (1.75,0.75) {iniciar el despliegue};
+				\end{tikzpicture}
+			\end{center}
+		\end{columns}
+	\end{frame}
+	
+	%% Slide: Los 3 pilares de la testabilidad
+	\begin{frame}{\faColumns\ Los 3 Pilares del Diseño de la Testabilidad}
+		\begin{center}
+			\begin{tikzpicture}[scale=1]
+				% Título central superior
+				\draw[fill=primaryblue!20, rounded corners=5pt] (2,4.2) rectangle (10,5.0);
+				\node[font=\bfseries\small] at (6,4.6) {\faCogs\ Capacidad de ser Probado del SSP};
+				
+				% Pilar Observabilidad
+				\draw[fill=accentgreen!25, rounded corners=5pt] (0,0) rectangle (3.8,4.0);
+				\node at (1.9,3.6) {\textbf{\faEye}};
+				\node[font=\small\bfseries, text=accentgreen!80!black] at (1.9,3.1) {Observabilidad};
+				\draw[dashed, accentgreen] (0.2,2.8) -- (3.6,2.8);
+				\node[font=\scriptsize, align=center, text width=3.4cm] at (1.9,1.5) {Interfaces para conocer el estado del SSP. Los casos de prueba verifican si los resultados reales coinciden con resultados esperados.};
+				
+				% Pilar Controlabilidad
+				\draw[fill=primaryblue!25, rounded corners=5pt] (4.1,0) rectangle (7.9,4.0);
+				\node at (6.0,3.6) {\textbf{\faGamepad}};
+				\node[font=\small\bfseries, text=primaryblue] at (6.0,3.1) {Controlabilidad};
+				\draw[dashed, primaryblue] (4.3,2.8) -- (7.7,2.8);
+				\node[font=\scriptsize, align=center, text width=3.4cm] at (6.0,1.5) {Interfaces para realizar acciones en el SSP: UI, llamadas a funciones, TCP/IP, USB, señales electrónicas.};
+				
+				% Pilar Transparencia
+				\draw[fill=warningorange!25, rounded corners=5pt] (8.2,0) rectangle (12,4.0);
+				\node at (10.1,3.6) {\textbf{\faFileTextO}};
+				\node[font=\small\bfseries, text=warningorange!80!black] at (10.1,3.1) {Transparencia};
+				\draw[dashed, warningorange] (8.4,2.8) -- (11.8,2.8);
+				\node[font=\scriptsize, align=center, text width=3.4cm] at (10.1,1.5) {Arquitectura con componentes e interfaces claros que ofrezcan observabilidad y controlabilidad en todos los niveles.};
+				
+				% Flechas hacia el título (terminan en el borde del cuadro)
+				\draw[->, thick, accentgreen] (1.9,4.0) -- (3.0,4.2);
+				\draw[->, thick, primaryblue] (6.0,4.0) -- (6.0,4.2);
+				\draw[->, thick, warningorange] (10.1,4.0) -- (9.0,4.2);
+			\end{tikzpicture}
+		\end{center}
+	\end{frame}
+	
+	%% Slide: Observabilidad en detalle
+	\begin{frame}{\faEye\ Pilar 1: Observabilidad}
+		\begin{advantagebox}
+			\textbf{\faEye\ Definición:} El SSP necesita proporcionar interfaces que \textbf{permitan conocerlo}: sus estados, salidas y comportamientos internos.
+		\end{advantagebox}
+		\begin{columns}
+			\column{0.55\textwidth}
+			\textbf{\faListUl\ ¿Para qué sirve?}
+			\begin{itemize}[label=\textcolor{accentgreen}{\faArrowRight}]
+				\item Los casos de prueba usan estas interfaces para \textbf{determinar si los resultados reales} son iguales a los \textbf{resultados esperados}
+				\item Permite verificar el \textbf{estado interno} del sistema
+				\item Fundamental para la \textbf{validación de oráculos}
+			\end{itemize}
+			\textbf{\faCode\ Ejemplos Técnicos:}
+			\begin{itemize}[label=\textcolor{primaryblue}{\faCode}]
+				\item \texttt{getText()}, \texttt{getAttribute()} en UI
+				\item Respuestas de endpoints REST
+				\item Logs y trazas del sistema
+			\end{itemize}
+			
+			\column{0.45\textwidth}
+			\begin{center}
+				\begin{tikzpicture}[scale=0.9]
+					% SSP
+					\draw[fill=primaryblue!20, rounded corners=4pt] (0.5,1) rectangle (3.5,3);
+					\node[font=\bfseries] at (2,2) {SSP};
+					
+					% Resultado real
+					\draw[fill=accentgreen!20, rounded corners=4pt] (4,1.5) rectangle (6.5,2.5);
+					\node[font=\scriptsize\bfseries, align=center] at (5.25,2) {Resultado\\Real};
+					
+					% Resultado esperado
+					\draw[fill=premiumgold!25, rounded corners=4pt] (4,3.2) rectangle (6.5,4.2);
+					\node[font=\scriptsize\bfseries, align=center] at (5.25,3.7) {Resultado\\Esperado};
+					
+					% Comparación
+					\draw[fill=successgreen!25, rounded corners=4pt] (4,0) rectangle (6.5,1.2);
+					\node[font=\scriptsize\bfseries, align=center, text=successgreen!80!black] at (5.25,0.6) {\faCheckCircle\ Validación};
+					
+					% Flechas
+					% SSP → Resultado Real (coloreada)
+					\draw[->, thick, primaryblue] (3.5,2) -- (4,2);
+					% Resultado Real → Validación (directo hacia abajo)
+					\draw[->, thick, deepgray] (5.25,1.5) -- (5.25,1.2);
+					% Resultado Esperado → Validación (rodea por la derecha, sin cruzar Resultado Real)
+					\draw[->, thick, deepgray] (6.5,3.7) -- (7.0,3.7) -- (7.0,0.6) -- (6.5,0.6);
+					
+					% Interface de observabilidad
+					\node[font=\small, text=accentgreen!80!black] at (3.8,2.3) {\faEye};
+				\end{tikzpicture}
+			\end{center}
+		\end{columns}
+	\end{frame}
+	
+	%% Slide: Controlabilidad en detalle
+	\begin{frame}{\faGamepad\ Pilar 2: Controlabilidad}
+		\begin{infobox}
+			\textbf{\faGamepad\ Definición:} El SSP necesita proporcionar interfaces para \textbf{realizar acciones} en él. \textbf{\faKey\ K2:} Sin controlabilidad, las pruebas automatizadas \textbf{no pueden interactuar} con el SSP.
+		\end{infobox}
+		\begin{columns}
+			\column{0.5\textwidth}
+			\textbf{\faListOl\ Tipos de Interfaces de Control:}
+			\begin{enumerate}[label=\textcolor{primaryblue}{\faArrowRight\ \arabic*}]
+				\item \textbf{Elementos de UI}: Botones, campos
+				\item \textbf{Llamadas a funciones}: Métodos, APIs
+				\item \textbf{Comunicación TCP/IP}: Protocolos de red
+				\item \textbf{Bus USB}: Dispositivos físicos
+				\item \textbf{Señales electrónicas}: Conmutadores físicos/lógicos
+				\item \textbf{Variables de entorno}: Parámetros configurables
+			\end{enumerate}
+			
+			\column{0.5\textwidth}
+			\begin{center}
+				\begin{tikzpicture}[scale=1]
+					% Centro: SSP
+					\draw[fill=primaryblue!20, rounded corners=4pt] (2,2) rectangle (4.5,3.5);
+					\node[font=\bfseries\small] at (3.25,2.75) {\faServer\ SSP};
+					
+					% Fuentes de control alrededor
+					\draw[fill=accentgreen!20, rounded corners=3pt] (0,4.2) rectangle (2.5,4.9);
+					\node[font=\scriptsize] at (1.25,4.55) {\faMousePointer\ UI};
+					
+					\draw[fill=warningorange!20, rounded corners=3pt] (4,4.2) rectangle (6.5,4.9);
+					\node[font=\scriptsize] at (5.25,4.55) {\faCode\ Funciones};
+					
+					\draw[fill=purplecolor!15, rounded corners=3pt] (0,0.5) rectangle (2.5,1.2);
+					\node[font=\scriptsize] at (1.25,0.85) {\faWifi\ TCP/IP};
+					
+					\draw[fill=cyancolor!20, rounded corners=3pt] (4,0.5) rectangle (6.5,1.2);
+					\node[font=\scriptsize] at (5.25,0.85) {\faUsb\ USB/Señales};
+					
+					% Flechas hacia SSP
+					\draw[->, thick, accentgreen] (1.5,4.2) -- (2.5,3.5);
+					\draw[->, thick, warningorange] (5.0,4.2) -- (4.0,3.5);
+					\draw[->, thick, purplecolor] (1.5,1.2) -- (2.5,2.0);
+					\draw[->, thick, cyancolor] (5.0,1.2) -- (4.0,2.0);
+				\end{tikzpicture}
+			\end{center}
+		\end{columns}
+	\end{frame}
+	
+	%% Slide: Transparencia de arquitectura
+	\begin{frame}{\faFileTextO\ Pilar 3: Transparencia de la Arquitectura}
+		\begin{warningbox}
+			\textbf{\faFileTextO\ Definición:} La documentación de la arquitectura necesita proporcionar \textbf{componentes e interfaces claros y comprensibles} en todos los niveles de prueba.
+		\end{warningbox}
+		\begin{columns}
+			\column{0.55\textwidth}
+			\textbf{\faCheckSquare\ ¿Qué debe ofrecer?}
+			\begin{itemize}[label=\textcolor{primaryblue}{\faSearchPlus}]
+				\item \textbf{Observabilidad} en todos los niveles de prueba
+				\item \textbf{Controlabilidad} documentada para el IAP
+				\item \textbf{Fomento de la calidad} a través del diseño
+				\item Visibilidad de \textbf{interfaces entre componentes}
+			\end{itemize}
+			\begin{advantagebox}
+				\textbf{\faStar\ Impacto:} Un arquitecto que diseña pensando en la testabilidad reduce drásticamente el tiempo de implementación de la automatización.
+			\end{advantagebox}
+			
+			\column{0.45\textwidth}
+			\begin{center}
+				\begin{tikzpicture}[scale=1.0]
+					% Capas de arquitectura
+					\draw[fill=primaryblue!20, rounded corners=3pt] (0,4.5) rectangle (5,5.2);
+					\node[font=\scriptsize] at (2.5,4.85) {\faGlobe\ Capa de Presentación};
+					
+					\draw[fill=accentgreen!20, rounded corners=3pt] (0,3.5) rectangle (5,4.2);
+					\node[font=\scriptsize] at (2.5,3.85) {\faCogs\ Capa de Negocio};
+					
+					\draw[fill=warningorange!20, rounded corners=3pt] (0,2.5) rectangle (5,3.2);
+					\node[font=\scriptsize] at (2.5,2.85) {\faDatabase\ Capa de Datos};
+					
+					% Interfaces visibles
+					\draw[<->, dashed, thick, premiumgold!80!black] (5.2,4.85) -- (6.5,4.85);
+					\draw[<->, dashed, thick, premiumgold!80!black] (5.2,3.85) -- (6.5,3.85);
+					\draw[<->, dashed, thick, premiumgold!80!black] (5.2,2.85) -- (6.5,2.85);
+					
+					\node[font=\tiny, text=premiumgold!80!black] at (6.0,4.2) {Interfaz};
+					\node[font=\tiny, text=premiumgold!80!black] at (6.0,3.2) {Interfaz};
+					\node[font=\tiny, text=premiumgold!80!black] at (6.0,5.2) {Interfaz};
+					
+					% IAP accede
+					\draw[fill=deepgray!10, rounded corners=3pt] (5.5,1.5) rectangle (7,2.2);
+					\node[font=\scriptsize] at (6.25,1.85) {\faUser\ IAP};
+					\draw[->, thick, deepgray] (6.25,2.2) -- (6.25,2.85);
+				\end{tikzpicture}
+			\end{center}
+		\end{columns}
+	\end{frame}
+	
+	%% ===========================
+	%% SUBSECCIÓN 2.1.2
+	%% ===========================
+	\subsection{\texorpdfstring{\faCloudUpload}{} 2.1.2 Explicar cómo se utiliza la automatización de la prueba en diferentes entornos (K2)}
+	
+	%% Slide: Visión general de entornos
+	\begin{frame}{\faEnvira\ Entornos para la Automatización de Pruebas}
+		\begin{infobox}
+			\textbf{\faInfo\ Contexto:} Diferentes tipos de pruebas automatizadas se ejecutan en diferentes entornos. La mayoría de proyectos disponen de uno o más entornos de prueba que pueden crearse con \textbf{contenedores, virtualización} u otros enfoques.
+		\end{infobox}
+		\vspace{0.3cm}
+		\begin{center}
+			\begin{tikzpicture}[scale=0.95]
+				% Pipeline de entornos (cajas: y=0.8 a y=2.5, altura=1.7)
+				\draw[fill=primaryblue!20, rounded corners=4pt] (0,0.8) rectangle (2.2,2.5);
+				\node[font=\scriptsize] at (1.1,2.15) {\faLaptop};
+				\node[font=\scriptsize] at (1.1,1.65) {Desarrollo};
+				\node[font=\scriptsize] at (1.1,1.2) {Local};
+				
+				\draw[fill=accentgreen!20, rounded corners=4pt] (2.6,0.8) rectangle (4.8,2.5);
+				\node[font=\scriptsize] at (3.7,2.15) {\faGavel};
+				\node[font=\scriptsize] at (3.7,1.65) {Construcción};
+				\node[font=\scriptsize] at (3.7,1.2) {(Build)};
+				
+				\draw[fill=warningorange!20, rounded corners=4pt] (5.2,0.8) rectangle (7.4,2.5);
+				\node[font=\scriptsize] at (6.3,2.15) {\faLink};
+				\node[font=\scriptsize] at (6.3,1.65) {Integración};
+				
+				\draw[fill=purplecolor!15, rounded corners=4pt] (7.8,0.8) rectangle (10,2.5);
+				\node[font=\scriptsize] at (8.9,2.15) {\faFlask};
+				\node[font=\scriptsize] at (8.9,1.65) {Preproducción};
+				
+				\draw[fill=successgreen!20, rounded corners=4pt] (10.4,0.8) rectangle (12.6,2.5);
+				\node[font=\scriptsize] at (11.5,2.15) {\faGlobe};
+				\node[font=\scriptsize] at (11.5,1.65) {Producción};
+				\node[font=\scriptsize] at (11.5,1.2) {(Operación)};
+				
+				% Flechas (centradas verticalmente en los cuadros)
+				\draw[->, thick, deepgray] (2.2,1.65) -- (2.6,1.65);
+				\draw[->, thick, deepgray] (4.8,1.65) -- (5.2,1.65);
+				\draw[->, thick, deepgray] (7.4,1.65) -- (7.8,1.65);
+				\draw[->, thick, deepgray] (10.0,1.65) -- (10.4,1.65);
+				
+				% Tipos de prueba por entorno
+				\node[font=\scriptsize, text=primaryblue] at (1.1,0.4) {Comp. / UI};
+				\node[font=\scriptsize, text=accentgreen!70!black] at (3.7,0.4) {Comp. / CI-CD};
+				\node[font=\scriptsize, text=warningorange!80!black] at (6.3,0.4) {Sistema / IPA};
+				\node[font=\scriptsize, text=purplecolor] at (8.9,0.4) {No Funcional};
+				\node[font=\scriptsize, text=successgreen!80!black] at (11.5,0.4) {Monitoreo};
+			\end{tikzpicture}
+		\end{center}
+		\begin{keybox}
+			\textbf{\faKey\ Punto Examen K2:} Cada entorno tiene un \textbf{propósito específico} y soporta distintos tipos de prueba automatizada.
+		\end{keybox}
+	\end{frame}
+	%% Slide: Entorno de desarrollo local
+	\begin{frame}{\faLaptop\ Entorno 1: Desarrollo Local}
+		\begin{columns}
+			\column{0.55\textwidth}
+			\begin{infobox}
+				\textbf{\faLaptop\ Propósito:} Donde se crea inicialmente el software y se prueban los \textbf{componentes} para verificar la adecuación funcional.
+			\end{infobox}
+			\textbf{\faCheckSquare\ Tipos de prueba posibles:}
+			\begin{itemize}[label=\textcolor{primaryblue}{\faCode}]
+				\item \textbf{Prueba de componentes} (unitarias)
+				\item \textbf{Prueba de interfaz gráfica} (GUI)
+				\item \textbf{Prueba de IPA} (API)
+				\item \textbf{Prueba de caja blanca} mediante EDI (IDE)
+			\end{itemize}
+			\begin{advantagebox}
+				\textbf{\faStar\ Ventaja:} La prueba de caja blanca en el EDI permite identificar \textbf{problemas de codificación y calidad tan pronto como sea posible}.
+			\end{advantagebox}
+			
+			\column{0.45\textwidth}
+			\begin{center}
+				\begin{tikzpicture}[scale=1.3]
+					% Desarrollador/IAP
+					\draw[fill=deepgray!10, rounded corners=4pt] (0.5,4.5) rectangle (3,5.5);
+					\node[font=\scriptsize] at (1.75,5.2) {\faUser\ \faCode};
+					\node[font=\scriptsize] at (1.75,4.8) {Desarrollador / IAP};
+					
+					% EDI
+					\draw[fill=primaryblue!25, rounded corners=4pt] (0,2.8) rectangle (3.5,4.2);
+					\node[font=\scriptsize] at (1.75,3.8) {\faDesktop\ EDI};
+					\node[font=\scriptsize] at (1.75,3.4) {(VS Code, IntelliJ)};
+					\node[font=\scriptsize] at (1.75,3.05) {Caja blanca activa};
+					
+					% Tipos de prueba
+					\draw[fill=accentgreen!15, rounded corners=3pt] (0,0.2) rectangle (1.6,1.5);
+					\node[font=\scriptsize] at (0.8,1.1) {\faPuzzlePiece};
+					\node[font=\scriptsize] at (0.8,0.7) {Componente};
+					\node[font=\scriptsize] at (0.8,0.4) {/ GUI / API};
+					
+					\draw[fill=warningorange!15, rounded corners=3pt] (1.9,0.2) rectangle (3.5,1.5);
+					\node[font=\scriptsize] at (2.7,1.1) {\faSearch};
+					\node[font=\scriptsize] at (2.7,0.7) {Caja blanca};
+					\node[font=\scriptsize] at (2.7,0.4) {análisis};
+					
+					% Flechas
+					\draw[->, thick] (1.75,4.5) -- (1.75,4.2);
+					\draw[->, thick] (1.2,2.8) -- (0.8,1.5);
+					\draw[->, thick] (2.3,2.8) -- (2.7,1.5);
+				\end{tikzpicture}
+			\end{center}
+		\end{columns}
+	\end{frame}
+	
+	%% Slide: Entorno de construcción
+	\begin{frame}{\faGavel\ Entorno 2: Construcción (Build)}
+		\begin{columns}
+			\column{0.55\textwidth}
+			\begin{warningbox}
+				\textbf{\faCogs\ Objetivo:} Construir el software y ejecutar pruebas que comprueben la corrección de la construcción en un ecosistema \textbf{DevOps / CI-CD}.
+			\end{warningbox}
+			\textbf{\faList\ Características:}
+			\begin{itemize}[label=\textcolor{accentgreen}{\faArrowRight}]
+				\item Puede ser entorno local o agente CI/CD
+				\item Pruebas de \textbf{bajo nivel} (Componentes)
+				\item \textbf{Análisis estático} del código
+				\item \textbf{Sin despliegue real} en otros entornos
+			\end{itemize}
+			\begin{infobox}
+				\textbf{\faCodeFork\ Herramientas Típicas:} Jenkins, GitHub Actions, GitLab CI, Azure DevOps
+			\end{infobox}
+			
+			\column{0.45\textwidth}
+			\begin{center}
+				\begin{tikzpicture}[scale=1.2]
+					% Pipeline CI/CD
+					\draw[fill=accentgreen!20, rounded corners=4pt] (0,4) rectangle (4,5);
+					\node[font=\footnotesize\bfseries] at (2,4.6) {\faCodeFork\ Commit de Código};
+					
+					\draw[->, thick] (2,4) -- (2,3.5);
+					
+					\draw[fill=primaryblue!20, rounded corners=4pt] (0,2.7) rectangle (4,3.5);
+					\node[font=\footnotesize\bfseries] at (2,3.1) {\faGavel\ Build / Compilación};
+					
+					\draw[->, thick] (2,2.7) -- (2,2.2);
+					
+					\draw[fill=warningorange!20, rounded corners=4pt] (0,1.4) rectangle (4,2.2);
+					\node[font=\footnotesize\bfseries] at (2,1.8) {\faFlask\ Pruebas Bajo Nivel};
+					
+					\draw[->, thick] (2,1.4) -- (2,0.9);
+					
+					\draw[fill=successgreen!20, rounded corners=4pt] (0,0.1) rectangle (4,0.9);
+					\node[font=\footnotesize\bfseries] at (2,0.5) {\faSearch\ Análisis Estático};
+					
+					% Agente CI/CD
+					\draw[dashed, thick, deepgray] (-0.5,0) rectangle (4.5,5.2);
+					\node[font=\tiny, text=deepgray] at (2,-0.3) {Agente CI/CD};
+				\end{tikzpicture}
+			\end{center}
+		\end{columns}
+	\end{frame}
+	
+	%% Slide: Entorno de integración
+	\begin{frame}[shrink=8]{\faLink\ Entorno 3: Integración}
+		\begin{columns}
+			\column{0.55\textwidth}
+			\begin{advantagebox}
+				\small\textbf{\faLink\ Propósito:} Primera etapa con una versión candidata del SSP \textbf{totalmente integrada} con otros sistemas. Aquí se ejecuta el juego de pruebas \textbf{completamente automatizado}.
+			\end{advantagebox}
+			\textbf{\faCheckSquare\ Características Clave:}
+			\begin{itemize}[label=\textcolor{primaryblue}{\faArrowRight}, itemsep=1pt]
+				\item Pruebas de UI \textbf{y} pruebas de IPA completas
+				\item Solo \textbf{caja negra}: integración de sistemas y aceptación
+				\item \textbf{Primer entorno de monitoreo} activo
+				\item Investigación eficiente de defectos/fallos
+			\end{itemize}
+			\begin{warningbox}
+				\small\textbf{\faExclamationTriangle\ Importante:} Este es el \textbf{primer entorno donde se debe monitorizar} lo que ocurre en segundo plano durante el uso del SSP.
+			\end{warningbox}
+			
+			\column{0.45\textwidth}
+			\begin{center}
+				\begin{tikzpicture}[scale=1.25]
+					% SSP (ancho, centrado — conexiones en x=1.1 y x=4.5)
+					\draw[fill=primaryblue!25, rounded corners=4pt] (0.3,3.3) rectangle (5.3,4.3);
+					\node[font=\small\bfseries] at (2.8,3.8) {\faServer\ SSP};
+					
+					% Monitoreo (encima, centrado en x=2.8)
+					\draw[fill=successgreen!15, rounded corners=3pt] (1.8,4.6) rectangle (3.8,5.3);
+					\node[font=\scriptsize\bfseries] at (2.8,4.95) {\faAreaChart\ Monitoreo};
+					
+					% Sistema A (izquierda, centrado en x=1.1)
+					\draw[fill=accentgreen!20, rounded corners=3pt] (0.1,2.0) rectangle (2.1,3.0);
+					\node[font=\scriptsize\bfseries] at (1.1,2.5) {\faDatabase\ Sistema A};
+					
+					% Sistema B (derecha, centrado en x=4.5)
+					\draw[fill=accentgreen!20, rounded corners=3pt] (3.5,2.0) rectangle (5.5,3.0);
+					\node[font=\scriptsize\bfseries] at (4.5,2.5) {\faCloud\ Sistema B};
+					
+					% Pruebas UI (bajo Sistema A)
+					\draw[fill=warningorange!20, rounded corners=3pt] (0.0,0.3) rectangle (2.2,1.6);
+					\node[font=\scriptsize\bfseries] at (1.1,1.2) {\faMousePointer\ Pruebas UI};
+					\node[font=\tiny] at (1.1,0.7) {(Caja negra)};
+					
+					% Pruebas IPA (bajo Sistema B)
+					\draw[fill=purplecolor!15, rounded corners=3pt] (3.4,0.3) rectangle (5.6,1.6);
+					\node[font=\scriptsize\bfseries] at (4.5,1.2) {\faPlug\ Pruebas IPA};
+					\node[font=\tiny] at (4.5,0.7) {(Caja negra)};
+					
+					% Flechas verticales limpias
+					\draw[->, thick, successgreen] (2.8,4.6) -- (2.8,4.3);
+					\draw[<->, thick, accentgreen] (1.1,3.0) -- (1.1,3.3);
+					\draw[<->, thick, accentgreen] (4.5,3.0) -- (4.5,3.3);
+				\end{tikzpicture}
+			\end{center}
+		\end{columns}
+	\end{frame}
+	
+	%% Slide: Entorno de preproducción
+	\begin{frame}{\faFlask\ Entorno 4: Preproducción}
+		\begin{columns}
+			\column{0.55\textwidth}
+			\begin{infobox}
+				\textbf{\faFlask\ Propósito Principal:} Evaluar las características de calidad \textbf{no funcionales} (eficiencia de desempeño, etc.) en el entorno que guarda \textbf{el mayor parecido posible con producción}.
+			\end{infobox}
+			\vspace{0.3cm}
+			\textbf{\faListUl\ Actividades en Preproducción:}
+			\begin{itemize}[label=\textcolor{purplecolor}{\faArrowRight}]
+				\item Pruebas \textbf{no funcionales} concentradas aquí
+				\item Pruebas de \textbf{aceptación de usuario} (UAT) por implicados de negocio
+				\item Ejecución opcional del \textbf{juego de pruebas automatizado}
+				\item \textbf{Monitoreo activo} del entorno
+			\end{itemize}
+			\vspace{0.2cm}
+			\begin{keybox}
+				\textbf{\faKey\ Nota:} Las pruebas no funcionales pueden realizarse en cualquier entorno, pero se \textbf{concentran} en preproducción por su similitud con producción.
+			\end{keybox}
+			
+			\column{0.45\textwidth}
+			\vspace{-1.8cm}
+			\begin{center}
+				\begin{tikzpicture}[scale=1.0]
+					% Área de preproducción
+					\draw[dashed, thick, purplecolor] (0,0) rectangle (5.5,5.5);
+					\node[font=\tiny, text=purplecolor] at (2.75,5.3) {Entorno de Preproducción};
+					
+					% Copia de producción
+					\draw[fill=purplecolor!15, rounded corners=4pt] (0.5,3.5) rectangle (5,4.8);
+					\node[font=\footnotesize\bfseries] at (2.75,4.4) {\faClone\ Réplica de Producción};
+					\node[font=\tiny] at (2.75,4.0) {Datos similares a producción};
+					
+					% Pruebas no funcionales
+					\draw[fill=warningorange!20, rounded corners=3pt] (0.3,1.8) rectangle (2.5,3.2);
+					\node[font=\tiny\bfseries] at (1.4,2.7) {\faTachometer};
+					\node[font=\tiny] at (1.4,2.35) {Rendimiento};
+					\node[font=\tiny] at (1.4,2.05) {/ Carga};
+					
+					\draw[fill=accentgreen!20, rounded corners=3pt] (3.0,1.8) rectangle (5.2,3.2);
+					\node[font=\tiny\bfseries] at (4.1,2.7) {\faUsers};
+					\node[font=\tiny] at (4.1,2.35) {UAT con};
+					\node[font=\tiny] at (4.1,2.05) {Implicados};
+					
+					% Monitoreo
+					\draw[fill=successgreen!15, rounded corners=3pt] (1.3,0.3) rectangle (4.2,1.5);
+					\node[font=\tiny\bfseries] at (2.75,1.1) {\faAreaChart\ Monitoreo Activo};
+					\node[font=\tiny] at (2.75,0.65) {Segunda capa de monitoreo};
+					
+					% Flechas
+					\draw[->, thick] (2.75,3.5) -- (1.4,3.2);
+					\draw[->, thick] (2.75,3.5) -- (4.1,3.2);
+					\draw[->, thick] (2.75,1.8) -- (2.75,1.5);
+				\end{tikzpicture}
+			\end{center}
+		\end{columns}
+	\end{frame}
+	
+	%% Slide: Entorno de producción
+	\begin{frame}{\faGlobe\ Entorno 5: Producción / Operación}
+		\begin{disadvantagebox}
+			\textbf{\faGlobe\ Propósito:} Evaluar características de calidad funcionales y no funcionales en \textbf{tiempo real} mientras los usuarios interactúan con el sistema desplegado, con supervisión.
+		\end{disadvantagebox}
+		\begin{columns}
+			\column{0.5\textwidth}
+			\textbf{\faBullseye\ Buenas Prácticas en Producción:}
+			\begin{enumerate}[label=\textcolor{successgreen}{\faStar\ \arabic*}]
+				\item \textbf{Lanzamiento Canario}: Pequeño porcentaje de usuarios recibe la nueva versión
+				\item \textbf{Despliegue Azul/Verde}: Dos ambientes alternos para cambios sin downtime
+				\item \textbf{Prueba A/B}: Comparación de versiones con usuarios reales
+			\end{enumerate}
+			\column{0.5\textwidth}
+			\begin{center}
+				\begin{tikzpicture}[scale=1.00]
+					% Nodo usuarios (centrado en x=3.0)
+					\node[font=\normalsize] at (3.0,5.4) {\faUsers};
+					\node[font=\scriptsize\bfseries] at (3.0,6.05) {Usuarios Reales};
+					
+					% 3 cajas alineadas horizontalmente (centros en x=1.0, 3.0, 5.0)
+					\draw[fill=successgreen!20, rounded corners=3pt] (0.0,3.4) rectangle (2.0,4.6);
+					\node[font=\scriptsize\bfseries] at (1.0,4.2) {\faFlag};
+					\node[font=\scriptsize] at (1.0,3.9) {Canario};
+					\node[font=\scriptsize] at (1.0,3.6) {5\% usuarios};
+					
+					\draw[fill=primaryblue!20, rounded corners=3pt] (2.2,3.4) rectangle (3.8,4.6);
+					\node[font=\scriptsize\bfseries] at (3.0,4.2) {\faExchange};
+					\node[font=\scriptsize] at (3.0,3.9) {Azul/};
+					\node[font=\scriptsize] at (3.0,3.6) {Verde};
+					
+					\draw[fill=warningorange!20, rounded corners=3pt] (4.0,3.4) rectangle (6.0,4.6);
+					\node[font=\scriptsize\bfseries] at (5.0,4.2) {\faLegal};
+					\node[font=\scriptsize] at (5.0,3.9) {Prueba};
+					\node[font=\scriptsize] at (5.0,3.6) {A/B};
+					
+					% Flechas desde usuarios hacia centro-top de cada caja
+					\draw[->, thick, deepgray] (3.0,5.0) -- (1.0,4.6);
+					\draw[->, thick, deepgray] (3.0,5.0) -- (3.0,4.6);
+					\draw[->, thick, deepgray] (3.0,5.0) -- (5.0,4.6);
+					
+					% Caja supervisión continua (ancho completo, centrada)
+					\draw[fill=dangerred!15, rounded corners=3pt] (0.5,1.6) rectangle (5.5,3.0);
+					\node[font=\small\bfseries] at (3.0,2.6) {\faEye\ Supervisión Continua};
+					\node[font=\scriptsize] at (3.0,2.2) {Alertas en tiempo real};
+					\node[font=\scriptsize] at (3.0,1.9) {Métricas de desempeño};
+					
+					% Flecha hacia supervisión (desde centro de las 3 cajas)
+					\draw[->, thick, deepgray] (3.0,3.4) -- (3.0,3.0);
+				\end{tikzpicture}
+			\end{center}
+		\end{columns}
+	\end{frame}
+	
+	%% ===========================
+	%% SECCIÓN 2.2
+	%% ===========================
+	\section{\texorpdfstring{\faSearch}{} 2.2 Proceso de evaluación para seleccionar las herramientas y estrategias adecuadas}
+	
+	\subsection{\texorpdfstring{\faFilter}{} 2.2.1 Analizar un sistema sujeto a prueba para determinar la solución de automatización de la prueba adecuada (K4)}
+	
+	%% Slide: Análisis del SSP
+	\begin{frame}{\faFilter\ Análisis del SSP: El Punto de Partida (K4)}
+		\begin{infobox}
+			\textbf{\faLightbulbO\ Principio:} Cada SSP puede ser diferente. El IAP debe \textbf{reunir los requisitos} teniendo en cuenta el alcance y las capacidades del SSP para contar con una solución de automatización adecuada.
+		\end{infobox}
+		\vspace{0.3cm}
+		\begin{columns}
+			\column{0.5\textwidth}
+			\textbf{\faUsers\ Investigación Colaborativa:}
+			\begin{itemize}[label=\textcolor{primaryblue}{\faArrowRight}]
+				\item \textbf{IAP} — perspectiva técnica
+				\item \textbf{Probadores manuales} — riesgos funcionales
+				\item \textbf{Implicados de negocio} — valor y prioridades
+				\item \textbf{Analistas de negocio} — requisitos del sistema
+			\end{itemize}
+			\vspace{0.2cm}
+			\begin{warningbox}
+				\textbf{\faExclamationTriangle\ Objetivo:} Identificar tantos \textbf{riesgos y mitigaciones} como sea posible para contar con una solución beneficiosa para el futuro.
+			\end{warningbox}
+			\column{0.5\textwidth}
+			\vspace{-2.5cm}
+			\begin{center}
+				\begin{tikzpicture}[scale=0.8]
+					% SSP en centro
+					\draw[fill=primaryblue!25, rounded corners=5pt] (1.5,2) rectangle (4.5,3.5);
+					\node[font=\bfseries\small] at (3.0,2.75) {\faServer\ SSP};
+					
+					% Actores alrededor (cajas más altas para que el texto respire)
+					\draw[fill=accentgreen!20, rounded corners=3pt] (0,4.2) rectangle (2.2,5.2);
+					\node[font=\scriptsize\bfseries] at (1.1,4.9) {\faUser};
+					\node[font=\scriptsize] at (1.1,4.5) {IAP};
+					
+					\draw[fill=warningorange!20, rounded corners=3pt] (3.8,4.2) rectangle (6.0,5.2);
+					\node[font=\scriptsize\bfseries] at (4.9,4.9) {\faUserMd};
+					\node[font=\scriptsize] at (4.9,4.5) {Probadores};
+					
+					\draw[fill=purplecolor!15, rounded corners=3pt] (0,0.3) rectangle (2.2,1.3);
+					\node[font=\scriptsize\bfseries] at (1.1,1.0) {\faBriefcase};
+					\node[font=\scriptsize] at (1.1,0.6) {Negocio};
+					
+					\draw[fill=cyancolor!20, rounded corners=3pt] (3.8,0.3) rectangle (6.0,1.3);
+					\node[font=\scriptsize\bfseries] at (4.9,1.0) {\faFileTextO};
+					\node[font=\scriptsize] at (4.9,0.6) {Analistas};
+					
+					% Flechas hacia SSP
+					\draw[->, thick, accentgreen] (1.6,4.2) -- (2.2,3.5);
+					\draw[->, thick, warningorange] (4.4,4.2) -- (3.8,3.5);
+					\draw[->, thick, purplecolor] (1.6,1.3) -- (2.2,2.0);
+					\draw[->, thick, cyancolor] (4.4,1.3) -- (3.8,2.0);
+					
+					% Banda central de análisis colaborativo
+					\draw[fill=premiumgold!25, rounded corners=3pt] (0.5,5.55) rectangle (5.5,6.05);
+					\node[font=\scriptsize\bfseries] at (3.0,5.80) {Análisis colaborativo};
+				\end{tikzpicture}
+			\end{center}
+		\end{columns}
+	\end{frame}
+	
+	%% Slide: Tipos de aplicaciones y automatización
+	\begin{frame}{\faDesktop\ Tipos de Aplicaciones: Diferente Automatización}
+		\begin{warningbox}
+			\textbf{\faInfo\ Contexto:} Los distintos tipos de aplicaciones necesitan \textbf{diferentes tipos de automatización} desde un punto de vista técnico.
+		\end{warningbox}
+		\vspace{0.3cm}
+		\begin{center}
+			\begin{tikzpicture}[scale=1.1]
+				% Web
+				\draw[fill=primaryblue!20, rounded corners=5pt] (0,0) rectangle (2.8,3.8);
+				\node at (1.4,3.4) {\textbf{\faGlobe}};
+				\node[font=\small\bfseries] at (1.4,3.0) {Web};
+				\draw[dashed] (0.2,2.7) -- (2.6,2.7);
+				\node[font=\scriptsize] at (1.4,2.4) {Selenium};
+				\node[font=\scriptsize] at (1.4,2.1) {Playwright};
+				\node[font=\scriptsize] at (1.4,1.8) {Cypress};
+				\node[font=\scriptsize, align=center, text width=2.5cm] at (1.4,1.1) {UI Automation con WebDriver};
+				
+				% Mobile
+				\draw[fill=accentgreen!20, rounded corners=5pt] (3.1,0) rectangle (5.9,3.8);
+				\node at (4.5,3.4) {\textbf{\faMobile}};
+				\node[font=\small\bfseries] at (4.5,3.0) {Móvil};
+				\draw[dashed] (3.3,2.7) -- (5.7,2.7);
+				\node[font=\scriptsize] at (4.5,2.4) {Appium};
+				\node[font=\scriptsize] at (4.5,2.1) {XCUITest};
+				\node[font=\scriptsize] at (4.5,1.8) {Espresso};
+				\node[font=\scriptsize, align=center, text width=2.5cm] at (4.5,1.1) {Gestos y capacidades nativas};
+				
+				% API / Web Service
+				\draw[fill=warningorange!20, rounded corners=5pt] (6.2,0) rectangle (9.0,3.8);
+				\node at (7.6,3.4) {\textbf{\faPlug}};
+				\node[font=\small\bfseries] at (7.6,3.0) {API/Servicio};
+				\draw[dashed] (6.4,2.7) -- (8.8,2.7);
+				\node[font=\scriptsize] at (7.6,2.4) {REST Assured};
+				\node[font=\scriptsize] at (7.6,2.1) {Postman/Newman};
+				\node[font=\scriptsize] at (7.6,1.8) {Karate DSL};
+				\node[font=\scriptsize, align=center, text width=2.5cm] at (7.6,1.1) {Contratos y respuestas HTTP};
+				
+				% Desktop
+				\draw[fill=purplecolor!15, rounded corners=5pt] (9.3,0) rectangle (12.1,3.8);
+				\node at (10.7,3.4) {\textbf{\faDesktop}};
+				\node[font=\small\bfseries] at (10.7,3.0) {Desktop};
+				\draw[dashed] (9.5,2.7) -- (11.9,2.7);
+				\node[font=\scriptsize] at (10.7,2.4) {WinAppDriver};
+				\node[font=\scriptsize] at (10.7,2.1) {PyAutoGUI};
+				\node[font=\scriptsize] at (10.7,1.8) {TestComplete};
+				\node[font=\scriptsize, align=center, text width=2.5cm] at (10.7,1.1) {Elementos nativos del OS};
+			\end{tikzpicture}
+		\end{center}
+	\end{frame}
+	
+	%% Slide: Requisitos del enfoque de automatización
+	\begin{frame}{\faClipboard\ Requisitos del Enfoque de Automatización (K4)}
+		\begin{infobox}
+			\textbf{\faClipboard\ Análisis Requerido:} El IAP debe definir los requisitos de un enfoque y una arquitectura de automatización de la prueba teniendo en cuenta los siguientes factores:
+		\end{infobox}
+		\vspace{0.3cm}
+		\begin{columns}
+			\column{0.5\textwidth}
+			\begin{itemize}[label=\textcolor{primaryblue}{\faCheckCircle}]
+				\item ¿Qué \textbf{actividades del proceso} deben automatizarse? \\ \textit{\tiny(gestión, diseño, generación, ejecución)}
+				\item ¿Qué \textbf{niveles de prueba} deben soportarse?
+				\item ¿Qué \textbf{tipos de prueba} deben soportarse?
+				\item ¿Qué \textbf{roles y habilidades} deben soportarse?
+			\end{itemize}
+			
+			\column{0.5\textwidth}
+			\begin{itemize}[label=\textcolor{accentgreen}{\faCheckCircle}]
+				\item ¿Qué \textbf{líneas de productos/familias} debe cubrir? \textit{\tiny(alcance y vida útil de la SAP)}
+				\item ¿Qué \textbf{tipos de SSP} necesitan compatibilidad?
+				\item \textbf{Disponibilidad y calidad} de los datos de prueba
+				\item ¿Cómo \textbf{emular casos inalcanzables}? \textit{\tiny(apps de terceros)}
+			\end{itemize}
+		\end{columns}
+		\vspace{0.3cm}
+		\begin{keybox}
+			\textbf{\faKey\ Punto Examen K4:} Este análisis es el \textbf{insumo principal} para seleccionar las herramientas adecuadas. Sin él, la selección es aleatoria y riesgosa.
+		\end{keybox}
+	\end{frame}
+	
+	%% Slide: Actividades automatizables
+	\begin{frame}{\faCogs\ Actividades del Proceso de Prueba: ¿Qué Automatizar?}
+		\begin{center}
+			\begin{tikzpicture}[scale=1.25]
+				% Proceso de prueba - flujo
+				\draw[fill=primaryblue!20, rounded corners=4pt] (0,2.5) rectangle (2.8,4.0);
+				\node[font=\footnotesize\bfseries] at (1.4,3.6) {\faEdit\ Gestión};
+				\node[font=\footnotesize\bfseries] at (1.4,3.2) {de la Prueba};
+				\draw[fill=primaryblue!5, rounded corners=2pt] (0.1,2.55) rectangle (2.7,2.95);
+				\node[font=\scriptsize] at (1.4,2.75) {Planificación, seguimiento};
+				
+				\draw[fill=accentgreen!20, rounded corners=4pt] (3.1,2.5) rectangle (5.9,4.0);
+				\node[font=\footnotesize\bfseries] at (4.5,3.6) {\faPencil\ Diseño};
+				\node[font=\footnotesize\bfseries] at (4.5,3.2) {de la Prueba};
+				\draw[fill=accentgreen!5, rounded corners=2pt] (3.2,2.55) rectangle (5.8,2.95);
+				\node[font=\scriptsize] at (4.5,2.75) {Casos y datos de prueba};
+				
+				\draw[fill=warningorange!20, rounded corners=4pt] (6.2,2.5) rectangle (9.0,4.0);
+				\node[font=\footnotesize\bfseries] at (7.6,3.6) {\faFlash\ Generación};
+				\node[font=\footnotesize\bfseries] at (7.6,3.2) {de la Prueba};
+				\draw[fill=warningorange!5, rounded corners=2pt] (6.3,2.55) rectangle (8.9,2.95);
+				\node[font=\scriptsize] at (7.6,2.75) {Scripts automatizados};
+				
+				\draw[fill=successgreen!20, rounded corners=4pt] (9.3,2.5) rectangle (12.1,4.0);
+				\node[font=\footnotesize\bfseries] at (10.7,3.6) {\faPlay\ Ejecución};
+				\node[font=\footnotesize\bfseries] at (10.7,3.2) {de la Prueba};
+				\draw[fill=successgreen!5, rounded corners=2pt] (9.4,2.55) rectangle (12.0,2.95);
+				\node[font=\scriptsize] at (10.7,2.75) {Ejecución y reporte};
+				
+				% Flechas entre actividades
+				\draw[->, thick] (2.8,3.25) -- (3.1,3.25);
+				\draw[->, thick] (5.9,3.25) -- (6.2,3.25);
+				\draw[->, thick] (9.0,3.25) -- (9.3,3.25);
+				
+				% Automatización
+				\draw[fill=premiumgold!25, rounded corners=4pt] (3,0.2) rectangle (9.1,1.8);
+				\node[font=\bfseries\small] at (6.05,1.3) {\faGears\ Solución de Automatización de la Prueba (SAP)};
+				\node[font=\footnotesize] at (6.05,0.75) {Herramientas + Arquitectura + Datos + Infraestructura};
+				
+				% Flechas hacia SAP
+				\draw[->, thick, premiumgold!80!black] (1.4,2.5) -- (4.0,1.8);
+				\draw[->, thick, premiumgold!80!black] (4.5,2.5) -- (5.5,1.8);
+				\draw[->, thick, premiumgold!80!black] (7.6,2.5) -- (6.5,1.8);
+				\draw[->, thick, premiumgold!80!black] (10.7,2.5) -- (8.0,1.8);
+			\end{tikzpicture}
+		\end{center}
+	\end{frame}
+	
+	%% ===========================
+	%% SUBSECCIÓN 2.2.2
+	%% ===========================
+	\subsection{\texorpdfstring{\faTable}{} 2.2.2 Aportar ejemplos de hallazgos técnicos de la evaluación de una herramienta (K4)}
+	
+	%% Slide: Tabla comparativa de herramientas
+	\begin{frame}{\faTable\ La Tabla Comparativa de Herramientas}
+		\begin{infobox}
+			\textbf{\faTable\ Propósito:} Recopilar hallazgos sobre las posibles herramientas y reflexionar sobre los requisitos directos e indirectos en una \textbf{tabla comparativa} que permita a los implicados ver las diferencias entre herramientas.
+		\end{infobox}
+		\vspace{0.2cm}
+		\textbf{\faSitemap\ Estructura de la Tabla Comparativa:}
+		\begin{center}
+			\begin{tikzpicture}[scale=1.15]
+				% Tabla
+				% Encabezado
+				\fill[primaryblue!80] (0,3.5) rectangle (13,4.3);
+				\node[font=\small\bfseries, text=white, align=center] at (2,3.9) {Requisito};
+				\node[font=\small\bfseries, text=white, align=center] at (5.5,3.9) {Herramienta A};
+				\node[font=\small\bfseries, text=white, align=center] at (8.5,3.9) {Herramienta B};
+				\node[font=\small\bfseries, text=white, align=center] at (11.5,3.9) {Herramienta C};
+				
+				% Filas
+				\fill[primaryblue!10] (0,2.8) rectangle (13,3.5);
+				\node[font=\small] at (2,3.15) {Idioma/Tecnología};
+				\node[font=\small, text=successgreen] at (5.5,3.15) {\faCheck\ Java};
+				\node[font=\small, text=successgreen] at (8.5,3.15) {\faCheck\ Python};
+				\node[font=\small, text=warningorange] at (11.5,3.15) {\faQuestion\ Propietario};
+				
+				\fill[white] (0,2.1) rectangle (13,2.8);
+				\node[font=\small] at (2,2.45) {Soporte CI/CD};
+				\node[font=\small, text=successgreen] at (5.5,2.45) {\faCheck\ Completo};
+				\node[font=\small, text=warningorange] at (8.5,2.45) {\faCheckCircle\ Parcial};
+				\node[font=\small, text=dangerred] at (11.5,2.45) {\faTimes\ No};
+				
+				\fill[primaryblue!10] (0,1.4) rectangle (13,2.1);
+				\node[font=\small] at (2,1.75) {Gestión de Datos};
+				\node[font=\small, text=warningorange] at (5.5,1.75) {\faCheckCircle\ Parcial};
+				\node[font=\small, text=successgreen] at (8.5,1.75) {\faCheck\ Completo};
+				\node[font=\small, text=successgreen] at (11.5,1.75) {\faCheck\ Completo};
+				
+				\fill[white] (0,0.7) rectangle (13,1.4);
+				\node[font=\small] at (2,1.05) {Escalabilidad};
+				\node[font=\small, text=successgreen] at (5.5,1.05) {\faCheck\ Alta};
+				\node[font=\small, text=successgreen] at (8.5,1.05) {\faCheck\ Alta};
+				\node[font=\small, text=dangerred] at (11.5,1.05) {\faTimes\ Baja};
+				
+				% Bordes
+				\draw[thick] (0,0.7) rectangle (13,4.3);
+				\draw[thick] (4,0.7) -- (4,4.3);
+				\draw[thick] (7,0.7) -- (7,4.3);
+				\draw[thick] (10,0.7) -- (10,4.3);
+			\end{tikzpicture}
+		\end{center}
+	\end{frame}
+	
+	%% Slide: Criterios de evaluación de herramientas
+	\begin{frame}{\faListOl\ Criterios para Evaluar Herramientas (K4)}
+		\begin{warningbox}
+			\textbf{\faKey\ Principio K4:} Las herramientas deben evaluarse para determinar si se ajustan a los \textbf{requisitos identificados en el análisis del SSP (2.2.1)}.
+		\end{warningbox}
+		\begin{columns}
+			\column{0.5\textwidth}
+			\begin{enumerate}[label=\textcolor{primaryblue}{\faCheckCircle\ \arabic*}]
+				\item \textbf{Idioma/tecnología} de la herramienta y del EDI
+				\item \textbf{Capacidad de configuración}: distintos entornos, configuraciones dinámicas/estáticas
+				\item \textbf{Gestión de datos de prueba}: integración con repositorio central (versionado)
+				\item \textbf{Selección por tipo de prueba}: distintas herramientas para distintos tipos de prueba a realizar
+			\end{enumerate}
+			\column{0.5\textwidth}
+			\begin{enumerate}[label=\textcolor{accentgreen}{\faCheckCircle\ \arabic*}, start=5]
+				\item \textbf{Integración}: con CI/CD, gestión de pruebas, seguimiento de tareas, reporting
+				\item \textbf{Arquitectura ampliable}: escalabilidad, mantenibilidad, modificabilidad, compatibilidad y fiabilidad
+			\end{enumerate}
+			\begin{advantagebox}
+				\textbf{\faStar\ Resultado:} La tabla comparativa es la \textbf{fuente principal} para proponer la herramienta o conjunto de herramientas a usar.
+			\end{advantagebox}
+		\end{columns}
+	\end{frame}
+	
+	%% Slide: Criterios en diagrama visual
+	\begin{frame}{\faGears\ Radar de Criterios de Evaluación}
+		\begin{columns}
+			\column{0.55\textwidth}
+			\textbf{\faComment\ Criterios Clave en Detalle:}
+			\begin{itemize}[label=\textcolor{primaryblue}{\faCogs}]
+				\item \textbf{Idioma/EDI}: ¿Usa el mismo lenguaje que el equipo de desarrollo?
+				\item \textbf{Configuración}: ¿Soporta entornos múltiples y valores dinámicos?
+				\item \textbf{Datos de Prueba}: ¿Puede conectarse a un repositorio con control de versiones?
+				\item \textbf{Integración}: ¿Se conecta con herramientas?
+				\item \textbf{Escalabilidad}: ¿Crece con el proyecto sin rediseñar la arquitectura?
+			\end{itemize}
+			\begin{keybox}
+				\textbf{\faKey\ Recuerda:} Puede \textbf{no existir una única herramienta} que cubra todos los requisitos. Los implicados deben aceptar esta posibilidad.
+			\end{keybox}
+			
+			\column{0.45\textwidth}
+			\begin{center}
+				\begin{tikzpicture}[scale=0.85]
+					% Hexágono de criterios (aproximado)
+					\draw[thick, primaryblue, fill=primaryblue!10] (3,4.5) -- (5.6,3.0) -- (5.6,0.5) -- (3,-1.0) -- (0.4,0.5) -- (0.4,3.0) -- cycle;
+					
+					% Puntos de criterios
+					\fill[accentgreen] (3,4.5) circle (3pt);
+					\node[font=\scriptsize\bfseries] at (3,4.9) {Idioma/EDI};
+					
+					\fill[accentgreen] (5.6,3.0) circle (3pt);
+					\node[font=\scriptsize\bfseries, anchor=west] at (5.7,3.0) {Config.};
+					
+					\fill[accentgreen] (5.6,0.5) circle (3pt);
+					\node[font=\scriptsize\bfseries, anchor=west] at (5.7,0.5) {Datos};
+					
+					\fill[accentgreen] (3,-1.0) circle (3pt);
+					\node[font=\scriptsize\bfseries] at (3,-1.4) {Integración};
+					
+					\fill[accentgreen] (0.4,0.5) circle (3pt);
+					\node[font=\scriptsize\bfseries, anchor=east] at (0.3,0.5) {Escala};
+					
+					\fill[accentgreen] (0.4,3.0) circle (3pt);
+					\node[font=\scriptsize\bfseries, anchor=east] at (0.3,3.0) {Tipos};
+					
+					% Centro
+					\draw[fill=premiumgold!30, rounded corners=3pt] (1.7,1.2) rectangle (4.3,2.5);
+					\node[font=\scriptsize\bfseries] at (3,2.0) {\faWrench\ Herramienta};
+					\node[font=\scriptsize] at (3,1.55) {Evaluada};
+				\end{tikzpicture}
+			\end{center}
+		\end{columns}
+	\end{frame}
+	
+	%% Slide: Proceso de toma de decisión
+	\begin{frame}{\faSitemap\ Proceso de Decisión y Aprobación (K4)}
+		\begin{infobox}
+			\textbf{\faInfo\ Proceso:} El proceso puede variar en cuanto a cómo se toma la decisión sobre qué herramienta(s) se utilizarán, pero la \textbf{propuesta debe demostrarse} a los implicados adecuados para su \textbf{aprobación}.
+		\end{infobox}
+		\begin{center}
+			\begin{tikzpicture}[scale=1.15]
+				% Paso 1
+				\draw[fill=primaryblue!20, rounded corners=4pt] (0,1.0) rectangle (2.5,2.5);
+				\node[font=\small\bfseries] at (1.25,2.15) {\faSearch\ Paso 1};
+				\node[font=\scriptsize, align=center, text width=2.2cm] at (1.25,1.45) {Analizar SSP y recopilar requisitos};
+				
+				% Paso 2
+				\draw[fill=accentgreen!20, rounded corners=4pt] (2.9,1.0) rectangle (5.4,2.5);
+				\node[font=\small\bfseries] at (4.15,2.15) {\faFilter\ Paso 2};
+				\node[font=\scriptsize, align=center, text width=2.2cm] at (4.15,1.45) {Investigar herramientas candidatas};
+				
+				% Paso 3
+				\draw[fill=warningorange!20, rounded corners=4pt] (5.8,1.0) rectangle (8.3,2.5);
+				\node[font=\small\bfseries] at (7.05,2.15) {\faTable\ Paso 3};
+				\node[font=\scriptsize, align=center, text width=2.2cm] at (7.05,1.45) {Crear tabla comparativa};
+				
+				% Paso 4
+				\draw[fill=purplecolor!15, rounded corners=4pt] (8.7,1.0) rectangle (11.2,2.5);
+				\node[font=\small\bfseries] at (9.95,2.15) {\faLightbulbO\ Paso 4};
+				\node[font=\scriptsize, align=center, text width=2.2cm] at (9.95,1.45) {Proponer herramienta(s) seleccionada(s)};
+				
+				% Paso 5
+				\draw[fill=successgreen!20, rounded corners=4pt] (4.35,-1) rectangle (6.85,0.5);
+				\node[font=\small\bfseries] at (5.6,0.25) {\faThumbsUp\ Paso 5};
+				\node[font=\scriptsize, align=center, text width=2.2cm] at (5.6,-0.4) {Demostración y aprobación de implicados};
+				
+				% Flechas
+				\draw[->, thick] (2.5,1.75) -- (2.9,1.75);
+				\draw[->, thick] (5.4,1.75) -- (5.8,1.75);
+				\draw[->, thick] (8.3,1.75) -- (8.7,1.75);
+				\draw[->, thick] (9.95,1.0) -- (9.95,-0.75) -- (6.85,-0.75);
+				
+				% Posible resultado múltiple
+				\node[font=\scriptsize, text=dangerred] at (9.95,3.0) {\faExclamationTriangle\ Puede requerir múltiples herramientas};
+				\draw[->, dashed, dangerred] (9.95,2.8) -- (9.95,2.5);
+			\end{tikzpicture}
+		\end{center}
+	\end{frame}
+	
+	%% Slide: Factores de arquitectura para evaluación
+	\begin{frame}{\faCubes\ Factores de Arquitectura en la Evaluación (K4)}
+		\begin{warningbox}
+			\textbf{\faKey\ Punto K4 Avanzado:} La arquitectura de la solución de automatización debe ser evaluada en cuanto a sus capacidades de crecimiento y sostenibilidad.
+		\end{warningbox}
+		\begin{columns}
+			\column{0.5\textwidth}
+			\begin{center}
+				\begin{tikzpicture}[scale=0.9]
+					% Rueda de atributos
+					\draw[fill=primaryblue!20, rounded corners=5pt] (0,4.2) rectangle (3.5,5.0);
+					\node[font=\footnotesize\bfseries] at (1.75,4.6) {\faArrowsAlt\ Escalabilidad};
+					
+					\draw[fill=accentgreen!20, rounded corners=5pt] (0,3.3) rectangle (3.5,4.1);
+					\node[font=\footnotesize\bfseries] at (1.75,3.7) {\faWrench\ Mantenibilidad};
+					
+					\draw[fill=warningorange!20, rounded corners=5pt] (0,2.4) rectangle (3.5,3.2);
+					\node[font=\footnotesize\bfseries] at (1.75,2.8) {\faEdit\ Modificabilidad};
+					
+					\draw[fill=purplecolor!15, rounded corners=5pt] (0,1.5) rectangle (3.5,2.3);
+					\node[font=\footnotesize\bfseries] at (1.75,1.9) {\faPlug\ Compatibilidad};
+					
+					\draw[fill=successgreen!20, rounded corners=5pt] (0,0.6) rectangle (3.5,1.4);
+					\node[font=\footnotesize\bfseries] at (1.75,1.0) {\faShield\ Fiabilidad};
+				\end{tikzpicture}
+			\end{center}
+			
+			\column{0.5\textwidth}
+			\textbf{\faCheckSquare\ ¿Qué evaluar en cada criterio?}
+			\begin{itemize}[label=\textcolor{primaryblue}{\faArrowRight}]
+				\item \textbf{Escalabilidad}: ¿Soporta más pruebas y proyectos?
+				\item \textbf{Mantenibilidad}: ¿Fácil de actualizar ante cambios del SSP?
+				\item \textbf{Modificabilidad}: ¿Flexible para nuevas tecnologías?
+				\item \textbf{Compatibilidad}: ¿Funciona con el stack tecnológico existente?
+				\item \textbf{Fiabilidad}: ¿Resultados consistentes?
+			\end{itemize}
+		\end{columns}
+	\end{frame}
+	
+	%% ===========================
+	%% RESUMEN DEL CAPÍTULO
+	%% ===========================
+	\section{\texorpdfstring{\faStar}{} Resumen del Capítulo 2}
+	
+	\begin{frame}{\faStar\ Síntesis: Lo Esencial del Capítulo 2}
+		\begin{columns}
+			\column{0.5\textwidth}
+			\begin{advantagebox}
+				\textbf{\faCogs\ 2.1.1 - Infraestructura (K2)}
+				\begin{itemize}[label=\textcolor{successgreen}{\faCheck}, leftmargin=*]
+					\item Testabilidad = Req. no funcional
+					\item 3 Pilares: Observabilidad, Controlabilidad, Transparencia
+					\item Diseño \textbf{en paralelo} con el SSP
+				\end{itemize}
+			\end{advantagebox}
+			\begin{infobox}
+				\textbf{\faCloudUpload\ 2.1.2 - Entornos (K2)}
+				\begin{itemize}[label=\textcolor{primaryblue}{\faArrowRight}, leftmargin=*]
+					\item 5 entornos: Local, Build, Integración, Preproducción, Producción
+					\item Cada uno tiene propósito y tipo de prueba específico
+				\end{itemize}
+			\end{infobox}
+			\column{0.5\textwidth}
+			\begin{warningbox}
+				\textbf{\faFilter\ 2.2.1 - Análisis del SSP (K4)}
+				\begin{itemize}[label=\textcolor{warningorange}{\faBullseye}, leftmargin=*]
+					\item Análisis \textbf{colaborativo} con implicados
+					\item Definir actividad, nivel, tipo y alcance
+					\item Base para selección de herramientas
+				\end{itemize}
+			\end{warningbox}
+			\begin{keybox}
+				\textbf{\faTable\ 2.2.2 - Evaluación de Herramientas (K4)}
+				\begin{itemize}[label=\textcolor{premiumgold!80!black}{\faStar}, leftmargin=*]
+					\item Tabla comparativa: herramientas en columnas, requisitos en filas
+					\item 6 criterios técnicos clave
+					\item Propuesta y aprobación por implicados
+				\end{itemize}
+			\end{keybox}
+		\end{columns}
+	\end{frame}
+	
+	%% Slide final: Puntos de examen
+	\begin{frame}{\faGraduationCap\ Puntos Clave para el Examen ISTQB}
+		\begin{center}
+			\begin{tikzpicture}[scale=1.2]
+				% K2 items
+				\draw[fill=accentgreen!20, rounded corners=4pt] (0,3.2) rectangle (5.8,5.5);
+				\node[font=\scriptsize\bfseries, text=accentgreen!80!black] at (2.9,5.25) {\faTag\ K2 - Comprender};
+				\node[font=\scriptsize, align=left, text width=5.3cm] at (2.9,4.25) {
+					\textbullet\ La testabilidad es un requisito \textbf{no funcional}\\
+					\textbullet\ Diseñada en paralelo con el SSP\\
+					\textbullet\ 3 pilares: Observabilidad, Controlabilidad, Transparencia\\
+					\textbullet\ 5 entornos con propósito específico cada uno
+				};
+				
+				% K4 items
+				\draw[fill=primaryblue!20, rounded corners=4pt] (6.1,3.2) rectangle (11.9,5.5);
+				\node[font=\scriptsize\bfseries, text=primaryblue] at (9.0,5.25) {\faTag\ K4 - Analizar};
+				\node[font=\scriptsize, align=left, text width=5.3cm] at (9.0,4.25) {
+					\textbullet\ Análisis del SSP con implicados identificando riesgos\\
+					\textbullet\ Definir qué actividades/niveles/tipos automatizar\\
+					\textbullet\ Tabla comparativa: herramientas vs. requisitos\\
+					\textbullet\ 6 criterios técnicos para evaluar herramientas
+				};
+				
+				% Advertencia
+				\draw[fill=premiumgold!25, rounded corners=4pt] (1.5,1.2) rectangle (10.4,2.9);
+				\node[font=\scriptsize\bfseries] at (5.95,2.65) {\faExclamationTriangle\ Puede NO existir una única herramienta para todos los requisitos};
+				\node[font=\scriptsize, align=center] at (5.95,2.15) {La propuesta final debe presentarse a los implicados para obtener su aprobación};
+				\node[font=\scriptsize] at (5.95,1.65) {\faFlask\ Monitoreo activo desde el Entorno de Integración en adelante};
+			\end{tikzpicture}
+		\end{center}
+		\vspace{0.2cm}
+		\begin{center}
+			\colorbox{primaryblue!15}{\textbf{\faRocket\ ¡Éxito en la certificación ISTQB CTAL-TAE v2.0!}}
+		\end{center}
+	\end{frame}
+	
+	%% Slide de cierre visual
+	\begin{frame}[plain]
+		\begin{tikzpicture}[remember picture,overlay]
+			% Fondo oscuro
+			\fill[deepgray!95!black] (current page.south west) rectangle (current page.north east);
+			% Banda superior delgada dorada
+			\fill[premiumgold]
+			(current page.north west) rectangle ([yshift=-0.45cm]current page.north east);
+			% Banda inferior delgada verde
+			\fill[accentgreen!80]
+			(current page.south west) rectangle ([yshift=0.45cm]current page.south east);
+			% Rectángulo central semi-transparente (marco)
+			\draw[white!25, line width=1pt, rounded corners=8pt]
+			([xshift=1.5cm, yshift=1.2cm]current page.south west)
+			rectangle
+			([xshift=-1.5cm, yshift=-1.2cm]current page.north east);
+			% Ícono grande centrado
+			\node[text=accentgreen!70, font=\fontsize{38}{38}\selectfont]
+			at ([yshift=1.6cm]current page.center) {\faCheckCircle};
+			% Línea dorada decorativa
+			\draw[premiumgold, line width=1.5pt]
+			([xshift=-3.5cm, yshift=0.6cm]current page.center) --
+			([xshift=3.5cm, yshift=0.6cm]current page.center);
+			% Texto principal
+			\node[text=white, font=\Large\bfseries, anchor=center]
+			at ([yshift=0.0cm]current page.center)
+			{Capítulo 2 Completado};
+			\node[text=white!60, font=\small, anchor=center]
+			at ([yshift=-0.65cm]current page.center)
+			{Preparación para la Automatización de la Prueba};
+			\node[text=premiumgold!80, font=\footnotesize, anchor=center]
+			at ([yshift=-1.25cm]current page.center)
+			{CTAL-TAE v2.0 · ISTQB};
+			% Línea dorada
+			\draw[premiumgold, line width=1.5pt]
+			([xshift=-3.5cm, yshift=-1.8cm]current page.center) --
+			([xshift=3.5cm, yshift=-1.8cm]current page.center);
+			% Siguiente capítulo
+			\node[text=white!45, font=\scriptsize, anchor=center]
+			at ([yshift=-2.3cm]current page.center)
+			{\faArrowRight\ Siguiente: Cap. 3 — Arquitectura de la Automatización de la Prueba};
+		\end{tikzpicture}
+	\end{frame}
+	
+\end{document}

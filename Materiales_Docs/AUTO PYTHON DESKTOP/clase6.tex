@@ -1,0 +1,528 @@
+\documentclass[aspectratio=169]{beamer}
+
+\usetheme{Madrid}
+\usecolortheme{default}
+
+\definecolor{primaryblue}{RGB}{0,102,204}
+\definecolor{accentgreen}{RGB}{0,153,102}
+\definecolor{warningorange}{RGB}{255,153,51}
+\definecolor{premiumgold}{RGB}{255,193,7}
+\definecolor{deepgray}{RGB}{52,58,64}
+\definecolor{lightgray}{RGB}{248,249,250}
+\definecolor{successgreen}{RGB}{40,167,69}
+\definecolor{dangerred}{RGB}{220,53,69}
+\definecolor{purplecolor}{RGB}{153,51,255}
+\definecolor{cyancolor}{RGB}{0,172,193}
+
+\setbeamercolor{structure}{fg=primaryblue}
+\setbeamercolor{frametitle}{bg=primaryblue,fg=white}
+\setbeamercolor{title}{fg=primaryblue}
+\setbeamercolor{author}{fg=deepgray}
+\setbeamercolor{institute}{fg=deepgray}
+\setbeamercolor{date}{fg=deepgray}
+\setbeamercolor{item}{fg=primaryblue}
+\setbeamercolor{enumerate item}{fg=primaryblue}
+
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric,arrows,positioning,shadows,decorations.pathmorphing,backgrounds,calc}
+\usepackage{fontawesome}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{multicol}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\usepackage{colortbl}
+
+\usepackage{eso-pic}
+\graphicspath{{../assets/images/}}
+
+\newtcolorbox{advantagebox}{colback=successgreen!10,colframe=successgreen,boxrule=1pt,arc=3pt,left=5pt,right=5pt,top=5pt,bottom=5pt}
+\newtcolorbox{disadvantagebox}{colback=dangerred!10,colframe=dangerred,boxrule=1pt,arc=3pt,left=5pt,right=5pt,top=5pt,bottom=5pt}
+\newtcolorbox{infobox}{colback=primaryblue!10,colframe=primaryblue,boxrule=1pt,arc=3pt,left=5pt,right=5pt,top=5pt,bottom=5pt}
+\newtcolorbox{warningbox}{colback=warningorange!10,colframe=warningorange,boxrule=1pt,arc=3pt,left=5pt,right=5pt,top=5pt,bottom=5pt}
+\newtcolorbox{keybox}{colback=premiumgold!15,colframe=premiumgold!80!black,boxrule=1pt,arc=3pt,left=5pt,right=5pt,top=5pt,bottom=5pt}
+
+\title[Automatización Python Desktop]{CLASE 6 - Feature Files, Step Definitions y Page Objects}
+\subtitle{\faCode\ Curso de Automatización Python para Aplicaciones Desktop}
+\author[Carlos Gamarra]{Ingeniero de Automatización\\{\large \textbf{Carlos Gamarra}}\inst{1}}
+
+\begin{document}
+	\date{\faCalendar\ 11 de Febrero del 2026}
+
+	\begin{frame}[plain]
+		\begin{tikzpicture}[remember picture,overlay]
+			\fill[white] (current page.south west) rectangle (current page.north east);
+			\fill[primaryblue!92!black]
+			(current page.north west) -- ([xshift=10cm]current page.north west) --
+			([xshift=5.5cm]current page.south west) -- (current page.south west) -- cycle;
+			\fill[premiumgold]
+			([xshift=10cm]current page.north west) -- ([xshift=10.5cm]current page.north west) --
+			([xshift=6.0cm]current page.south west) -- ([xshift=5.5cm]current page.south west) -- cycle;
+			\fill[accentgreen!85]
+			([xshift=10.5cm]current page.north west) -- ([xshift=11.0cm]current page.north west) --
+			([xshift=6.5cm]current page.south west) -- ([xshift=6.0cm]current page.south west) -- cycle;
+			\fill[deepgray!12]
+			(current page.south west) rectangle ([yshift=1.0cm]current page.south east);
+			\node[text=premiumgold, font=\scriptsize\bfseries\sffamily, anchor=west]
+			at ([xshift=0.55cm, yshift=1.8cm]current page.west) {C\ L\ A\ S\ E};
+			\node[text=white, font=\fontsize{90}{90}\selectfont\bfseries, anchor=west]
+			at ([xshift=0.4cm, yshift=0.0cm]current page.west) {6};
+			\draw[premiumgold!70, line width=1.5pt]
+			([xshift=0.55cm, yshift=-1.5cm]current page.west) -- ([xshift=4.8cm, yshift=-1.5cm]current page.west);
+			\node[text=white!55, font=\tiny\sffamily, anchor=west]
+			at ([xshift=0.55cm, yshift=-1.9cm]current page.west) {\faCode\ AUTOMATIZACIÓN PYTHON PARA APLICACIONES DESKTOP};
+			\node[text=deepgray!50, font=\tiny\bfseries\sffamily, anchor=west]
+			at ([xshift=11.8cm, yshift=2.5cm]current page.west) {CURSO DE AUTOMATIZACIÓN DESKTOP};
+			\node[text=primaryblue!90!black, font=\large\bfseries, anchor=west, text width=7.5cm]
+			at ([xshift=11.6cm, yshift=1.4cm]current page.west)
+			{Feature Files,\\ Step Definitions\\ y Page Objects};
+			\draw[accentgreen, line width=2pt]
+			([xshift=11.6cm, yshift=0.3cm]current page.west) -- ([xshift=16.0cm, yshift=0.3cm]current page.west);
+			\node[text=deepgray, font=\small, anchor=west]
+			at ([xshift=11.6cm, yshift=-0.35cm]current page.west) {\faUser\ Carlos Gamarra};
+			\node[text=deepgray!70, font=\scriptsize, anchor=west]
+			at ([xshift=11.6cm, yshift=-0.95cm]current page.west) {Ingeniero de Automatización};
+			\node[text=deepgray!60, font=\scriptsize, anchor=west]
+			at ([xshift=11.6cm, yshift=-1.5cm]current page.west) {\faCalendar\ 11 de Febrero del 2026};
+		\end{tikzpicture}
+	\end{frame}
+
+	\begin{frame}{Contenido}
+		\tableofcontents
+	\end{frame}
+	\AtBeginSection[]{
+		\begin{frame}{Contenido}
+			\tableofcontents[currentsection, sectionstyle=show/shaded, subsectionstyle=show/show/shaded]
+		\end{frame}
+	}
+	\AtBeginSubsection[]{
+		\begin{frame}{Contenido}
+			\tableofcontents[currentsection, sectionstyle=show/shaded, subsectionstyle=show/shaded/hide]
+		\end{frame}
+	}
+
+	%% ===========================
+	%% SECCIÓN 6.1
+	%% ===========================
+	\section{\texorpdfstring{\faFileText}{} 6.1 El Lenguaje Gherkin y los Feature Files}
+
+	\subsection{\texorpdfstring{\faLanguage}{} 6.1.1 Gherkin Avanzado}
+
+	\begin{frame}{\faFileText\ Gherkin Avanzado: Más allá del Básico}
+		\begin{infobox}
+			\textbf{\faFileText\ En la Clase 4} vimos la anatomía básica de Gherkin. Ahora veremos las \textbf{herramientas avanzadas} que permiten escribir tests más expresivos, reutilizables y organizados.
+		\end{infobox}
+		\begin{columns}
+			\column{0.5\textwidth}
+			\textbf{\faRepeat\ Scenario Outline (Parametrización):}
+			\begin{keybox}
+				\texttt{Esquema del escenario: Suma}\\
+				\texttt{\ \ Dado que la calculadora está abierta}\\
+				\texttt{\ \ Cuando sumo <num1> más <num2>}\\
+				\texttt{\ \ Entonces el resultado es <resultado>}\\[4pt]
+				\texttt{\ \ Ejemplos:}\\
+				\texttt{\ \ | num1 | num2 | resultado |}\\
+				\texttt{\ \ | 2\ \ \ \ | 3\ \ \ | 5\ \ \ \ \ \ \ \ \ |}\\
+				\texttt{\ \ | 10\ \ \ | 5\ \ \ | 15\ \ \ \ \ \ \ \ |}\\
+				\texttt{\ \ | 0\ \ \ \ | 0\ \ \ | 0\ \ \ \ \ \ \ \ \ |}
+			\end{keybox}
+			\column{0.5\textwidth}
+			\begin{advantagebox}
+				\textbf{\faCheck\ Ventajas del Scenario Outline:}
+				\begin{itemize}[label=\textcolor{successgreen}{\faCheck}, leftmargin=*]
+					\item Un escenario, múltiples combinaciones de datos
+					\item Evita duplicación de pasos
+					\item Fácil agregar nuevos casos de prueba
+					\item Behave genera un test por cada fila de Ejemplos
+				\end{itemize}
+			\end{advantagebox>
+		\end{columns}
+	\end{frame}
+
+	\begin{frame}{\faTag\ Tags, Background y Organización}
+		\begin{infobox}
+			\textbf{\faTag\ Tags:} Etiquetas que permiten \textbf{filtrar y organizar} los escenarios. \textbf{Background:} Pasos que se ejecutan antes de \textit{cada} escenario del feature, evitando repetición.
+		\end{infobox>
+		\begin{columns}
+			\column{0.55\textwidth}
+			\begin{keybox}
+				\texttt{@calculadora @smoke}\\
+				\texttt{Funcionalidad: Operaciones básicas}\\[4pt]
+				\texttt{Antecedentes:}\\
+				\texttt{\ \ Dado que la calculadora está abierta}\\
+				\texttt{\ \ Y la pantalla muestra 0}\\[4pt]
+				\texttt{@suma @regresion}\\
+				\texttt{Escenario: Suma de dos números}\\
+				\texttt{\ \ Cuando sumo 5 más 3}\\
+				\texttt{\ \ Entonces el resultado es 8}\\[4pt]
+				\texttt{@resta @wip}\\
+				\texttt{Escenario: Resta de dos números}\\
+				\texttt{\ \ Cuando resto 9 menos 4}\\
+				\texttt{\ \ Entonces el resultado es 5}
+			\end{keybox}
+			\column{0.45\textwidth}
+			\begin{warningbox}
+				\textbf{\faTag\ Uso de Tags en Behave:}
+				\begin{itemize}[label=\textcolor{warningorange}{\faArrowRight}, leftmargin=*]
+					\item \texttt{behave --tags=smoke}: solo smoke tests
+					\item \texttt{behave --tags=@suma}: solo suma
+					\item \texttt{behave --tags=\textasciitilde{}@wip}: excluye wip
+					\item \texttt{behave --tags=smoke,regresion}: ambos
+				\end{itemize}
+			\end{warningbox}
+			\begin{infobox}
+				\textbf{\faInfo\ Background} se ejecuta antes de \textbf{cada} escenario, no solo una vez. Equivale al \texttt{@before\_scenario} de \texttt{environment.py}.
+			\end{infobox}
+		\end{columns}
+	\end{frame}
+
+	\subsection{\texorpdfstring{\faCode}{} 6.1.2 Conectando Gherkin con Python}
+
+	\begin{frame}{\faLink\ Cómo Behave Conecta el Feature con el Código}
+		\begin{infobox}
+			\textbf{\faMagic\ Matching de Pasos:} Behave usa \textbf{decoradores} y \textbf{expresiones regulares} para hacer coincidir cada línea Gherkin con la función Python correspondiente.
+		\end{infobox>
+		\begin{columns}
+			\column{0.5\textwidth}
+			\textbf{\faFileText\ Feature File:}
+			\begin{keybox}
+				\texttt{Escenario: Suma básica}\\
+				\texttt{\ \ \textcolor{accentgreen!80!black}{Dado} que la calculadora está abierta}\\
+				\texttt{\ \ \textcolor{primaryblue}{Cuando} sumo 5 más 3}\\
+				\texttt{\ \ \textcolor{dangerred}{Entonces} el resultado es 8}
+			\end{keybox}
+			\vspace{0.3cm}
+			\textbf{\faCode\ Step Definition:}
+			\begin{keybox}
+				\texttt{from behave import given, when, then}\\[4pt]
+				\texttt{@given('la calculadora está abierta')}\\
+				\texttt{def step\_abrir(context):}\\
+				\texttt{\ \ \ context.app, context.ventana = \textbackslash}\\
+				\texttt{\ \ \ \ \ \ cargar\_driver(context.config)}\\[4pt]
+				\texttt{@when('sumo \{num1\} más \{num2\}')}\\
+				\texttt{def step\_sumar(context, num1, num2):}\\
+				\texttt{\ \ \ # num1 y num2 son strings de Gherkin}\\
+				\texttt{\ \ \ sumar(context.ventana, num1, num2)}
+			\end{keybox>
+			\column{0.5\textwidth}
+			\begin{center}
+				\begin{tikzpicture}[scale=0.9]
+					\draw[fill=accentgreen!20, rounded corners=4pt] (0,4.8) rectangle (5.5,5.8);
+					\node[font=\scriptsize\bfseries] at (2.75,5.55) {\textcolor{accentgreen!80!black}{\faCheck\ @given}};
+					\node[font=\tiny] at (2.75,5.1) {"la calculadora está abierta"};
+
+					\draw[->, thick, accentgreen] (2.75,4.8) -- (2.75,4.3);
+
+					\draw[fill=primaryblue!20, rounded corners=4pt] (0,3.3) rectangle (5.5,4.3);
+					\node[font=\scriptsize\bfseries] at (2.75,4.05) {\textcolor{primaryblue}{\faPlay\ @when}};
+					\node[font=\tiny] at (2.75,3.6) {"sumo \{num1\} más \{num2\}"};
+
+					\draw[->, thick, primaryblue] (2.75,3.3) -- (2.75,2.8);
+
+					\draw[fill=dangerred!15, rounded corners=4pt] (0,1.8) rectangle (5.5,2.8);
+					\node[font=\scriptsize\bfseries] at (2.75,2.55) {\textcolor{dangerred}{\faCheckCircle\ @then}};
+					\node[font=\tiny] at (2.75,2.1) {"el resultado es \{resultado\}"};
+
+					\draw[->, thick] (2.75,1.8) -- (2.75,1.3);
+
+					\draw[fill=purplecolor!15, rounded corners=4pt] (0,0.3) rectangle (5.5,1.3);
+					\node[font=\scriptsize\bfseries] at (2.75,1.05) {\faGears\ context};
+					\node[font=\tiny, align=center] at (2.75,0.6) {Objeto compartido entre pasos};
+				\end{tikzpicture}
+			\end{center}
+		\end{columns}
+	\end{frame}
+
+	\begin{frame}{\faDatabase\ El Objeto \texttt{context} en Behave}
+		\begin{infobox}
+			\textbf{\faDatabaseIcon\ context:} Objeto mágico de Behave que \textbf{persiste entre pasos} de un mismo escenario. Es el mecanismo para compartir estado (la ventana, la app, la config) entre \texttt{@given}, \texttt{@when} y \texttt{@then}.
+		\end{infobox>
+		\begin{columns}
+			\column{0.55\textwidth}
+			\begin{keybox}
+				\texttt{\# En environment.py (before\_all):}\\
+				\texttt{def before\_all(context):}\\
+				\texttt{\ \ config = leer\_config("dev")}\\
+				\texttt{\ \ context.config = config}\\
+				\texttt{\ \ context.logger = registrador.obtener()}\\[4pt]
+				\texttt{\# En before\_scenario:}\\
+				\texttt{def before\_scenario(context, scenario):}\\
+				\texttt{\ \ context.app, context.ventana = \textbackslash}\\
+				\texttt{\ \ \ \ cargar\_driver(context.config)}\\[4pt]
+				\texttt{\# En el step @when:}\\
+				\texttt{def step\_sumar(context, n1, n2):}\\
+				\texttt{\ \ dar\_click(context.ventana,}\\
+				\texttt{\ \ \ \ CalculadoraPage.BTN\_1)}
+			\end{keybox>
+			\column{0.45\textwidth}
+			\begin{warningbox}
+				\textbf{\faExclamationTriangle\ Atributos comunes en context:}
+				\begin{itemize}[label=\textcolor{warningorange}{\faArrowRight}, leftmargin=*]
+					\item \texttt{context.config}: configuración YAML
+					\item \texttt{context.app}: objeto Application de pywinauto
+					\item \texttt{context.ventana}: ventana activa
+					\item \texttt{context.logger}: sistema de logs
+				\end{itemize}
+			\end{warningbox}
+			\begin{infobox}
+				\textbf{\faInfo\ Ciclo de vida:}\\
+				\texttt{before\_all} → \texttt{before\_feature} → \texttt{before\_scenario} → Pasos → \texttt{after\_scenario} → \texttt{after\_feature} → \texttt{after\_all}
+			\end{infobox}
+		\end{columns}
+	\end{frame}
+
+	%% ===========================
+	%% SECCIÓN 6.2
+	%% ===========================
+	\section{\texorpdfstring{\faDesktop}{} 6.2 Step Definitions y Page Objects en Detalle}
+
+	\subsection{\texorpdfstring{\faPuzzlePiece}{} 6.2.1 Diseñando Step Definitions}
+
+	\begin{frame}{\faPuzzlePiece\ Buenas Prácticas en Step Definitions}
+		\begin{infobox}
+			\textbf{\faPuzzlePiece\ Step Definitions:} La \textbf{traductora} entre Gherkin y Python. Su trabajo es solo \textbf{orquestar} las llamadas a las capas inferiores, no contener lógica de negocio.
+		\end{infobox>
+		\begin{columns}
+			\column{0.5\textwidth}
+			\begin{disadvantagebox}
+				\textbf{\faTimes\ Anti-patrón: Lógica en el Step}
+				\begin{keybox}
+					\texttt{@when('sumo 5 más 3')}\\
+					\texttt{def step\_sumar(context):}\\
+					\texttt{\ \ elem = context.ventana.child\_window(}\\
+					\texttt{\ \ \ \ auto\_id="num5Button",}\\
+					\texttt{\ \ \ \ control\_type="Button")}\\
+					\texttt{\ \ elem.click\_input()}\\
+					\texttt{\ \ \# ...50 líneas más de lógica}
+				\end{keybox}
+			\end{disadvantagebox}
+			\column{0.5\textwidth}
+			\begin{advantagebox}
+				\textbf{\faCheck\ Patrón Correcto: Step Delgado}
+				\begin{keybox}
+					\texttt{@when('sumo \{num1\} más \{num2\}')}\\
+					\texttt{def step\_sumar(context, num1, num2):}\\
+					\texttt{\ \ \# Solo orquesta, no implementa}\\
+					\texttt{\ \ realizar\_suma(}\\
+					\texttt{\ \ \ \ context.ventana,}\\
+					\texttt{\ \ \ \ num1, num2}\\
+					\texttt{\ \ )}
+				\end{keybox}
+			\end{advantagebox>
+		\end{columns}
+		\vspace{0.2cm}
+		\begin{keybox}
+			\textbf{\faKey\ Regla:} El step definition tiene \textbf{máximo 5 líneas útiles}. Si necesita más, mueve la lógica a una función en \texttt{main/page/} o \texttt{main/tasks/}.
+		\end{keybox}
+	\end{frame}
+
+	\subsection{\texorpdfstring{\faSearch}{} 6.2.2 Page Objects con Localizadores Reales}
+
+	\begin{frame}{\faDesktop\ Page Object: Walkthrough de \texttt{CalculadoraPage.py}}
+		\begin{infobox}
+			\textbf{\faDesktop\ En el Framework Real:} Revisamos \texttt{main/page/CalculadoraPage.py} y \texttt{main/page/pagina\_calculadora.py} — la separación de \textbf{localizadores} (qué buscar) de \textbf{acciones} (qué hacer).
+		\end{infobox}
+		\begin{columns}
+			\column{0.5\textwidth}
+			\textbf{\faTag\ \texttt{CalculadoraPage.py} — Solo Localizadores:}
+			\begin{keybox}
+				\texttt{class CalculadoraPage:}\\
+				\texttt{\ \ """Localizadores de la Calculadora}\\
+				\texttt{\ \ \ \ de Windows 11."""}\\[4pt]
+				\texttt{\ \ TITULO\_VENTANA = "Calculadora"}\\
+				\texttt{\ \ BTN\_0 = "num0Button"}\\
+				\texttt{\ \ BTN\_1 = "num1Button"}\\
+				\texttt{\ \ BTN\_2 = "num2Button"}\\
+				\texttt{\ \ BTN\_3 = "num3Button"}\\
+				\texttt{\ \ BTN\_SUMA = "plusButton"}\\
+				\texttt{\ \ BTN\_RESTA = "minusButton"}\\
+				\texttt{\ \ BTN\_MULT = "multiplyButton"}\\
+				\texttt{\ \ BTN\_DIV = "divideButton"}\\
+				\texttt{\ \ BTN\_IGUAL = "equalButton"}\\
+				\texttt{\ \ DISPLAY = "CalculatorResults"}
+			\end{keybox}
+			\column{0.5\textwidth}
+			\textbf{\faGears\ \texttt{pagina\_calculadora.py} — Acciones:}
+			\begin{keybox}
+				\texttt{from main.page.CalculadoraPage import \textbackslash}\\
+				\texttt{\ \ CalculadoraPage as Page}\\
+				\texttt{from main.interaction.DarClick import \textbackslash}\\
+				\texttt{\ \ dar\_click}\\[4pt]
+				\texttt{def ingresar\_numero(ventana, numero):}\\
+				\texttt{\ \ digitos = list(str(numero))}\\
+				\texttt{\ \ for digito in digitos:}\\
+				\texttt{\ \ \ \ btn = getattr(Page, f'BTN\_\{digito\}')}\\
+				\texttt{\ \ \ \ dar\_click(ventana, btn)}\\[4pt]
+				\texttt{def obtener\_resultado(ventana):}\\
+				\texttt{\ \ disp = ventana.child\_window(}\\
+				\texttt{\ \ \ \ auto\_id=Page.DISPLAY)}\\
+				\texttt{\ \ return disp.window\_text()}
+			\end{keybox>
+		\end{columns}
+	\end{frame}
+
+	\begin{frame}{\faGlobe\ Integrando Todo: Un Test Completo}
+		\begin{infobox}
+			\textbf{\faRocket\ Ejercicio Integrador:} Veamos el flujo completo de un test de suma, desde el feature hasta la verificación, usando todas las capas.
+		\end{infobox}
+		\begin{center}
+			\begin{tikzpicture}[scale=0.92]
+				\draw[fill=primaryblue!15, rounded corners=4pt] (0,5.5) rectangle (14.5,6.5);
+				\node[font=\scriptsize\bfseries] at (7.25,6.25) {\faFileText\ \textbf{Capa 3 — Feature:} Escenario: Sumo 5 más 3, entonces el resultado es 8};
+				\node[font=\tiny] at (7.25,5.75) {test/resources/features/calculadora.feature};
+
+				\draw[->, thick] (7.25,5.5) -- (7.25,5.1);
+
+				\draw[fill=accentgreen!15, rounded corners=4pt] (0,4.1) rectangle (14.5,5.1);
+				\node[font=\scriptsize\bfseries] at (7.25,4.85) {\faCode\ \textbf{Capa 3 — Steps:} \texttt{@when('sumo \{n1\} más \{n2\}')} → \texttt{realizar\_suma(context.ventana, n1, n2)}};
+				\node[font=\tiny] at (7.25,4.35) {test/resources/features/steps/CalculadoraSteps.py};
+
+				\draw[->, thick] (7.25,4.1) -- (7.25,3.7);
+
+				\draw[fill=purplecolor!10, rounded corners=4pt] (0,2.7) rectangle (14.5,3.7);
+				\node[font=\scriptsize\bfseries] at (7.25,3.45) {\faDesktop\ \textbf{Capa 2 — Page + Action:} \texttt{ingresar\_numero(ventana, "5")} → \texttt{dar\_click(ventana, CalculadoraPage.BTN\_5)}};
+				\node[font=\tiny] at (7.25,2.95) {main/page/pagina\_calculadora.py + main/interaction/DarClick.py};
+
+				\draw[->, thick] (7.25,2.7) -- (7.25,2.3);
+
+				\draw[fill=warningorange!15, rounded corners=4pt] (0,1.3) rectangle (14.5,2.3);
+				\node[font=\scriptsize\bfseries] at (7.25,2.05) {\faWrench\ \textbf{Capa 1 — pywinauto:} \texttt{ventana.child\_window(auto\_id="num5Button").click\_input()}};
+				\node[font=\tiny] at (7.25,1.55) {Librería externa — controla la UI de Windows directamente};
+
+				\draw[->, thick, dashed, successgreen] (7.25,1.3) -- (7.25,0.9);
+				\draw[fill=successgreen!20, rounded corners=4pt] (3,0.0) rectangle (11.5,0.9);
+				\node[font=\scriptsize\bfseries, text=successgreen!80!black] at (7.25,0.6) {\faCheckCircle\ Resultado: Display muestra "8" → \texttt{assert "8" == "8"} → TEST PASA};
+			\end{tikzpicture}
+		\end{center}
+	\end{frame}
+
+	%% ===========================
+	%% RESUMEN
+	%% ===========================
+	\section{\texorpdfstring{\faStar}{} Resumen de la Clase 6}
+
+	\begin{frame}{\faStar\ Síntesis: Lo Esencial de la Clase 6}
+		\begin{columns}
+			\column{0.5\textwidth}
+			\begin{advantagebox}
+				\textbf{\faFileText\ Gherkin Avanzado}
+				\begin{itemize}[label=\textcolor{successgreen}{\faCheck}, leftmargin=*]
+					\item Scenario Outline + Ejemplos para parametrizar
+					\item Background: pasos comunes antes de cada escenario
+					\item Tags: filtrar y organizar la ejecución
+				\end{itemize}
+			\end{advantagebox}
+			\begin{infobox}
+				\textbf{\faMagic\ Matching Behave}
+				\begin{itemize}[label=\textcolor{primaryblue}{\faArrowRight}, leftmargin=*]
+					\item \texttt{@given/@when/@then} + expresiones
+					\item Parámetros entre \texttt{\{llaves\}} en el step
+					\item \texttt{context} comparte estado entre pasos
+				\end{itemize}
+			\end{infobox}
+			\column{0.5\textwidth}
+			\begin{warningbox}
+				\textbf{\faDesktop\ Page Objects}
+				\begin{itemize}[label=\textcolor{warningorange}{\faBullseye}, leftmargin=*]
+					\item Localizadores: constantes en la clase Page
+					\item Acciones: funciones en \texttt{pagina\_*.py}
+					\item Steps: solo orquestan, no implementan lógica
+				\end{itemize}
+			\end{warningbox}
+			\begin{keybox}
+				\textbf{\faArrowRight\ Próxima Clase}
+				\begin{itemize}[label=\textcolor{premiumgold!80!black}{\faStar}, leftmargin=*]
+					\item \textbf{Clase 7}: Accessibility Insights for Windows
+					\item Cómo encontrar los AutomationId reales de la app
+				\end{itemize}
+			\end{keybox}
+		\end{columns}
+	\end{frame}
+
+	\begin{frame}{\faGraduationCap\ Puntos Clave de la Clase 6}
+		\begin{center}
+			\begin{tikzpicture}[scale=1.1]
+				\draw[fill=accentgreen!20, rounded corners=4pt] (0,3.2) rectangle (5.8,5.5);
+				\node[font=\scriptsize\bfseries, text=accentgreen!80!black] at (2.9,5.25) {\faTag\ Gherkin y Steps};
+				\node[font=\scriptsize, align=left, text width=5.3cm] at (2.9,4.25) {
+					\textbullet\ \texttt{Esquema} + \texttt{Ejemplos} = parametrización sin código\\
+					\textbullet\ \texttt{Antecedentes} = setup común a todos los escenarios\\
+					\textbullet\ \texttt{@tag} = filtrar qué suite ejecutar\\
+					\textbullet\ \texttt{context} = objeto que viaja entre todos los pasos
+				};
+				\draw[fill=primaryblue!20, rounded corners=4pt] (6.1,3.2) rectangle (11.9,5.5);
+				\node[font=\scriptsize\bfseries, text=primaryblue] at (9.0,5.25) {\faTag\ Page Object Pattern};
+				\node[font=\scriptsize, align=left, text width=5.3cm] at (9.0,4.25) {
+					\textbullet\ Clase Page = solo constantes (AutomationId)\\
+					\textbullet\ Funciones de acción en \texttt{pagina\_*.py}\\
+					\textbullet\ Step definition = máximo 5 líneas útiles\\
+					\textbullet\ Nunca hay localizadores dentro de los steps
+				};
+				\draw[fill=premiumgold!25, rounded corners=4pt] (1.5,1.2) rectangle (10.4,2.9);
+				\node[font=\scriptsize\bfseries] at (5.95,2.65) {\faLightbulbO\ El step sabe QUÉ hacer; la Page sabe DÓNDE está; la Interaction sabe CÓMO};
+				\node[font=\scriptsize, align=center] at (5.95,2.15) {Practica: agrega un nuevo botón a CalculadoraPage y úsalo en un nuevo step};
+				\node[font=\scriptsize] at (5.95,1.65) {\faArrowRight\ Clase 7: Localizar elementos con Accessibility Insights for Windows};
+			\end{tikzpicture}
+		\end{center}
+		\vspace{0.2cm}
+		\begin{center}
+			\colorbox{primaryblue!15}{\textbf{\faCode\ ¡Ya puedes escribir tu primer test completo! Clase 7: encontramos los elementos}}
+		\end{center}
+	\end{frame}
+
+	%% Lecciones aprendidas
+	\begin{frame}{\faBookmark\ Lecciones Aprendidas}
+		\begin{infobox}
+			\textbf{\faStar\ En esta clase aprendimos:}
+			\vspace{0.1cm}
+			\begin{columns}
+				\column{0.5\textwidth}
+				\begin{itemize}[label=\textcolor{primaryblue}{\faCheckCircle}, leftmargin=*]
+					\item Gherkin avanzado: \textbf{Tags}, \textbf{Background} y \textbf{Scenario Outline}
+					\item Cómo Behave conecta cada paso Gherkin con Python
+					\item El objeto \texttt{context} como contenedor de estado compartido
+				\end{itemize}
+				\column{0.5\textwidth}
+				\begin{itemize}[label=\textcolor{primaryblue}{\faCheckCircle}, leftmargin=*]
+					\item Buenas prácticas para step definitions \textbf{reutilizables}
+					\item Recorrido completo de \texttt{CalculadoraPage.py}
+					\item Integrar feature, steps y page en un test funcional completo
+				\end{itemize}
+			\end{columns}
+		\end{infobox}
+	\end{frame}
+
+	\begin{frame}[plain]
+		\begin{tikzpicture}[remember picture,overlay]
+			\fill[deepgray!95!black] (current page.south west) rectangle (current page.north east);
+			\fill[premiumgold] (current page.north west) rectangle ([yshift=-0.45cm]current page.north east);
+			\fill[accentgreen!80] (current page.south west) rectangle ([yshift=0.45cm]current page.south east);
+			\draw[white!25, line width=1pt, rounded corners=8pt]
+			([xshift=1.5cm, yshift=1.2cm]current page.south west)
+			rectangle ([xshift=-1.5cm, yshift=-1.2cm]current page.north east);
+			\node[text=accentgreen!70, font=\fontsize{38}{38}\selectfont]
+			at ([yshift=1.6cm]current page.center) {\faCheckCircle};
+			\draw[premiumgold, line width=1.5pt]
+			([xshift=-3.5cm, yshift=0.6cm]current page.center) -- ([xshift=3.5cm, yshift=0.6cm]current page.center);
+			\node[text=white, font=\Large\bfseries, anchor=center]
+			at ([yshift=0.0cm]current page.center) {Clase 6 Completada};
+			\node[text=white!60, font=\small, anchor=center]
+			at ([yshift=-0.65cm]current page.center)
+			{Feature Files, Step Definitions y Page Objects};
+			\node[text=premiumgold!80, font=\footnotesize, anchor=center]
+			at ([yshift=-1.25cm]current page.center)
+			{Curso de Automatización Python Desktop};
+			\draw[premiumgold, line width=1.5pt]
+			([xshift=-3.5cm, yshift=-1.8cm]current page.center) -- ([xshift=3.5cm, yshift=-1.8cm]current page.center);
+			\node[text=white!45, font=\scriptsize, anchor=center]
+			at ([yshift=-2.3cm]current page.center)
+			{\faArrowRight\ Siguiente: Clase 7 — Localización con Accessibility Insights for Windows};
+		\end{tikzpicture}
+	\end{frame}
+
+\end{document}

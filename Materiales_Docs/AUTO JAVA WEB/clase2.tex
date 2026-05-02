@@ -1,0 +1,890 @@
+\documentclass[aspectratio=169]{beamer}
+\usetheme{Madrid}
+\usecolortheme{default}
+
+\definecolor{primaryorange}{RGB}{230,81,0}
+\definecolor{accentblue}{RGB}{21,101,192}
+\definecolor{warningorange}{RGB}{255,153,51}
+\definecolor{premiumgold}{RGB}{255,193,7}
+\definecolor{deepgray}{RGB}{52,58,64}
+\definecolor{lightgray}{RGB}{248,249,250}
+\definecolor{successgreen}{RGB}{40,167,69}
+\definecolor{dangerred}{RGB}{220,53,69}
+\definecolor{purplecolor}{RGB}{153,51,255}
+\definecolor{cyancolor}{RGB}{0,172,193}
+
+\setbeamercolor{structure}{fg=primaryorange}
+\setbeamercolor{frametitle}{bg=primaryorange,fg=white}
+\setbeamercolor{title}{fg=primaryorange}
+\setbeamercolor{author}{fg=deepgray}
+\setbeamercolor{institute}{fg=deepgray}
+\setbeamercolor{date}{fg=deepgray}
+\setbeamercolor{item}{fg=primaryorange}
+\setbeamercolor{enumerate item}{fg=primaryorange}
+
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric,arrows,positioning,shadows,decorations.pathmorphing,backgrounds,calc}
+\usepackage{fontawesome}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{multicol}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\usepackage{colortbl}
+\usepackage{eso-pic}
+\graphicspath{{../assets/images/}}
+
+\newtcolorbox{advantagebox}{colback=successgreen!10,colframe=successgreen,boxrule=1pt,arc=3pt,left=5pt,right=5pt,top=5pt,bottom=5pt}
+\newtcolorbox{disadvantagebox}{colback=dangerred!10,colframe=dangerred,boxrule=1pt,arc=3pt,left=5pt,right=5pt,top=5pt,bottom=5pt}
+\newtcolorbox{infobox}{colback=primaryorange!10,colframe=primaryorange,boxrule=1pt,arc=3pt,left=5pt,right=5pt,top=5pt,bottom=5pt}
+\newtcolorbox{warningbox}{colback=warningorange!10,colframe=warningorange,boxrule=1pt,arc=3pt,left=5pt,right=5pt,top=5pt,bottom=5pt}
+\newtcolorbox{keybox}{colback=premiumgold!15,colframe=premiumgold!80!black,boxrule=1pt,arc=3pt,left=5pt,right=5pt,top=5pt,bottom=5pt}
+
+\title[Automatización Web con Java]{CLASE 2 --- Anatom\'ia del Framework, BDD, Gherkin y Primera Ejecuci\'on}
+\subtitle{\faGlobe\ Curso de Automatizaci\'on Web con Java y Patr\'on Screenplay}
+\author[Carlos Gamarra]{Ingeniero de Automatizaci\'on\\{\large \textbf{Carlos Gamarra}}\inst{1}}
+
+\begin{document}
+	\shorthandoff{"}
+	\date{\faCalendar\ 26 de Abril del 2026}
+	
+	\begin{frame}[plain]
+		\begin{tikzpicture}[remember picture,overlay]
+			\fill[white] (current page.south west) rectangle (current page.north east);
+			\fill[primaryorange!92!black]
+			(current page.north west) -- ([xshift=10cm]current page.north west) --
+			([xshift=5.5cm]current page.south west) -- (current page.south west) -- cycle;
+			\fill[premiumgold]
+			([xshift=10cm]current page.north west) -- ([xshift=10.5cm]current page.north west) --
+			([xshift=6.0cm]current page.south west) -- ([xshift=5.5cm]current page.south west) -- cycle;
+			\fill[accentblue!75]
+			([xshift=10.5cm]current page.north west) -- ([xshift=11.0cm]current page.north west) --
+			([xshift=6.5cm]current page.south west) -- ([xshift=6.0cm]current page.south west) -- cycle;
+			\fill[deepgray!12] (current page.south west) rectangle ([yshift=1.0cm]current page.south east);
+			\node[text=premiumgold, font=\scriptsize\bfseries\sffamily, anchor=west]
+			at ([xshift=0.55cm, yshift=1.8cm]current page.west) {C\ L\ A\ S\ E};
+			\node[text=white, font=\fontsize{90}{90}\selectfont\bfseries, anchor=west]
+			at ([xshift=0.4cm, yshift=0.0cm]current page.west) {2};
+			\draw[premiumgold!70, line width=1.5pt]
+			([xshift=0.55cm, yshift=-1.5cm]current page.west) -- ([xshift=4.8cm, yshift=-1.5cm]current page.west);
+			\node[text=white!55, font=\tiny\sffamily, anchor=west]
+			at ([xshift=0.55cm, yshift=-1.9cm]current page.west) {\faGlobe\ AUTOMATIZACI\'ON WEB CON JAVA};
+			\node[text=deepgray!50, font=\tiny\bfseries\sffamily, anchor=west]
+			at ([xshift=11.8cm, yshift=2.5cm]current page.west) {CURSO DE AUTOMATIZACI\'ON WEB --- JAVA SCREENPLAY};
+			\node[text=primaryorange!90!black, font=\large\bfseries, anchor=west, text width=7.5cm]
+			at ([xshift=11.6cm, yshift=1.4cm]current page.west)
+			{Arquitectura del\\ Framework: BDD,\\ Gherkin y Ejecución};
+			\draw[accentblue, line width=2pt]
+			([xshift=11.6cm, yshift=0.3cm]current page.west) -- ([xshift=16.0cm, yshift=0.3cm]current page.west);
+			\node[text=deepgray, font=\small, anchor=west]
+			at ([xshift=11.6cm, yshift=-0.35cm]current page.west) {\faUser\ Carlos Gamarra};
+			\node[text=deepgray!70, font=\scriptsize, anchor=west]
+			at ([xshift=11.6cm, yshift=-0.95cm]current page.west) {Ingeniero de Automatizaci\'on};
+			\node[text=deepgray!60, font=\scriptsize, anchor=west]
+			at ([xshift=11.6cm, yshift=-1.5cm]current page.west) {\faCalendar\ 26 de Abril del 2026};
+		\end{tikzpicture}
+	\end{frame}
+	
+	\begin{frame}{Contenido}
+		\tableofcontents
+	\end{frame}
+	
+	\AtBeginSection[]{
+		\begin{frame}{Contenido}
+			\tableofcontents[currentsection, sectionstyle=show/shaded, subsectionstyle=show/show/shaded]
+		\end{frame}
+	}
+	\AtBeginSubsection[]{
+		\begin{frame}{Contenido}
+			\tableofcontents[currentsection, sectionstyle=show/shaded, subsectionstyle=show/shaded/hide]
+		\end{frame}
+	}
+	
+	%% ===========================
+	%% SECCIÓN 1: ANATOMÍA DEL FRAMEWORK
+	%% ===========================
+	\section{\texorpdfstring{\faFolderOpen}{} 2.1 Arquitectura del Framework}
+	\subsection{\texorpdfstring{\faFolderOpen}{} 2.1.1 Estructura de Carpetas y Packages}
+	
+	\begin{frame}{\faFolderOpen\ Estructura del Proyecto: \texttt{src/} y \texttt{serenity.properties}}
+		\vspace{-1.8em}
+		\begin{columns}[t]
+			\column{0.38\textwidth}
+			\begin{keybox}
+				\texttt{main/java/}\\
+				\texttt{\ \ tasks/}\\
+				\texttt{\ \ interactions/}\\
+				\texttt{\ \ question/}\\
+				\texttt{\ \ userinterface/}\\
+				\texttt{\ \ util/}\\
+				\texttt{\ \textbf{test/java/}}\\
+				\texttt{\ \ runner/}\\
+				\texttt{\ \ stepdefinition/}\\
+				\texttt{\ \textbf{test/resources/}}\\
+				\texttt{\ \ features/}\\
+				\texttt{\ \ drivers/}\\
+				\texttt{\ \ serenity.conf}\
+				\texttt{\textbf{serenity.properties}}
+			\end{keybox}
+			\column{0.59\textwidth}
+			\begin{advantagebox}
+				\small\textbf{\faCubes\ main/java/} --- L\'ogica del framework\\
+				\textbf{tasks/} acciones generales sobre el SUT; \textbf{interactions/} acciones espec\'ificas reutilizables;\\
+				\textbf{question/} verificaciones; \textbf{userinterface/} localizadores;\\
+				\textbf{hooks/} ciclo de vida; \textbf{util/} helpers.
+			\end{advantagebox}
+			\begin{advantagebox}
+				\small\textbf{\faCode\ test/java/} --- Capa de prueba\\
+				\textbf{runner/} lanza Cucumber con Serenity.\\
+				\textbf{stepdefinition/} mapea pasos Gherkin a c\'odigo.
+			\end{advantagebox}
+			\begin{keybox}
+				\small\textbf{\faFileText\ test/resources/} --- Artefactos de test\\
+				\textbf{features/} escenarios Gherkin; \textbf{drivers/} ChromeDriver;\\
+				\textbf{serenity.conf} + \textbf{serenity.properties} configuraci\'on global.
+			\end{keybox}
+		\end{columns}
+	\end{frame}
+	
+	\subsection{\texorpdfstring{\faCog}{} 2.1.2 Configuraci\'on: serenity.conf y pom.xml}
+	
+	\begin{frame}{\faCog\ Archivos de Configuraci\'on Clave}
+		\begin{columns}[t]
+			\column{0.5\textwidth}
+			\textbf{\faCog\ serenity.conf:}
+			\begin{keybox}
+				\texttt{serenity \{}\\
+				\texttt{\ project.name = "Auto Web Demo"}\\
+				\texttt{\ take.screenshots = FOR\_FAILURES}\\
+				\texttt{\}}\\
+				\texttt{webdriver \{}\\
+				\texttt{\ driver = chrome}\\
+				\texttt{\ autodownload = true}\\
+				\texttt{\}}\\
+				\texttt{environments \{}\\
+				\texttt{\ default.base.url =}\\
+				\texttt{\ \ "https://app.example.com"}\\
+				\texttt{\}}
+			\end{keybox}
+			\column{0.5\textwidth}
+			\textbf{\faCode\ Dependencias en pom.xml:}
+			\begin{keybox}
+				\texttt{serenity-core}\\
+				\texttt{serenity-cucumber7}\\
+				\texttt{serenity-screenplay}\\
+				\texttt{serenity-screenplay-webdriver}\\
+				\texttt{<plugin>}\\
+				\texttt{\ serenity-maven-plugin}\\
+				\texttt{</plugin>}
+			\end{keybox}
+			\begin{infobox}
+				\textbf{\faInfoCircle\ serenity-cucumber7} une Serenity con Cucumber 7. \textbf{serenity-screenplay-webdriver} une el Patr\'on Screenplay con Selenium WebDriver. Ambas son esenciales.
+			\end{infobox}
+		\end{columns}
+	\end{frame}
+	
+	\subsection{\texorpdfstring{\faFolderOpen}{} 2.1.3 Responsabilidades de \texttt{src/main/java/}}
+	
+	\begin{frame}{\faFolderOpen\ \texttt{src/main/java/} --- Tasks e Interactions}
+		\vspace{-1.8em}
+		\begin{columns}[t]
+			\column{0.5\textwidth}
+			\begin{keybox}
+				\textbf{\faGears\ tasks/}\\
+				Acciones generales que se pueden realizar sobre el sistema sujeto a prueba. Representan qu\'e hace el usuario a nivel funcional.\\
+				Ej: \texttt{DarClick.en(target))}
+			\end{keybox}
+			\begin{keybox}
+				\textbf{\faMousePointer\ interactions/}\\
+				Acciones espec\'ificas y reutilizables sobre el navegador. Permiten reducir tiempo de desarrollo evitando duplicar c\'odigo.\\
+				Ej: \texttt{IniciarSesion.en(actor)}
+			\end{keybox}
+			\column{0.46\textwidth}
+			\begin{infobox}
+				\textbf{\faGears\ Task vs Interaction:}\\
+				\textbf{Task} --- acci\'on general sobre el SUT:\\
+				\textit{``dar click''}, \textit{``escribir texto''}.\\
+				\textbf{Interaction} --- acci\'on espec\'ifica reutilizable:\\
+				\textit{``hacer click en iniciar sesion''},\\
+				\textit{``escribe campo password''}.\\
+				Los Steps llaman \textbf{Tasks}.\\
+				Las Tasks llaman \textbf{Interactions}.
+			\end{infobox}
+			\begin{advantagebox}
+				\small\textbf{\faLightbulbO\ Regla:} \textbf{Task} = \textit{qu\'e} hace el usuario sobre el sistema. \textbf{Interaction} = \textit{c\'omo} se ejecuta de forma espec\'ifica y reutilizable.
+			\end{advantagebox}
+		\end{columns}
+	\end{frame}
+	
+	\begin{frame}{\faSearch\ \texttt{src/main/java/} --- Question}
+		\vspace{-1.8em}
+		\begin{columns}[t]
+			\column{0.5\textwidth}
+			\begin{keybox}
+				\textbf{\faSearch\ question/}\\
+				Verificaciones que preguntan el estado de la UI. Implementan la interfaz \texttt{Question<T>} y retornan un valor que se usa en la aserci\'on del step.\\
+				Ej: \texttt{ElementoEsVisible.EnElPage(target)}
+			\end{keybox}
+			\begin{keybox}
+				\small\textbf{\faCode\ Uso desde un step:}\\
+				\texttt{actor.should(seeThat(}\\
+				\texttt{\ ElementoEsVisible}\\
+				\texttt{\ \ .EnElPage(target),}\\
+				\texttt{\ is(true)));}
+			\end{keybox}
+			\column{0.46\textwidth}
+			\begin{advantagebox}
+				\textbf{\faSearch\ Question\textless T\textgreater:}\\
+				El tipo gen\'erico indica qu\'e devuelve la verificaci\'on:\\
+				\texttt{Question<Boolean>}\\
+				\faArrowRight\ ¿el elemento es visible?\\
+				\texttt{Question<String>}\\
+				\faArrowRight\ ¿qu\'e texto tiene el elemento?\\
+				\texttt{Question<List<String>>}\\
+				\faArrowRight\ ¿cu\'ales \'items aparecen?
+			\end{advantagebox}
+			\begin{infobox}
+				\small\textbf{\faInfoCircle\ Contrato:} Toda Question debe implementar el m\'etodo \texttt{answeredBy(Actor)} --- lo veremos en detalle en §2.5.
+			\end{infobox}
+		\end{columns}
+	\end{frame}
+	
+	\begin{frame}{\faFolderOpen\ \texttt{src/main/java/} --- Capa de Soporte: userinterface y hooks}
+		\begin{columns}[t]
+			\column{0.5\textwidth}
+			\begin{keybox}
+				\textbf{\faMap\ userinterface/ (o page/)}\\
+				Clases \texttt{PageObject} que centralizan los \texttt{Target} --- los localizadores de cada p\'agina web.\\
+				Ej: \texttt{LoginPage.CAMPO\_USUARIO}
+			\end{keybox}
+			\begin{keybox}
+				\textbf{\faCog\ hooks/}\\
+				Funcionalidades que soportan un test: inicializa el Actor y el driver \textbf{antes} de cada Scenario y los cierra al terminar. Usa \texttt{@Before} / \texttt{@After}.
+			\end{keybox}
+			\column{0.46\textwidth}
+			\begin{infobox}
+				\textbf{\faMap\ userinterface/ centraliza:}\\
+				Todos los localizadores de una p\'agina en una sola clase. Si el localizador cambia, se actualiza en un \'unico lugar.\\
+				Ver\'emos esto en detalle en la \textbf{Clase 3} con \texttt{Target} y \texttt{PageObject}.
+			\end{infobox}
+			\begin{advantagebox}
+				\textbf{\faCog\ hooks/} es usado por \textbf{todas} las capas. No pertenece a ning\'un flujo en particular --- es infraestructura del framework.
+			\end{advantagebox}
+		\end{columns}
+	\end{frame}
+	
+	\begin{frame}{\faWrench\ \texttt{src/main/java/} --- Capa de Soporte: util}
+		\begin{columns}[t]
+			\column{0.5\textwidth}
+			\begin{keybox}
+				\textbf{\faWrench\ util/}\\
+				Clases de soporte transversal disponibles para cualquier capa del framework: leer configuraci\'on, formatear mensajes de consola, manejar tiempos de espera, entre otros.
+			\end{keybox}
+			\column{0.46\textwidth}
+			\begin{advantagebox}
+				\textbf{\faWrench\ util/} es usado por \textbf{todas} las capas. No pertenece a ning\'un flujo en particular --- es infraestructura del framework.
+			\end{advantagebox}
+			\begin{infobox}
+				\textbf{\faInfoCircle\ Ejemplos de clases en util/:}\\
+				\texttt{LectorConfiguracion} --- lee par\'ametros del entorno.\\
+				\texttt{FormatoConsola} --- da formato a los mensajes de log.\\
+				\texttt{Registrador} --- centraliza el sistema de logging.
+			\end{infobox}
+		\end{columns}
+	\end{frame}
+	
+	\subsection{\texorpdfstring{\faCode}{} 2.1.4 \texttt{src/test/java/} --- Runner y Step Definitions}
+	
+	\begin{frame}{\faCode\ \texttt{src/test/java/} --- La Capa de Prueba}
+		\vspace{-2.3em}
+		\begin{columns}[t]
+			\column{0.5\textwidth}
+			\begin{keybox}
+				\textbf{\faPlayCircle\ runner/}\\
+				Contiene \texttt{CucumberTestSuite.java}. Lanza la ejecuci\'on de Cucumber con Serenity. Configura \texttt{features}, \texttt{glue}, \texttt{tags} y \texttt{plugin}.\\
+				Es el \textbf{punto de entrada} del framework.
+			\end{keybox}
+			\begin{warningbox}
+				\textbf{\faExclamationTriangle\ src/test/java vs src/main/java:}\\
+				\textbf{test/java/} --- c\'odigo de prueba. Contiene runner y step definitions. No se empaqueta en producci\'on.\\
+				\textbf{main/java/} --- l\'ogica del framework: tasks (acciones generales), interactions (acciones espec\'ificas reutilizables), question, userinterface, hooks, util.
+			\end{warningbox}
+			\column{0.46\textwidth}
+				\begin{keybox}
+				\textbf{\faList\ stepdefinition/}\\
+				Mapea cada paso Gherkin (\texttt{Given / When / Then}) a un m\'etodo Java. Llama a los \textbf{Tasks} y \textbf{Questions} de \texttt{src/main/java/}.Es el \textbf{puente} entre el \texttt{.feature} y el c\'odigo.
+			\end{keybox}
+			\begin{infobox}
+				\textbf{\faInfoCircle\ Flujo:}\\
+				\texttt{runner/} lanza Cucumber\\
+				\faArrowRight\ lee el \texttt{.feature}\\
+				\faArrowRight\ ejecuta \texttt{stepdefinition/}\\
+				\faArrowRight\ que llama a \texttt{tasks/}\\
+				\faArrowRight\ \texttt{interactions/} actúa en la UI\\
+				\faArrowRight\ \texttt{question/} verifica el resultado
+			\end{infobox}
+		\end{columns}
+	\end{frame}
+	
+	%% ===========================
+	%% SECCIÓN 2: BDD, GHERKIN, CUCUMBER
+	%% ===========================
+	\section{\texorpdfstring{\faComments}{} 2.2 BDD, Gherkin y Cucumber: Las Diferencias}
+	\subsection{\texorpdfstring{\faComments}{} 2.2.1 El Tri\'angulo BDD / Gherkin / Cucumber}
+	
+	\begin{frame}{\faComments\ BDD, Gherkin y Cucumber: ¿Son lo mismo?}
+		\begin{center}
+			\begin{tikzpicture}[scale=1.0]
+				%% BDD
+				\draw[fill=accentblue!20, draw=accentblue, rounded corners=6pt, line width=1pt]
+				(0,0) rectangle (4.2,4.8);
+				\node[font=\normalsize\bfseries, text=accentblue!80!black]
+				at (2.1,4.45) {\faComments\ BDD};
+				\draw[accentblue!40, line width=0.6pt] (0.2,3.95) -- (4.0,3.95);
+				\node[font=\small, align=center, text width=3.9cm]
+				at (2.1,2.1) {
+					\textbf{Metodolog\'ia}\\[6pt]
+					Behavior-Driven\\Development.\\[6pt]
+					Negocio + QA + Dev\\trabajan juntos desde\\el inicio del sprint.
+				};
+				%% Flecha 1→2
+				\draw[->, line width=2.5pt, accentblue!70] (4.2,2.4) -- (4.7,2.4);
+				%% Gherkin
+				\draw[fill=successgreen!15, draw=successgreen, rounded corners=6pt, line width=1pt]
+				(4.7,0) rectangle (8.9,4.8);
+				\node[font=\normalsize\bfseries, text=successgreen!80!black]
+				at (6.8,4.45) {\faCode\ Gherkin};
+				\draw[successgreen!40, line width=0.6pt] (4.9,3.95) -- (8.7,3.95);
+				\node[font=\small, align=center, text width=3.9cm]
+				at (6.8,2.1) {
+					\textbf{Lenguaje}\\[6pt]
+					Sintaxis estructurada\\para escribir escenarios:\\[6pt]
+					\texttt{Given / When / Then}\\[4pt]
+					Legible por negocio y QA.
+				};
+				%% Flecha 2→3
+				\draw[->, line width=2.5pt, successgreen!70] (8.9,2.4) -- (9.4,2.4);
+				%% Cucumber
+				\draw[fill=primaryorange!15, draw=primaryorange, rounded corners=6pt, line width=1pt]
+				(9.4,0) rectangle (13.6,4.8);
+				\node[font=\normalsize\bfseries, text=primaryorange!80!black]
+				at (11.5,4.45) {\faCubes\ Cucumber};
+				\draw[primaryorange!40, line width=0.6pt] (9.6,3.95) -- (13.4,3.95);
+				\node[font=\small, align=center, text width=3.9cm]
+				at (11.5,2.1) {
+					\textbf{Herramienta}\\[6pt]
+					Lee archivos Gherkin\\y ejecuta c\'odigo Java\\como tests.\\[6pt]
+					Integra con Serenity\\y genera reportes HTML.
+				};
+			\end{tikzpicture}
+		\end{center}
+		\vspace{0.3em}
+		\begin{infobox}
+			\small\textbf{\faLightbulbO\ Clave:} BDD \textbf{inspira} los escenarios Gherkin, que Cucumber \textbf{ejecuta}. BDD es metodolog\'ia --- Gherkin y Cucumber son los artefactos t\'ecnicos.
+		\end{infobox}
+	\end{frame}
+	
+	\subsection{\texorpdfstring{\faCubes}{} 2.2.2 Cucumber con Serenity: ¿Qu\'e Agrega?}
+	
+	\begin{frame}{\faCubes\ Cucumber + Serenity BDD: ¿Qu\'e Agrega Serenity?}
+		\begin{columns}[t]
+			\column{0.55\textwidth}
+			\begin{infobox}
+				\textbf{\faCubes\ Serenity BDD} agrega sobre Cucumber:\\
+				\begin{itemize}[label=\textcolor{primaryorange}{\faPlus}, itemsep=1pt]
+					\item Reportes HTML con capturas de pantalla
+					\item Soporte nativo para Patr\'on Screenplay
+					\item Gesti\'on autom\'atica del WebDriver
+					\item Integra con JIRA y herramientas CI/CD
+				\end{itemize}
+			\end{infobox}
+			\begin{keybox}
+				\small\textbf{\faBarChart\ Reporte Serenity:}\\
+				\texttt{target/site/serenity/index.html}\\
+				\small Dashboard con pasos, capturas y tiempos de cada escenario.
+			\end{keybox}
+			\column{0.42\textwidth}
+			\begin{advantagebox}
+				\small\textbf{\faCheckCircle\ CucumberWithSerenity} reemplaza al runner est\'andar de JUnit 4. Serenity controla el ciclo de vida.
+			\end{advantagebox}
+			\begin{warningbox}
+				\small\textbf{\faExclamationTriangle\ glue:} Apunta al package \texttt{stepdefinition/}. Si est\'a mal, Cucumber falla con \texttt{Undefined step}.
+			\end{warningbox}
+			\begin{keybox}
+				\small\textbf{\faCode\ plugin:} \texttt{"pretty"} muestra pasos en consola. \texttt{"json:"} genera resultados para reportes.
+			\end{keybox}
+		\end{columns}
+	\end{frame}
+	
+	\begin{frame}{\faCode\ El Runner: \texttt{CucumberTestSuite.java}}
+		\vspace{-2em}
+		\begin{columns}[t]
+			\column{0.57\textwidth}
+			\begin{keybox}
+				\small
+				\texttt{package runner;}\\
+				\texttt{import io.cucumber.junit.CucumberOptions;}\\
+				\texttt{import net.serenitybdd.cucumber}\\
+				\texttt{\ \ .CucumberWithSerenity;}\\
+				\texttt{import org.junit.runner.RunWith;}\\
+				\texttt{@RunWith(CucumberWithSerenity.class)}\\
+				\texttt{@CucumberOptions(}\\
+				\texttt{\ features = "src/test/resources/features",}\\
+				\texttt{\ plugin = \{"pretty",}\\
+				\texttt{\ \ "json:target/cucumber/cucumber.json"\},}\\
+				\texttt{\ glue = "stepdefinition",}\\
+				\texttt{\ tags = "@TUTAGDEPRUEBA",}\\
+				\texttt{\ snippets = CucumberOptions}\\
+				\texttt{\ \ .SnippetType.CAMELCASE}\\
+				\texttt{)}\\
+				\texttt{public class CucumberTestSuite \{\}}
+			\end{keybox}
+			\column{0.40\textwidth}
+			\begin{advantagebox}
+				\small\textbf{\faCubes\ features:} Ruta a los archivos \texttt{.feature}: \texttt{src/test/resources/features/}.
+			\end{advantagebox}
+			\begin{advantagebox}
+				\small\textbf{\faCode\ glue:} Package de step definitions: \texttt{stepdefinition/}.
+			\end{advantagebox}
+			\begin{warningbox}
+				\small\textbf{\faTag\ tags:} Filtra qu\'e escenarios ejecutar. Cambia \texttt{@TUTAGDEPRUEBA} por tu tag real, ej:\ \texttt{@smoke}.
+			\end{warningbox}
+			\begin{keybox}
+				\small\textbf{\faWrench\ snippets:} \texttt{CAMELCASE} genera sugerencias de step definitions en camelCase.
+			\end{keybox}
+		\end{columns}
+	\end{frame}
+	
+	\subsection{\texorpdfstring{\faUser}{} 2.2.3 El Patr\'on Screenplay y el Actor}
+	
+	\begin{frame}{\faUser\ El Patr\'on Screenplay: Actor, Tasks y Questions}
+		\vspace{-1em}
+		\begin{infobox}
+			\textbf{\faInfoCircle\ Patr\'on Screenplay} es una arquitectura de automatizaci\'on que modela las pruebas como \textbf{actores} que realizan \textbf{tareas} y hacen \textbf{preguntas} sobre el sistema. Separa \textit{qui\'en} act\'ua, \textit{qu\'e} hace y \textit{c\'omo} lo hace.
+		\end{infobox}
+		\begin{center}
+			\begin{tikzpicture}[scale=0.95, node distance=0.6cm]
+				\draw[fill=accentblue!20, draw=accentblue, rounded corners=5pt, line width=1pt]
+				(0,0) rectangle (3.2,2.2);
+				\node[font=\small\bfseries, text=accentblue!80!black] at (1.6,1.85) {\faUser\ Actor};
+				\draw[accentblue!40, line width=0.5pt] (0.2,1.55) -- (3.0,1.55);
+				\node[font=\scriptsize, align=center, text width=2.9cm] at (1.6,0.85)
+				{Representa al usuario. Tiene habilidades (\textit{abilities}) como manejar el navegador.};
+				\draw[->, line width=2pt, primaryorange!70] (3.2,1.6) -- (3.7,1.6);
+				\draw[fill=primaryorange!15, draw=primaryorange, rounded corners=5pt, line width=1pt]
+				(3.7,0) rectangle (6.9,2.2);
+				\node[font=\small\bfseries, text=primaryorange!80!black] at (5.3,1.85) {\faGears\ Tasks};
+				\draw[primaryorange!40, line width=0.5pt] (3.9,1.55) -- (6.7,1.55);
+				\node[font=\scriptsize, align=center, text width=2.9cm] at (5.3,0.85)
+				{Acciones generales sobre el SUT. Una Task llama Interactions espec\'ificas para ejecutarse.};
+				\draw[->, line width=2pt, successgreen!70] (6.9,1.6) -- (7.4,1.6);
+				\draw[fill=successgreen!15, draw=successgreen, rounded corners=5pt, line width=1pt]
+				(7.4,0) rectangle (10.6,2.2);
+				\node[font=\small\bfseries, text=successgreen!80!black] at (9.0,1.85) {\faSearch\ Questions};
+				\draw[successgreen!40, line width=0.5pt] (7.6,1.55) -- (10.4,1.55);
+				\node[font=\scriptsize, align=center, text width=2.9cm] at (9.0,0.85)
+				{Verifican el estado de la UI. Retornan un valor (\texttt{Boolean}, \texttt{String}, etc.)};
+				\draw[->, line width=2pt, premiumgold!80!black] (10.6,1.6) -- (11.1,1.6);
+				\draw[fill=premiumgold!20, draw=premiumgold!80!black, rounded corners=5pt, line width=1pt]
+				(11.1,0) rectangle (14.3,2.2);
+				\node[font=\small\bfseries, text=premiumgold!80!black] at (12.7,1.85) {\faBarChart\ Serenity};
+				\draw[premiumgold!60, line width=0.5pt] (11.3,1.55) -- (14.1,1.55);
+				\node[font=\scriptsize, align=center, text width=2.9cm] at (12.7,0.85)
+				{Captura cada paso del Actor y lo incluye en el reporte HTML con capturas.};
+			\end{tikzpicture}
+		\end{center}
+		\begin{columns}[t]
+			\begin{keybox}
+				\small\textbf{\faCode\ El Actor en un step:}\\
+				\texttt{actor.attemptsTo(}
+				\texttt{\ IniciarSesion.conDatos(}
+				\texttt{\ \ usuario, contrasena));}\\
+				\texttt{actor.should(seeThat(}
+				\texttt{\ ElementoEsVisible}
+				\texttt{\ \ .EnElPage(target), is(true)));}
+			\end{keybox}
+		\end{columns}
+	\end{frame}
+	
+	%% ===========================
+	%% SECCIÓN 3: GHERKIN Y EL .FEATURE
+	%% ===========================
+	\section{\texorpdfstring{\faFileText}{} 2.3 El Lenguaje Gherkin y el Archivo .feature}
+	\subsection{\texorpdfstring{\faFileText}{} 2.3.1 Feature, Scenario y Given/When/Then}
+	
+	\begin{frame}{\faFileText\ Estructura de un Archivo .feature}
+		\vspace{-1.8em}
+		\begin{columns}[t]
+			\column{0.5\textwidth}
+			\begin{keybox}
+				\small
+				\texttt{Feature: Inicio de sesi\'on}\\
+				\texttt{\ Como usuario registrado}\\
+				\texttt{\ Quiero iniciar sesi\'on}\\
+				\texttt{\ Para acceder al dashboard}\\
+				\texttt{\ Scenario: Login exitoso}\\
+				\texttt{\ \ Given abre la p\'agina de login}\\
+				\texttt{\ \ When ingresa credenciales v\'alidas}\\
+				\texttt{\ \ Then ve el dashboard}\\
+				\texttt{\ Scenario: Login fallido}\\
+				\texttt{\ \ Given abre la p\'agina de login}\\
+				\texttt{\ \ When ingresa contrase\~na incorrecta}\\
+				\texttt{\ \ Then ve mensaje de error}
+			\end{keybox}
+			\column{0.5\textwidth}
+			\begin{advantagebox}
+				\small\textbf{\faCheckCircle\ Feature:} Nombre de la funcionalidad. Describe qu\'e se prueba.
+			\end{advantagebox}
+			\begin{advantagebox}
+				\small\textbf{\faCheckCircle\ Given:} Precondici\'on --- estado inicial.\\
+				\textbf{\faCheckCircle\ When:} Acci\'on del usuario o del sistema.\\
+				\textbf{\faCheckCircle\ Then:} Resultado esperado (aserci\'on).
+			\end{advantagebox}
+			\begin{infobox}
+				\small\textbf{\faInfoCircle\ Background:} Pasos comunes a todos los Scenarios. Se ejecuta antes de cada uno autom\'aticamente.
+			\end{infobox}
+			\begin{warningbox}
+				\small\textbf{\faExclamationTriangle\ Buena pr\'actica:} Un Scenario = una funcionalidad. Evitar m\'as de 5--7 pasos por escenario.
+			\end{warningbox}
+		\end{columns}
+	\end{frame}
+	
+	\subsection{\texorpdfstring{\faTag}{} 2.3.2 Tags y Scenario Outline}
+	
+	\begin{frame}{\faTag\ Tags y Scenario Outline}
+		\begin{columns}[t]
+			\column{0.5\textwidth}
+			\textbf{\faTag\ Tags para organizar y filtrar:}
+			\begin{keybox}
+				\texttt{@smoke @regression}\\
+				\texttt{Scenario: Login exitoso}\\
+				\texttt{\ ...}\\
+				\texttt{@wip}\\
+				\texttt{Scenario: Login con 2FA}\\
+				\texttt{\ ...}
+			\end{keybox}
+			\begin{infobox}
+				\textbf{\faInfoCircle\ Ejecutar por tag:}\\
+				En CucumberOptions:\\
+				\texttt{tags = "@smoke"}\\
+				O en Maven:\\
+				\texttt{-Dcucumber.filter.tags="@smoke"}
+			\end{infobox}
+			\column{0.5\textwidth}
+			\textbf{\faTable\ Scenario Outline (data-driven):}
+			\begin{keybox}
+				\texttt{Scenario Outline: Login con datos}\\
+				\texttt{\ When ingresa "<usuario>"}\\
+				\texttt{\ \ \ \ y "<contrase\~na>"}\\
+				\texttt{\ Then ve el mensaje "<resultado>"}\\
+				\texttt{\ Examples:}\\
+				\texttt{\ | usuario | contrase\~na | resultado |}\\
+				\texttt{\ | admin   | pass123     | dashboard |}\\
+				\texttt{\ | user1   | wrongpass   | error     |}
+			\end{keybox}
+			\begin{warningbox}
+				\small\textbf{\faExclamationTriangle\ Buena pr\'actica:} Usar 2--4 filas de datos. M\'as de 10 sugiere test unitario o de carga.
+			\end{warningbox}
+		\end{columns}
+	\end{frame}
+	
+	%% ===========================
+	%% SECCIÓN 4: PRIMERA EJECUCIÓN
+	%% ===========================
+	\section{\texorpdfstring{\faPlayCircle}{} 2.4 Primera Ejecuci\'on: mvn verify}
+	\subsection{\texorpdfstring{\faPlayCircle}{} 2.4.1 El Ciclo de Ejecuci\'on Maven}
+	
+	\begin{frame}{\faPlayCircle\ El Ciclo Maven: \texttt{mvn verify}}
+		\begin{infobox}
+			\small\textbf{\faInfoCircle\ mvn verify} compila y ejecuta los tests de integraci\'on, luego genera el reporte Serenity en \texttt{target/site/serenity/index.html}.
+		\end{infobox}
+		\begin{center}
+			\begin{tikzpicture}[scale=0.95]
+				\draw[fill=accentblue!20, rounded corners=4pt] (0,0) rectangle (2.8,1.0);
+				\node[font=\small\bfseries] at (1.4,0.5) {\faCode\ compile};
+				\draw[->, line width=2pt, accentblue!70] (2.8,0.5) -- (3.3,0.5);
+				\draw[fill=warningorange!20, rounded corners=4pt] (3.3,0) rectangle (6.1,1.0);
+				\node[font=\small\bfseries] at (4.7,0.5) {\faFlask\ test-compile};
+				\draw[->, line width=2pt, warningorange!70] (6.1,0.5) -- (6.6,0.5);
+				\draw[fill=successgreen!20, rounded corners=4pt] (6.6,0) rectangle (9.8,1.0);
+				\node[font=\small\bfseries] at (8.2,0.5) {\faPlayCircle\ integration-test};
+				\draw[->, line width=2pt, successgreen!70] (9.8,0.5) -- (10.3,0.5);
+				\draw[fill=primaryorange!20, rounded corners=4pt] (10.3,0) rectangle (13.1,1.0);
+				\node[font=\small\bfseries] at (11.7,0.5) {\faBarChart\ verify};
+			\end{tikzpicture}
+		\end{center}
+		\begin{keybox}
+			\small\textbf{\faBarChart\ Al finalizar \texttt{verify}:} Serenity genera el reporte HTML en \texttt{target/site/serenity/index.html}. \'{A}brelo en el navegador para ver el dashboard con capturas, pasos y tiempos.
+		\end{keybox}
+	\end{frame}
+	
+	\begin{frame}{\faTerminal\ Comandos Maven y Errores Comunes}
+		\begin{columns}[t]
+			\column{0.5\textwidth}
+			\textbf{\faTerminal\ Comandos esenciales:}
+			\begin{keybox}
+				\texttt{\# Ejecutar todo}\\
+				\texttt{mvn verify}\\
+				\texttt{\# Ejecutar solo un tag}\\
+				\texttt{mvn verify -Dcucumber.filter.tags="@smoke"}\\
+				\texttt{\# Limpiar y ejecutar}\\
+				\texttt{mvn clean verify}
+			\end{keybox}
+			\begin{infobox}
+				\small\textbf{\faInfoCircle\ mvn clean:} Elimina la carpeta \texttt{target/} antes de compilar. \'{U}til para evitar resultados cacheados de ejecuciones anteriores.
+			\end{infobox}
+			\column{0.5\textwidth}
+			\begin{warningbox}
+				\small\textbf{\faExclamationTriangle\ Undefined step:} El texto del \texttt{.feature} no coincide con el regex del step definition. Revisa may\'usculas y espacios.
+			\end{warningbox}
+			\begin{warningbox}
+				\small\textbf{\faExclamationTriangle\ glue mal configurado:} Si \texttt{glue} no apunta a \texttt{stepdefinition/}, Cucumber no encuentra ning\'un step y todos fallan.
+			\end{warningbox}
+			\begin{keybox}
+				\small\textbf{\faLightbulbO\ Tip:} \texttt{@wip} + \texttt{-Dcucumber.filter.tags="@wip"} para aislar y depurar un escenario fallido.
+			\end{keybox}
+		\end{columns}
+	\end{frame}
+	
+	\subsection{\texorpdfstring{\faTerminal}{} 2.4.2 Interpretar la Salida de Consola}
+	
+	\begin{frame}{\faTerminal\ C\'omo Leer la Salida de Consola}
+		\begin{columns}[t]
+			\column{0.5\textwidth}
+			\textbf{\faCheckCircle\ Ejecuci\'on exitosa:}
+			\begin{keybox}
+				\small
+				\texttt{[INFO] Tests run: 2, Failures: 0,}\\
+				\texttt{\ Errors: 0, Skipped: 0}\\
+				\texttt{[INFO] BUILD SUCCESS}\\
+				\texttt{[INFO] Total time: 18.432 s}\\
+				\texttt{[Serenity] Report generated:}\\
+				\texttt{target/site/serenity/index.html}
+			\end{keybox}
+			\begin{advantagebox}
+				\small\textbf{\faCheckCircle\ Tests run: N} --- cada fila de un Scenario Outline cuenta como test independiente.
+			\end{advantagebox}
+			\column{0.5\textwidth}
+			\textbf{\faTimes\ Ejecuci\'on con fallo:}
+			\begin{keybox}
+				\small
+				\texttt{[ERROR] Tests run: 2, Failures: 1}\\
+				\texttt{[INFO] BUILD FAILURE}\\
+				\texttt{UndefinedStepException:}\\
+				\texttt{\ The step "el usuario est\'a en}\\
+				\texttt{\ la p\'agina" is undefined.}
+			\end{keybox}
+			\begin{warningbox}
+				\small\textbf{\faSearch\ C\'omo depurar:} Compara el texto del \texttt{.feature} con el regex \texttt{@Given(\ldots)} del step definition.
+			\end{warningbox}
+			\begin{keybox}
+				\small\textbf{\faLightbulbO\ Tip:} \texttt{@wip} + \texttt{-Dcucumber.filter.tags="@wip"} para aislar el fallo.
+			\end{keybox}
+		\end{columns}
+	\end{frame}
+	
+	%% ===========================
+	%% SECCIÓN 5: ANATOMÍA DE UNA CLASE JAVA
+	%% ===========================
+	\section{\texorpdfstring{\faCode}{} 2.5 Estructura de una Clase Java}
+	\subsection{\texorpdfstring{\faCode}{} 2.5.1 Partes de una Clase: Package, Imports, Atributos}
+	
+	\begin{frame}{\faCode\ Partes de una Clase Java --- Estructura General}
+		\begin{columns}[t]
+			\column{0.5\textwidth}
+			\begin{keybox}
+				\small
+				\texttt{package questions;}\\
+				\texttt{import net.serenitybdd.screenplay.*;}\\
+				\texttt{import java.util.concurrent.TimeUnit;}\\
+				\texttt{public class ElementoEsVisible}\\
+				\texttt{\ \ \ \ implements Question<Boolean> \{}\\
+				\texttt{\ // Atributos}\\
+				\texttt{\ private final Target target;}\\
+				\texttt{\ ...}\\
+				\texttt{\}}
+			\end{keybox}
+				\begin{infobox}
+				\small\textbf{package} --- declara a qu\'e carpeta pertenece la clase. Debe coincidir con la ruta en \texttt{src/main/java/}.
+			\end{infobox}
+			\column{0.47\textwidth}
+			\begin{keybox}
+				\small\textbf{import} --- trae clases externas al alcance. Sin import, Java no reconoce \texttt{Actor}, \texttt{Target}, etc.
+			\end{keybox}
+			\begin{keybox}
+				\small\textbf{implements Question<Boolean>} --- contrato: esta clase debe tener el m\'etodo \texttt{answeredBy(Actor)}. \texttt{<Boolean>} indica el tipo de respuesta.
+			\end{keybox}
+			\begin{advantagebox}
+				\small\textbf{private final} --- los atributos solo se asignan una vez (en el constructor) y no son visibles fuera de la clase.
+			\end{advantagebox}
+		\end{columns}
+	\end{frame}
+	
+	\subsection{\texorpdfstring{\faCode}{} 2.5.2 Constructor, M\'etodo Est\'atico e Instancia}
+	
+	\begin{frame}{\faCode\ Constructor: Inicializando los Atributos}
+		\begin{columns}[t]
+			\column{0.52\textwidth}
+			\textbf{\faCode\ C\'odigo del constructor:}
+			\begin{keybox}
+				\small
+				\texttt{// Constructor: inicializa atributos}\\
+				\texttt{public ElementoEsVisible(}\\
+				\texttt{\ \ Target target,}\\
+				\texttt{\ \ int reintentosMax,}\\
+				\texttt{\ \ long tiempoEspera) \{}\\
+				\texttt{\ this.target = target;}\\
+				\texttt{\ this.reintentosMax = reintentosMax;}\\
+				\texttt{\ this.tiempoEspera = tiempoEspera;}\\
+				\texttt{\}}
+				
+			\end{keybox}
+			\begin{infobox}
+				\textbf{Constructor} --- m\'etodo especial con el mismo nombre que la clase. Se invoca con \texttt{new}.
+			\end{infobox}
+			\column{0.45\textwidth}
+			\begin{keybox}
+				\textbf{this.atributo = parametro} --- distingue el atributo de la clase del par\'ametro que entra por el constructor. Sin \texttt{this}, Java no sabe a cu\'al referirse.
+			\end{keybox}
+			\begin{keybox}
+				\textbf{Visibilidad:} \texttt{public} --- el constructor es accesible desde fuera de la clase para poder crear instancias con \texttt{new ElementoEsVisible(...)}.
+			\end{keybox}
+		\end{columns}
+	\end{frame}
+	
+	\begin{frame}{\faCode\ M\'etodo Factory Est\'atico: El Est\'andar del Proyecto}
+		\vspace{-1.8em}
+		\begin{columns}[t]
+			\column{0.52\textwidth}
+			\begin{keybox}
+				\small
+				\texttt{// Retorna una instancia de la clase}\\
+				\texttt{public static ElementoEsVisible}\\
+				\texttt{\ EnElPage(Target target,}\\
+				\texttt{\ \ int reintentosMax,}\\
+				\texttt{\ \ long tiempoEspera) \{}\\
+				\texttt{\ return new ElementoEsVisible(}\\
+				\texttt{\ \ target, reintentosMax, tiempoEspera);}\\
+				\texttt{\}}\\
+				\texttt{// Uso desde un step:}\\
+				\texttt{ElementoEsVisible.EnElPage(}\\
+				\texttt{\ target, 3, 2L);}
+			\end{keybox}
+			\begin{keybox}
+				\textbf{static} --- m\'etodo de clase: se llama directo desde el nombre de la clase, sin necesidad de crear una instancia.
+			\end{keybox}
+			\column{0.45\textwidth}
+			\begin{keybox}
+				\textbf{return new ...} --- internamente s\'i llama al constructor, pero esconde ese detalle. El step solo ve: \texttt{ElementoEsVisible.EnElPage(...)}.
+			\end{keybox}
+			\begin{advantagebox}
+				\textbf{\faLightbulbO\ Est\'andar del proyecto:} Cada clase expone un factory con nombre en espa\~nol descriptivo --- \texttt{EnElPage}, \texttt{DarClick.en}, \texttt{IniciarSesion.con} --- para que los steps se lean como frases.
+			\end{advantagebox}
+		\end{columns}
+	\end{frame}
+	
+	\subsection{\texorpdfstring{\faCode}{} 2.5.3 M\'etodo de Instancia: \texttt{answeredBy} y l\'ogica interna}
+	
+	\begin{frame}{\faCode\ M\'etodo de Instancia: \texttt{@Override answeredBy}}
+		\vspace{-2em}
+		\begin{columns}[t]
+			\column{0.55\textwidth}
+			\begin{keybox}
+				\scriptsize
+				\texttt{@Override}\\
+				\texttt{public Boolean answeredBy(Actor actor) \{}\\
+				\texttt{\ int contador = 0;}\\
+				\texttt{\ while (contador < reintentosMax) \{}\\
+				\texttt{\ \ try \{}\\
+				\texttt{\ \ \ if (target.resolveFor(actor)}\\
+				\texttt{\ \ \ \ \ \ \ \ .isDisplayed()) \{}\\
+				\texttt{\ \ \ \ return true; // elemento visible}\\
+				\texttt{\ \ \ \}}\\
+				\texttt{\ \ \} catch (Exception e) \{}\\
+				\texttt{\ \ \ // captura el error y reintenta}\\
+				\texttt{\ \ \}}\\
+				\texttt{\ \ contador++;}\\
+				\texttt{\ \ TimeUnit.SECONDS}\\
+				\texttt{\ \ \ \ .sleep(tiempoEspera);}\\
+				\texttt{\ \}}\\
+				\texttt{\ return false; // no encontrado}\\
+				\texttt{\}}
+			\end{keybox}
+			\column{0.42\textwidth}
+			\begin{infobox}
+				\small\textbf{@Override} --- indica que este m\'etodo cumple el contrato de la interfaz \texttt{Question<Boolean>}. Java verifica que la firma sea correcta.
+			\end{infobox}
+			\begin{keybox}
+				\small\textbf{M\'etodo de instancia / try-catch} --- opera sobre los atributos del objeto (\texttt{target}, \texttt{reintentosMax}). Si \texttt{resolveFor} lanza excepci\'on (elemento a\'un no existe), el \texttt{catch} la captura y el bucle reintenta.
+			\end{keybox}
+			\begin{advantagebox}
+				\small\textbf{Robustez:} El bucle \texttt{while} + \texttt{sleep} hace que la Question sea tolerante a carga lenta, evitando falsos negativos.
+			\end{advantagebox}
+		\end{columns}
+	\end{frame}
+	
+	%% ===========================
+	%% LECCIONES APRENDIDAS
+	%% ===========================
+	\section{\texorpdfstring{\faCheckCircle}{} 2.6 Lecciones Aprendidas}
+	
+	\begin{frame}{\faCheckCircle\ Lecciones Aprendidas --- Clase 2}
+		\vspace{-1.1em}
+		\begin{infobox}
+			\textbf{\faGraduationCap\ En esta clase aprendimos:}
+			\begin{columns}
+				\column{0.5\textwidth}
+				\begin{itemize}[label=\textcolor{primaryorange}{\faCheckCircle}]
+					\item \textbf{Estructura del framework:} carpetas y sus responsabilidades
+					\item \textbf{Packages src/main/java:} tasks, interactions, question, userinterface, hooks, util
+					\item \textbf{BDD:} metodolog\'ia de colaboraci\'on negocio--QA--dev
+					\item \textbf{Gherkin:} lenguaje Given/When/Then
+				\end{itemize}
+				\column{0.5\textwidth}
+				\begin{itemize}[label=\textcolor{primaryorange}{\faCheckCircle}]
+					\item \textbf{Patr\'on Screenplay:} Actor, Tasks, Questions, abilities
+					\item \textbf{Clase Java:} package, imports, atributos, constructor, factory, @Override
+					\item \textbf{Serenity + Cucumber:} reportes y runner
+					\item \textbf{mvn verify:} ciclo y c\'omo leer la consola
+				\end{itemize}
+			\end{columns}
+		\end{infobox}
+		\begin{keybox}
+			\textbf{\faArrowRight\ Pr\'oxima Clase:} \textbf{Clase 3 --- Selenium WebDriver}: el DOM, estrategias de localizaci\'on (ID, CSS, XPath, parent::, sibling::), inspecci\'on con DevTools y c\'omo modelar localizadores como \texttt{Target} en Screenplay.
+		\end{keybox}
+	\end{frame}
+	
+	\begin{frame}[plain]
+		\begin{tikzpicture}[remember picture,overlay]
+			\fill[deepgray!95!black] (current page.south west) rectangle (current page.north east);
+			\fill[premiumgold] (current page.north west) rectangle ([yshift=-0.45cm]current page.north east);
+			\fill[primaryorange!80] (current
+			page.south west) rectangle ([yshift=0.45cm]current page.south east);
+			\draw[white!25, line width=1pt, rounded corners=8pt]
+			([xshift=1.5cm, yshift=1.2cm]current page.south west)
+			rectangle ([xshift=-1.5cm, yshift=-1.2cm]current page.north east);
+			\node[text=premiumgold, font=\fontsize{28}{28}\selectfont]
+			at ([yshift=1.9cm]current page.center) {\faGlobe};
+			\draw[premiumgold, line width=1.5pt]
+			([xshift=-3.5cm, yshift=0.9cm]current page.center) -- ([xshift=3.5cm, yshift=0.9cm]current page.center);
+			\node[text=white, font=\Large\bfseries, anchor=center]
+			at ([yshift=0.35cm]current page.center) {!`Hasta la Pr\'oxima Clase!};
+			\node[text=white, font=\normalsize\bfseries, anchor=center]
+			at ([yshift=-0.3cm]current page.center) {Clase 2 --- Arquitectura del Framework y Primera Ejecuci\'on};
+			\node[text=white!60, font=\small, anchor=center]
+			at ([yshift=-0.95cm]current page.center) {Automatizaci\'on Web con Java y Patr\'on Screenplay};
+			\node[text=premiumgold!80, font=\footnotesize, anchor=center]
+			at ([yshift=-1.55cm]current page.center) {Ingeniero de Automatizaci\'on --- Carlos Gamarra};
+			\draw[premiumgold, line width=1.5pt]
+			([xshift=-3.5cm, yshift=-2.05cm]current page.center) -- ([xshift=3.5cm, yshift=-2.05cm]current page.center);
+			\node[text=primaryorange!60, font=\scriptsize, anchor=center]
+			at ([yshift=-2.5cm]current page.center) {\faStar\ !`Nos vemos en la Clase 3! \faStar};
+		\end{tikzpicture}
+	\end{frame}
+	
+\end{document}

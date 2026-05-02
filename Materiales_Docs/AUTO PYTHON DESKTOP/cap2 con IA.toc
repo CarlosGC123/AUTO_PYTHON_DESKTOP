@@ -1,0 +1,8 @@
+\babel@toc {spanish}{}\relax 
+\beamer@sectionintoc {1}{{{\FAone \symbol {138}}} 2.1 Comprender la configuración de una infraestructura para hacer posible la automatización de la prueba}{3}{0}{1}
+\beamer@subsectionintoc {1}{1}{{{\FAtwo \symbol {51}}} 2.1.1 Describir las necesidades de configuración de una infraestructura que posibilite la implementación de la automatización de la prueba (K2)}{4}{0}{1}
+\beamer@subsectionintoc {1}{2}{{{\FAtwo \symbol {46}}} 2.1.2 Explicar cómo se utiliza la automatización de la prueba en diferentes entornos (K2)}{13}{0}{1}
+\beamer@sectionintoc {2}{{{\FAtwo \symbol {252}}} 2.2 Proceso de evaluación para seleccionar las herramientas y estrategias adecuadas}{20}{0}{2}
+\beamer@subsectionintoc {2}{1}{{{\FAtwo \symbol {115}}} 2.2.1 Analizar un sistema sujeto a prueba para determinar la solución de automatización de la prueba adecuada (K4)}{21}{0}{2}
+\beamer@subsectionintoc {2}{2}{{{\FAthree \symbol {33}}} 2.2.2 Aportar ejemplos de hallazgos técnicos de la evaluación de una herramienta (K4)}{26}{0}{2}
+\beamer@sectionintoc {3}{{{\FAthree \symbol {20}}} Resumen del Capítulo 2}{32}{0}{3}

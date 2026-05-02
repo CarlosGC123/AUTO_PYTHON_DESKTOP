@@ -1,0 +1,113 @@
+\babel@toc {spanish}{}\relax 
+\contentsline {chapter}{Agradecimientos}{1}{}%
+\contentsline {chapter}{Resumen}{2}{}%
+\contentsline {chapter}{Abstract}{3}{}%
+\contentsline {chapter}{\'{I}ndice general}{4}{}%
+\contentsline {chapter}{\'{I}ndice de figuras}{8}{}%
+\contentsline {chapter}{\'{I}ndice de cuadros}{9}{}%
+\contentsline {chapter}{\numberline {1}Introducción}{1}{}%
+\contentsline {section}{\numberline {1.1}Introducción}{1}{}%
+\contentsline {section}{\numberline {1.2}Antecedentes Nacionales}{2}{}%
+\contentsline {section}{\numberline {1.3}Antecedentes Internacionales}{3}{}%
+\contentsline {section}{\numberline {1.4}Objetivos}{4}{}%
+\contentsline {subsection}{\numberline {1.4.1}Objetivo General}{4}{}%
+\contentsline {subsection}{\numberline {1.4.2}Objetivos Específicos}{4}{}%
+\contentsline {chapter}{\numberline {2}Fundamentos de Calidad y Automatización en Entornos Ágiles}{5}{}%
+\contentsline {section}{\numberline {2.1}Conceptos fundamentales según ISTQB}{5}{}%
+\contentsline {subsection}{\numberline {2.1.1}Verificación y validación}{6}{}%
+\contentsline {subsection}{\numberline {2.1.2}Objetivo de las Pruebas}{6}{}%
+\contentsline {subsection}{\numberline {2.1.3}Principios del Testing}{6}{}%
+\contentsline {subsection}{\numberline {2.1.4}Proceso de Prueba}{7}{}%
+\contentsline {section}{\numberline {2.2}Defectos, fallos y errores}{9}{}%
+\contentsline {section}{\numberline {2.3}Niveles y Tipos de Prueba en un entorno ágil}{10}{}%
+\contentsline {subsection}{\numberline {2.3.1}Niveles de Prueba}{10}{}%
+\contentsline {subsection}{\numberline {2.3.2}Tipos de Prueba}{11}{}%
+\contentsline {section}{\numberline {2.4}Principios de Automatización de Pruebas (ISTQB TAE 2.0)}{13}{}%
+\contentsline {subsection}{\numberline {2.4.1}Concepto y objetivos de la automatización}{13}{}%
+\contentsline {subsection}{\numberline {2.4.2}Ventajas, desventajas y limitaciones de la automatización}{14}{}%
+\contentsline {subsection}{\numberline {2.4.3}Evaluación y preparación para la Automatización de pruebas}{15}{}%
+\contentsline {subsection}{\numberline {2.4.4}Entornos de automatización de pruebas}{15}{}%
+\contentsline {subsubsection}{Entorno de Desarrollo}{15}{}%
+\contentsline {subsubsection}{Entorno de Construcción}{16}{}%
+\contentsline {subsubsection}{Entorno de Integración}{16}{}%
+\contentsline {subsubsection}{Entorno de Preproducción}{16}{}%
+\contentsline {subsubsection}{Entorno de Producción}{16}{}%
+\contentsline {subsection}{\numberline {2.4.5}Arquitectura de Automatización de Pruebas}{17}{}%
+\contentsline {subsection}{\numberline {2.4.6}Riesgos asociados a la automatización}{18}{}%
+\contentsline {subsection}{\numberline {2.4.7}Automatización de Pruebas en Pipelines CI/CD}{19}{}%
+\contentsline {subsection}{\numberline {2.4.8}Registro y suministro de información de la automatización}{20}{}%
+\contentsline {subsection}{\numberline {2.4.9}Verificación de la Automatización de pruebas}{21}{}%
+\contentsline {subsection}{\numberline {2.4.10}Mejora continua de la automatización}{21}{}%
+\contentsline {section}{\numberline {2.5}Riesgo Operacional en Sistemas Bancarios}{22}{}%
+\contentsline {section}{\numberline {2.6}Marco Ágil y Gestión de Pruebas}{24}{}%
+\contentsline {subsection}{\numberline {2.6.1}Scrum: Roles, Eventos y Artefactos}{24}{}%
+\contentsline {subsubsection}{Roles en Scrum aplicados al Sector Bancario}{25}{}%
+\contentsline {subsubsection}{Eventos en Scrum en el Sector Bancario}{26}{}%
+\contentsline {subsubsection}{Artefactos en Scrum}{26}{}%
+\contentsline {subsection}{\numberline {2.6.2}Gestión de Requerimientos con Jira}{27}{}%
+\contentsline {subsection}{\numberline {2.6.3}Gestión de trazabilidad con Xray}{31}{}%
+\contentsline {section}{\numberline {2.7}Estimaciones y planificación de certificaciones}{32}{}%
+\contentsline {section}{\numberline {2.8}Diseño y clasificación de casos de prueba}{33}{}%
+\contentsline {chapter}{\numberline {3}Estrategia de Automatización}{36}{}%
+\contentsline {section}{\numberline {3.1}Clasificación de Prioridades de casos de prueba}{36}{}%
+\contentsline {section}{\numberline {3.2}Enfoques de una solución de automatización}{37}{}%
+\contentsline {subsection}{\numberline {3.2.1}Automatización basada en scripts}{37}{}%
+\contentsline {subsection}{\numberline {3.2.2}Automatización basada en frameworks}{37}{}%
+\contentsline {subsection}{\numberline {3.2.3}Automatización orientada a comportamiento (BDD)}{38}{}%
+\contentsline {section}{\numberline {3.3}Definición de la estrategia técnica}{38}{}%
+\contentsline {chapter}{\numberline {4}Arquitectura del Framework de Automatización}{40}{}%
+\contentsline {section}{\numberline {4.1}Visión general de la arquitectura}{40}{}%
+\contentsline {section}{\numberline {4.2}Capa de definición de escenarios}{41}{}%
+\contentsline {section}{\numberline {4.3}Capa Screenplay: Actores, tareas y preguntas}{41}{}%
+\contentsline {subsection}{\numberline {4.3.1}Actors}{42}{}%
+\contentsline {subsection}{\numberline {4.3.2}Tasks}{42}{}%
+\contentsline {subsection}{\numberline {4.3.3}Questions}{42}{}%
+\contentsline {section}{\numberline {4.4}Capa de interacción con la aplicación}{42}{}%
+\contentsline {section}{\numberline {4.5}Capa de utilitarios y soporte}{43}{}%
+\contentsline {section}{\numberline {4.6}Integración con herramientas externas}{43}{}%
+\contentsline {section}{\numberline {4.7}Buenas prácticas aplicadas}{44}{}%
+\contentsline {section}{\numberline {4.8}Escalabilidad y mantenimiento}{44}{}%
+\contentsline {chapter}{\numberline {5}Implementación del Framework de Automatización}{45}{}%
+\contentsline {section}{\numberline {5.1}Estructura del proyecto}{45}{}%
+\contentsline {section}{\numberline {5.2}Definición de escenarios con Gherkin}{46}{}%
+\contentsline {section}{\numberline {5.3}Implementación de Tasks}{46}{}%
+\contentsline {section}{\numberline {5.4}Implementación de Questions}{47}{}%
+\contentsline {section}{\numberline {5.5}Definición de Step Definitions}{47}{}%
+\contentsline {section}{\numberline {5.6}Manejo de elementos de interfaz (UI)}{48}{}%
+\contentsline {section}{\numberline {5.7}Ejecución de pruebas y reportes}{49}{}%
+\contentsline {section}{\numberline {5.8}Resultados de la implementación}{49}{}%
+\contentsline {chapter}{\numberline {6}Gestión de Defectos y Certificación}{50}{}%
+\contentsline {section}{\numberline {6.1}Identificación y gestión de defectos}{50}{}%
+\contentsline {subsection}{\numberline {6.1.1}Clasificación de defectos}{51}{}%
+\contentsline {subsection}{\numberline {6.1.2}Ciclo de vida del defecto}{51}{}%
+\contentsline {subsection}{\numberline {6.1.3}Análisis de causa raíz}{52}{}%
+\contentsline {section}{\numberline {6.2}Trazabilidad y evidencia}{53}{}%
+\contentsline {subsection}{\numberline {6.2.1}Cadena de trazabilidad}{53}{}%
+\contentsline {subsection}{\numberline {6.2.2}Evidencia generada por el framework}{54}{}%
+\contentsline {section}{\numberline {6.3}Entrega del producto certificado}{55}{}%
+\contentsline {subsection}{\numberline {6.3.1}Criterios de salida de la certificación}{55}{}%
+\contentsline {subsection}{\numberline {6.3.2}Informe de certificación}{56}{}%
+\contentsline {chapter}{\numberline {7}Resultados y Análisis}{58}{}%
+\contentsline {section}{\numberline {7.1}Impacto en estabilidad y mantenibilidad}{58}{}%
+\contentsline {subsection}{\numberline {7.1.1}Estabilidad de los scripts de automatización}{58}{}%
+\contentsline {subsection}{\numberline {7.1.2}Mantenibilidad del framework}{59}{}%
+\contentsline {section}{\numberline {7.2}Reducción del riesgo operacional}{60}{}%
+\contentsline {subsection}{\numberline {7.2.1}Cobertura de flujos críticos}{60}{}%
+\contentsline {subsection}{\numberline {7.2.2}Defectos detectados antes de producción}{61}{}%
+\contentsline {subsection}{\numberline {7.2.3}Impacto en la tasa de defectos en producción}{62}{}%
+\contentsline {section}{\numberline {7.3}Análisis de métricas}{62}{}%
+\contentsline {subsection}{\numberline {7.3.1}Métricas de ejecución}{63}{}%
+\contentsline {subsection}{\numberline {7.3.2}Métricas de cobertura}{63}{}%
+\contentsline {subsection}{\numberline {7.3.3}Métricas de calidad del framework}{64}{}%
+\contentsline {chapter}{\numberline {8}Conclusiones y Recomendaciones}{65}{}%
+\contentsline {section}{\numberline {8.1}Conclusiones}{65}{}%
+\contentsline {subsection}{\numberline {8.1.1}Respecto a los fundamentos de pruebas y automatización}{65}{}%
+\contentsline {subsection}{\numberline {8.1.2}Respecto al riesgo operacional}{66}{}%
+\contentsline {subsection}{\numberline {8.1.3}Respecto a la integración con el marco ágil}{66}{}%
+\contentsline {subsection}{\numberline {8.1.4}Respecto al patrón Screenplay y los principios de ingeniería}{66}{}%
+\contentsline {subsection}{\numberline {8.1.5}Respecto a la integración con CI/CD}{67}{}%
+\contentsline {subsection}{\numberline {8.1.6}Respecto a las métricas obtenidas}{67}{}%
+\contentsline {section}{\numberline {8.2}Recomendaciones}{67}{}%
+\contentsline {section}{\numberline {8.3}Trabajo futuro}{68}{}%
+\contentsline {chapter}{Bibliograf\'{\i }a}{70}{}%
+\contentsfinish 

@@ -1,0 +1,420 @@
+\documentclass[aspectratio=169]{beamer}
+\usetheme{Madrid}
+\usecolortheme{default}
+
+\definecolor{primaryred}{RGB}{183,28,28}
+\definecolor{accentgold}{RGB}{230,119,0}
+\definecolor{warningorange}{RGB}{255,153,51}
+\definecolor{premiumgold}{RGB}{255,193,7}
+\definecolor{deepgray}{RGB}{52,58,64}
+\definecolor{lightgray}{RGB}{248,249,250}
+\definecolor{successgreen}{RGB}{40,167,69}
+\definecolor{dangerred}{RGB}{220,53,69}
+\definecolor{purplecolor}{RGB}{153,51,255}
+\definecolor{cyancolor}{RGB}{0,172,193}
+
+\setbeamercolor{structure}{fg=primaryred}
+\setbeamercolor{frametitle}{bg=primaryred,fg=white}
+\setbeamercolor{title}{fg=primaryred}
+\setbeamercolor{author}{fg=deepgray}
+\setbeamercolor{institute}{fg=deepgray}
+\setbeamercolor{date}{fg=deepgray}
+\setbeamercolor{item}{fg=primaryred}
+\setbeamercolor{enumerate item}{fg=primaryred}
+
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric,arrows,positioning,shadows,decorations.pathmorphing,backgrounds,calc}
+\usepackage{fontawesome}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{multicol}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\usepackage{colortbl}
+\usepackage{eso-pic}
+\graphicspath{{../assets/images/}}
+
+\newtcolorbox{advantagebox}{colback=successgreen!10,colframe=successgreen,boxrule=1pt,arc=3pt,left=5pt,right=5pt,top=5pt,bottom=5pt}
+\newtcolorbox{disadvantagebox}{colback=dangerred!10,colframe=dangerred,boxrule=1pt,arc=3pt,left=5pt,right=5pt,top=5pt,bottom=5pt}
+\newtcolorbox{infobox}{colback=primaryred!10,colframe=primaryred,boxrule=1pt,arc=3pt,left=5pt,right=5pt,top=5pt,bottom=5pt}
+\newtcolorbox{warningbox}{colback=warningorange!10,colframe=warningorange,boxrule=1pt,arc=3pt,left=5pt,right=5pt,top=5pt,bottom=5pt}
+\newtcolorbox{keybox}{colback=premiumgold!15,colframe=premiumgold!80!black,boxrule=1pt,arc=3pt,left=5pt,right=5pt,top=5pt,bottom=5pt}
+
+\title[Auto API JMeter]{CLASE 6 --- Assertions Avanzadas, SLA y Validaci\'on de Performance}
+\subtitle{\faLineChart\ Curso de Automatizaci\'on de APIs con Apache JMeter}
+\author[Carlos Gamarra]{Ingeniero de Automatizaci\'on\\{\large \textbf{Carlos Gamarra}}\inst{1}}
+
+\begin{document}
+\date{\faCalendar\ 13 de Julio del 2026}
+
+\begin{frame}[plain]
+	\begin{tikzpicture}[remember picture,overlay]
+		\fill[white] (current page.south west) rectangle (current page.north east);
+		\fill[primaryred!92!black]
+		(current page.north west) -- ([xshift=10cm]current page.north west) --
+		([xshift=5.5cm]current page.south west) -- (current page.south west) -- cycle;
+		\fill[premiumgold]
+		([xshift=10cm]current page.north west) -- ([xshift=10.5cm]current page.north west) --
+		([xshift=6.0cm]current page.south west) -- ([xshift=5.5cm]current page.south west) -- cycle;
+		\fill[accentgold!85]
+		([xshift=10.5cm]current page.north west) -- ([xshift=11.0cm]current page.north west) --
+		([xshift=6.5cm]current page.south west) -- ([xshift=6.0cm]current page.south west) -- cycle;
+		\fill[deepgray!12] (current page.south west) rectangle ([yshift=1.0cm]current page.south east);
+		\node[text=premiumgold, font=\scriptsize\bfseries\sffamily, anchor=west]
+		at ([xshift=0.55cm, yshift=1.8cm]current page.west) {C\ L\ A\ S\ E};
+		\node[text=white, font=\fontsize{90}{90}\selectfont\bfseries, anchor=west]
+		at ([xshift=0.4cm, yshift=0.0cm]current page.west) {6};
+		\draw[premiumgold!70, line width=1.5pt]
+		([xshift=0.55cm, yshift=-1.5cm]current page.west) -- ([xshift=4.8cm, yshift=-1.5cm]current page.west);
+		\node[text=white!55, font=\tiny\sffamily, anchor=west]
+		at ([xshift=0.55cm, yshift=-1.9cm]current page.west) {\faLineChart\ AUTOMATIZACI\'ON DE APIs CON APACHE JMETER};
+		\node[text=deepgray!50, font=\tiny\bfseries\sffamily, anchor=west]
+		at ([xshift=11.8cm, yshift=2.5cm]current page.west) {CURSO DE AUTOMATIZACI\'ON API --- JMETER};
+		\node[text=primaryred!90!black, font=\large\bfseries, anchor=west, text width=7.5cm]
+		at ([xshift=11.6cm, yshift=1.4cm]current page.west)
+		{Assertions Avanzadas,\\ Definici\'on de SLA\\ y Validaci\'on ISTQB CT-PT};
+		\draw[accentgold, line width=2pt]
+		([xshift=11.6cm, yshift=0.3cm]current page.west) -- ([xshift=16.0cm, yshift=0.3cm]current page.west);
+		\node[text=deepgray, font=\small, anchor=west]
+		at ([xshift=11.6cm, yshift=-0.35cm]current page.west) {\faUser\ Carlos Gamarra};
+		\node[text=deepgray!70, font=\scriptsize, anchor=west]
+		at ([xshift=11.6cm, yshift=-0.95cm]current page.west) {Ingeniero de Automatizaci\'on};
+		\node[text=deepgray!60, font=\scriptsize, anchor=west]
+		at ([xshift=11.6cm, yshift=-1.5cm]current page.west) {\faCalendar\ 13 de Julio del 2026};
+	\end{tikzpicture}
+\end{frame}
+
+\begin{frame}{Contenido}
+	\tableofcontents
+\end{frame}
+
+\AtBeginSection[]{
+	\begin{frame}{Contenido}
+		\tableofcontents[currentsection, sectionstyle=show/shaded, subsectionstyle=show/show/shaded]
+	\end{frame}
+}
+\AtBeginSubsection[]{
+	\begin{frame}{Contenido}
+		\tableofcontents[currentsection, sectionstyle=show/shaded, subsectionstyle=show/shaded/hide]
+	\end{frame}
+}
+
+%% ===========================
+%% SECCIÓN 1: RESPONSE ASSERTION
+%% ===========================
+\section{\texorpdfstring{\faCheckSquareO}{} 6.1 Response Assertion --- Validaci\'on de Respuesta}
+\subsection{\texorpdfstring{\faCheckSquareO}{} 6.1.1 Campos y Modos}
+
+\begin{frame}{\faCheckSquareO\ Response Assertion: Configuraci\'on Completa}
+	\begin{infobox}
+		\textbf{\faInfoCircle\ Response Assertion:} La herramienta de validaci\'on m\'as vers\'atil de JMeter. Permite verificar virtualmente cualquier parte de la respuesta del servidor.
+	\end{infobox}
+	\begin{columns}
+		\column{0.52\textwidth}
+		\textbf{\faCogs\ Campo a verificar (Field to test):}
+		\begin{itemize}[label=\textcolor{primaryred}{\faCircle}]
+			\item \textbf{Text Response:} Cuerpo completo de la respuesta
+			\item \textbf{Response Code:} C\'odigo HTTP (200, 201, etc.)
+			\item \textbf{Response Message:} Mensaje HTTP (OK, Created...)
+			\item \textbf{Response Headers:} Cabeceras de respuesta
+			\item \textbf{Request Data:} Verificar los datos enviados
+			\item \textbf{URL Sampled:} La URL de la petici\'on
+		\end{itemize}
+		\column{0.48\textwidth}
+		\textbf{\faCogs\ Modos de comparaci\'on (Pattern Matching Rules):}
+		\begin{keybox}
+			\textbf{Contains:} el campo \textit{contiene} el patr\'on\\
+			\textbf{Equals:} el campo es \textit{igual} al patr\'on\\
+			\textbf{Substring:} el campo tiene la subcadena\\
+			\textbf{Matches:} el campo coincide con regex\\[4pt]
+			\textbf{NOT} (modificador): invierte cualquier modo\\
+			\textbf{OR} (modo): cualquier patr\'on es v\'alido
+		\end{keybox}
+	\end{columns}
+	\begin{warningbox}
+		\textbf{\faExclamationTriangle\ Scope de la Assertion:} Una Assertion aplica al Sampler al que est\'a directamente asociada. Si se coloca en un Thread Group, aplica a todos los Samplers del grupo.
+	\end{warningbox}
+\end{frame}
+
+\begin{frame}{\faCheckSquareO\ Response Assertion --- Ejemplos Pr\'acticos}
+	\begin{columns}
+		\column{0.5\textwidth}
+		\textbf{\faCheckCircle\ Validar c\'odigo de respuesta:}
+		\begin{keybox}
+			\textbf{Apply to:} Main Sample Only\\
+			\textbf{Field to test:} Response Code\\
+			\textbf{Pattern Matching:} Equals\\
+			\textbf{Pattern:} \texttt{200}
+		\end{keybox}
+		\textbf{\faCheckCircle\ Validar contenido del body:}
+		\begin{keybox}
+			\textbf{Field:} Text Response\\
+			\textbf{Pattern Matching:} Contains\\
+			\textbf{Patterns:} \texttt{"success":true}
+		\end{keybox}
+		\textbf{\faCheckCircle\ Validar Content-Type:}
+		\begin{keybox}
+			\textbf{Field:} Response Headers\\
+			\textbf{Pattern Matching:} Contains\\
+			\textbf{Pattern:} \texttt{application/json}
+		\end{keybox}
+		\column{0.5\textwidth}
+		\textbf{\faTimes\ Validaci\'on negativa (NOT):}
+		\begin{keybox}
+			\textbf{Field:} Text Response\\
+			\textbf{Pattern Matching:} NOT Contains\\
+			\textbf{Patterns:} \texttt{error}\\[4pt]
+			La Assertion falla si la respuesta \textit{contiene} ``error''.
+		\end{keybox}
+		\begin{advantagebox}
+			\textbf{\faCheckCircle\ Buena pr\'actica:} Siempre combina validaci\'on de \textbf{Response Code} + \textbf{contenido del body} en endpoints cr\'iticos. Un 200 con body de error silencioso es un bug dif\'icil de detectar bajo carga.
+		\end{advantagebox}
+	\end{columns}
+\end{frame}
+
+%% ===========================
+%% SECCIÓN 2: JSON ASSERTION
+%% ===========================
+\section{\texorpdfstring{\faCode}{} 6.2 JSON Assertion y JSON Path Assertion}
+\subsection{\texorpdfstring{\faCode}{} 6.2.1 Validaci\'on de Estructuras JSON}
+
+\begin{frame}{\faCode\ JSON Assertion: Validando Respuestas JSON}
+	\begin{columns}
+		\column{0.5\textwidth}
+		\begin{infobox}
+			\textbf{\faInfoCircle\ JSON Assertion:} Verifica que un JSONPath exista o tenga un valor espec\'ifico en la respuesta. Es m\'as precisa que la Response Assertion para APIs REST.
+		\end{infobox}
+		\textbf{\faCogs\ Campos:}
+		\begin{keybox}
+			\textbf{Assert JSON Path exists:}\\
+			\texttt{\$.data.token}\\[4pt]
+			\textbf{Additionally assert value:} activar\\
+			\textbf{Expected value:} \texttt{200}\\[4pt]
+			\textbf{Match as regular expression:}\\
+			\texttt{eyJ[a-zA-Z0-9]+}
+		\end{keybox}
+		\column{0.5\textwidth}
+		\textbf{\faCode\ Ejemplos de validaci\'on:}
+		\begin{keybox}
+			\textbf{Verificar que el token existe:}\\
+			JSONPath: \texttt{\$.token}\\
+			(sin valor $\Rightarrow$ verifica solo existencia)\\[4pt]
+			\textbf{Verificar status en JSON:}\\
+			JSONPath: \texttt{\$.status}\\
+			Expected: \texttt{active}\\[4pt]
+			\textbf{Verificar array no vac\'io:}\\
+			JSONPath: \texttt{\$.data[0]}\\
+			(falla si el array est\'a vac\'io)
+		\end{keybox}
+		\begin{warningbox}
+			\textbf{JSON Schema Assertion:} Para validar la estructura completa de la respuesta contra un JSON Schema. Ideal para contratos de API en equipos grandes.
+		\end{warningbox}
+	\end{columns}
+\end{frame}
+
+%% ===========================
+%% SECCIÓN 3: DURATION ASSERTION Y SLA
+%% ===========================
+\section{\texorpdfstring{\faClock}{} 6.3 Duration Assertion y Definici\'on de SLA}
+\subsection{\texorpdfstring{\faClock}{} 6.3.1 Validaci\'on de Tiempos de Respuesta}
+
+\begin{frame}{\faClock\ Duration Assertion: Validando el SLA de Tiempo}
+	\begin{infobox}
+		\textbf{\faInfoCircle\ Duration Assertion:} Marca un Sampler como \textbf{FAILED} si su tiempo de respuesta supera el umbral definido. Es la forma directa de codificar los SLA de rendimiento en JMeter.
+	\end{infobox}
+	\begin{columns}
+		\column{0.5\textwidth}
+		\textbf{\faCogs\ Configuraci\'on:}
+		\begin{keybox}
+			\textbf{Duration in milliseconds:} \texttt{2000}\\[4pt]
+			Cualquier respuesta que tarde m\'as de 2 segundos ser\'a marcada como FAILED en el Aggregate Report y contar\'a para el Error Rate.
+		\end{keybox}
+		\textbf{\faListOl\ Umbrales t\'ipicos seg\'un SLA:}
+		\begin{itemize}[label=\textcolor{primaryred}{\faCircle}]
+			\item \textbf{APIs cr\'iticas (login, pago):} $\leq$ 1000 ms
+			\item \textbf{APIs de negocio:} $\leq$ 2000 ms
+			\item \textbf{APIs de reportes/b\'usqueda:} $\leq$ 5000 ms
+			\item \textbf{Carga de p\'agina (web):} $\leq$ 3000 ms
+		\end{itemize}
+		\column{0.5\textwidth}
+		\begin{keybox}
+			\textbf{\faGraduationCap\ Definici\'on de SLA (ISTQB CT-PT):}\\[4pt]
+			Los \textbf{Service Level Agreements} deben definirse ANTES de ejecutar la prueba, en conjunto con el equipo de negocio y arquitectura.\\[6pt]
+			\textbf{SLA t\'ipico de una API Web:}
+			\begin{itemize}
+				\item P95 Response Time $\leq$ 2000 ms bajo 500 usuarios
+				\item Error Rate $\leq$ 1\%
+				\item Throughput $\geq$ 200 TPS
+				\item CPU del servidor $\leq$ 80\%
+			\end{itemize}
+		\end{keybox}
+	\end{columns}
+\end{frame}
+
+\subsection{\texorpdfstring{\faBarChart}{} 6.3.2 Percentiles y An\'alisis de SLA}
+
+\begin{frame}{\faBarChart\ Percentiles P90/P95/P99: El Est\'andar del Sector}
+	\begin{infobox}
+		\textbf{\faInfoCircle\ ¿Por qu\'e percentiles?} El promedio puede ser enga\~noso. Si el 99\% de las peticiones responden en 100 ms pero el 1\% tarda 60 segundos, el promedio podr\'ia ser 700 ms --- un n\'umero que parece aceptable pero oculta problemas graves.
+	\end{infobox}
+	\begin{columns}
+		\column{0.5\textwidth}
+		\textbf{\faBookmarkO\ Qu\'e significa cada percentil:}
+		\begin{itemize}[label=\textcolor{primaryred}{\faCircle}]
+			\item \textbf{P50 (mediana):} El 50\% de las peticiones responded en menos de X ms
+			\item \textbf{P90:} El 90\% de las peticiones respondieron en menos de X ms
+			\item \textbf{P95:} El 95\% de las peticiones. \textbf{Est\'andar m\'as usado en SLA}
+			\item \textbf{P99:} El 99\% de las peticiones. Para sistemas de alta disponibilidad
+		\end{itemize}
+		\column{0.5\textwidth}
+		\begin{keybox}
+			\textbf{\faTachometer\ Interpretar Aggregate Report:}\\[4pt]
+			En el Aggregate Report de JMeter, las columnas clave son:\\[4pt]
+			\textbf{90\% Line} --- Percentil P90\\
+			\textbf{95\% Line} --- Percentil P95\\
+			\textbf{99\% Line} --- Percentil P99\\
+			\textbf{Throughput} --- TPS actual\\
+			\textbf{Error \%} --- Tasa de error\\[4pt]
+			\textit{Estos valores son los que se comparan contra el SLA definido.}
+		\end{keybox}
+	\end{columns}
+\end{frame}
+
+%% ===========================
+%% SECCIÓN 4: JSR223 ASSERTION
+%% ===========================
+\section{\texorpdfstring{\faCode}{} 6.4 JSR223 Assertion y Validaciones Personalizadas}
+\subsection{\texorpdfstring{\faCode}{} 6.4.1 Assertion con Groovy}
+
+\begin{frame}{\faCode\ JSR223 Assertion: L\'ogica de Validaci\'on Personalizada}
+	\begin{infobox}
+		\textbf{\faInfoCircle\ JSR223 Assertion:} Cuando las Assertions est\'andar no son suficientes, el JSR223 Assertion permite escribir l\'ogica de validaci\'on personalizada en Groovy con acceso completo a la respuesta y las variables.
+	\end{infobox}
+	\begin{columns}
+		\column{0.5\textwidth}
+		\textbf{\faCode\ Ejemplo: Validar respuesta JSON compleja:}
+		\begin{keybox}
+			\texttt{import groovy.json.*}\\
+			\texttt{def body = prev.getResponseDataAsString()}\\
+			\texttt{def json = new JsonSlurper().parseText(body)}\\[4pt]
+			\texttt{// Validar que el token no est\'e vac\'io}\\
+			\texttt{if (!json.token || json.token.isEmpty()) \{}\\
+			\texttt{\ AssertionResult.setFailure(true)}\\
+			\texttt{\ AssertionResult.setFailureMessage(}\\
+			\texttt{\ \ "Token vac\'io en respuesta")}\\
+			\texttt{\}}
+		\end{keybox}
+		\column{0.5\textwidth}
+		\textbf{\faCode\ Ejemplo: Validar esquema y negocio:}
+		\begin{keybox}
+			\texttt{def body = prev.getResponseDataAsString()}\\
+			\texttt{def json = new JsonSlurper().parseText(body)}\\[4pt]
+			\texttt{// Validar que id sea positivo}\\
+			\texttt{if (json.id <= 0) \{}\\
+			\texttt{\ AssertionResult.setFailure(true)}\\
+			\texttt{\ AssertionResult.setFailureMessage(}\\
+			\texttt{\ \ "ID inv\'alido: " + json.id)}\\
+			\texttt{\}}\\[4pt]
+			\texttt{// Validar estructura}\\
+			\texttt{assert json.containsKey("email")}\\
+			\texttt{assert json.containsKey("createdAt")}
+		\end{keybox}
+	\end{columns}
+\end{frame}
+
+%% ===========================
+%% SECCIÓN 5: ANTI-PATRONES
+%% ===========================
+\section{\texorpdfstring{\faExclamationTriangle}{} 6.5 Anti-patrones en Validaci\'on}
+\subsection{\texorpdfstring{\faExclamationTriangle}{} 6.5.1 Errores Comunes}
+
+\begin{frame}{\faExclamationTriangle\ Anti-patrones Comunes en Assertions de Performance}
+	\begin{columns}
+		\column{0.5\textwidth}
+		\begin{disadvantagebox}
+			\textbf{\faTimes\ Sin Assertions:}\\
+			Un script sin Assertions solo mide tiempos pero no detecta si la aplicaci\'on est\'a devolviendo respuestas incorrectas. JMeter reportar\'a ``0\% de errores'' aunque la API devuelva datos corruptos.
+		\end{disadvantagebox}
+		\begin{disadvantagebox}
+			\textbf{\faTimes\ View Results Tree en carga:}\\
+			Tener el View Results Tree activo en pruebas de carga consume hasta 3x m\'as memoria en el agente JMeter, distorsionando los resultados. Solo usarlo para depuraci\'on funcional.
+		\end{disadvantagebox}
+		\column{0.5\textwidth}
+		\begin{disadvantagebox}
+			\textbf{\faTimes\ Duration Assertion muy estricta:}\\
+			Poner Duration Assertion de 100ms en todas las peticiones har\'a que la mayor\'ia falle, haciendo imposible distinguir problemas reales de falsos positivos. Alinear siempre con el SLA real.
+		\end{disadvantagebox}
+		\begin{advantagebox}
+			\textbf{\faCheckCircle\ Patr\'on recomendado:}
+			\begin{itemize}
+				\item 1 Response Assertion (c\'odigo HTTP) por Sampler
+				\item 1 JSON Assertion (campo clave) por Sampler
+				\item 1 Duration Assertion (SLA) en Samplers cr\'iticos
+				\item View Results Tree: solo en modo debug
+			\end{itemize}
+		\end{advantagebox}
+	\end{columns}
+\end{frame}
+
+%% ===========================
+%% LECCIONES APRENDIDAS
+%% ===========================
+\section{\texorpdfstring{\faCheckCircle}{} 6.6 Lecciones Aprendidas}
+
+\begin{frame}{\faCheckCircle\ Lecciones Aprendidas --- Clase 6}
+	\begin{infobox}
+		\textbf{\faGraduationCap\ En esta clase aprendimos:}
+		\begin{columns}
+			\column{0.5\textwidth}
+			\begin{itemize}[label=\textcolor{primaryred}{\faCheckCircle}]
+				\item \textbf{Response Assertion:} todos los modos (Contains, Equals, Matches, NOT) para validar c\'odigo, body y headers
+				\item \textbf{JSON Assertion:} validar JSONPath y valores esperados en respuestas REST
+				\item \textbf{Duration Assertion:} codificar SLA de tiempo de respuesta directamente en JMeter
+			\end{itemize}
+			\column{0.5\textwidth}
+			\begin{itemize}[label=\textcolor{primaryred}{\faCheckCircle}]
+				\item \textbf{Percentiles P90/P95/P99:} est\'andar del sector para medir y reportar SLA
+				\item \textbf{JSR223 Assertion:} validaciones complejas con Groovy para l\'ogica de negocio
+				\item Definici\'on profesional de \textbf{SLA} antes de ejecutar (ISTQB CT-PT)
+				\item Anti-patrones comunes en Assertions y c\'omo evitarlos
+			\end{itemize}
+		\end{columns}
+	\end{infobox}
+	\begin{keybox}
+		\textbf{\faLightbulbO\ Pr\'oxima Clase:} Estudiaremos \textbf{scripting avanzado con Groovy} (JSR223), el modo de ejecuci\'on \textbf{Non-GUI (CLI)}, integraci\'on con \textbf{Maven} y conceptos de \textbf{Distributed Testing} para pruebas a gran escala.
+	\end{keybox}
+\end{frame}
+
+\begin{frame}[plain]
+	\begin{tikzpicture}[remember picture,overlay]
+		\fill[deepgray!95!black] (current page.south west) rectangle (current page.north east);
+		\fill[premiumgold] (current page.north west) rectangle ([yshift=-0.45cm]current page.north east);
+		\fill[primaryred!80] (current page.south west) rectangle ([yshift=0.45cm]current page.south east);
+		\draw[white!25, line width=1pt, rounded corners=8pt]
+		([xshift=1.5cm, yshift=1.2cm]current page.south west)
+		rectangle ([xshift=-1.5cm, yshift=-1.2cm]current page.north east);
+		\node[text=premiumgold, font=\fontsize{28}{28}\selectfont]
+		at ([yshift=1.9cm]current page.center) {\faLineChart};
+		\draw[premiumgold, line width=1.5pt]
+		([xshift=-3.5cm, yshift=0.9cm]current page.center) -- ([xshift=3.5cm, yshift=0.9cm]current page.center);
+		\node[text=white, font=\Large\bfseries, anchor=center]
+		at ([yshift=0.35cm]current page.center) {!`Hasta la Pr\'oxima Clase!};
+		\node[text=white, font=\normalsize\bfseries, anchor=center]
+		at ([yshift=-0.3cm]current page.center) {Clase 6 --- Assertions Avanzadas, SLA y Validaci\'on};
+		\node[text=white!60, font=\small, anchor=center]
+		at ([yshift=-0.95cm]current page.center) {Automatizaci\'on de APIs con Apache JMeter};
+		\node[text=premiumgold!80, font=\footnotesize, anchor=center]
+		at ([yshift=-1.55cm]current page.center) {Ingeniero de Automatizaci\'on --- Carlos Gamarra};
+		\draw[premiumgold, line width=1.5pt]
+		([xshift=-3.5cm, yshift=-2.05cm]current page.center) -- ([xshift=3.5cm, yshift=-2.05cm]current page.center);
+		\node[text=primaryred!60, font=\scriptsize, anchor=center]
+		at ([yshift=-2.5cm]current page.center) {\faStar\ !`Nos vemos en la Clase 7! \faStar};
+	\end{tikzpicture}
+\end{frame}
+
+\end{document}

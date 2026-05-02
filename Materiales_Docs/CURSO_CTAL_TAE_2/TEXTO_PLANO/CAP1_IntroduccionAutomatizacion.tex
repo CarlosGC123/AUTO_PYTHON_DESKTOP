@@ -1,0 +1,177 @@
+\documentclass[aspectratio=169]{beamer}
+
+% Tema y colores profesionales
+\usetheme{Madrid}
+\usecolortheme{default}
+
+\definecolor{tmiblue}{RGB}{0,102,204}
+\definecolor{tmigreen}{RGB}{0,153,102}
+\definecolor{tmiorange}{RGB}{255,153,51}
+\definecolor{tmipurple}{RGB}{153,51,255}
+\definecolor{tmicyan}{RGB}{0,204,204}
+\definecolor{tmigray}{RGB}{102,102,102}
+
+\setbeamercolor{structure}{fg=tmiblue}
+\setbeamercolor{frametitle}{bg=tmiblue,fg=white}
+\setbeamercolor{author}{fg=tmiblue}
+\setbeamercolor{institute}{fg=tmigray}
+\setbeamercolor{date}{fg=tmigray}
+
+% Paquetes necesarios
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric,arrows,positioning,shadows}
+\usepackage{fontawesome}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{multicol}
+\usepackage{enumitem}
+
+% Coloca el logo después de \begin{document}
+
+
+% Logos en las esquinas inferiores de cada slide
+\usepackage{eso-pic}
+
+\title{CAPÍTULO 1 - Introducción y objetivos de la Automatización de la Prueba}
+\subtitle{Curso de Ingeniería de Automatización de la Prueba}
+\author{Ingeniero de Automatización - Carlos Gamarra\inst{1}}
+\date{26 de Diciembre del 2025}
+
+\begin{document}
+
+\logo{\includegraphics[width=3cm]{canvia.jpg}} 
+
+\frame{\titlepage}
+
+\begin{frame}
+		\maketitle
+	\end{frame}
+	\begin{frame}{Contenido}
+		\tableofcontents
+	\end{frame}
+	
+	\section{1.1 Propósito de la Automatización de la prueba}
+    \subsection{1.1.1 Explicar las ventajas y desventajas de la Automatización de la prueba}
+    \begin{frame}{1.1.1 Explicar las ventajas y desventajas de la Automatización de la prueba}
+    La automatización de la prueba viene a ser la actividad de desarrollar software capaz de realizar diferentes actividades programadas en lenguaje máquina para un objetivo específico, basándonos en nuestro contexto implica desarrollar scripts que realicen un proceso específico en un sistema sujeto a prueba, como una secuencia de pasos a fin de demostrar o evidenciar algo.
+    \\ \vspace{0.5cm}
+    Para una automatización de la prueba efectiva, se debe tener presente las actividades principales:
+    \begin{itemize}
+        \item Usar herramientas principalmente para Automatización (Intellij, Postman, JMeter, Appium, Visual Code, Eclipse, .NET, Pycharm, UFT, etc)
+        \item Ejecución de las pruebas de forma automatizada
+        \item Comparar los resultados de la ejecución con los resultados esperados.
+    \end{itemize}
+    \end{frame}
+    
+    \begin{frame}{Ventajas de la Automatización de la Prueba}
+        \begin{enumerate}
+            \item Mayor cobertura y facilidad de orquestación de pruebas en comparación con pruebas manuales.
+            \item Puede realizar pruebas que manualmente es imposible de hacer.
+            \item Pruebas más rigurosas en comparación con las manuales.
+            \item Mayor velocidad que una prueba manual.
+            \item Menor probabilidad de cometer errores humanos.
+            \item Retroalimentación más rápida respecto a la salud del sistema sujeto a prueba (SUT).
+            \item Mejora la consistencia de la ejecución de pruebas.
+        \end{enumerate}
+    \end{frame}
+    \begin{frame}{Desventajas de la Automatización de la Prueba}
+    \begin{enumerate}
+        \item Requiere inversión de personal e inversión técnica (conocimientos, desarrollo de una solución).
+        \item Dedicación de tiempo para desarrollar y mantener una solución de automatización de la prueba.
+        \item Requiere tener unos criterios de aceptación claros y objetivos debido a que una solución de automatización de la prueba (SAP) será programada para cubrir y validar tales criterios.
+        \item Puede sufrir la paradoja del pesticida si no tiene mantenimiento.
+        \item Una mala o defectuosa solución de automatización de la prueba puede conllevar a agregar más defectos o incluso reportar falsos positivos en el sistema sujeto a prueba.
+    \end{enumerate}
+    \end{frame}
+    \begin{frame}{Limitaciones de la Automatizacion de la Prueba}
+    \begin{enumerate}
+        \item No se puede automatizar todo, esto debido a que existen pruebas que requieren tener mayor criticidad humana y/o ser más exhaustiva en cuanto a la lógica de negocio o incluso si la prueba puede depender de factores externos que son inalcanzables para una solución de automatización de la prueba.
+        \item Al ejecutar una solución automatización de la prueba, ésta sólo puede validar en el sistema sujeto a prueba todas aquellas acciones para los cuales está programado para hacer,
+        \item La automatización de la prueba sólo valida resultados de prueba interpretables por la máquina, es decir, no tiene el razonamiento humano como para tomar decisiones en la prueba.
+        \item Sólo se pueden verificar resultados a través de aserciones o verificaciones de resultados del sistema sujeto a prueba (oráculos).
+    \end{enumerate}
+    \end{frame}
+    \section{1.2 La Automatización de la prueba en el CVDS}
+    \subsection{1.2.1 Explicar cómo se aplica la automatización de la prueba en los diferentes modelos de CVDS}
+    \begin{frame}{1.2.1 Explicar cómo se aplica la automatización de la prueba en los diferentes modelos de CVDS}
+    Muchos proyectos tienen diferentes formas de desarrollar software de calidad, ya sea a través un marco ágil, en cascada, en V. En esta sección identificaremos cómo interviene la automatización de la prueba en los ciclos de vida de desarrollo software (CVDS)
+    \end{frame}
+    \begin{frame}{Modelo Cascada}
+    \begin{enumerate}
+        \item Modelo lineal y secuencial
+        \item Cada fase posee un informe, entregable o documentación que requiere aprobación
+        \item Pasa por fases de requisitos, diseño, implementación, verificación y mantenimiento
+        \item La \textbf{automatización de la prueba} interviene durante o después de la tercera fase (implementación) y la ejecución de las pruebas durante la cuarta fase (verificación)
+    \end{enumerate}
+    \end{frame}
+    \begin{frame}{Modelo V}
+    \begin{enumerate}
+        \item Modelo de forma secuencial
+        \item Las actividades de prueba y desplieguen se definen cuando se definen los requisitos del proyecto.
+        \item Aparecen los niveles de prueba : Componente, integración de componentes, sistema, integración de sistemas y aceptación.
+        \item Un marco de trabajo de automatización de la prueba (MTAP) puede soportar todos los niveles de prueba si posee las capas y diseño arquitectónico adecuado.
+    \end{enumerate}
+    \end{frame}
+    \begin{frame}{Modelo Ágil de Desarrollo Software}
+    \begin{enumerate}
+        \item Es el más aplicado actualmente por su rápida implementación y retroalimentación.
+        \item La implementación de la automatización de la prueba puede realizarse de muchas maneras y en diferentes niveles, en donde los desarrolladores e ingenieros planifican y estiman según sus capacidades la entrega del software implementada.
+        \item Debido a la buena retroalimentación se puede permitir las revisiones de código, programación en pareja a través de controlado de versiones y constante ejecución de pruebas automatizadas.
+        \item Una desventaja de este marco ágil que suelen preguntar en el examen es que, dado la cantidad inmensa de desarrollo de código y de ejecuciones de prueba, puede hacer que las regresiones y mantenimiento pueda descontrolarse en cuanto a números y frecuencia, lo cual implicaría una mayor inversión técnica.
+    \end{enumerate}
+    \end{frame}
+    \subsection{1.2.2 Seleccionar las herramientas de automatización de la prueba adecuadas para un sistema sujeto a prueba determinado}
+    \begin{frame}{1.2.2 Seleccionar las herramientas de automatización de la prueba adecuadas para un sistema sujeto a prueba determinado}
+Una mala elección de herramienta es una de las causas principales por las que los proyectos de automatización fracasan. \\ \vspace{0.5cm} Esta es una tarea de vital importancia de los ingenieros de automatización de prueba que definirá el éxito del proyecto, cuya responsabilidad se basará en identificar los 3 requisitos principales del proyecto que se usarán como línea base para la selección de herramientas. \begin{enumerate}
+    \item Análisis del Sistema Sujeto a Prueba (SSP)
+    \item Visión a Largo Plazo y Costos
+    \item Composición del Equipo
+    \item Lenguaje y Colaboración
+\end{enumerate}
+\end{frame}
+\begin{frame}{Análisis del Sistema Sujeto a Prueba (SSP)}
+    \begin{enumerate}
+        \item Antes de mirar qué herramientas hay en el mercado y cuáles son las más actuales, ya sea por la funcionalidad, por el IDE, por el compilador, etc. Primero se debe analizar el producto.
+        \item No debes elegir una herramienta porque sea \textbf{tendencia}, sino porque te basas en los requisitos del proyecto.
+        \item ¿El sistema sujeto a prueba es una aplicación web, móvil, de escritorio o una API? Tener en cuenta que una herramienta que brilla en interfaces de usuario (UI) puede ser inútil para servicios web (APIs).
+    \end{enumerate}
+\end{frame}
+\begin{frame}{Visión a Largo Plazo y Costos}
+    \begin{enumerate}
+    \item La automatización no es una tarea de una sola vez, es una inversión que requiere un conjunto planificado de actividades. 
+        \item Debes entender qué quiere lograr la empresa en 1 o 2 años. Si el proyecto va a escalar mucho, necesitas una herramienta que soporte esa carga.
+        \item Si la herramienta es \textbf{Open Source}, es decir, es sin licencia, no quiere decir que no tendrá costos, esto es por la sencilla razón de que el costo se concentrará en el tiempo de desarrollo, mantenimiento y la necesidad de ingenieros más especializados.
+    \end{enumerate}
+\end{frame}
+\begin{frame}{Composición del Equipo}
+    Este es un punto muy preguntado en los exámenes. La herramienta debe adaptarse a las personas, no al revés. \\
+    Si tu equipo está conformado por probadores sin experiencia en código:
+    \begin{itemize}
+        \item La solución recomendada es herramientas Low-code o No-code (basadas en palabras clave o captura/reproducción).
+        \item Tiene la ventaja de que la curva de aprendizaje sea rápida y la entrega de resultados sea inmediata.
+    \end{itemize}
+    Si tu equipo está conformado por probadores técnicos:
+    \begin{itemize}
+        \item La solución recomendada es herramientas basadas en scripts usando programación.
+        \item Tiene la ventaja de tener mayor flexibilidad, personalización e integración con el código fuente.
+    \end{itemize}
+\end{frame}
+\begin{frame}{Lenguaje y Colaboración}
+Un aspecto vital de la automatización de la prueba es que lenguaje de la automatización coincida con el del Sistema Sujeto a Prueba. \\ \vspace{0.5cm}
+\textbf{Por ejemplo:} Si los desarrolladores usan Java, y los automatizadores también usan Java (con Selenium o Playwright), ambos hablan el mismo idioma.
+\\ \vspace{0.5cm}
+Si un script de prueba falla por un error técnico complejo, el desarrollador puede ayudar a depurarlo fácilmente. Esto fomenta la \textbf{formación cruzada} y rompe los silos entre desarrolladores y probadores.
+\end{frame}
+
+
+
+
+
+
+
+
+\end{document}

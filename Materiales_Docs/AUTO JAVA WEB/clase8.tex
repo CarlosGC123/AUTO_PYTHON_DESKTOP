@@ -1,0 +1,338 @@
+\documentclass[aspectratio=169]{beamer}
+\usetheme{Madrid}
+\usecolortheme{default}
+
+\definecolor{primaryorange}{RGB}{230,81,0}
+\definecolor{accentblue}{RGB}{21,101,192}
+\definecolor{warningorange}{RGB}{255,153,51}
+\definecolor{premiumgold}{RGB}{255,193,7}
+\definecolor{deepgray}{RGB}{52,58,64}
+\definecolor{lightgray}{RGB}{248,249,250}
+\definecolor{successgreen}{RGB}{40,167,69}
+\definecolor{dangerred}{RGB}{220,53,69}
+\definecolor{purplecolor}{RGB}{153,51,255}
+\definecolor{cyancolor}{RGB}{0,172,193}
+
+\setbeamercolor{structure}{fg=primaryorange}
+\setbeamercolor{frametitle}{bg=primaryorange,fg=white}
+\setbeamercolor{title}{fg=primaryorange}
+\setbeamercolor{author}{fg=deepgray}
+\setbeamercolor{institute}{fg=deepgray}
+\setbeamercolor{date}{fg=deepgray}
+\setbeamercolor{item}{fg=primaryorange}
+\setbeamercolor{enumerate item}{fg=primaryorange}
+
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric,arrows,positioning,shadows,decorations.pathmorphing,backgrounds,calc}
+\usepackage{fontawesome}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{multicol}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\usepackage{colortbl}
+\usepackage{eso-pic}
+\graphicspath{{../assets/images/}}
+
+\newtcolorbox{advantagebox}{colback=successgreen!10,colframe=successgreen,boxrule=1pt,arc=3pt,left=5pt,right=5pt,top=5pt,bottom=5pt}
+\newtcolorbox{disadvantagebox}{colback=dangerred!10,colframe=dangerred,boxrule=1pt,arc=3pt,left=5pt,right=5pt,top=5pt,bottom=5pt}
+\newtcolorbox{infobox}{colback=primaryorange!10,colframe=primaryorange,boxrule=1pt,arc=3pt,left=5pt,right=5pt,top=5pt,bottom=5pt}
+\newtcolorbox{warningbox}{colback=warningorange!10,colframe=warningorange,boxrule=1pt,arc=3pt,left=5pt,right=5pt,top=5pt,bottom=5pt}
+\newtcolorbox{keybox}{colback=premiumgold!15,colframe=premiumgold!80!black,boxrule=1pt,arc=3pt,left=5pt,right=5pt,top=5pt,bottom=5pt}
+
+\title[Auto Java Web]{CLASE 8 --- Reportes, SOLID, Anti-patrones y S\'intesis Final}
+\subtitle{\faGlobe\ Curso de Automatizaci\'on Web con Java y Patr\'on Screenplay}
+\author[Carlos Gamarra]{Ingeniero de Automatizaci\'on\\{\large \textbf{Carlos Gamarra}}\inst{1}}
+
+\begin{document}
+\date{\faCalendar\ 14 de Diciembre del 2026}
+
+\begin{frame}[plain]
+	\begin{tikzpicture}[remember picture,overlay]
+		\fill[white] (current page.south west) rectangle (current page.north east);
+		\fill[primaryorange!92!black]
+		(current page.north west) -- ([xshift=10cm]current page.north west) --
+		([xshift=5.5cm]current page.south west) -- (current page.south west) -- cycle;
+		\fill[premiumgold]
+		([xshift=10cm]current page.north west) -- ([xshift=10.5cm]current page.north west) --
+		([xshift=6.0cm]current page.south west) -- ([xshift=5.5cm]current page.south west) -- cycle;
+		\fill[accentblue!75]
+		([xshift=10.5cm]current page.north west) -- ([xshift=11.0cm]current page.north west) --
+		([xshift=6.5cm]current page.south west) -- ([xshift=6.0cm]current page.south west) -- cycle;
+		\fill[deepgray!12] (current page.south west) rectangle ([yshift=1.0cm]current page.south east);
+		\node[text=premiumgold, font=\scriptsize\bfseries\sffamily, anchor=west]
+		at ([xshift=0.55cm, yshift=1.8cm]current page.west) {C\ L\ A\ S\ E};
+		\node[text=white, font=\fontsize{90}{90}\selectfont\bfseries, anchor=west]
+		at ([xshift=0.4cm, yshift=0.0cm]current page.west) {8};
+		\draw[premiumgold!70, line width=1.5pt]
+		([xshift=0.55cm, yshift=-1.5cm]current page.west) -- ([xshift=4.8cm, yshift=-1.5cm]current page.west);
+		\node[text=white!55, font=\tiny\sffamily, anchor=west]
+		at ([xshift=0.55cm, yshift=-1.9cm]current page.west) {\faGlobe\ AUTOMATIZACI\'ON WEB CON JAVA Y PATR\'ON SCREENPLAY};
+		\node[text=deepgray!50, font=\tiny\bfseries\sffamily, anchor=west]
+		at ([xshift=11.8cm, yshift=2.5cm]current page.west) {CURSO DE AUTOMATIZACI\'ON WEB --- JAVA SCREENPLAY};
+		\node[text=primaryorange!90!black, font=\large\bfseries, anchor=west, text width=7.5cm]
+		at ([xshift=11.6cm, yshift=1.4cm]current page.west)
+		{Reportes Serenity y Allure,\\ SOLID, Anti-patrones\\ y S\'intesis del Curso};
+		\draw[accentblue, line width=2pt]
+		([xshift=11.6cm, yshift=0.3cm]current page.west) -- ([xshift=16.0cm, yshift=0.3cm]current page.west);
+		\node[text=deepgray, font=\small, anchor=west]
+		at ([xshift=11.6cm, yshift=-0.35cm]current page.west) {\faUser\ Carlos Gamarra};
+		\node[text=deepgray!70, font=\scriptsize, anchor=west]
+		at ([xshift=11.6cm, yshift=-0.95cm]current page.west) {Ingeniero de Automatizaci\'on};
+		\node[text=deepgray!60, font=\scriptsize, anchor=west]
+		at ([xshift=11.6cm, yshift=-1.5cm]current page.west) {\faCalendar\ 14 de Diciembre del 2026};
+	\end{tikzpicture}
+\end{frame}
+
+\begin{frame}{Contenido}
+	\tableofcontents
+\end{frame}
+
+\AtBeginSection[]{
+	\begin{frame}{Contenido}
+		\tableofcontents[currentsection, sectionstyle=show/shaded, subsectionstyle=show/show/shaded]
+	\end{frame}
+}
+\AtBeginSubsection[]{
+	\begin{frame}{Contenido}
+		\tableofcontents[currentsection, sectionstyle=show/shaded, subsectionstyle=show/shaded/hide]
+	\end{frame}
+}
+
+%% ===========================
+%% SECCIÓN 1: REPORTES SERENITY
+%% ===========================
+\section{\texorpdfstring{\faBarChart}{} 8.1 Reportes Serenity HTML}
+\subsection{\texorpdfstring{\faBarChart}{} 8.1.1 Estructura del Reporte Serenity}
+
+\begin{frame}{\faBarChart\ Reporte Serenity: Living Documentation}
+	\begin{columns}
+		\column{0.5\textwidth}
+		\begin{infobox}
+			\textbf{\faInfoCircle\ Reporte Serenity:} Se genera en \texttt{target/site/serenity/index.html} tras ejecutar \texttt{mvn verify}. Ofrece \textbf{Living Documentation}: los escenarios Gherkin aparecen junto a su estado de ejecuci\'on y capturas de pantalla.
+		\end{infobox}
+		\textbf{\faList\ Secciones del reporte:}
+		\begin{itemize}[label=\textcolor{primaryorange}{\faCircle}]
+			\item \textbf{Test Results:} resumen por estado (pasado, fallido, pendiente)
+			\item \textbf{Features:} agrupados por archivo \texttt{.feature}
+			\item \textbf{Requirements:} trazabilidad a requerimientos
+			\item \textbf{Capabilities:} m\'etricas de cobertura
+			\item \textbf{History:} tendencia de ejecuciones anteriores
+		\end{itemize}
+		\column{0.5\textwidth}
+		\textbf{\faCode\ Screenshot manual en un Step:}
+		\begin{keybox}
+			\texttt{// En un Step Definition:}\\
+			\texttt{Serenity.takeScreenshot();}\\[4pt]
+			\texttt{// Con nombre descriptivo:}\\
+			\texttt{Serenity.recordReportData()}\\
+			\texttt{\ .withTitle("Estado del formulario")}\\
+			\texttt{\ .andContents(}\\
+			\texttt{\ \ actor.asksAbout(}\\
+			\texttt{\ \ \ Text.of(FORM.MENSAJE)));}
+		\end{keybox}
+		\begin{keybox}
+			\textbf{\faCog\ Configurar screenshots en serenity.conf:}\\[4pt]
+			\texttt{serenity \{}\\
+			\texttt{\ take.screenshots = FOR\_FAILURES}\\
+			\texttt{\ reports.show.step.details = TRUE}\\
+			\texttt{\ report.root = ""}\\
+			\texttt{\}}
+		\end{keybox}
+	\end{columns}
+\end{frame}
+
+%% ===========================
+%% SECCIÓN 2: ALLURE
+%% ===========================
+\section{\texorpdfstring{\faChartBar}{} 8.2 Integraci\'on con Allure}
+\subsection{\texorpdfstring{\faChartBar}{} 8.2.1 Allure + Serenity BDD}
+
+\begin{frame}{\faChartBar\ Allure: Reportes Interactivos con Serenity}
+	\begin{columns}
+		\column{0.5\textwidth}
+		\textbf{\faCode\ Dependencia en pom.xml:}
+		\begin{keybox}
+			\texttt{<dependency>}\\
+			\texttt{\ <groupId>io.qameta.allure</groupId>}\\
+			\texttt{\ <artifactId>}\\
+			\texttt{\ \ allure-cucumber7-jvm}\\
+			\texttt{\ </artifactId>}\\
+			\texttt{\ <version>2.24.0</version>}\\
+			\texttt{</dependency>}\\[6pt]
+			\texttt{<!-- Plugin para generaci\'on -->}\\
+			\texttt{<plugin>}\\
+			\texttt{\ <groupId>io.qameta.allure</groupId>}\\
+			\texttt{\ <artifactId>allure-maven</artifactId>}\\
+			\texttt{\ <version>2.12.0</version>}\\
+			\texttt{</plugin>}
+		\end{keybox}
+		\textbf{\faTerminal\ Generar reporte Allure:}
+		\begin{keybox}
+			\texttt{mvn verify}\\
+			\texttt{allure serve target/allure-results}
+		\end{keybox}
+		\column{0.5\textwidth}
+		\begin{infobox}
+			\textbf{\faInfoCircle\ @Step en reportes Allure:}\\[4pt]
+			La anotaci\'on \texttt{@Step} de Serenity tambi\'en es reconocida por Allure. Documenta cada paso de la Task en el reporte con par\'ametros y estado.
+		\end{infobox}
+		\textbf{\faCode\ Anotaciones Allure en Steps:}
+		\begin{keybox}
+			\texttt{// En Step Definitions:}\\
+			\texttt{@Story("Login de usuario")}\\
+			\texttt{@Feature("Autenticaci\'on")}\\
+			\texttt{@Severity(SeverityLevel.CRITICAL)}\\[4pt]
+			\texttt{@Given("el actor navega al login")}\\
+			\texttt{public void navegaAlLogin() \{}\\
+			\texttt{\ // ...}\\
+			\texttt{\}}\\[4pt]
+			\texttt{// Adjuntar datos al reporte:}\\
+			\texttt{Allure.addAttachment(}\\
+			\texttt{\ "Respuesta API",}\\
+			\texttt{\ "text/plain",}\\
+			\texttt{\ responseBody);}
+		\end{keybox}
+	\end{columns}
+\end{frame}
+
+%% ===========================
+%% SECCIÓN 3: SOLID EN SCREENPLAY
+%% ===========================
+\section{\texorpdfstring{\faBuilding}{} 8.3 Principios SOLID Aplicados al Screenplay}
+\subsection{\texorpdfstring{\faBuilding}{} 8.3.1 SOLID y Patr\'on Screenplay}
+
+\begin{frame}{\faBuilding\ SOLID Aplicado al Patr\'on Screenplay}
+	\begin{columns}
+		\column{0.5\textwidth}
+		\begin{keybox}
+			\textbf{S --- SRP (Responsabilidad \'Unica):}\\
+			Cada Task hace una sola cosa.\\
+			\textcolor{successgreen}{\faCheckCircle} \texttt{IniciarSesion} --- solo inicia sesi\'on\\
+			\textcolor{dangerred}{\faTimes} \texttt{LoginYVerificar} --- hace demasiado\\[4pt]
+			\textbf{O --- OCP (Abierto/Cerrado):}\\
+			Extender Tasks sin modificar existentes.\\
+			Crear \texttt{IniciarSesionConOTP extends Task}\\
+			sin modificar \texttt{IniciarSesion.java}\\[4pt]
+			\textbf{L --- LSP (Sustituci\'on Liskov):}\\
+			Toda Task es \texttt{Performable}. Cualquier\\
+			implementaci\'on es intercambiable en\\
+			\texttt{actor.attemptsTo(task1, task2, ...)}
+		\end{keybox}
+		\column{0.5\textwidth}
+		\begin{keybox}
+			\textbf{I --- ISP (Segregaci\'on de Interfaces):}\\
+			\texttt{Task} extiende \texttt{Performable} (m\'inimo).\\
+			\texttt{Question\textless T\textgreater} s\'olo tiene \texttt{answeredBy()}.\\
+			No hay interfaces "gordas" en Screenplay.\\[4pt]
+			\textbf{D --- DIP (Inversi\'on de Dependencias):}\\
+			Tasks dependen de \textbf{Targets} (abstracci\'on),\\
+			no de \texttt{By.cssSelector()} directamente.\\
+			Si cambia el localizador, solo cambia el\\
+			Target, no la Task que lo usa.
+		\end{keybox}
+		\begin{infobox}
+			\textbf{\faInfoCircle\ ISTQB CTAL TAE v2.0:}\\
+			El est\'andar TAE recomienda frameworks de\\
+			automatizaci\'on basados en principios SOLID,\\
+			abstracci\'on de capas y mantenibilidad como\\
+			factores clave de calidad del c\'odigo de prueba.
+		\end{infobox}
+	\end{columns}
+\end{frame}
+
+%% ===========================
+%% SECCIÓN 4: ANTI-PATRONES
+%% ===========================
+\section{\texorpdfstring{\faWarning}{} 8.4 Anti-patrones del Patr\'on Screenplay}
+\subsection{\texorpdfstring{\faWarning}{} 8.4.1 Errores comunes a evitar}
+
+\begin{frame}{\faWarning\ Anti-patrones: Errores Comunes en Screenplay}
+	\begin{columns}
+		\column{0.5\textwidth}
+		\begin{disadvantagebox}
+			\textbf{\faTimes\ AP-1: L\'ogica en Step Definitions}\\
+			Los Steps deben delegar en Tasks. No poner \texttt{findElement().click()} directamente en un Step.
+		\end{disadvantagebox}
+		\begin{disadvantagebox}
+			\textbf{\faTimes\ AP-2: Localizadores Hardcodeados}\\
+			No escribir \texttt{\#email} dentro de una Task. Todo localizador debe estar en una clase de Targets.
+		\end{disadvantagebox}
+		\begin{disadvantagebox}
+			\textbf{\faTimes\ AP-3: Tasks Enormes}\\
+			Una Task que hace 20 cosas viola el SRP. Dividir en Tasks m\'as peque\~nas y componerlas.
+		\end{disadvantagebox}
+		\column{0.5\textwidth}
+		\begin{disadvantagebox}
+			\textbf{\faTimes\ AP-4: Questions con Efectos Secundarios}\\
+			Una Question no debe modificar el estado de la aplicaci\'on. Solo leer, nunca escribir.
+		\end{disadvantagebox}
+		\begin{disadvantagebox}
+			\textbf{\faTimes\ AP-5: Sleeps expl\'icitos}\\
+			\texttt{Thread.sleep(3000)} es un anti-patr\'on. Usar \texttt{WebDriverWait} o la espera impl\'icita de Serenity.
+		\end{disadvantagebox}
+		\begin{disadvantagebox}
+			\textbf{\faTimes\ AP-6: OnStage fuera de Hooks}\\
+			No llamar a \texttt{setTheStage()} en cada Step. Hacerlo solo en el \texttt{@Before} de \texttt{Hooks.java}.
+		\end{disadvantagebox}
+	\end{columns}
+\end{frame}
+
+%% ===========================
+%% SECCIÓN 5: SÍNTESIS DEL CURSO
+%% ===========================
+\section{\texorpdfstring{\faTrophy}{} 8.5 S\'intesis del Curso}
+\subsection{\texorpdfstring{\faTrophy}{} 8.5.1 Resumen de las 8 Clases}
+
+\begin{frame}{\faTrophy\ S\'intesis del Curso: Lo que Aprendimos}
+	\begin{columns}
+		\column{0.5\textwidth}
+		\begin{keybox}
+			\textbf{\faCheckCircle\ Clase 1:} Stack tecnol\'ogico, Java 17, Maven, IntelliJ, Selenium 4, Serenity BDD, Cucumber, introducci\'on al Patr\'on Screenplay vs POM.\\[4pt]
+			\textbf{\faCheckCircle\ Clase 2:} Localizadores Selenium (ID, CSS, XPath), Explicit Wait, WebDriverManager, ChromeOptions.\\[4pt]
+			\textbf{\faCheckCircle\ Clase 3:} BDD, Gherkin, Feature files, Scenario Outline, Data Tables, Step Definitions, \texttt{@CucumberOptions}, estrategia de tags.\\[4pt]
+			\textbf{\faCheckCircle\ Clase 4:} Arquitectura Screenplay: Actor, Ability (\texttt{BrowseTheWeb}), Task (\texttt{instrumented()}, \texttt{@Step}), Interaction (\texttt{Click}, \texttt{Enter}, \texttt{Hit}).
+		\end{keybox}
+		\column{0.5\textwidth}
+		\begin{keybox}
+			\textbf{\faCheckCircle\ Clase 5:} Target (\texttt{locatedBy()}, din\'amicos), Questions (\texttt{Text.of()}, \texttt{Visibility.of()}, personalizadas), \texttt{actor.should() + seeThat()}, OnStage.\\[4pt]
+			\textbf{\faCheckCircle\ Clase 6:} Estructura de paquetes Maven, \texttt{serenity.conf}, Hooks de Cucumber (\texttt{@Before/@After}), JavaFaker, Logback.\\[4pt]
+			\textbf{\faCheckCircle\ Clase 7:} Runner \texttt{CucumberWithSerenity}, \texttt{mvn verify}, gesti\'on WebDriver por Serenity, Jenkinsfile, GitHub Actions YAML.\\[4pt]
+			\textbf{\faCheckCircle\ Clase 8:} Reportes Serenity HTML, integraci\'on Allure, SOLID en Screenplay, 6 anti-patrones, s\'intesis.
+		\end{keybox}
+	\end{columns}
+\end{frame}
+
+\begin{frame}[plain]
+	\begin{tikzpicture}[remember picture,overlay]
+		\fill[deepgray!95!black] (current page.south west) rectangle (current page.north east);
+		\fill[premiumgold] (current page.north west) rectangle ([yshift=-0.45cm]current page.north east);
+		\fill[primaryorange!80] (current page.south west) rectangle ([yshift=0.45cm]current page.south east);
+		\draw[white!25, line width=1pt, rounded corners=8pt]
+		([xshift=1.5cm, yshift=1.2cm]current page.south west)
+		rectangle ([xshift=-1.5cm, yshift=-1.2cm]current page.north east);
+		\node[text=premiumgold, font=\fontsize{28}{28}\selectfont]
+		at ([yshift=1.9cm]current page.center) {\faTrophy};
+		\draw[premiumgold, line width=1.5pt]
+		([xshift=-3.5cm, yshift=0.9cm]current page.center) -- ([xshift=3.5cm, yshift=0.9cm]current page.center);
+		\node[text=white, font=\Large\bfseries, anchor=center]
+		at ([yshift=0.35cm]current page.center) {!`Curso Completado!};
+		\node[text=white, font=\normalsize\bfseries, anchor=center]
+		at ([yshift=-0.3cm]current page.center) {Automatizaci\'on Web con Java y Patr\'on Screenplay};
+		\node[text=white!60, font=\small, anchor=center]
+		at ([yshift=-0.95cm]current page.center) {8 Clases --- De Cero a CI/CD con Serenity BDD y Cucumber};
+		\node[text=premiumgold!80, font=\footnotesize, anchor=center]
+		at ([yshift=-1.55cm]current page.center) {Ingeniero de Automatizaci\'on --- Carlos Gamarra};
+		\draw[premiumgold, line width=1.5pt]
+		([xshift=-3.5cm, yshift=-2.05cm]current page.center) -- ([xshift=3.5cm, yshift=-2.05cm]current page.center);
+		\node[text=primaryorange!60, font=\scriptsize, anchor=center]
+		at ([yshift=-2.5cm]current page.center) {\faStar\ !`Felicitaciones por completar el curso! \faStar};
+	\end{tikzpicture}
+\end{frame}
+
+\end{document}

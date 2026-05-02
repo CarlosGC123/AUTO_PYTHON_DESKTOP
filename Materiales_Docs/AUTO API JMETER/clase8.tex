@@ -1,0 +1,337 @@
+\documentclass[aspectratio=169]{beamer}
+\usetheme{Madrid}
+\usecolortheme{default}
+
+\definecolor{primaryred}{RGB}{183,28,28}
+\definecolor{accentgold}{RGB}{230,119,0}
+\definecolor{warningorange}{RGB}{255,153,51}
+\definecolor{premiumgold}{RGB}{255,193,7}
+\definecolor{deepgray}{RGB}{52,58,64}
+\definecolor{lightgray}{RGB}{248,249,250}
+\definecolor{successgreen}{RGB}{40,167,69}
+\definecolor{dangerred}{RGB}{220,53,69}
+\definecolor{purplecolor}{RGB}{153,51,255}
+\definecolor{cyancolor}{RGB}{0,172,193}
+
+\setbeamercolor{structure}{fg=primaryred}
+\setbeamercolor{frametitle}{bg=primaryred,fg=white}
+\setbeamercolor{title}{fg=primaryred}
+\setbeamercolor{author}{fg=deepgray}
+\setbeamercolor{institute}{fg=deepgray}
+\setbeamercolor{date}{fg=deepgray}
+\setbeamercolor{item}{fg=primaryred}
+\setbeamercolor{enumerate item}{fg=primaryred}
+
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric,arrows,positioning,shadows,decorations.pathmorphing,backgrounds,calc}
+\usepackage{fontawesome}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{multicol}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\usepackage{colortbl}
+\usepackage{eso-pic}
+\graphicspath{{../assets/images/}}
+
+\newtcolorbox{advantagebox}{colback=successgreen!10,colframe=successgreen,boxrule=1pt,arc=3pt,left=5pt,right=5pt,top=5pt,bottom=5pt}
+\newtcolorbox{disadvantagebox}{colback=dangerred!10,colframe=dangerred,boxrule=1pt,arc=3pt,left=5pt,right=5pt,top=5pt,bottom=5pt}
+\newtcolorbox{infobox}{colback=primaryred!10,colframe=primaryred,boxrule=1pt,arc=3pt,left=5pt,right=5pt,top=5pt,bottom=5pt}
+\newtcolorbox{warningbox}{colback=warningorange!10,colframe=warningorange,boxrule=1pt,arc=3pt,left=5pt,right=5pt,top=5pt,bottom=5pt}
+\newtcolorbox{keybox}{colback=premiumgold!15,colframe=premiumgold!80!black,boxrule=1pt,arc=3pt,left=5pt,right=5pt,top=5pt,bottom=5pt}
+
+\title[Auto API JMeter]{CLASE 8 --- Dashboard, InfluxDB+Grafana, CI/CD y Buenas Pr\'acticas}
+\subtitle{\faLineChart\ Curso de Automatizaci\'on de APIs con Apache JMeter}
+\author[Carlos Gamarra]{Ingeniero de Automatizaci\'on\\{\large \textbf{Carlos Gamarra}}\inst{1}}
+
+\begin{document}
+\date{\faCalendar\ 10 de Agosto del 2026}
+
+\begin{frame}[plain]
+	\begin{tikzpicture}[remember picture,overlay]
+		\fill[white] (current page.south west) rectangle (current page.north east);
+		\fill[primaryred!92!black]
+		(current page.north west) -- ([xshift=10cm]current page.north west) --
+		([xshift=5.5cm]current page.south west) -- (current page.south west) -- cycle;
+		\fill[premiumgold]
+		([xshift=10cm]current page.north west) -- ([xshift=10.5cm]current page.north west) --
+		([xshift=6.0cm]current page.south west) -- ([xshift=5.5cm]current page.south west) -- cycle;
+		\fill[accentgold!85]
+		([xshift=10.5cm]current page.north west) -- ([xshift=11.0cm]current page.north west) --
+		([xshift=6.5cm]current page.south west) -- ([xshift=6.0cm]current page.south west) -- cycle;
+		\fill[deepgray!12] (current page.south west) rectangle ([yshift=1.0cm]current page.south east);
+		\node[text=premiumgold, font=\scriptsize\bfseries\sffamily, anchor=west]
+		at ([xshift=0.55cm, yshift=1.8cm]current page.west) {C\ L\ A\ S\ E};
+		\node[text=white, font=\fontsize{90}{90}\selectfont\bfseries, anchor=west]
+		at ([xshift=0.4cm, yshift=0.0cm]current page.west) {8};
+		\draw[premiumgold!70, line width=1.5pt]
+		([xshift=0.55cm, yshift=-1.5cm]current page.west) -- ([xshift=4.8cm, yshift=-1.5cm]current page.west);
+		\node[text=white!55, font=\tiny\sffamily, anchor=west]
+		at ([xshift=0.55cm, yshift=-1.9cm]current page.west) {\faLineChart\ AUTOMATIZACI\'ON DE APIs CON APACHE JMETER};
+		\node[text=deepgray!50, font=\tiny\bfseries\sffamily, anchor=west]
+		at ([xshift=11.8cm, yshift=2.5cm]current page.west) {CURSO DE AUTOMATIZACI\'ON API --- JMETER};
+		\node[text=primaryred!90!black, font=\large\bfseries, anchor=west, text width=7.5cm]
+		at ([xshift=11.6cm, yshift=1.4cm]current page.west)
+		{Dashboard, Grafana,\\ Pipeline CI/CD\\ y S\'intesis Final del Curso};
+		\draw[accentgold, line width=2pt]
+		([xshift=11.6cm, yshift=0.3cm]current page.west) -- ([xshift=16.0cm, yshift=0.3cm]current page.west);
+		\node[text=deepgray, font=\small, anchor=west]
+		at ([xshift=11.6cm, yshift=-0.35cm]current page.west) {\faUser\ Carlos Gamarra};
+		\node[text=deepgray!70, font=\scriptsize, anchor=west]
+		at ([xshift=11.6cm, yshift=-0.95cm]current page.west) {Ingeniero de Automatizaci\'on};
+		\node[text=deepgray!60, font=\scriptsize, anchor=west]
+		at ([xshift=11.6cm, yshift=-1.5cm]current page.west) {\faCalendar\ 10 de Agosto del 2026};
+	\end{tikzpicture}
+\end{frame}
+
+\begin{frame}{Contenido}
+	\tableofcontents
+\end{frame}
+
+\AtBeginSection[]{
+	\begin{frame}{Contenido}
+		\tableofcontents[currentsection, sectionstyle=show/shaded, subsectionstyle=show/show/shaded]
+	\end{frame}
+}
+\AtBeginSubsection[]{
+	\begin{frame}{Contenido}
+		\tableofcontents[currentsection, sectionstyle=show/shaded, subsectionstyle=show/shaded/hide]
+	\end{frame}
+}
+
+%% ===========================
+%% SECCIÓN 1: HTML DASHBOARD
+%% ===========================
+\section{\texorpdfstring{\faBarChart}{} 8.1 JMeter HTML Dashboard}
+\subsection{\texorpdfstring{\faBarChart}{} 8.1.1 Generaci\'on e Interpretaci\'on}
+
+\begin{frame}{\faBarChart\ JMeter HTML Dashboard: An\'alisis Profesional}
+	\begin{infobox}
+		\textbf{\faInfoCircle\ HTML Dashboard:} El reporte generado con \texttt{-e -o} produce un sitio web est\'atico con gr\'aficas interactivas. Es el \textbf{artefacto principal} de una prueba de performance profesional.
+	\end{infobox}
+	\begin{columns}
+		\column{0.5\textwidth}
+		\textbf{\faFolderOpen\ Estructura del Dashboard:}
+		\begin{keybox}
+			\texttt{dashboard/}\\
+			\texttt{\ index.html} (p\'agina principal)\\
+			\texttt{\ statistics.json} (datos raw)\\
+			\texttt{\ content/}\\
+			\texttt{\ \ js/} (gr\'aficas Highcharts)\\
+			\texttt{\ \ css/}
+		\end{keybox}
+		\textbf{\faLineChart\ Gr\'aficas clave a revisar:}
+		\begin{itemize}[label=\textcolor{primaryred}{\faCircle}]
+			\item \textbf{Response Times Over Time:} ¿Sube el tiempo con la carga?
+			\item \textbf{Hits Per Second:} throughput en el tiempo
+			\item \textbf{Errors Per Second:} picos de errores
+			\item \textbf{Active Threads Over Time:} confirmaci\'on del ramp-up
+		\end{itemize}
+		\column{0.5\textwidth}
+		\textbf{\faTable\ Statistics Table --- L\'ease as\'i:}
+		\begin{keybox}
+			\textbf{Samples:} n\'umero total de peticiones\\
+			\textbf{Average:} promedio (orientativo)\\
+			\textbf{90\% Line (P90):} 90\% de respuestas bajo X ms\\
+			\textbf{95\% Line (P95):} \textbf{est\'andar de SLA}\\
+			\textbf{99\% Line (P99):} cola larga (outliers)\\
+			\textbf{Throughput:} TPS (peticiones/segundo)\\
+			\textbf{Error \%:} tasa de error total
+		\end{keybox}
+		\begin{advantagebox}
+			\textbf{\faCheckCircle\ Comparar P95 vs. SLA:} Si el SLA exige P95 $\leq$ 2000ms y el dashboard muestra 1850ms, el test \textbf{PASA}.
+		\end{advantagebox}
+	\end{columns}
+\end{frame}
+
+%% ===========================
+%% SECCIÓN 2: INFLUXDB + GRAFANA
+%% ===========================
+\section{\texorpdfstring{\faTachometer}{} 8.2 Monitoreo en Tiempo Real con InfluxDB y Grafana}
+\subsection{\texorpdfstring{\faTachometer}{} 8.2.1 Arquitectura y Configuraci\'on}
+
+\begin{frame}{\faTachometer\ InfluxDB + Grafana: Dashboard en Tiempo Real}
+	\begin{columns}
+		\column{0.52\textwidth}
+		\begin{infobox}
+			\textbf{\faInfoCircle\ Ventaja principal:} Ver las m\'etricas de la prueba \textbf{en tiempo real} durante la ejecuci\'on, sin esperar al reporte final. Equipos de operaciones pueden monitorear desde sus propios dashboards.
+		\end{infobox}
+		\textbf{\faArrowRight\ Arquitectura:}
+		\begin{center}
+			\begin{tikzpicture}[scale=0.78, node distance=0.9cm]
+				\tikzstyle{box} = [rectangle, rounded corners, draw=primaryred, fill=primaryred!8, text width=2.0cm, text centered, minimum height=0.6cm, font=\tiny\bfseries]
+				\tikzstyle{db} = [cylinder, draw=accentgold, fill=premiumgold!12, text width=1.5cm, text centered, minimum height=0.6cm, font=\tiny\bfseries, shape border rotate=90, aspect=0.3]
+				\tikzstyle{dash} = [rectangle, rounded corners, draw=successgreen, fill=successgreen!8, text width=1.8cm, text centered, minimum height=0.6cm, font=\tiny\bfseries]
+				\node[box] (jm) {JMeter\\ Agent};
+				\node[db, right=1.0cm of jm] (inf) {InfluxDB\\ (time-series)};
+				\node[dash, right=1.0cm of inf] (gf) {Grafana\\ Dashboard};
+				\draw[->, thick, primaryred] (jm) -- (inf) node[midway, above, font=\tiny] {Backend Listener};
+				\draw[->, thick, successgreen] (inf) -- (gf) node[midway, above, font=\tiny] {Query};
+			\end{tikzpicture}
+		\end{center}
+		\column{0.48\textwidth}
+		\textbf{\faCogs\ Configuraci\'on Backend Listener (JMeter):}
+		\begin{keybox}
+			\textbf{Implementation:}\\
+			\texttt{InfluxdbBackendListenerClient}\\[4pt]
+			\textbf{influxdbUrl:}\\
+			\texttt{http://localhost:8086/write?db=jmeter}\\[4pt]
+			\textbf{application:} \texttt{mi-api-carga}\\
+			\textbf{measurement:} \texttt{jmeter}\\
+			\textbf{summaryOnly:} false
+		\end{keybox}
+		\begin{advantagebox}
+			\textbf{\faCheckCircle\ Dashboard Grafana:} Usar el template JMeter Load Test (ID: 1152) de grafana.com para importar un dashboard profesional preconfigurado.
+		\end{advantagebox}
+	\end{columns}
+\end{frame}
+
+%% ===========================
+%% SECCIÓN 3: CI/CD
+%% ===========================
+\section{\texorpdfstring{\faRocket}{} 8.3 Pipeline CI/CD con JMeter}
+\subsection{\texorpdfstring{\faRocket}{} 8.3.1 Jenkins y GitHub Actions}
+
+\begin{frame}{\faRocket\ CI/CD: Pipeline Jenkins para Pruebas de Performance}
+	\begin{columns}
+		\column{0.5\textwidth}
+		\textbf{\faCode\ Jenkinsfile b\'asico:}
+		\begin{keybox}
+			\texttt{pipeline \{}\\
+			\texttt{\ agent any}\\
+			\texttt{\ stages \{}\\
+			\texttt{\ \ stage('Performance Test') \{}\\
+			\texttt{\ \ \ steps \{}\\
+			\texttt{\ \ \ \ sh '''jmeter -n}\\
+			\texttt{\ \ \ \ \ -t tests/api-test.jmx}\\
+			\texttt{\ \ \ \ \ -l results/results.jtl}\\
+			\texttt{\ \ \ \ \ -e -o results/dashboard}\\
+			\texttt{\ \ \ \ \ -Jusers=200}\\
+			\texttt{\ \ \ \ \ -Jduration=300'''}\\
+			\texttt{\ \ \ \}}\\
+			\texttt{\ \ \}}\\
+			\texttt{\ \}}\\
+			\texttt{\}}
+		\end{keybox}
+		\column{0.5\textwidth}
+		\textbf{\faCode\ GitHub Actions (.yml):}
+		\begin{keybox}
+			\texttt{name: JMeter Load Tests}\\
+			\texttt{on: [push]}\\
+			\texttt{jobs:}\\
+			\texttt{\ performance:}\\
+			\texttt{\ \ runs-on: ubuntu-latest}\\
+			\texttt{\ \ steps:}\\
+			\texttt{\ \ - uses: actions/checkout@v3}\\
+			\texttt{\ \ - name: Install JMeter}\\
+			\texttt{\ \ \ run: |}\\
+			\texttt{\ \ \ \ wget https://...apache-jmeter.tgz}\\
+			\texttt{\ \ \ \ tar -xzf apache-jmeter.tgz}\\
+			\texttt{\ \ - name: Run Tests}\\
+			\texttt{\ \ \ run: |}\\
+			\texttt{\ \ \ \ apache-jmeter-*/bin/jmeter}\\
+			\texttt{\ \ \ \ \ -n -t tests/api.jmx}\\
+			\texttt{\ \ \ \ \ -l results.jtl -e -o dashboard}
+		\end{keybox}
+	\end{columns}
+\end{frame}
+
+%% ===========================
+%% SECCIÓN 4: ANTI-PATRONES FINALES
+%% ===========================
+\section{\texorpdfstring{\faExclamationTriangle}{} 8.4 Anti-patrones ISTQB CT-PT: Lo que NO Debes Hacer}
+
+\begin{frame}{\faExclamationTriangle\ Los 6 Anti-patrones M\'as Comunes en Performance Testing}
+	\begin{columns}
+		\column{0.5\textwidth}
+		\begin{disadvantagebox}
+			\textbf{\faTimes\ 1. Usar GUI en pruebas de carga:}\\
+			La GUI de JMeter consume recursos del agente. Usa siempre \texttt{-n} (Non-GUI) en pruebas reales de carga.
+		\end{disadvantagebox}
+		\begin{disadvantagebox}
+			\textbf{\faTimes\ 2. Sin Assertions:}\\
+			Reportar ``0\% errores'' sin Assertions es una mentira t\'ecnica. La aplicaci\'on puede estar retornando datos incorrectos y JMeter no lo detectar\'a.
+		\end{disadvantagebox}
+		\begin{disadvantagebox}
+			\textbf{\faTimes\ 3. Correlaci\'on incompleta:}\\
+			Tokens, IDs de sesi\'on o CSRF sin extraer hacen que todas las peticiones fallen tras el login, generando falsos resultados.
+		\end{disadvantagebox}
+		\column{0.5\textwidth}
+		\begin{disadvantagebox}
+			\textbf{\faTimes\ 4. Sin monitoreo del servidor:}\\
+			JMeter solo mide el lado del cliente. Sin datos de CPU, memoria y BD del servidor, no es posible identificar el cuello de botella real.
+		\end{disadvantagebox}
+		\begin{disadvantagebox}
+			\textbf{\faTimes\ 5. Sin Think Time / Timer:}\\
+			Usuarios reales no env\'ian peticiones sin pausas. Sin Constant Timer o Gaussian Random Timer, el script sobreestima la carga real.
+		\end{disadvantagebox}
+		\begin{disadvantagebox}
+			\textbf{\faTimes\ 6. Pruebas en entorno equivocado:}\\
+			Ejecutar pruebas de performance en un entorno mucho m\'as peque\~no que producci\'on invalida los resultados. Los n\'umeros no ser\'an extrapolables.
+		\end{disadvantagebox}
+	\end{columns}
+\end{frame}
+
+%% ===========================
+%% SECCIÓN 5: SÍNTESIS DEL CURSO
+%% ===========================
+\section{\texorpdfstring{\faTrophy}{} 8.5 S\'intesis del Curso}
+
+\begin{frame}{\faTrophy\ Lo que Dominamos en este Curso}
+	\begin{infobox}
+		\textbf{\faGraduationCap\ Resumen completo del curso ISTQB CT-PT con JMeter:}
+	\end{infobox}
+	\begin{columns}
+		\column{0.5\textwidth}
+		\begin{itemize}[label=\textcolor{primaryred}{\faCheckCircle}]
+			\item \textbf{Clase 1:} Fundamentos JMeter, instalaci\'on, tipos de pruebas ISTQB CT-PT, Thread Groups
+			\item \textbf{Clase 2:} Samplers, Listeners, Config Elements, Logic Controllers, Pre/Post Processors, Assertions
+			\item \textbf{Clase 3:} Scripts HTTP CRUD completos: GET, POST, PUT, DELETE con JSON Extractor
+			\item \textbf{Clase 4:} CSV Data Set Config, funciones integradas, correlaci\'on avanzada con JSONPath y Groovy
+		\end{itemize}
+		\column{0.5\textwidth}
+		\begin{itemize}[label=\textcolor{primaryred}{\faCheckCircle}]
+			\item \textbf{Clase 5:} Load, Stress, Endurance, Spike Testing y Concurrency Thread Group
+			\item \textbf{Clase 6:} Assertions avanzadas (Response, JSON, Duration, JSR223), SLA y percentiles P90/P95/P99
+			\item \textbf{Clase 7:} Groovy avanzado, JSR223, modo CLI Non-GUI, Maven, Distributed Testing
+			\item \textbf{Clase 8:} HTML Dashboard, InfluxDB+Grafana, CI/CD y anti-patrones ISTQB CT-PT
+		\end{itemize}
+	\end{columns}
+	\begin{keybox}
+		\textbf{\faStar\ Certificaci\'on recomendada:} ISTQB Certified Tester --- Performance Testing (CT-PT). Los conceptos de este curso cubren el 80\%+ del temario oficial.
+	\end{keybox}
+\end{frame}
+
+\begin{frame}[plain]
+	\begin{tikzpicture}[remember picture,overlay]
+		\fill[deepgray!95!black] (current page.south west) rectangle (current page.north east);
+		\fill[premiumgold] (current page.north west) rectangle ([yshift=-0.45cm]current page.north east);
+		\fill[primaryred!80] (current page.south west) rectangle ([yshift=0.45cm]current page.south east);
+		\draw[white!25, line width=1pt, rounded corners=8pt]
+		([xshift=1.5cm, yshift=1.2cm]current page.south west)
+		rectangle ([xshift=-1.5cm, yshift=-1.2cm]current page.north east);
+		\node[text=premiumgold, font=\fontsize{42}{42}\selectfont]
+		at ([yshift=2.1cm]current page.center) {\faTrophy};
+		\draw[premiumgold, line width=2pt]
+		([xshift=-4.0cm, yshift=1.1cm]current page.center) -- ([xshift=4.0cm, yshift=1.1cm]current page.center);
+		\node[text=white, font=\Large\bfseries, anchor=center]
+		at ([yshift=0.5cm]current page.center) {!`Curso Completado!};
+		\node[text=premiumgold, font=\normalsize\bfseries, anchor=center]
+		at ([yshift=-0.2cm]current page.center) {Automatizaci\'on de APIs con Apache JMeter};
+		\node[text=white!70, font=\small, anchor=center]
+		at ([yshift=-0.85cm]current page.center) {Fundamentos ISTQB CT-PT --- Performance Testing Profesional};
+		\node[text=premiumgold!80, font=\footnotesize, anchor=center]
+		at ([yshift=-1.5cm]current page.center) {Ingeniero de Automatizaci\'on --- Carlos Gamarra};
+		\draw[premiumgold, line width=1.5pt]
+		([xshift=-4.0cm, yshift=-2.0cm]current page.center) -- ([xshift=4.0cm, yshift=-2.0cm]current page.center);
+		\node[text=white!50, font=\scriptsize, anchor=center]
+		at ([yshift=-2.45cm]current page.center) {\faStar\ !`Felicitaciones por completar el curso! \faStar};
+	\end{tikzpicture}
+\end{frame}
+
+\end{document}

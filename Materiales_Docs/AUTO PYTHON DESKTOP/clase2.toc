@@ -1,0 +1,19 @@
+\babel@toc {spanish}{}\relax 
+\beamer@sectionintoc {1}{{{\FAtwo \symbol {124}}} 2.1 Arquitectura del Framework Python Desktop}{3}{0}{1}
+\beamer@subsectionintoc {1}{1}{{{\FAtwo \symbol {124}}} 2.1.1 Estructura de Carpetas y Packages}{4}{0}{1}
+\beamer@subsectionintoc {1}{2}{{{\FAtwo \symbol {50}}} 2.1.2 Configuraci\'on: settings.yaml y requirements.txt}{7}{0}{1}
+\beamer@subsectionintoc {1}{3}{{{{\FAtwo \symbol {51}}}} 2.1.3 Responsabilidades de \texttt {main/}: Tasks e Interactions}{9}{0}{1}
+\beamer@sectionintoc {2}{{{\FAtwo \symbol {57}}} 2.2 BDD, Gherkin y Behave: Las Diferencias}{12}{0}{2}
+\beamer@subsectionintoc {2}{1}{{{\FAtwo \symbol {57}}} 2.2.1 El Tri\'angulo BDD / Gherkin / Behave}{13}{0}{2}
+\beamer@subsectionintoc {2}{2}{{{\FAone \symbol {35}}} 2.2.2 Behave con el Framework Desktop}{15}{0}{2}
+\beamer@sectionintoc {3}{{{\FAtwo \symbol {112}}} 2.3 El Lenguaje Gherkin y el Archivo .feature}{18}{0}{3}
+\beamer@subsectionintoc {3}{1}{{{\FAtwo \symbol {112}}} 2.3.1 Feature, Scenario y Given/When/Then}{19}{0}{3}
+\beamer@subsectionintoc {3}{2}{{{\FAthree \symbol {35}}} 2.3.2 Tags y Scenario Outline}{22}{0}{3}
+\beamer@sectionintoc {4}{{{\FAtwo \symbol {219}}} 2.4 Primera Ejecuci\'on: behave}{25}{0}{4}
+\beamer@subsectionintoc {4}{1}{{{\FAtwo \symbol {219}}} 2.4.1 El Ciclo de Ejecuci\'on Behave}{26}{0}{4}
+\beamer@subsectionintoc {4}{2}{{{\FAthree \symbol {38}}} 2.4.2 Interpretar la Salida de Consola}{29}{0}{4}
+\beamer@sectionintoc {5}{{{\FAtwo \symbol {47}}} 2.5 Estructura de una Clase Python}{32}{0}{5}
+\beamer@subsectionintoc {5}{1}{{{\FAtwo \symbol {47}}} 2.5.1 Partes de una Clase: M\'odulo, Imports y Atributos}{33}{0}{5}
+\beamer@subsectionintoc {5}{2}{{{\FAtwo \symbol {47}}} 2.5.2 Constructor \texttt {\_\_init\_\_} y M\'etodo Factory \texttt {@staticmethod}}{36}{0}{5}
+\beamer@subsectionintoc {5}{3}{{{\FAtwo \symbol {47}}} 2.5.3 M\'etodo de Instancia: L\'ogica y \texttt {try/except}}{39}{0}{5}
+\beamer@sectionintoc {6}{{{\FAtwo \symbol {205}}} 2.6 Lecciones Aprendidas}{41}{0}{6}

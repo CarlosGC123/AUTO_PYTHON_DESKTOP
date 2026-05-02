@@ -1,0 +1,654 @@
+\documentclass[aspectratio=169]{beamer}
+\usetheme{Madrid}
+\usecolortheme{default}
+
+\definecolor{primaryred}{RGB}{183,28,28}
+\definecolor{accentgold}{RGB}{230,119,0}
+\definecolor{warningorange}{RGB}{255,153,51}
+\definecolor{premiumgold}{RGB}{255,193,7}
+\definecolor{deepgray}{RGB}{52,58,64}
+\definecolor{lightgray}{RGB}{248,249,250}
+\definecolor{successgreen}{RGB}{40,167,69}
+\definecolor{dangerred}{RGB}{220,53,69}
+\definecolor{purplecolor}{RGB}{153,51,255}
+\definecolor{cyancolor}{RGB}{0,172,193}
+
+\setbeamercolor{structure}{fg=primaryred}
+\setbeamercolor{frametitle}{bg=primaryred,fg=white}
+\setbeamercolor{title}{fg=primaryred}
+\setbeamercolor{author}{fg=deepgray}
+\setbeamercolor{institute}{fg=deepgray}
+\setbeamercolor{date}{fg=deepgray}
+\setbeamercolor{item}{fg=primaryred}
+\setbeamercolor{enumerate item}{fg=primaryred}
+
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric,arrows,positioning,shadows,decorations.pathmorphing,backgrounds,calc}
+\usepackage{fontawesome}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{multicol}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\usepackage{colortbl}
+\usepackage{eso-pic}
+\graphicspath{{../assets/images/}}
+
+\newtcolorbox{advantagebox}{colback=successgreen!10,colframe=successgreen,boxrule=1pt,arc=3pt,left=5pt,right=5pt,top=5pt,bottom=5pt}
+\newtcolorbox{disadvantagebox}{colback=dangerred!10,colframe=dangerred,boxrule=1pt,arc=3pt,left=5pt,right=5pt,top=5pt,bottom=5pt}
+\newtcolorbox{infobox}{colback=primaryred!10,colframe=primaryred,boxrule=1pt,arc=3pt,left=5pt,right=5pt,top=5pt,bottom=5pt}
+\newtcolorbox{warningbox}{colback=warningorange!10,colframe=warningorange,boxrule=1pt,arc=3pt,left=5pt,right=5pt,top=5pt,bottom=5pt}
+\newtcolorbox{keybox}{colback=premiumgold!15,colframe=premiumgold!80!black,boxrule=1pt,arc=3pt,left=5pt,right=5pt,top=5pt,bottom=5pt}
+
+\title[Automatización de APIs con JMeter]{CLASE 2 --- Componentes del TestPlan en JMeter}
+\subtitle{\faLineChart\ Curso de Automatizaci\'on de APIs con Apache JMeter}
+\author[Carlos Gamarra]{Ingeniero de Automatizaci\'on\\{\large \textbf{Carlos Gamarra}}\inst{1}}
+
+\begin{document}
+	\date{\faCalendar\ 3 de Mayo del 2026}
+	
+	\begin{frame}[plain]
+		\begin{tikzpicture}[remember picture,overlay]
+			\fill[white] (current page.south west) rectangle (current page.north east);
+			\fill[primaryred!92!black]
+			(current page.north west) -- ([xshift=10cm]current page.north west) --
+			([xshift=5.5cm]current page.south west) -- (current page.south west) -- cycle;
+			\fill[premiumgold]
+			([xshift=10cm]current page.north west) -- ([xshift=10.5cm]current page.north west) --
+			([xshift=6.0cm]current page.south west) -- ([xshift=5.5cm]current page.south west) -- cycle;
+			\fill[accentgold!85]
+			([xshift=10.5cm]current page.north west) -- ([xshift=11.0cm]current page.north west) --
+			([xshift=6.5cm]current page.south west) -- ([xshift=6.0cm]current page.south west) -- cycle;
+			\fill[deepgray!12] (current page.south west) rectangle ([yshift=1.0cm]current page.south east);
+			\node[text=premiumgold, font=\scriptsize\bfseries\sffamily, anchor=west]
+			at ([xshift=0.55cm, yshift=1.8cm]current page.west) {C\ L\ A\ S\ E};
+			\node[text=white, font=\fontsize{90}{90}\selectfont\bfseries, anchor=west]
+			at ([xshift=0.4cm, yshift=0.0cm]current page.west) {2};
+			\draw[premiumgold!70, line width=1.5pt]
+			([xshift=0.55cm, yshift=-1.5cm]current page.west) -- ([xshift=4.8cm, yshift=-1.5cm]current page.west);
+			\node[text=white!55, font=\tiny\sffamily, anchor=west]
+			at ([xshift=0.55cm, yshift=-1.9cm]current page.west) {\faLineChart\ AUTOMATIZACI\'ON DE APIs CON APACHE JMETER};
+			\node[text=deepgray!50, font=\tiny\bfseries\sffamily, anchor=west]
+			at ([xshift=11.8cm, yshift=2.5cm]current page.west) {CURSO DE AUTOMATIZACI\'ON API --- JMETER};
+			\node[text=primaryred!90!black, font=\large\bfseries, anchor=west, text width=7.5cm]
+			at ([xshift=11.6cm, yshift=1.4cm]current page.west)
+			{Componentes del\\ TestPlan: Samplers,\\ Listeners, Controllers};
+			\draw[accentgold, line width=2pt]
+			([xshift=11.6cm, yshift=0.3cm]current page.west) -- ([xshift=16.0cm, yshift=0.3cm]current page.west);
+			\node[text=deepgray, font=\small, anchor=west]
+			at ([xshift=11.6cm, yshift=-0.35cm]current page.west) {\faUser\ Carlos Gamarra};
+			\node[text=deepgray!70, font=\scriptsize, anchor=west]
+			at ([xshift=11.6cm, yshift=-0.95cm]current page.west) {Ingeniero de Automatizaci\'on};
+			\node[text=deepgray!60, font=\scriptsize, anchor=west]
+			at ([xshift=11.6cm, yshift=-1.5cm]current page.west) {\faCalendar\ 3 de Mayo del 2026};
+		\end{tikzpicture}
+	\end{frame}
+	
+	\begin{frame}{Contenido}
+		\tableofcontents
+	\end{frame}
+	
+	\AtBeginSection[]{
+		\begin{frame}{Contenido}
+			\tableofcontents[currentsection, sectionstyle=show/shaded, subsectionstyle=show/show/shaded]
+		\end{frame}
+	}
+	\AtBeginSubsection[]{
+		\begin{frame}{Contenido}
+			\tableofcontents[currentsection, sectionstyle=show/shaded, subsectionstyle=show/shaded/hide]
+		\end{frame}
+	}
+	
+	%% ===========================
+	%% SECCIÓN 1: SAMPLERS
+	%% ===========================
+	\section{\texorpdfstring{\faSend}{} 2.1 Samplers --- Los Enviadores de Solicitudes}
+	\subsection{\texorpdfstring{\faGlobe}{} 2.1.1 HTTP Request Sampler}
+	
+	\begin{frame}{\faSend\ Samplers: El Coraz\'on del Test Plan}
+		\begin{infobox}
+			\textbf{\faInfoCircle\ Definici\'on:} Los \textbf{Samplers} son los elementos que realizan el trabajo real: env\'ian solicitudes al sistema bajo prueba y recopilan las respuestas para an\'alisis. Cada Sampler est\'a dise\~nado para un protocolo espec\'ifico.
+		\end{infobox}
+		\begin{columns}
+			\column{0.5\textwidth}
+			\textbf{\faListOl\ Samplers m\'as utilizados:}
+			\begin{itemize}[label=\textcolor{primaryred}{\faCircle}]
+				\item \textbf{HTTP Request} --- El m\'as usado para APIs REST/SOAP y p\'aginas web
+				\item \textbf{JDBC Request} --- Bases de datos
+				\item \textbf{FTP Request} --- Transferencia de archivos
+				\item \textbf{Debug Sampler} --- Imprime variables y propiedades para depuraci\'on
+			\end{itemize}
+			\column{0.5\textwidth}
+			\begin{keybox}
+				\textbf{\faTachometer\ M\'etricas registradas:}
+				\begin{itemize}
+					\item Tiempo de respuesta (ms)
+					\item C\'odigo de estado HTTP
+					\item Tama\~no de la respuesta (bytes)
+					\item Latencia y Connect Time
+					\item \'Exito o fallo (success/failure)
+					\item Datos de la respuesta (body, headers)
+				\end{itemize}
+			\end{keybox}
+		\end{columns}
+	\end{frame}
+	
+	\begin{frame}{\faGlobe\ HTTP Request Sampler --- Campos Principales}
+		\begin{columns}
+			\column{0.5\textwidth}
+			\textbf{\faCogs\ Configuraci\'on b\'asica:}
+			\begin{itemize}[label=\textcolor{primaryred}{\faCircle}]
+				\item \textbf{Protocol:} http / https
+				\item \textbf{Server Name or IP:} dominio o IP del servidor
+				\item \textbf{Port:} 80 (HTTP), 443 (HTTPS), o personalizado
+				\item \textbf{HTTP Method:} GET, POST, PUT, DELETE, PATCH
+				\item \textbf{Path:} ruta del endpoint (Ej: \texttt{/api/v1/users})
+				\item \textbf{Parameters:} query params (\texttt{?key=value})
+				\item \textbf{Body Data:} cuerpo JSON/XML para POST/PUT
+			\end{itemize}
+			\column{0.5\textwidth}
+			\begin{advantagebox}
+				\textbf{\faCheckCircle\ Buenas Pr\'acticas:}
+				\begin{itemize}
+					\item Usar \textbf{HTTP Request Defaults} (Config Element) para centralizar el servidor y puerto
+					\item Parametrizar la URL con variables: \texttt{\$\{baseUrl\}/endpoint}
+					\item Activar \textbf{Follow Redirects} para APIs con redirecci\'on
+					\item Usar \textbf{Retrieve All Embedded Resources} solo para pruebas de browser, no APIs
+				\end{itemize}
+			\end{advantagebox}
+		\end{columns}
+	\end{frame}
+	
+	%% ===========================
+	%% SECCIÓN 2: LISTENERS
+	%% ===========================
+	\section{\texorpdfstring{\faEye}{} 2.2 Listeners --- Visualizaci\'on de Resultados}
+	\subsection{\texorpdfstring{\faBarChart}{} 2.2.1 Tipos de Listeners}
+	
+	\begin{frame}{\faEye\ Listeners: Visualizando Resultados}
+		\begin{infobox}
+			\textbf{\faInfoCircle\ Definici\'on:} Los \textbf{Listeners} recopilan, agregan y visualizan los resultados de los Samplers en diferentes formatos. ``Escuchan'' los eventos generados durante la ejecuci\'on.
+		\end{infobox}
+		\vspace{-0.4em}
+		\begin{columns}[t]
+			\column{0.33\textwidth}
+			\begin{warningbox}
+				\textbf{\faList\ View Results Tree}\\[3pt]
+				Detalle completo de cada solicitud/respuesta. \'Util para depuraci\'on. \textbf{No usar en pruebas de carga} (alto consumo de memoria).
+			\end{warningbox}
+			\column{0.33\textwidth}
+			\begin{keybox}
+				\textbf{\faTable\ Aggregate Report}\\[3pt]
+				Resumen tabular con m\'etricas clave: promedio, mediana, percentiles, throughput y errores. Esencial para an\'alisis post-prueba.
+			\end{keybox}
+			\column{0.33\textwidth}
+			\begin{advantagebox}
+				\textbf{\faFileTextO\ Summary Report}\\[3pt]
+				Versi\'on concisa del Aggregate Report. Ideal para una visi\'on r\'apida del estado general de la prueba.
+			\end{advantagebox}
+		\end{columns}
+	\end{frame}
+	
+	\begin{frame}{\faEye\ Listeners: Visualizando Resultados}
+		\begin{infobox}
+			\textbf{\faInfoCircle\ Listeners Gr\'aficos (Plugins):} Estos Listeners muestran la evoluci\'on del rendimiento a lo largo del tiempo. Son fundamentales para identificar tendencias y degradaci\'on.
+		\end{infobox}
+		\vspace{-0.4em}
+		\begin{columns}[t]
+			\column{0.5\textwidth}
+			\begin{keybox}
+				\textbf{\faBarChart\ Graph Results}\\[3pt]
+				Gr\'aficos de rendimiento: tiempo de respuesta, throughput y errores a lo largo del tiempo.
+			\end{keybox}
+			\begin{advantagebox}
+				\textbf{\faLineChart\ Response Times Over Time} (Plugin)\\[3pt]
+				Gr\'afico detallado de tiempos de respuesta por Sampler a lo largo de la prueba.
+			\end{advantagebox}
+			\column{0.5\textwidth}
+			\begin{keybox}
+				\textbf{\faTachometer\ Transactions Per Second} (Plugin)\\[3pt]
+				TPS a lo largo del tiempo. Muestra si el sistema mantiene el throughput esperado bajo carga.
+			\end{keybox}
+			\begin{warningbox}
+				\textbf{\faExclamationTriangle\ Importante:} En pruebas de carga real, usar solo los Listeners imprescindibles. Cada Listener activo consume CPU y memoria.
+			\end{warningbox}
+		\end{columns}
+	\end{frame}
+	
+	%% ===========================
+	%% SECCIÓN 3: CONFIG ELEMENTS
+	%% ===========================
+	\section{\texorpdfstring{\faCogs}{} 2.3 Config Elements --- Configuraci\'on Global}
+	\subsection{\texorpdfstring{\faCogs}{} 2.3.1 Principales Config Elements}
+	
+	\begin{frame}{\faCogs\ Config Elements: Preparando el Entorno}
+		\begin{infobox}
+			\textbf{\faInfoCircle\ Definici\'on:} Los \textbf{Config Elements} configuran los Samplers dentro de su alcance. No env\'ian solicitudes por s\'i mismos, sino que \textbf{preparan o configuran el entorno}. Se ejecutan \textbf{antes} que los Samplers.
+		\end{infobox}
+		\vspace{-0.4em}
+		\begin{columns}[t]
+			\column{0.33\textwidth}
+			\begin{keybox}
+				\textbf{\faGlobe\ HTTP Request Defaults}\\[3pt]
+				Servidor, puerto y protocolo por defecto para todos los HTTP Requests del alcance. Evita repetir la configuraci\'on en cada Sampler.
+			\end{keybox}
+			\column{0.33\textwidth}
+			\begin{advantagebox}
+				\textbf{\faList\ HTTP Header Manager}\\[3pt]
+				A\~nade cabeceras HTTP a las peticiones: Content-Type, Authorization, Accept, etc.
+			\end{advantagebox}
+			\column{0.33\textwidth}
+			\begin{infobox}
+				\textbf{\faLock\ HTTP Cookie Manager}\\[3pt]
+				Gestiona autom\'aticamente las cookies de sesi\'on entre peticiones sucesivas del mismo hilo.
+			\end{infobox}
+		\end{columns}
+	\end{frame}
+	
+	\begin{frame}{\faCogs\ Config Elements: Preparando el Entorno}
+		\begin{infobox}
+			\textbf{\faInfoCircle\ Variables y Datos:} Estos Config Elements centralizan la configuraci\'on y permiten parametrizar las pruebas con datos din\'amicos de forma sencilla.
+		\end{infobox}
+		\vspace{-0.4em}
+		\begin{columns}[t]
+			\column{0.33\textwidth}
+			\begin{keybox}
+				\textbf{\faEdit\ User Defined Variables}\\[3pt]
+				Define variables est\'aticas globales: baseUrl, usuario, contrase\~na, etc. Accesibles en todo el Test Plan.
+			\end{keybox}
+			\column{0.33\textwidth}
+			\begin{warningbox}
+				\textbf{\faFileExcelO\ CSV Data Set Config}\\[3pt]
+				Lee datos de un CSV. Cada hilo lee una fila diferente para simular m\'ultiples usuarios con datos \'unicos.
+			\end{warningbox}
+			\column{0.33\textwidth}
+			\begin{advantagebox}
+				\textbf{\faKey\ Login Config Element}\\[3pt]
+				Configura credenciales de usuario para autenticaci\'on b\'asica HTTP en todos los Samplers del alcance.
+			\end{advantagebox}
+		\end{columns}
+		\vspace{-0.3em}
+		\begin{keybox}
+			\textbf{\faLightbulbO\ Alcance:} Los Config Elements afectan a todos los Samplers dentro de su nivel jer\'arquico. Los m\'as espec\'ificos (anidados) sobrescriben a los generales.
+		\end{keybox}
+	\end{frame}
+	
+	\begin{frame}{\faFileExcelO\ CSV Data Set Config --- Par\'ametros Principales}
+		\begin{infobox}
+			\textbf{CSV Data Set Config} permite que cada hilo (usuario virtual) lea una fila diferente de un archivo CSV, simulando datos de prueba \'unicos por usuario.
+		\end{infobox}
+		\vspace{-0.4em}
+		\begin{columns}[t]
+			\column{0.5\textwidth}
+			\begin{keybox}
+				\textbf{\faCogs\ Par\'ametros b\'asicos:}
+				\begin{itemize}[label=\textcolor{primaryred}{\faCircle}, itemsep=2pt]
+					\item \textbf{Filename:} Ruta al archivo CSV
+					\item \textbf{Variable Names:} Separados por coma: \texttt{usuario,clave}
+					\item \textbf{Delimiter:} Coma, punto y coma o tab
+				\end{itemize}
+			\end{keybox}
+			\column{0.5\textwidth}
+			\begin{keybox}
+				\textbf{\faFileTextO\ Ejemplo de CSV:}\\[4pt]
+				\texttt{usuario,clave}\\
+				\texttt{admin,Admin123}\\
+				\texttt{user1,Pass456}\\[4pt]
+				\textbf{Uso en Body:}\\[2pt]
+				\texttt{\{"username": "\$\{usuario\}",}\\
+				\texttt{\ "password": "\$\{clave\}"\}}
+			\end{keybox}
+		\end{columns}
+	\end{frame}
+	
+	\begin{frame}{\faFileExcelO\ CSV Data Set Config --- Control de Datos}
+		\begin{infobox}
+			\textbf{Control de fin de archivo y compartici\'on:} Estos par\'ametros determinan c\'omo se comporta el CSV cuando se agotan los datos y c\'omo se distribuyen entre los hilos.
+		\end{infobox}
+		\vspace{-0.4em}
+		\begin{columns}[t]
+			\column{0.5\textwidth}
+			\begin{keybox}
+				\textbf{\faRefresh\ Control de EOF:}
+				\begin{itemize}[label=\textcolor{primaryred}{\faCircle}, itemsep=3pt]
+					\item \textbf{Recycle on EOF:} Reiniciar al llegar al final del archivo
+					\item \textbf{Stop Thread on EOF:} Detener el hilo cuando se agoten los datos
+				\end{itemize}
+			\end{keybox}
+			\column{0.5\textwidth}
+			\begin{advantagebox}
+				\textbf{\faUsers\ Sharing Mode:}
+				\begin{itemize}[label=\textcolor{successgreen}{\faCircle}, itemsep=3pt]
+					\item \textbf{All Threads:} Todos los hilos comparten el mismo cursor
+					\item \textbf{Current Thread Group:} Cursor compartido por grupo
+					\item \textbf{Current Thread:} Cada hilo lee el CSV de forma independiente
+				\end{itemize}
+			\end{advantagebox}
+		\end{columns}
+	\end{frame}
+	
+	\begin{frame}{\faFileExcelO\ CSV Data Set Config --- Buena Pr\'actica}
+		\begin{warningbox}
+			\textbf{\faExclamationTriangle\ Buena Pr\'actica --- Sharing Mode:}\\[6pt]
+			Usa \textbf{All Threads} para distribuir los datos del CSV uniformemente entre todos los hilos virtuales, garantizando que cada usuario reciba datos distintos.\\[6pt]
+			Usa \textbf{Current Thread} cuando cada usuario virtual necesite recorrer el CSV de forma completamente independiente, sin compartir el cursor con otros hilos.
+		\end{warningbox}
+	\end{frame}
+	
+	%% ===========================
+	%% SECCIÓN 4: LOGIC CONTROLLERS
+	%% ===========================
+	\section{\texorpdfstring{\faCodeFork}{} 2.4 Logic Controllers --- Control de Flujo}
+	\subsection{\texorpdfstring{\faCodeFork}{} 2.4.1 Logic Controllers Fundamentales}
+	
+	\begin{frame}{\faCodeFork\ Logic Controllers: Flujo de Ejecuci\'on}
+		\begin{infobox}
+			\textbf{\faInfoCircle\ Definici\'on:} Los \textbf{Logic Controllers} controlan el orden y la l\'ogica de ejecuci\'on de los Samplers. Permiten bifurcaciones, bucles, agrupaciones y flujos complejos.
+		\end{infobox}
+		\vspace{-0.4em}
+		\begin{columns}[t]
+			\column{0.5\textwidth}
+			\begin{keybox}
+				\textbf{\faFolderOpen\ Simple Controller}\\[3pt]
+				Agrupa y organiza Samplers sin l\'ogica adicional. Mejora la legibilidad y estructura.
+			\end{keybox}
+			\begin{warningbox}
+				\textbf{\faCodeFork\ If Controller}\\[3pt]
+				Ejecuta sus hijos solo si una condici\'on booleana es verdadera. Usa expresiones Groovy/JavaScript.
+			\end{warningbox}
+			\column{0.5\textwidth}
+			\begin{keybox}
+				\textbf{\faRepeat\ Loop Controller}\\[3pt]
+				Repite la ejecuci\'on de sus hijos un n\'umero espec\'ifico de veces por iteraci\'on del hilo.
+			\end{keybox}
+			\begin{advantagebox}
+				\textbf{\faRefresh\ While Controller}\\[3pt]
+				Repite la ejecuci\'on de sus hijos mientras una condici\'on evaluada sea verdadera. Puede ser más de una condición.
+			\end{advantagebox}
+		\end{columns}
+	\end{frame}
+	
+	\begin{frame}{\faCodeFork\ Logic Controllers: Flujo de Ejecuci\'on}
+		\begin{infobox}
+			\textbf{\faInfoCircle\ Agrupaci\'on y Control:} Estos controllers permiten agrupar transacciones, controlar frecuencias de ejecuci\'on y ejecutar bloques de forma condicional o aleatoria.
+		\end{infobox}
+		\vspace{-0.4em}
+		\begin{columns}[t]
+			\column{0.5\textwidth}
+			\begin{keybox}
+				\textbf{\faExchange\ Transaction Controller}\\[3pt]
+				Agrupa Samplers en una transacci\'on l\'ogica y reporta el tiempo combinado como una sola m\'etrica.
+			\end{keybox}
+			\begin{advantagebox}
+				\textbf{\faCheckCircle\ Once Only Controller}\\[3pt]
+				Ejecuta sus hijos una vez por hilo, incluso si el Thread Group tiene m\'ultiples iteraciones.
+			\end{advantagebox}
+			\column{0.5\textwidth}
+			\begin{warningbox}
+				\textbf{\faTachometer\ Throughput Controller}\\[3pt]
+				Es un \textbf{indicador clave}, controla el porcentaje de iteraciones en que se ejecuta un bloque de Samplers.
+			\end{warningbox}
+			\begin{keybox}
+				\textbf{\faRandom\ Random Controller}\\[3pt]
+				Ejecuta un hijo aleatorio por iteraci\'on. \'Util para simular navegaci\'on no determinista.
+			\end{keybox}
+		\end{columns}
+	\end{frame}
+	
+	\begin{frame}{\faCodeFork\ Logic Controllers Avanzados}
+		\begin{columns}
+			\column{0.5\textwidth}
+			\begin{itemize}[label=\textcolor{primaryred}{\faCircle}]
+				\item \textbf{Interleave Controller:} Ejecuta alternadamente un hijo diferente por iteraci\'on. Simula usuarios que navegan de forma variada (A, B, A, B...)
+				\item \textbf{Switch Controller:} Ejecuta un hijo basado en un \'indice o nombre de variable. Control condicional estructurado para m\'ultiples casos
+			\end{itemize}
+			\begin{infobox}
+				\textbf{\faLightbulbO\ Transaction Controller} es fundamental para pruebas de rendimiento: mide el tiempo de flujos completos de negocio (ej: Login + Consulta + Logout como una sola transacci\'on reportable).
+			\end{infobox}
+			\column{0.5\textwidth}
+			\begin{itemize}[label=\textcolor{primaryred}{\faCircle}]
+				\item \textbf{Module Controller:} Reutiliza una secci\'on del Test Plan definida en otro lugar. Permite crear \textit{m\'odulos} reutilizables (Ej: m\'odulo de Login)
+				\item \textbf{Include Controller:} Incluye un archivo \texttt{.jmx} externo dentro del Test Plan actual. \'Util para proyectos grandes con m\'ultiples equipos
+			\end{itemize}
+			\begin{keybox}
+				\textbf{\faLightbulbO\ Transaction Controller + Response Times:} Configura ``Generate parent sample'' para ver el tiempo agregado en los reportes del Dashboard.
+			\end{keybox}
+		\end{columns}
+	\end{frame}
+	
+	%% ===========================
+	%% SECCIÓN 5: PRE/POST PROCESSORS
+	%% ===========================
+	\section{\texorpdfstring{\faExchange}{} 2.5 Pre y Post Processors}
+	\subsection{\texorpdfstring{\faArrowLeft}{} 2.5.1 Pre Processors}
+	
+	\begin{frame}{\faArrowLeft\ Pre Processors: Preparando la Solicitud}
+		\begin{infobox}
+			\textbf{\faInfoCircle\ Definici\'on:} Los \textbf{PreProcessors} se ejecutan \textbf{justo antes} de que un Sampler env\'ie la solicitud. Preparan, modifican o generan datos din\'amicos que el Sampler necesita.
+		\end{infobox}
+		\vspace{-0.4em}
+		\begin{columns}[t]
+			\column{0.5\textwidth}
+			\begin{keybox}
+				\textbf{\faCode\ JSR223 PreProcessor}\\[3pt]
+				El m\'as potente y flexible. Ejecuta Groovy o JavaScript antes del Sampler. Acceso completo a \texttt{vars}, \texttt{props} y \texttt{ctx}.
+			\end{keybox}
+			\begin{warningbox}
+				\textbf{\faUsers\ User Parameters}\\[3pt]
+				Define par\'ametros por hilo de usuario con valores distintos para cada hilo virtual.
+			\end{warningbox}
+			\column{0.5\textwidth}
+			\begin{keybox}
+				\textbf{\faTerminal\ Ejemplo Groovy:}\\[4pt]
+				\texttt{vars.put("uuid",}\\
+				\texttt{\ UUID.randomUUID()}\\
+				\texttt{\ \ .toString())}
+			\end{keybox}
+			\begin{advantagebox}
+				\textbf{\faLink\ HTTP URL Re-writing Modifier}\\[3pt]
+				Maneja par\'ametros de sesi\'on en URLs para aplicaciones que no usan cookies.
+			\end{advantagebox}
+			
+		\end{columns}
+	\end{frame}
+	
+	\begin{frame}{\faArrowLeft\ Pre Processors: Casos de Uso Comunes}
+		\begin{infobox}
+			\textbf{\faInfoCircle\ Escenarios t\'ipicos:} El JSR223 PreProcessor con Groovy se usa para generar datos din\'amicos \'unicos por petici\'on que el Sampler necesita en tiempo de ejecuci\'on.
+		\end{infobox}
+		\vspace{-0.4em}
+		\begin{columns}[t]
+			\column{0.5\textwidth}
+			\begin{keybox}
+				\textbf{\faCheckCircle\ Casos de uso frecuentes:}
+				\begin{itemize}[label=\textcolor{primaryred}{\faCircle}, itemsep=3pt]
+					\item Generar UUID \'unico por petici\'on
+					\item Calcular timestamp actual (epoch/ISO)
+					\item Crear firma HMAC o hash para autenticaci\'on
+				\end{itemize}
+			\end{keybox}
+			\column{0.5\textwidth}
+			\begin{advantagebox}
+				\textbf{\faCogs\ M\'as casos de uso:}
+				\begin{itemize}[label=\textcolor{successgreen}{\faCircle}, itemsep=3pt]
+					\item Modificar par\'ametros del Sampler program\'aticamente
+					\item Leer y transformar datos de variables existentes
+					\item Construir payloads JSON din\'amicos con datos calculados
+				\end{itemize}
+			\end{advantagebox}
+		\end{columns}
+	\end{frame}
+	
+	\subsection{\texorpdfstring{\faArrowRight}{} 2.5.2 Post Processors y Correlaci\'on}
+	
+	\begin{frame}{\faArrowRight\ Post Processors: Correlaci\'on --- JSON Extractor}
+		\begin{infobox}
+			\textbf{\faInfoCircle\ Correlaci\'on:} Los \textbf{PostProcessors} extraen valores din\'amicos (tokens, IDs) de la respuesta para usarlos en peticiones subsiguientes. El JSON Extractor es el m\'as usado en APIs REST.
+		\end{infobox}
+		\vspace{-0.4em}
+		\begin{columns}[t]
+			\column{0.5\textwidth}
+			\begin{keybox}
+				\textbf{\faFile\ JSON Extractor --- Configuraci\'on:}\\[4pt]
+				\textbf{Variable names:} \texttt{jwtToken}\\
+				\textbf{JSONPath:} \texttt{\$.data.token}\\
+				\textbf{Match No:} \texttt{1}\\
+				\textbf{Default Value:} \texttt{TOKEN\_NOT\_FOUND}
+			\end{keybox}
+			\column{0.5\textwidth}
+			\begin{advantagebox}
+				\textbf{\faCheckCircle\ Uso posterior del token:}\\[4pt]
+				En el Header Manager del siguiente Sampler:\\[4pt]
+				\textbf{Header:} \texttt{Authorization}\\
+				\textbf{Value:} \texttt{Bearer \$\{jwtToken\}}\\[6pt]
+				Si la extracci\'on falla, el valor ser\'a \texttt{TOKEN\_NOT\_FOUND} y la Assertion del siguiente Sampler lo detectar\'a.
+			\end{advantagebox}
+		\end{columns}
+	\end{frame}
+	
+	\begin{frame}{\faArrowRight\ Post Processors: Correlaci\'on --- Regex y JSR223}
+		\begin{infobox}
+			\textbf{\faInfoCircle\ Regex y Groovy:} Para respuestas no-JSON (HTML, texto plano) o correlaci\'on compleja que requiere transformaciones, se usan el Regex Extractor y el JSR223 PostProcessor.
+		\end{infobox}
+		\vspace{-0.4em}
+		\begin{columns}[t]
+			\column{0.5\textwidth}
+			\begin{keybox}
+				\textbf{\faSearch\ Regex Extractor:}\\[4pt]
+				\textbf{Reference Name:} \texttt{sessionId}\\
+				\textbf{Regular Expression:} \texttt{id=(.+?)\&}\\
+				\textbf{Template:} \texttt{\$1\$}\\
+				\textbf{Match No:} \texttt{1}\\
+				\textbf{Default Value:} \texttt{SESSION\_ERROR}
+			\end{keybox}
+			\column{0.5\textwidth}
+			\begin{advantagebox}
+				\textbf{\faCode\ JSR223 PostProcessor (Groovy):}\\[4pt]
+				Para correlaci\'on compleja: combinar, transformar o derivar m\'ultiples valores.\\[6pt]
+				\textbf{Ejemplo:}\\
+				\texttt{def r = prev.getResponseDataAsString()}\\
+				\texttt{vars.put("id", r.tokenize(",")[1])}
+			\end{advantagebox}
+		\end{columns}
+	\end{frame}
+	
+	%% ===========================
+	%% SECCIÓN 6: ASSERTIONS
+	%% ===========================
+	\section{\texorpdfstring{\faCheckSquareO}{} 2.6 Assertions --- Validaciones de Respuesta}
+	\subsection{\texorpdfstring{\faCheckSquareO}{} 2.6.1 Tipos de Assertions}
+	
+	\begin{frame}{\faCheckSquareO\ Assertions: Verificando la validez de las respuestas}
+		\begin{infobox}
+			\textbf{\faInfoCircle\ Definici\'on:} Las \textbf{Assertions} verifican que la respuesta del servidor sea correcta. Si fallan, el Sampler se marca como \textbf{FAILED} en los resultados. Se ejecutan \textit{despu\'es} de los PostProcessors.
+		\end{infobox}
+		\begin{columns}
+			\column{0.5\textwidth}
+			\begin{itemize}[label=\textcolor{primaryred}{\faBolt}]
+				\item \textbf{Response Assertion:} Verifica el c\'odigo HTTP, mensaje, headers o body contra patrones. Modos: Contains, Equals, Matches (regex), Substring, Not
+				\item \textbf{JSON Assertion:} Valida que un JSONPath exista o tenga un valor espec\'ifico en la respuesta JSON
+				\item \textbf{JSON Schema Assertion:} Valida la respuesta contra un esquema JSON
+				
+			\end{itemize}
+			\column{0.5\textwidth}
+			\begin{itemize}[label=\textcolor{primaryred}{\faBolt}]
+				\item \textbf{Duration Assertion:} Verifica que el tiempo de respuesta sea menor a un umbral definido (SLA)
+				\item \textbf{XPath2 Assertion:} Valida respuestas XML mediante expresiones XPath
+				\item \textbf{Size Assertion:} Verifica el tama\~no de la respuesta en bytes
+				\item \textbf{JSR223 Assertion:} L\'ogica de validaci\'on personalizada con Groovy
+			\end{itemize}
+		\end{columns}
+		\begin{warningbox}
+			\textbf{\faExclamationTriangle} Un Sampler puede devolver \textbf{HTTP 200} pero aun as\'i fallar la Assertion si el cuerpo no contiene lo esperado. Siempre usa Assertions para detectar fallos l\'ogicos.
+		\end{warningbox}
+	\end{frame}
+	
+	\begin{frame}{\faCheckSquareO\ Assertions --- Ejemplos Pr\'acticos}
+		\begin{columns}
+			\column{0.5\textwidth}
+			\textbf{\faCogs\ Response Assertion:}
+			\begin{keybox}
+				\textbf{Field to test:} Response Code\\
+				\textbf{Pattern Matching Rules:} Equals\\
+				\textbf{Patterns to Test:} \texttt{200}
+			\end{keybox}
+			\begin{keybox}
+				\textbf{Field to test:} Response Body\\
+				\textbf{Pattern Matching Rules:} Contains\\
+				\textbf{Patterns to Test:} \texttt{"success": true}
+			\end{keybox}
+			\column{0.5\textwidth}
+			\textbf{\faBolt\ Duration Assertion (SLA):}
+			\begin{keybox}
+				\textbf{Duration in milliseconds:} \texttt{2000}\\[4pt]
+				Si la respuesta tarda m\'as de 2 segundos, el Sampler se marca como FAILED. Esencial para cumplir los SLA de performance.
+			\end{keybox}
+			\begin{advantagebox}
+				\textbf{\faCheckCircle\ Buena Pr\'actica:}\\
+				Coloca la \textbf{Duration Assertion} en cada Sampler cr\'itico para que los Listeners reflejen con precisi\'on los SLA incumplidos.
+			\end{advantagebox}
+		\end{columns}
+	\end{frame}
+	
+	%% ===========================
+	%% LECCIONES APRENDIDAS
+	%% ===========================
+	\section{\texorpdfstring{\faCheckCircle}{} 2.7 Lecciones Aprendidas}
+	
+	\begin{frame}{\faCheckCircle\ Lecciones Aprendidas --- Clase 2}
+		\begin{infobox}
+			\textbf{\faGraduationCap\ En esta clase aprendimos:}
+			\begin{columns}
+				\column{0.5\textwidth}
+				\begin{itemize}[label=\textcolor{primaryred}{\faCheckCircle}]
+					\item \textbf{Samplers:} HTTP Request y otros tipos, m\'etricas que capturan
+					\item \textbf{Listeners:} View Results Tree, Aggregate Report, Summary Report (cu\'ando usar cada uno)
+					\item \textbf{Config Elements:} HTTP Defaults, Header Manager, Cookie Manager, UDV, CSV Data Set Config
+				\end{itemize}
+				\column{0.5\textwidth}
+				\begin{itemize}[label=\textcolor{primaryred}{\faCheckCircle}]
+					\item \textbf{Logic Controllers:} Simple, If, Loop, Transaction, Module, Include y m\'as
+					\item \textbf{Pre Processors:} JSR223 para preparar datos din\'amicos
+					\item \textbf{Post Processors:} JSON Extractor, Regex Extractor --- correlaci\'on de tokens
+					\item \textbf{Assertions:} Response, JSON, Duration --- validar respuestas y SLA
+				\end{itemize}
+			\end{columns}
+		\end{infobox}
+		\begin{keybox}
+			\textbf{\faLightbulbO\ Pr\'oxima Clase:} Construiremos nuestro \textbf{primer script HTTP completo}: login, CRUD de recursos (GET, POST, PUT, DELETE), correlaci\'on de token JWT y Assertions funcionales.
+		\end{keybox}
+	\end{frame}
+	
+	\begin{frame}[plain]
+		\begin{tikzpicture}[remember picture,overlay]
+			\fill[deepgray!95!black] (current page.south west) rectangle (current page.north east);
+			\fill[premiumgold] (current page.north west) rectangle ([yshift=-0.45cm]current page.north east);
+			\fill[primaryred!80] (current page.south west) rectangle ([yshift=0.45cm]current page.south east);
+			\draw[white!25, line width=1pt, rounded corners=8pt]
+			([xshift=1.5cm, yshift=1.2cm]current page.south west)
+			rectangle ([xshift=-1.5cm, yshift=-1.2cm]current page.north east);
+			\node[text=premiumgold, font=\fontsize{28}{28}\selectfont]
+			at ([yshift=1.9cm]current page.center) {\faLineChart};
+			\draw[premiumgold, line width=1.5pt]
+			([xshift=-3.5cm, yshift=0.9cm]current page.center) -- ([xshift=3.5cm, yshift=0.9cm]current page.center);
+			\node[text=white, font=\Large\bfseries, anchor=center]
+			at ([yshift=0.35cm]current page.center) {!`Hasta la Pr\'oxima Clase!};
+			\node[text=white, font=\normalsize\bfseries, anchor=center]
+			at ([yshift=-0.3cm]current page.center) {Clase 2 --- Componentes del TestPlan en JMeter};
+			\node[text=white!60, font=\small, anchor=center]
+			at ([yshift=-0.95cm]current page.center) {Automatizaci\'on de APIs con Apache JMeter};
+			\node[text=premiumgold!80, font=\footnotesize, anchor=center]
+			at ([yshift=-1.55cm]current page.center) {Ingeniero de Automatizaci\'on --- Carlos Gamarra};
+			\draw[premiumgold, line width=1.5pt]
+			([xshift=-3.5cm, yshift=-2.05cm]current page.center) -- ([xshift=3.5cm, yshift=-2.05cm]current page.center);
+			\node[text=primaryred!60, font=\scriptsize, anchor=center]
+			at ([yshift=-2.5cm]current page.center) {\faStar\ !`Nos vemos en la Clase 3! \faStar};
+		\end{tikzpicture}
+	\end{frame}
+	
+\end{document}

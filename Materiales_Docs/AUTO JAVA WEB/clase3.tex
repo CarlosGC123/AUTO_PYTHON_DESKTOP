@@ -1,0 +1,602 @@
+\documentclass[aspectratio=169]{beamer}
+\usetheme{Madrid}
+\usecolortheme{default}
+
+\definecolor{primaryorange}{RGB}{230,81,0}
+\definecolor{accentblue}{RGB}{21,101,192}
+\definecolor{warningorange}{RGB}{255,153,51}
+\definecolor{premiumgold}{RGB}{255,193,7}
+\definecolor{deepgray}{RGB}{52,58,64}
+\definecolor{lightgray}{RGB}{248,249,250}
+\definecolor{successgreen}{RGB}{40,167,69}
+\definecolor{dangerred}{RGB}{220,53,69}
+\definecolor{purplecolor}{RGB}{153,51,255}
+\definecolor{cyancolor}{RGB}{0,172,193}
+
+\setbeamercolor{structure}{fg=primaryorange}
+\setbeamercolor{frametitle}{bg=primaryorange,fg=white}
+\setbeamercolor{title}{fg=primaryorange}
+\setbeamercolor{author}{fg=deepgray}
+\setbeamercolor{institute}{fg=deepgray}
+\setbeamercolor{date}{fg=deepgray}
+\setbeamercolor{item}{fg=primaryorange}
+\setbeamercolor{enumerate item}{fg=primaryorange}
+
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric,arrows,positioning,shadows,decorations.pathmorphing,backgrounds,calc}
+\usepackage{fontawesome}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{multicol}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\usepackage{colortbl}
+\usepackage{eso-pic}
+\graphicspath{{../assets/images/}}
+
+\newtcolorbox{advantagebox}{colback=successgreen!10,colframe=successgreen,boxrule=1pt,arc=3pt,left=5pt,right=5pt,top=5pt,bottom=5pt}
+\newtcolorbox{disadvantagebox}{colback=dangerred!10,colframe=dangerred,boxrule=1pt,arc=3pt,left=5pt,right=5pt,top=5pt,bottom=5pt}
+\newtcolorbox{infobox}{colback=primaryorange!10,colframe=primaryorange,boxrule=1pt,arc=3pt,left=5pt,right=5pt,top=5pt,bottom=5pt}
+\newtcolorbox{warningbox}{colback=warningorange!10,colframe=warningorange,boxrule=1pt,arc=3pt,left=5pt,right=5pt,top=5pt,bottom=5pt}
+\newtcolorbox{keybox}{colback=premiumgold!15,colframe=premiumgold!80!black,boxrule=1pt,arc=3pt,left=5pt,right=5pt,top=5pt,bottom=5pt}
+
+\title[Auto Java Web]{CLASE 3 --- Selenium WebDriver 4, DOM y Estrategias de Localizaci\'on}
+\subtitle{\faGlobe\ Curso de Automatizaci\'on Web con Java y Patr\'on Screenplay}
+\author[Carlos Gamarra]{Ingeniero de Automatizaci\'on\\{\large \textbf{Carlos Gamarra}}\inst{1}}
+
+\begin{document}
+	\shorthandoff{"}
+	\date{\faCalendar\ 3 de Mayo del 2026}
+	
+	\begin{frame}[plain]
+		\begin{tikzpicture}[remember picture,overlay]
+			\fill[white] (current page.south west) rectangle (current page.north east);
+			\fill[primaryorange!92!black]
+			(current page.north west) -- ([xshift=10cm]current page.north west) --
+			([xshift=5.5cm]current page.south west) -- (current page.south west) -- cycle;
+			\fill[premiumgold]
+			([xshift=10cm]current page.north west) -- ([xshift=10.5cm]current page.north west) --
+			([xshift=6.0cm]current page.south west) -- ([xshift=5.5cm]current page.south west) -- cycle;
+			\fill[accentblue!75]
+			([xshift=10.5cm]current page.north west) -- ([xshift=11.0cm]current page.north west) --
+			([xshift=6.5cm]current page.south west) -- ([xshift=6.0cm]current page.south west) -- cycle;
+			\fill[deepgray!12] (current page.south west) rectangle ([yshift=1.0cm]current page.south east);
+			\node[text=premiumgold, font=\scriptsize\bfseries\sffamily, anchor=west]
+			at ([xshift=0.55cm, yshift=1.8cm]current page.west) {C\ L\ A\ S\ E};
+			\node[text=white, font=\fontsize{90}{90}\selectfont\bfseries, anchor=west]
+			at ([xshift=0.4cm, yshift=0.0cm]current page.west) {3};
+			\draw[premiumgold!70, line width=1.5pt]
+			([xshift=0.55cm, yshift=-1.5cm]current page.west) -- ([xshift=4.8cm, yshift=-1.5cm]current page.west);
+			\node[text=white!55, font=\tiny\sffamily, anchor=west]
+			at ([xshift=0.55cm, yshift=-1.9cm]current page.west) {\faGlobe\ AUTOMATIZACI\'ON WEB CON JAVA};
+			\node[text=deepgray!50, font=\tiny\bfseries\sffamily, anchor=west]
+			at ([xshift=11.8cm, yshift=2.5cm]current page.west) {CURSO DE AUTOMATIZACI\'ON WEB --- JAVA SCREENPLAY};
+			\node[text=primaryorange!90!black, font=\large\bfseries, anchor=west, text width=7.5cm]
+			at ([xshift=11.6cm, yshift=1.4cm]current page.west)
+			{Selenium WebDriver,\\ DOM, XPath y\\ Localizaci\'on};
+			\draw[accentblue, line width=2pt]
+			([xshift=11.6cm, yshift=0.3cm]current page.west) -- ([xshift=16.0cm, yshift=0.3cm]current page.west);
+			\node[text=deepgray, font=\small, anchor=west]
+			at ([xshift=11.6cm, yshift=-0.35cm]current page.west) {\faUser\ Carlos Gamarra};
+			\node[text=deepgray!70, font=\scriptsize, anchor=west]
+			at ([xshift=11.6cm, yshift=-0.95cm]current page.west) {Ingeniero de Automatizaci\'on};
+			\node[text=deepgray!60, font=\scriptsize, anchor=west]
+			at ([xshift=11.6cm, yshift=-1.5cm]current page.west) {\faCalendar\ 3 de Mayo del 2026};
+		\end{tikzpicture}
+	\end{frame}
+	
+	\begin{frame}{Contenido}
+		\tableofcontents
+	\end{frame}
+	
+	\AtBeginSection[]{
+		\begin{frame}{Contenido}
+			\tableofcontents[currentsection, sectionstyle=show/shaded, subsectionstyle=show/show/shaded]
+		\end{frame}
+	}
+	\AtBeginSubsection[]{
+		\begin{frame}{Contenido}
+			\tableofcontents[currentsection, sectionstyle=show/shaded, subsectionstyle=show/shaded/hide]
+		\end{frame}
+	}
+	
+	%% ===========================
+	%% SECCIÓN 1: EL DOM
+	%% ===========================
+	\section{\texorpdfstring{\faTree}{} 3.1 El DOM y DevTools}
+	\subsection{\texorpdfstring{\faTree}{} 3.1.1 \textquestiondown Qu\'e es el DOM?}
+	
+	\begin{frame}{\faTree\ El DOM: Document Object Model}
+		\begin{infobox}
+			\textbf{\faInfoCircle\ DOM:} Representaci\'on en memoria del HTML como un \textbf{\'arbol de nodos}. Selenium interact\'ua con el DOM para encontrar y manipular elementos de la p\'agina.
+		\end{infobox}
+		\textbf{\faCode\ Estructura del DOM --- p\'agina de login de ejemplo:}
+		\begin{keybox}
+			\small
+			\texttt{<html>}\\[-1pt]
+			\texttt{\ <body>}\\[-1pt]
+			\texttt{\ \ <form id="loginForm">}\\[-1pt]
+			\texttt{\ \ \ <input id="username" type="text" />}\\[-1pt]
+			\texttt{\ \ \ <input id="password" type="password" />}\\[-1pt]
+			\texttt{\ \ \ <button class="btn-login">Ingresar</button>}\\[-1pt]
+			\texttt{\ \ </form>}\\[-1pt]
+			\texttt{\ </body>}\\[-1pt]
+			\texttt{</html>}
+		\end{keybox}
+	\end{frame}
+	
+	\begin{frame}{\faTree\ El DOM: Inspecci\'on con DevTools Chrome}
+		\vspace{-1em}
+		\begin{advantagebox}
+			\textbf{\faCheckCircle\ Cada etiqueta HTML} es un \textbf{nodo del DOM}. Selenium usa los atributos de esos nodos (\texttt{id}, \texttt{class}, \texttt{type}\ldots) para localizarlos y manipularlos.
+		\end{advantagebox}
+		\begin{columns}[t]
+			\column{0.5\textwidth}
+			\textbf{\faSearch\ Pasos para encontrar un localizador:}
+			\begin{keybox}
+				\small
+				\begin{enumerate}[label=\textcolor{primaryorange}{\arabic*.}]
+					\item Abrir DevTools con \textbf{F12}
+					\item Ir a la pesta\~na \textbf{Elements}
+					\item Clic derecho en la p\'agina $\rightarrow$ \textbf{Inspect}
+					\item El nodo se resalta en el panel
+					\item Clic derecho en el nodo $\rightarrow$ Copy $\rightarrow$ \textbf{Copy selector} o \textbf{Copy XPath}
+				\end{enumerate}
+			\end{keybox}
+			\column{0.5\textwidth}
+			\begin{warningbox}
+				\textbf{\faExclamationTriangle\ DOM din\'amico:}\\
+				Apps SPA (React, Angular) modifican el DOM en tiempo real. Un elemento puede \textbf{no existir} al cargar la p\'agina --- usar Waits.
+			\end{warningbox}
+			\begin{infobox}
+				\textbf{\faInfoCircle\ Consola DevTools:}\\
+				Prueba localizadores en tiempo real:\\
+				\texttt{\"//input[@id='user']")} \textit{(XPath)}
+			\end{infobox}
+		\end{columns}
+	\end{frame}
+	
+	%% ===========================
+	%% SECCIÓN 2: ESTRATEGIAS DE LOCALIZACIÓN
+	%% ===========================
+	\section{\texorpdfstring{\faSearch}{} 3.2 Estrategias de Localizaci\'on}
+	\subsection{\texorpdfstring{\faSearch}{} 3.2.1 ID, Name, ClassName, TagName, LinkText}
+	
+	\begin{frame}{\faSearch\ Localizadores B\'asicos: ID, Name, Class, Tag}
+		\begin{infobox}
+			\textbf{\faInfoCircle\ Regla de oro:} Priorizar localizadores: \textbf{ID} $>$ \textbf{Name} $>$ \textbf{CSS Selector} $>$ \textbf{XPath}. Los simples son m\'as r\'apidos y f\'aciles de mantener.
+		\end{infobox}
+		\textbf{\faCode\ Localizadores simples de Selenium:}
+		\begin{keybox}
+			\small
+			\texttt{By.id("username")}\hfill\textit{// Por ID --- el m\'as r\'apido}\\[-1pt]
+			\texttt{By.name("email")}\hfill\textit{// Por atributo name}\\[-1pt]
+			\texttt{By.className("btn-primary")}\hfill\textit{// Por clase (solo una)}\\[-1pt]
+			\texttt{By.tagName("input")}\hfill\textit{// Por etiqueta HTML}\\[-1pt]
+			\texttt{By.linkText("Iniciar Sesi\'on")}\hfill\textit{// Texto exacto del enlace}\\[-1pt]
+			\texttt{By.partialLinkText("Iniciar")}\hfill\textit{// Texto parcial del enlace}
+		\end{keybox}
+		\begin{advantagebox}
+			\textbf{\faCheckCircle\ Prioridad:} Usar siempre \texttt{By.id()} cuando el elemento tiene un \texttt{id} \textbf{\'unico}. Es el localizador m\'as r\'apido y robusto porque el motor CSS lo optimiza directamente.
+		\end{advantagebox}
+	\end{frame}
+	
+	\begin{frame}{\faSearch\ Localizadores B\'asicos: ¿Cu\'ando usar cada uno?}
+		\begin{columns}[t]
+			\column{0.5\textwidth}
+			\begin{advantagebox}
+				\textbf{\faCheckCircle\ \texttt{By.name}:}\\
+				Ideal para campos de formulario que tienen atributo \texttt{name} estable (inputs de b\'usqueda, login).
+			\end{advantagebox}
+			\begin{warningbox}
+				\textbf{\faExclamationTriangle\ \texttt{By.className}:}\\
+				Solo acepta \textbf{una clase}. Si el elemento tiene m\'ultiples clases, usar CSS Selector:\\
+				\texttt{By.cssSelector(".clase1.clase2")}
+			\end{warningbox}
+			\column{0.5\textwidth}
+			\begin{infobox}
+				\textbf{\faInfoCircle\ \texttt{By.tagName}:}\\
+				\'Util para obtener \textbf{listas} de elementos del mismo tipo (p.\ ej.\ todos los \texttt{<tr>} de una tabla).
+			\end{infobox}
+			\begin{advantagebox}
+				\textbf{\faCheckCircle\ Tip DevTools:}\\
+				Clic derecho en el elemento $\rightarrow$ Inspect $\rightarrow$ clic derecho en el nodo $\rightarrow$ Copy $\rightarrow$ \textbf{Copy selector}.
+			\end{advantagebox}
+		\end{columns}
+	\end{frame}
+	
+	\subsection{\texorpdfstring{\faCode}{} 3.2.2 CSS Selector y XPath Relativo}
+	
+	\begin{frame}{\faCode\ CSS Selector y XPath: Localizadores Potentes}
+		\begin{columns}[t]
+			\column{0.5\textwidth}
+			\textbf{\faCode\ CSS Selector:}
+			\begin{keybox}
+				\small
+				\texttt{// Por atributo}\\
+				\texttt{By.cssSelector("[data-testid='login']")}\\[-1pt]
+				\texttt{// Clase y atributo}\\
+				\texttt{By.cssSelector("input.form-control")}\\[-1pt]
+				\texttt{// Hijo directo}\\
+				\texttt{By.cssSelector("form > div > input")}\\[-1pt]
+				\texttt{// N-\'esimo hijo}\\
+				\texttt{By.cssSelector("ul li:nth-child(2)")}
+			\end{keybox}
+			\column{0.5\textwidth}
+			\textbf{\faCode\ XPath --- Ejes \texttt{parent::} y \texttt{ancestor::}:}
+			\begin{keybox}
+				\small
+				\texttt{<!-- <nav><a><span class="icon"/></a></nav> -->}\\[-1pt]
+				\texttt{// El <span> tiene clase \'unica}\\[-1pt]
+				\texttt{// pero necesitamos el <a> padre:}\\[-1pt]
+				\texttt{By.xpath(}\\
+				\texttt{\ "//span[@class='icon']/parent::a")}\\[-1pt]
+				\texttt{// Si hay varios niveles intermedios:}\\[-1pt]
+				\texttt{By.xpath(}\\
+				\texttt{\ "//span[@class='icon']}\\
+				\texttt{\ \ /ancestor::nav[@id='menu']")}
+			\end{keybox}
+		\end{columns}
+	\end{frame}
+	
+	\begin{frame}{\faCode\ XPath Relativo: Estrategia del Nodo \'{A}ncla}
+		\begin{infobox}
+			\textbf{\faInfoCircle\ Nodo \'{a}ncla:} Cuando el elemento destino no tiene \texttt{id} \'unico, localiza un \textbf{nodo cercano que s\'i lo tenga} (texto, etiqueta, atributo) y navega desde \'el con un eje relativo.
+		\end{infobox}
+		\begin{columns}[t]
+			\column{0.5\textwidth}
+			\textbf{\faTable\ Tabla --- bot\'on en fila din\'amica:}
+			\begin{keybox}
+				\footnotesize
+				\texttt{<!-- <tr><td>TRX-001</td><td>Aprobada</td>}\\[-1pt]
+				\texttt{\ \ <td><button>Ver</button></td></tr> -->}\\[-1pt]
+				\texttt{By.xpath(}\\[-1pt]
+				\texttt{\ "//td[text()='TRX-001']}\\[-1pt]
+				\texttt{\ \ /following-sibling::td[2]}\\[-1pt]
+				\texttt{\ \ //button");}\\[-1pt]
+				\texttt{// ancla $\rightarrow$ hermana[2] $\rightarrow$ bot\'on}
+			\end{keybox}
+			\column{0.5\textwidth}
+			\textbf{\faList\ Formulario --- input sin \texttt{id}:}
+			\begin{keybox}
+				\footnotesize
+				\texttt{<!-- <div class="field">}\\[-1pt]
+				\texttt{\ \ <label>Email</label>}\\[-1pt]
+				\texttt{\ \ <input type="email" /></div> -->}\\[-1pt]
+				\texttt{By.xpath(}\\[-1pt]
+				\texttt{\ "//label[text()='Email']}\\[-1pt]
+				\texttt{\ \ /following-sibling::input");}\\[-1pt]
+				\texttt{By.xpath(}\\[-1pt]
+				\texttt{\ "//label[text()='Email']}\\[-1pt]
+				\texttt{\ \ /parent::div//input");}
+			\end{keybox}
+		\end{columns}
+	\end{frame}
+	
+	\begin{frame}{\faCode\ XPath Relativo: Ejes de Navegaci\'on}
+		\vspace{-1.5em}
+		\begin{columns}[t]
+			\column{0.5\textwidth}
+			\begin{keybox}
+				\textbf{\faList\ Ejes XPath m\'as usados:}\\[-1pt]
+				\texttt{parent::}\quad$\rightarrow$ padre directo\\[-1pt]
+				\texttt{ancestor::}\quad$\rightarrow$ cualquier ancestro\\[-1pt]
+				\texttt{following-sibling::}\quad$\rightarrow$ herm.\ siguiente\\[-1pt]
+				\texttt{preceding-sibling::}\quad$\rightarrow$ herm.\ anterior\\[-1pt]
+				\texttt{descendant::} / \texttt{//}\quad$\rightarrow$ descendiente
+			\end{keybox}
+			\begin{keybox}
+				\small
+				\textbf{\faCode\ \texttt{contains()} como ancla parcial:}\\[-1pt]
+				\texttt{By.xpath("//*[contains(}\\[-1pt]
+				\texttt{\ @class,'btn-login')]")}\\[-1pt]
+				\texttt{By.xpath("//button[contains(}\\[-1pt]
+				\texttt{\ text(),'Guardar')]")}\\[-1pt]
+				\texttt{// \'Util cuando el texto es din\'amico}
+			\end{keybox}
+			\column{0.5\textwidth}
+			\begin{advantagebox}
+				\textbf{\faCheckCircle\ C\'omo construir el XPath:}
+				\begin{enumerate}[label=\textcolor{successgreen}{\arabic*.},leftmargin=*]
+					\item \textbf{Ancla:} el nodo cercano con identificador \'unico
+					\item \textbf{Relaci\'on:} padre, hermano, hijo
+					\item \textbf{Eje:} \texttt{parent::}, \texttt{following-sibling::}\ldots
+				\end{enumerate}
+			\end{advantagebox}
+			\begin{disadvantagebox}
+				\textbf{\faTimes\ XPath absoluto --- evitar:}\\
+				\texttt{/html/body/div[2]/form/input[1]}\\
+				Se rompe con cualquier cambio estructural. Usar siempre \textbf{XPath relativo} (\texttt{//}).
+			\end{disadvantagebox}
+		\end{columns}
+	\end{frame}
+	
+	%% ===========================
+	%% SECCIÓN 3: TARGET EN SCREENPLAY
+	%% ===========================
+	\section{\texorpdfstring{\faMapMarker}{} 3.3 Target en el Patr\'on Screenplay}
+	\subsection{\texorpdfstring{\faMapMarker}{} 3.3.1 Target.the() --- Localizadores con Nombre}
+	
+	\begin{frame}{\faMap\ La Clase Page: \texttt{PageObject} y \texttt{Target}}
+		\textbf{\faCode\ Declaraci\'on en \texttt{src/main/java/page/LoginPage.java}:}
+		\begin{keybox}
+			\small
+			\texttt{package page;}\\[-1pt]
+			\texttt{import net.serenitybdd.core.pages.PageObject;}\\[-1pt]
+			\texttt{import net.serenitybdd.screenplay.targets.Target;}\\[-1pt]
+			\texttt{import org.openqa.selenium.By;}\\[-1pt]
+			\texttt{public class LoginPage extends PageObject \{}\\[-1pt]
+			\texttt{\ public static final Target CAMPO\_USUARIO =}\\[-1pt]
+			\texttt{\ \ Target.the("campo usuario")}\\[-1pt]
+			\texttt{\ \ .located(By.xpath("//input[@id='user']"));}\\[-1pt]
+			\texttt{\ public static final Target BOTON\_LOGIN =}\\[-1pt]
+			\texttt{\ \ Target.the("bot\'on ingresar")}\\[-1pt]
+			\texttt{\ \ .located(By.xpath("//button[@type='submit']"));}\\[-1pt]
+			\texttt{\}}
+		\end{keybox}
+	\end{frame}
+	
+	\begin{frame}{\faMap\ La Clase Page: \texttt{PageObject} y \texttt{Target}}
+		\begin{columns}[t]
+			\column{0.5\textwidth}
+			\begin{infobox}
+				\textbf{\faInfoCircle\ extends PageObject:} Integra la clase con el WebDriver y el ciclo de vida de Serenity (capturas autom\'aticas, waits).
+			\end{infobox}
+			\column{0.5\textwidth}
+			\begin{keybox}
+				\textbf{\faKey\ static final:}\\
+				\textbf{static} = se usa sin instanciar la clase.\\
+				\textbf{final} = el localizador no cambia en runtime.
+			\end{keybox}
+		\end{columns}
+		\begin{columns}[t]
+			\column{0.5\textwidth}
+			\begin{advantagebox}
+				\textbf{\faCheckCircle\ \texttt{Target.the("nombre")}:}\\
+				El nombre describe el elemento en \textbf{lenguaje de negocio}. Aparece en el reporte Serenity haciendo los logs legibles para el negocio.
+			\end{advantagebox}
+			\column{0.5\textwidth}
+			\begin{infobox}
+				\textbf{\faInfoCircle\ Beneficio principal:}\\
+				Un solo lugar para actualizar el localizador. Si cambia el HTML, solo se modifica la clase \texttt{PageObject} --- todos los steps y tasks que la usen se actualizan autom\'aticamente.
+			\end{infobox}
+		\end{columns}
+	\end{frame}
+	
+	\begin{frame}{\faMap\ La Clase Page: \texttt{PageObject} y \texttt{Target}}
+		\begin{columns}[t]
+			\column{0.5\textwidth}
+			\begin{advantagebox}
+				\textbf{\faCheckCircle\ \texttt{.located(By.*)}:}\\
+				Acepta cualquier \texttt{By} de Selenium: \texttt{By.xpath()}, \texttt{By.id()}, \texttt{By.cssSelector()}, \texttt{By.name()}\ldots
+			\end{advantagebox}
+			\column{0.5\textwidth}
+			\begin{warningbox}
+				\textbf{\faExclamationTriangle\ Localizadores din\'amicos:}\\
+				Para valores variables, usar \texttt{.locatedBy("\{0\}")} con \texttt{.of(valor)}, \textbf{no} \texttt{.located(By.*)}.
+			\end{warningbox}
+		\end{columns}
+	\end{frame}
+	
+	\subsection{\texorpdfstring{\faCode}{} 3.3.2 Tipos de Localizadores en Target}
+	
+	\begin{frame}{\faCode\ Target con CSS, XPath y Localizadores Din\'amicos}
+		\textbf{\faCode\ Target con distintos \texttt{By.*} --- \texttt{src/main/java/page/:}}
+		\begin{keybox}
+			\small
+			\texttt{// Por ID}\\
+			\texttt{Target.the("bot\'on enviar")}\\[-1pt]
+			\texttt{\ .located(By.id("btnSubmit"));}\\[-1pt]
+			\texttt{// XPath por atributo}\\
+			\texttt{Target.the("logo principal")}\\[-1pt]
+			\texttt{\ .located(By.xpath("//a[@class='header\_\_logo']"));}\\[-1pt]
+			\texttt{// XPath con contains() --- detecta estados del elemento}\\
+			\texttt{Target.the("reproductor activo")}\\[-1pt]
+			\texttt{\ .located(By.xpath(}\\[-1pt]
+			\texttt{\ \ "//div[@id='player'][contains(@class,'playing')]"));}
+		\end{keybox}
+		\begin{advantagebox}
+			\textbf{\faCheckCircle\ Centralizar localizadores:} Un solo cambio en la clase \texttt{PageObject} actualiza \textbf{todos} los steps y tasks que usen ese Target.
+		\end{advantagebox}
+	\end{frame}
+	
+	\begin{frame}{\faCode\ Target con CSS, XPath y Localizadores Din\'amicos}
+		\begin{columns}[t]
+			\column{0.5\textwidth}
+			\begin{advantagebox}
+				\textbf{\faCheckCircle\ Ventajas de Target:}
+				\begin{itemize}[label=\textcolor{successgreen}{\faCheck}]
+					\item El nombre aparece en el reporte Serenity
+					\item Un lugar \'unico para actualizar localizadores
+					\item Los Steps quedan limpios y legibles
+					\item Reutilizable en distintos Steps y Tasks
+				\end{itemize}
+			\end{advantagebox}
+			\column{0.5\textwidth}
+			\begin{warningbox}
+				\textbf{\faExclamationTriangle\ Targets din\'amicos:}\\
+				Para localizadores con valores variables:\\
+				\texttt{Target.the("\{0\}")}\\
+				\texttt{\ .locatedBy("//td[text()='\{0\}']")}\\
+				\texttt{\ .of(valorVariable);}
+			\end{warningbox}
+			\begin{infobox}
+				\textbf{\faInfoCircle\ \texttt{\{0\}} en el nombre:} El placeholder tambi\'en reemplaza el nombre del Target en el reporte, haciendo el log legible.
+			\end{infobox}
+		\end{columns}
+	\end{frame}
+	
+	%% ===========================
+	%% SECCIÓN 4: WAITS Y SINCRONIZACIÓN
+	%% ===========================
+	\section{\texorpdfstring{\faClockO}{} 3.4 Sincronizaci\'on con Waits}
+	\subsection{\texorpdfstring{\faClockO}{} 3.4.1 El Problema de la Asincron\'ia}
+	
+	\begin{frame}{\faClockO\ Sincronizaci\'on: ¿Por qu\'e los Waits son Esenciales?}
+		\begin{infobox}
+			\textbf{\faInfoCircle\ Problema:} Las apps modernas (AJAX, SPA) modifican el DOM de forma asincr\'onica. Selenium puede intentar interactuar con un elemento antes de que exista, lanzando \texttt{NoSuchElementException}.
+		\end{infobox}
+		\begin{columns}[t]
+			\column{0.5\textwidth}
+			\textbf{\faClockO\ Implicit Wait (global):}
+			\begin{keybox}
+				\small
+				\texttt{driver.manage().timeouts()}\\
+				\texttt{\ .implicitlyWait(Duration.ofSeconds(10));}\\[-1pt]
+				Se aplica a \textbf{todos} los \texttt{findElement}. Espera hasta 10s antes de lanzar excepci\'on.
+			\end{keybox}
+			\column{0.5\textwidth}
+			\textbf{\faClockO\ Explicit Wait (recomendado):}
+			\begin{keybox}
+				\small
+				\texttt{WebDriverWait wait = new WebDriverWait(}\\
+				\texttt{\ driver, Duration.ofSeconds(15));}\\
+				\texttt{wait.until(ExpectedConditions}\\
+				\texttt{\ .elementToBeClickable(By.id("btn")));}
+			\end{keybox}
+		\end{columns}
+	\end{frame}
+	
+	\begin{frame}{\faClockO\ Sincronizaci\'on: ExpectedConditions y Serenity}
+		\begin{columns}[t]
+			\column{0.5\textwidth}
+			\textbf{\faCode\ ExpectedConditions m\'as usadas:}
+			\begin{keybox}
+				\small
+				\texttt{.elementToBeClickable(locator)}\\[-1pt]
+				\texttt{.visibilityOfElementLocated(loc)}\\[-1pt]
+				\texttt{.invisibilityOfElementLocated(loc)}\\[-1pt]
+				\texttt{.presenceOfElementLocated(loc)}\\[-1pt]
+				\texttt{.textToBePresentInElement(el, txt)}\\[-1pt]
+				\texttt{.urlContains("dashboard")}\\[-1pt]
+				\texttt{.alertIsPresent()}
+			\end{keybox}
+			\column{0.5\textwidth}
+			\begin{advantagebox}
+				\textbf{\faCheckCircle\ En Serenity BDD:} El framework gestiona los waits autom\'aticamente para los \texttt{Target} configurados v\'ia \texttt{serenity.timeout} en \texttt{serenity.conf}.
+			\end{advantagebox}
+		\end{columns}
+	\end{frame}
+	
+	\begin{frame}{\faClockO\ Sincronizaci\'on: Configuraci\'on de Serenity}
+		\begin{columns}[t]
+			\column{0.5\textwidth}
+			\begin{infobox}
+				\textbf{\faInfoCircle\ Configuraci\'on en Serenity:}\\
+				\texttt{serenity.timeout = 10000}\\
+				\texttt{webdriver.timeouts.implicitlywait = 0}\\
+				Serenity gestiona el wait internamente por cada \texttt{Target}.
+			\end{infobox}
+			\column{0.5\textwidth}
+			\begin{warningbox}
+				\textbf{\faExclamationTriangle\ No mezclar} Implicit + Explicit Wait: puede causar tiempos de espera impredecibles. Usar solo uno.
+			\end{warningbox}
+		\end{columns}
+	\end{frame}
+	
+	\begin{frame}{\faClockO\ Sincronizaci\'on: Estado del elemento con el Actor}
+		\begin{columns}[t]
+			\column{0.5\textwidth}
+			\textbf{\faEye\ \texttt{resolveFor(actor)} --- consultar estado:}
+			\begin{keybox}
+				\small
+				\texttt{// Resolver el Target para el actor}\\[-1pt]
+				\texttt{WebElementFacade el =}\\[-1pt]
+				\texttt{\ LoginPage.CAMPO\_USUARIO}\\[-1pt]
+				\texttt{\ \ .resolveFor(actor);}\\[-1pt]
+				\texttt{el.isVisible()\ \ \ }\textit{// presente y visible}\\[-1pt]
+				\texttt{el.isDisplayed()\ }\textit{// driver.isDisplayed()}\\[-1pt]
+				\texttt{el.isClickable()\ }\textit{// visible y habilitado}\\[-1pt]
+				\texttt{el.isEnabled()\ \ \ }\textit{// no est\'a deshabilitado}\\[-1pt]
+				\texttt{el.isPresent()\ \ \ }\textit{// existe en DOM}
+			\end{keybox}
+			\column{0.5\textwidth}
+			\textbf{\faCheck\ \texttt{Ensure.that()} --- aserci\'on con espera:}
+			\begin{keybox}
+				\small
+				\texttt{actor.attemptsTo(}\\[-1pt]
+				\texttt{\ Ensure.that(}\\[-1pt]
+				\texttt{\ \ LoginPage.CAMPO\_USUARIO)}\\[-1pt]
+				\texttt{\ \ .isDisplayed(),}\\[-1pt]
+				\texttt{\ Ensure.that(}\\[-1pt]
+				\texttt{\ \ LoginPage.BTN\_LOGIN)}\\[-1pt]
+				\texttt{\ \ .isEnabled());}
+			\end{keybox}
+		\end{columns}
+	\end{frame}
+	
+	\begin{frame}{\faClockO\ Sincronizaci\'on: Notas sobre el estado del elemento}
+		\begin{columns}[t]
+			\column{0.5\textwidth}
+			\begin{infobox}
+				\textbf{\faInfoCircle\ \texttt{isPresent()} vs \texttt{isVisible()}:}\\
+				\texttt{isPresent()}: en el DOM aunque oculto (\texttt{display:none}).\\
+				\texttt{isVisible()}: en el DOM \textbf{y} visible para el usuario.
+			\end{infobox}
+			\column{0.5\textwidth}
+			\begin{advantagebox}
+				\textbf{\faCheckCircle\ Waits autom\'aticos:} \texttt{resolveFor()} y \texttt{Ensure.that()} usan el timeout de \texttt{serenity.timeout} --- no hay que crear un \texttt{WebDriverWait} manualmente.
+			\end{advantagebox}
+		\end{columns}
+	\end{frame}
+	
+	%% ===========================
+	%% LECCIONES APRENDIDAS
+	%%  ===========================
+	\section{\texorpdfstring{\faCheckCircle}{} 3.5 Lecciones Aprendidas}
+	
+	\begin{frame}{\faCheckCircle\ Lecciones Aprendidas --- Clase 3}
+		\begin{infobox}
+			\textbf{\faGraduationCap\ En esta clase aprendimos:}
+			\begin{columns}
+				\column{0.5\textwidth}
+				\begin{itemize}[label=\textcolor{primaryorange}{\faCheckCircle}]
+					\item \textbf{DOM:} \'arbol de nodos, inspecci\'on con DevTools F12
+					\item \textbf{Localizadores b\'asicos:} ID, Name, ClassName, TagName, LinkText
+					\item \textbf{CSS Selector:} atributos, hijos, pseudo-clases
+				\end{itemize}
+				\column{0.5\textwidth}
+				\begin{itemize}[label=\textcolor{primaryorange}{\faCheckCircle}]
+					\item \textbf{XPath relativo:} \texttt{//}, \texttt{contains()}, \texttt{text()}, \texttt{parent::}
+					\item \textbf{Target:} localizadores con nombre en Screenplay
+					\item \textbf{Waits:} \texttt{isVisible()}, \texttt{isClickable()}, \texttt{Ensure.that()}
+				\end{itemize}
+			\end{columns}
+		\end{infobox}
+		\begin{keybox}
+			\textbf{\faArrowRight\ Pr\'oxima Clase:} \textbf{Clase 4 --- Capas del Framework según el estándar ISTQB CTAL-TAE v2.0}: Lógica de Negocio, Librerías Base y Guiones de Prueba. Conectaremos todo: Gherkin $\rightarrow$ Steps $\rightarrow$ Tasks $\rightarrow$ Interactions $\rightarrow$ Targets.
+		\end{keybox}
+	\end{frame}
+	
+	\begin{frame}[plain]
+		\begin{tikzpicture}[remember picture,overlay]
+			\fill[deepgray!95!black] (current page.south west) rectangle (current page.north east);
+			\fill[premiumgold] (current page.north west) rectangle ([yshift=-0.45cm]current page.north east);
+			\fill[primaryorange!80] (current page.south west) rectangle ([yshift=0.45cm]current page.south east);
+			\draw[white!25, line width=1pt, rounded corners=8pt]
+			([xshift=1.5cm, yshift=1.2cm]current page.south west)
+			rectangle ([xshift=-1.5cm, yshift=-1.2cm]current page.north east);
+			\node[text=premiumgold, font=\fontsize{28}{28}\selectfont]
+			at ([yshift=1.9cm]current page.center) {\faGlobe};
+			\draw[premiumgold, line width=1.5pt]
+			([xshift=-3.5cm, yshift=0.9cm]current page.center) -- ([xshift=3.5cm, yshift=0.9cm]current page.center);
+			\node[text=white, font=\Large\bfseries, anchor=center]
+			at ([yshift=0.35cm]current page.center) {!`Hasta la Pr\'oxima Clase!};
+			\node[text=white, font=\normalsize\bfseries, anchor=center]
+			at ([yshift=-0.3cm]current page.center) {Clase 3 --- Selenium WebDriver y Localizaci\'on};
+			\node[text=white!60, font=\small, anchor=center]
+			at ([yshift=-0.95cm]current page.center) {Automatizaci\'on Web con Java y Patr\'on Screenplay};
+			\node[text=premiumgold!80, font=\footnotesize, anchor=center]
+			at ([yshift=-1.55cm]current page.center) {Ingeniero de Automatizaci\'on --- Carlos Gamarra};
+			\draw[premiumgold, line width=1.5pt]
+			([xshift=-3.5cm, yshift=-2.05cm]current page.center) -- ([xshift=3.5cm, yshift=-2.05cm]current page.center);
+			\node[text=primaryorange!60, font=\scriptsize, anchor=center]
+			at ([yshift=-2.5cm]current page.center) {\faStar\ !`Nos vemos en la Clase 4! \faStar};
+		\end{tikzpicture}
+	\end{frame}
+\end{document}

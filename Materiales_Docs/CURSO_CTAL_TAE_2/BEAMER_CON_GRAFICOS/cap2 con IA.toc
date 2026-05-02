@@ -1,0 +1,8 @@
+\babel@toc {spanish}{}\relax 
+\beamer@sectionintoc {1}{{{\FAone \symbol {138}}} 2.1 Configuración de Infraestructura para la Automatización}{3}{0}{1}
+\beamer@subsectionintoc {1}{1}{{{\FAtwo \symbol {51}}} 2.1.1 Necesidades de Configuración de Infraestructura (K2)}{3}{0}{1}
+\beamer@subsectionintoc {1}{2}{{{\FAtwo \symbol {46}}} 2.1.2 Automatización en Diferentes Entornos (K2)}{10}{0}{1}
+\beamer@sectionintoc {2}{{{\FAtwo \symbol {252}}} 2.2 Proceso de Evaluación para Seleccionar Herramientas}{16}{0}{2}
+\beamer@subsectionintoc {2}{1}{{{\FAtwo \symbol {115}}} 2.2.1 Analizar el SSP para Determinar la Solución Adecuada (K4)}{16}{0}{2}
+\beamer@subsectionintoc {2}{2}{{{\FAthree \symbol {33}}} 2.2.2 Hallazgos Técnicos de la Evaluación de Herramientas (K4)}{20}{0}{2}
+\beamer@sectionintoc {3}{{{\FAthree \symbol {20}}} Resumen del Capítulo 2}{25}{0}{3}

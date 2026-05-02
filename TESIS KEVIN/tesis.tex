@@ -1,0 +1,2305 @@
+\documentclass[12pt,a4paper]{report}
+
+\usepackage[spanish]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{geometry}
+\usepackage{setspace}
+\usepackage{tocbibind}
+\usepackage{graphicx}
+\usepackage{fancyhdr}
+\usepackage{titletoc}
+\usepackage{etoolbox}
+\usepackage{ragged2e}
+\usepackage{xcolor}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{tikz}
+\usepackage{float}
+\usepackage{url}
+\usetikzlibrary{arrows.meta, positioning, shapes.geometric, babel}
+\tikzstyle{arrow} = [->, thick]
+\tikzstyle{doublearrow} = [<->, thick]
+
+\geometry{left=3cm,right=3cm,top=3cm,bottom=3cm}
+\onehalfspacing
+
+\newcommand{\titulo}{
+	Diseño e Implementación de un Marco Arquitectónico de Automatización de Pruebas 
+	Integrado al Ciclo de Vida Ágil para la Mitigación del Riesgo Operacional 
+	en Sistemas Core Bancarios
+}
+
+\newcommand{\autor}{Carlos Kevin Gamarra Cajavilca}
+\newcommand{\grado}{Trabajo de Suficiencia Profesional}
+\newcommand{\universidad}{Universidad Nacional Mayor de San Marcos}
+\newcommand{\facultad}{Facultad de Ciencias Matemáticas}
+\newcommand{\escuela}{Escuela Profesional de Computación Científica}
+
+% ======================================
+% FORMATO PERSONALIZADO DE CAPÍTULOS
+% ======================================
+
+\makeatletter
+
+\renewcommand{\@makechapterhead}[1]{%
+	\begin{flushright}
+		
+		\bfseries\Large Capítulo \thechapter
+		
+		\vspace{1ex}
+		
+		\rule{\textwidth}{1.2pt}
+		
+		\vspace{1ex}
+		
+		\bfseries\Large #1
+		
+		\vspace{1ex}
+		
+		\rule{\textwidth}{1.2pt}
+	\end{flushright}
+	\vspace{5pt}
+}
+
+\renewcommand{\@makeschapterhead}[1]{%
+	\begin{flushright}
+		\rule{\textwidth}{1.2pt}
+		
+		\vspace{1ex}
+		
+		\bfseries\Large #1
+		
+		\vspace{1ex}
+		
+		\rule{\textwidth}{1.2pt}
+	\end{flushright}
+	\vspace{5pt}
+}
+
+\makeatother
+
+\begin{document}
+	
+	% ----------------------------------------
+	% PORTADA FORMATO UNMSM
+	% ----------------------------------------
+	
+	\begin{titlepage}
+		\centering
+		
+		% ESCUDO (opcional si lo tienes en alta calidad)
+		\includegraphics[width=2.5cm]{logo.jpg}
+		
+		\vspace{0.5cm}
+		
+		{\large \textbf{Universidad Nacional Mayor de San Marcos} \par}
+		{\small Universidad del Perú. Decana de América \par}
+		{\small Facultad de Ciencias Matemáticas \par}
+		{\small Escuela Profesional de Computación Científica \par}
+		
+		\vspace{2cm}
+		
+		{\large 
+			\textbf{Diseño e Implementación de un Marco Arquitectónico de Automatización de Pruebas \\ 
+				Integrado al Ciclo de Vida Ágil para la Mitigación del Riesgo Operacional \\ 
+				en Sistemas Bancarios}
+			\par}
+		
+		\vspace{1.5cm}
+		
+		{\large \textbf{TRABAJO DE SUFICIENCIA PROFESIONAL} \par}
+		
+		\vspace{0.5cm}
+		
+		{\small Para optar el Título Profesional de Licenciado en Computación Científica \par}
+		
+		\vspace{1.8cm}
+		
+		{\small \textbf{AUTOR} \par}
+		{\small Carlos Kevin GAMARRA CAJAVILCA \par}
+		
+		\vspace{1cm}
+		
+		{\small \textbf{ASESOR} \par}
+		{\small Dr. Omar Stevenson GUZMAN REA \par}
+		
+		\vfill
+		
+		{\small Lima, Perú \par}
+		{\small 2026 \par}
+		
+	\end{titlepage}
+	
+	\chapter*{Agradecimientos}
+	\addcontentsline{toc}{chapter}{Agradecimientos}
+	
+	\vfill
+	
+	\begin{flushright}
+		\itshape
+		Para Jackeline y Santiago,\\ mi linda familia, que con su apoyo y motivación,\\  sacaron lo mejor de mí, gracias por tanto.
+	\end{flushright}
+	
+	
+	\chapter*{Resumen}
+	\addcontentsline{toc}{chapter}{Resumen}
+	
+	\justifying
+	
+	El presente trabajo desarrolla el diseño e implementación de un marco arquitectónico de automatización de pruebas integrado al ciclo de vida ágil de desarrollo, con el propósito de contribuir a la mitigación del riesgo operacional en sistemas bancarios. En entornos financieros caracterizados por alta criticidad, regulación estricta y necesidad de disponibilidad continua, la calidad del software constituye un factor determinante para la estabilidad del negocio.
+	
+	La investigación se fundamenta en los principios de pruebas de software establecidos por \cite{istqb} y en los lineamientos del Test Automation Engineering \cite{baumgartner2022test}, integrándolos con prácticas de ingeniería como Clean Code \cite{martin2008clean}, Principios SOLID \cite{sanchez2023principios} y patrones de diseño orientados a la mantenibilidad. Se propone una arquitectura basada en el patrón Screenplay \cite{screenplaydoc}, estructurada en capas desacopladas e integrada con herramientas de gestión como Jira \cite{fisher2013utilizing} y XRAY , permitiendo trazabilidad entre requerimientos, casos de prueba y evidencias automatizadas.
+	
+	El trabajo aborda la definición de criterios para identificar pruebas automatizables total y parcialmente, la construcción del framework, su integración con procesos de integración y despliegue continuo, y el modelo de ejecución y publicación de resultados. Como resultado, se consolida un marco sostenible y escalable que fortalece la gobernanza del proceso de pruebas y reduce la exposición al riesgo operacional.
+	\newpage
+	
+	% ----------------------------------------
+	% ABSTRACT
+	% ----------------------------------------
+	
+	\chapter*{Abstract}
+	\addcontentsline{toc}{chapter}{Abstract}
+	
+	\justifying
+	
+	This work presents the design and implementation of an architectural framework for test automation integrated into the agile software development lifecycle, with the aim of contributing to the mitigation of operational risk in banking systems. In financial environments characterized by high criticality, strict regulation, and the need for continuous availability, software quality becomes a key factor for business stability.
+	
+	The research is grounded in software testing principles established by \cite{istqb} and in the guidelines of Test Automation Engineering \cite{baumgartner2022test}, integrating them with engineering practices such as Clean Code \cite{martin2008clean}, SOLID principles \cite{sanchez2023principios}, and design patterns focused on maintainability. An architecture based on the Screenplay pattern \cite{screenplaydoc} is proposed, structured in loosely coupled layers and integrated with management tools such as Jira \cite{fisher2013utilizing} and XRAY, enabling traceability between requirements, test cases, and automated evidence.
+	
+	The study addresses the definition of criteria for identifying fully and partially automatable tests, the construction of the framework, its integration with continuous integration and continuous delivery processes, and the execution and reporting model. As a result, a sustainable and scalable framework is established, strengthening the governance of the testing process and reducing exposure to operational risk.
+	
+	\tableofcontents
+	\listoffigures
+	\listoftables
+	\newpage
+	
+	\pagenumbering{arabic}   
+	\setcounter{page}{1}
+	
+	% ----------------------------------------
+	% CAPÍTULO I
+	% ----------------------------------------
+	
+	\chapter{Introducción}
+	\section{Introducción}
+	
+	La evolución tecnológica del sector banca ha optimizado la estrategia en que operan las entidades bancarias. Los sistemas que hoy manejan transferencias, pagos, cumplimientos normativos, auditorías y procesos contables son cada vez más complejos, interconectados, arquitectónicos, haciéndolos sensibles a fallos. Con este contexto, los componentes, los sistemas, la integración de todos los sistemas y la trazabilidad de todas las operaciones dejan de ser atributos deseables para convertirse en exigencias que no se deben ignorar. Un defecto en producción no solo implica una incidencia técnica; puede convertirse en pérdidas económicas, sanción por incumplimiento normativo o un impacto directo en la confianza del cliente si es que no es resuelto.
+	
+	Bajo estas condiciones, el aseguramiento de la calidad no puede considerarse una actividad posterior al desarrollo ni depender únicamente de pruebas manuales. Los marcos ágiles han reducido los ciclos de entrega y aumentado la frecuencia de los cambios. Este flujo exige una estrategia de pruebas que acompañe cada iteración y pueda ofrecer retroalimentación rápida.
+	
+	Sin embargo, en la práctica es común observar que la automatización de pruebas surge como una alternativa puntual a la necesidad de acelerar ejecuciones repetitivas. Con frecuencia se implementa de forma progresiva con scripts simples o decisiones puntuales, sin una arquitectura sólida que garantice cohesión, mantenibilidad, reusabilidad, etc. Con el tiempo, esta automatización puede generar dependencias frágiles, duplicidad de esfuerzos y una nueva forma de deuda técnica que compromete la estabilidad del proceso de pruebas.
+	
+	Ante esta realidad, el presente trabajo plantea el diseño e implementación de un marco arquitectónico de automatización de pruebas desde una perspectiva de ingeniería. La propuesta integra principios de código limpio, patrones estructurados como Screenplay \cite{screenplaydoc} y lineamientos del ISTQB Test Automation Engineering v2.0 \cite{baumgartner2022test}, con el objetivo de proponer una solución sostenible, escalable y alineada con el ciclo de vida ágil.
+	
+	Más que centrarse en una herramienta específica, el presente trabajo busca establecer una arquitectura que articule la gestión de requerimientos, la definición y ejecución automatizada de pruebas, la integración continua y despliegue continuo, y la generación de evidencias de pruebas. De esta manera, la automatización deja de ser únicamente un recurso técnico y se convierte en un mecanismo formal de gobernanza y mitigación del riesgo operacional en sistemas bancarios.
+	
+	\section{Antecedentes Nacionales}
+	
+	En el contexto peruano, el sistema bancario ha sufrido una transformación en los últimos años, innovaciones como la digitalización de productos y servicios, la expansión de canales móviles y la aparición de nuevos actores tecnológicos son algunos de los más resaltantes. Esta innovación ha incrementado la complejidad de los sistemas que soportan operaciones transaccionales críticas, obligando a las empresas a fortalecer sus mecanismos de control y validación tecnológica.
+	
+	La adopción de marcos ágiles en entidades bancarias nacionales es hoy una práctica extendida. Equipos multidisciplinarios trabajan bajo esquemas iterativos usando herramientas de gestión como Jira y soluciones de administración de pruebas como XRAY. Sin embargo, la automatización no siempre evoluciona con el mismo nivel de madurez que el desarrollo. En muchos casos se limita a cubrir escenarios funcionales repetitivos, sin una arquitectura definida que permita escalar, reutilizar componentes o mantener consistencia técnica a lo largo del tiempo.
+	
+	Desde el ámbito académico peruano, si bien existen investigaciones vinculadas a pruebas de software y automatización, la mayoría se orienta al análisis comparativo de herramientas o a implementaciones puntuales. Resulta menos frecuente encontrar propuestas que aborden la automatización desde una perspectiva arquitectónica integral, articulando gestión ágil, principios de diseño y gobernanza del proceso de pruebas.
+	
+	Adicionalmente, el marco regulatorio que supervisa a las entidades del sistema bancario peruano exige evidencia comprobable de controles tecnológicos, validación de sistemas y adecuada gestión de cambios. En este caso, una automatización estructurada y trazable no solo contribuiría a mejorar la eficiencia técnica, sino que también se convertiría en un soporte relevante para auditorías internas y externas.
+	
+	Bajo estas premisas, el presente trabajo busca aportar una propuesta formal que integre arquitectura de automatización, prácticas de desarrollo ágiles, trazabilidad de requerimientos y ejecución controlada de pruebas, alineando las buenas prácticas técnicas con las necesidades de gestión y cumplimiento propias del entorno nacional.
+	
+	\section{Antecedentes Internacionales}
+	
+	La automatización de pruebas ha transitado un proceso de maduración progresiva. Las primeras iniciativas, comúnmente basadas en scripts independientes orientados a validar funcionalidades específicas, dieron paso a soluciones más estructuradas que priorizan modularidad, desacoplamiento y reutilización. Esta evolución ha sido particularmente visible en empresas del sector bancario europeo y norteamericano, donde la criticidad de los sistemas exige estabilidad técnica y trazabilidad permanente.
+	
+	La adopción de modelos de Continuous Testing integrados a procesos de integración y despliegue continuo ha redefinido la automatización dentro del ciclo de vida de desarrollo software. En estos entornos, las pruebas automatizadas no se ejecutan como una actividad aislada, sino como parte de un flujo orquestado que acompaña cada cambio de código, proporcionando retroalimentación temprana y reduciendo el riesgo de regresiones en producción.
+	
+	Desde el plano normativo y profesional, el esquema de certificación ISTQB, particularmente en su extensión Test Automation Engineering v2.0, establece lineamientos que trascienden la simple implementación técnica. Se enfatiza la necesidad de definir una arquitectura de automatización coherente, seleccionar el enfoque adecuado según el contexto del sistema sujeto a prueba, gestionar riesgos asociados, asegurar la sostenibilidad del framework a largo plazo e integrar al flujo CI/CD.
+	
+	En entornos altamente regulados, la automatización adquiere además una dimensión estratégica. No solo contribuye a acelerar ciclos de validación, sino que permite generar evidencia repetible y verificable, disminuir la dependencia del error humano y fortalecer la confiabilidad de cada despliegue. La incorporación de patrones de diseño como Page Object Model y Screenplay \cite{screenplaydoc} mejora significativamente la mantenibilidad y escalabilidad de los marcos de trabajo de automatización de prueba, reduciendo la fragilidad ante cambios evolutivos del sistema.
+	
+	Las tendencias globales de Testing integran la gestión de requerimientos, la definición de escenarios, la ejecución automatizada, el análisis de resultados y la generación de métricas coexisten en una arquitectura cohesiva. Esta perspectiva evidencia que la automatización efectiva requiere una visión sistémica, orientada por principios de ingeniería, y no únicamente la adopción de herramientas.
+	
+	\section{Objetivos}
+	\subsection{Objetivo General}
+	Diseñar e implementar un marco arquitectónico de automatización de pruebas integrado al ciclo de vida ágil de desarrollo, orientado a la mitigación del riesgo operacional en sistemas core bancarios mediante la aplicación de principios de ingeniería de software y lineamientos del ISTQB Test Automation Engineering.
+	
+	\subsection{Objetivos Específicos}
+	
+	\begin{enumerate}
+		\item Aplicar los fundamentos de pruebas y automatización según ISTQB.
+		\item Evaluar el impacto de los diferentes riesgos operacionales que pueden ocurrir en sistemas bancarios.
+		\item Integrar la automatización al marco ágil Scrum y herramientas como Jira y XRAY.
+		\item Definir criterios de aceptación para construir scripts de automatización.
+		\item Diseñar la arquitectura del framework bajo el patrón Screenplay \cite{screenplaydoc} y principios SOLID.
+		\item Implementar componentes reutilizables aplicando Clean Code.
+		\item Integrar el framework al Continous Testing CI/CD.
+		\item Establecer el modelo de ejecución, seguimiento y publicación de resultados.
+		\item Evaluar métricas de calidad e impacto en la reducción de riesgo.
+	\end{enumerate}
+	
+	\newpage
+	
+	\chapter{Fundamentos de Calidad y Automatización en Entornos Ágiles}
+	
+	El aseguramiento de la calidad del software ha evolucionado de manera significativa en las últimas décadas. Inicialmente estaba considerada como una actividad post-desarrollo, pero actualmente esta constituye un proceso transversal que acompaña cada actividad del ciclo de vida. Esta evolución aportará mucho a los sistemas bancarios, ya que la confiabilidad pasa a ser de un atributo deseable a una condición obligatoria.
+	
+	En entornos bancarios, la calidad del software no solo impacta en la experiencia del usuario, sino también directamente en la estabilidad operativa, el cumplimiento normativo y la exposición al riesgo. Es por ello que la automatización de pruebas no puede abordarse como una iniciativa aislada, sino como parte de una estrategia integral de ingeniería.
+	
+	El presente capítulo desarrolla los fundamentos conceptuales que sustentan la propuesta de este trabajo, tomando como referencia el marco del ISTQB y contextualizándolo en entornos ágiles.
+	
+	\section{Conceptos fundamentales según ISTQB}
+	
+	El esquema de certificación del ISTQB ha contribuido a formalizar los conceptos de pruebas y calidad a nivel internacional. Su aporte principal no radica únicamente en definir técnicas, sino en establecer una base teórica que permita estructurar las actividades de prueba de forma metodológica.
+	
+	La prueba de software es un conjunto de actividades destinadas a proporcionar información objetiva sobre la calidad de un producto. La prueba no busca demostrar que el sistema funciona perfectamente, sino que busca reducir la incertidumbre respecto a su comportamiento.
+	
+	En sistemas bancarios, donde las transacciones procesan valores monetarios y datos sensibles, esta reducción de incertidumbre adquiere una dimensión crítica. Cada defecto no detectado representa una posible pérdida económica, una sanción regulatoria o un daño reputacional como banco.
+	
+	\subsection{Verificación y validación}
+	
+	Frecuentemente se utiliza ambos conceptos para explicar el funcionamiento correcto de un componente, sin embargo el ISTQB establece que son diferentes. 
+	
+	La \textbf{verificación} significa comprobar que el producto cumple con las especificaciones definidas; mientras que la \textbf{validación} se enfoca en determinar si el producto satisface las necesidades reales del negocio.
+	
+	En la práctica, esta distinción suele desdibujarse. Sin embargo, en entornos regulados resulta fundamental mantenerla clara. Un sistema puede cumplir formalmente con los requisitos documentados y, sin embargo, no alinearse con disposiciones regulatorias o expectativas operativas desde el lado del usuario.
+	
+	Desde una perspectiva ágil, ambos conceptos se integran de manera continua dentro de cada iteración. La revisión temprana de historias de usuario, los criterios de aceptación y la retroalimentación constante permiten incorporar verificación y validación como actividades iterativas y no como eventos aislados.
+	
+	\subsection{Objetivo de las Pruebas}
+	Según \cite{istqb} establece que los objetivos de las pruebas varían según el contexto del proyecto, pero generalmente incluyen:
+	\begin{itemize}
+		\item Detectar defectos antes de que los cambios realizados por los desarrolladores lleguen a producción.
+		\item Proporcionar información objetiva de las pruebas y cambios desplegados para la toma de decisiones.
+		\item Reducir el nivel de riesgo asociado a la implementación de cambios.
+		\item Generar confianza en la calidad del producto.
+		\item Cumplir requisitos regulatorios o contractuales. 
+	\end{itemize}
+	
+	El objetivo principal se orienta en mitigar los riesgos operacionales en el sector bancario realizando pruebas continuamente, reduciendo de esta manera la posibilidad de pérdidas derivadas de fallas en procesos, sistemas o controles internos.
+	
+	\subsection{Principios del Testing}
+	
+	\cite{istqb} establece siete principios fundamentales que guían la práctica del testing, ellos son:
+	
+	\begin{itemize}
+		\item Las pruebas muestran la presencia de defectos, no su ausencia.
+		\item La prueba exhaustiva es imposible.
+		\item La prueba temprana ahorra tiempo y costos.
+		\item Los defectos tienden a concentrarse en áreas específicas.
+		\item La paradoja del pesticida.
+		\item Las pruebas dependen del contexto.
+		\item La ausencia de errores es una falacia.
+	\end{itemize}
+	
+	\subsection{Proceso de Prueba}
+	El proceso de prueba definido por el ISTQB establece un conjunto estructurado de las siguientes actividades: 
+	\begin{figure}[H]
+		\centering
+		\begin{tikzpicture}[
+			node distance=0.7cm and 2.1cm,
+			every node/.style={font=\small},
+			process/.style={
+				rectangle,
+				draw=black,
+				thick,
+				minimum width=4cm,
+				minimum height=0.9cm,
+				align=center
+			},
+			arrow/.style={
+				thick,
+				-{Latex[length=3mm]}
+			}
+			]
+			
+			% Nodos principales
+			\node[process] (plan) {Planificación};
+			\node[process, below=of plan] (analysis) {Análisis};
+			\node[process, below=of analysis] (design) {Diseño};
+			\node[process, below=of design] (impl) {Implementación};
+			\node[process, below=of impl] (exec) {Ejecución};
+			\node[process, below=of exec] (eval) {Evaluación de criterios de salida};
+			\node[process, below=of eval] (closure) {Cierre};
+			
+			% Flechas verticales
+			\draw[arrow] (plan) -- (analysis);
+			\draw[arrow] (analysis) -- (design);
+			\draw[arrow] (design) -- (impl);
+			\draw[arrow] (impl) -- (exec);
+			\draw[arrow] (exec) -- (eval);
+			\draw[arrow] (eval) -- (closure);
+			
+			% Monitoreo transversal
+			\node[process, right=4cm of design, minimum width=4.2cm] (monitor)
+			{Monitoreo y Control \\ (Actividad transversal)};
+			
+			\draw[arrow] (monitor.west) -- ++(-2.5,0);
+			
+		\end{tikzpicture}
+		
+		Figura \ref{fig:proceso_istqb}
+		\caption{Proceso general de pruebas según ISTQB adaptado a un enfoque iterativo}
+		\label{fig:proceso_istqb}
+		
+	\end{figure}
+	
+	Permiten planificar, diseñar, ejecutar y cerrar formalmente las actividades de Testing. Estas actividades no necesariamente son secuenciales; pueden superponerse e iterarse, especialmente en entornos ágiles. A continuación, se describen brevemente sus ocho componentes principales:
+	
+	\begin{enumerate}
+		\item \textbf{Planificación de pruebas:} Mediante reuniones o mesas técnicas, en esta etapa se hace una estimación y planificación de las pruebas, se definen los objetivos, la forma de las pruebas, los recursos que se necesitarán, el calendario, criterios de entrada y salida y criterios de aceptación. Además se identifican los posibles riesgos a mitigar. A menudo esta actividad se planifica durante la \textit{Planificación Conjunta}.
+		
+		\item \textbf{Análisis de pruebas: } En esta etapa se busca identificar el objeto de prueba, se revisan los requisitos, historias de usuario asociadas, como resultado se tendrán establecidos los criterios de aceptación. 
+		
+		\item \textbf{Diseño de pruebas: }A partir de los criterios de aceptación identificados, se elaboran los casos de prueba, datos de prueba y escenarios que servirán para realizar la prueba. 
+		
+		\item \textbf{Monitoreo y control: } Implica realizar el seguimiento de las pruebas, como el total de casos ejecutados, el total de casos exitosos entre otras métricas. Esta actividad permite tomar decisiones cuando se enfrentan factores o riesgos externos.
+		
+		\item \textbf{Implementación: }Consiste en la preparación de casos de prueba y verificación del sistema sujeto a prueba, cuyo es fin es dejar todo preparado para la ejecución. En el caso de la automatización de pruebas, aquí se comienza a desarrollar los scripts de automatización.
+		
+		\item \textbf{Ejecución de pruebas: }Se ejecutan los casos de prueba definidos y se registran los resultados obtenidos. En el caso de automatización de pruebas se ejecuta el compilador que orquesta el juego de pruebas, los resultados se registran para su posterior revisión.
+		
+		\item \textbf{Evaluación de criterios de salida: }Se valida si se cumplieron los criterios de aceptación en las pruebas, deciden si se ejecutará el despliegue hacia el sistema en otros ambientes.
+		
+		\item \textbf{Cierre de pruebas: }En esta última etapa se generan los informes de pruebas para su posterior entrega.
+	\end{enumerate}
+	
+	El proceso de prueba, según el ISTQB, establece que en entornos ágiles estas actividades se integran de manera iterativa dentro de cada Sprint. La planificación, diseño, implementación y ejecución de pruebas se realizan de forma incremental, promoviendo retroalimentación temprana y validación continua del producto.
+	
+	\section{Defectos, fallos y errores}
+	
+	De acuerdo con la terminología establecida por ISTQB, estos términos describen momentos distintos en las actividades pre-prueba, durante la prueba o post-prueba.
+	
+	Estas se describen a continuación:
+	\begin{itemize}
+		\item Un \textbf{error} corresponde a una acción humana incorrecta realizada por el desarrollador. Puede originarse durante la interpretación de un requerimiento, el diseño de una solución o la implementación del código y no siempre se manifiestan inmediatamente.
+		\item Un \textbf{defecto} (también denominado bug) es la manifestación del error humano percibido o detectado. Puede localizarse en el código fuente, en un documento de especificación o en una configuración. El defecto existe aunque el sistema aún no haya sido ejecutado.
+		\item Un \textbf{fallo} se produce cuando un defecto se ejecuta y genera un comportamiento distinto al esperado. Es decir, el fallo es la manifestación externa del defecto durante la operación del sistema.
+	\end{itemize}
+	
+	Esta distinción permite comprender que las pruebas no eliminan errores humanos, sino que buscan identificar defectos antes de que estos se transformen en fallos en producción.
+	
+	\begin{figure}[ht]
+		\centering
+		\begin{tikzpicture}[
+			node distance=4cm,
+			box/.style={
+				draw,
+				rectangle,
+				minimum width=5cm,
+				minimum height=1.5cm,
+				align=center
+			}
+			]
+			
+			\node[box] (error) {Error\\\small Acción humana \\ incorrecta};
+			\node[box, right of=error] (defecto) {Defecto\\\small Anomalía en el \\ componente};
+			\node[box, right of=defecto] (fallo) {Fallo\\\small Comportamiento \\ incorrecto};
+			
+			\draw[-latex, thick] (defecto) -- (error);
+			\draw[-latex, thick] (fallo) -- (defecto);
+			
+			
+		\end{tikzpicture}
+		\\
+		Figura \ref{fig:error_defecto_fallo}
+		\caption{Relación causal entre error, defecto y fallo}
+		\label{fig:error_defecto_fallo}
+	\end{figure}
+	
+	En un marco ágil, la identificación temprana de defectos adquiere especial relevancia debido a los cortos ciclos de entrega de producto. Las pruebas unitarias permiten detectar defectos en etapas tempranas de construcción, mientras que las pruebas de integración y sistema contribuyen a identificar interacciones incorrectas entre componentes.
+	
+	Cuando un defecto no es detectado dentro del Sprint y alcanza un entorno productivo, el fallo resultante puede derivar en incidentes operacionales que conllevan a multas económicas, falta por incumplimiento normativo o reinversión de personal técnico. Es por la razón anterior que la disciplina de pruebas no debe entenderse solo como una actividad técnica, sino como un mecanismo preventivo de control del riesgo.
+	
+	Actualmente existen herramientas de gestión de incidencias que permiten mantener trazabilidad entre el requerimiento original, el caso de prueba asociado y el defecto identificado, fortaleciendo el proceso de calidad y realizando una correcta gestión de defectos,
+	
+	
+	\section{Niveles y Tipos de Prueba en un entorno ágil}
+	
+	\subsection{Niveles de Prueba}
+	Los niveles de prueba permiten identificar el alcance sobre el cual se ejecuta la validación.
+	
+	\begin{itemize}
+		\item \textbf{Pruebas Unitarias o de Componentes}
+		
+		Se enfocan en validar componentes individuales sin integración entre otros componentes o sistemas, suelen ser responsabilidad directa de los desarrolladores. En entornos ágiles, desarrollar scripts de automatización es técnicamente valioso, pues constituyen la base para sostener cambios frecuentes y agilizan el proceso de validación de pruebas, evitando así la necesidad de desarrollar código en etapas tardías.
+		
+		\item \textbf{Pruebas de Integración de Componentes}
+		
+		Validan la interacción entre distintos componentes.  En este nivel de pruebas ejecutar scripts de automatización podría agilizar considerablemente las pruebas.
+		
+		\item \textbf{Pruebas de Sistema}
+		
+		Evalúan el comportamiento completo del sistema sujeto a prueba en condiciones controladas. Aquí se validan flujos completos, reglas de negocio complejas y requisitos no funcionales. En este tipo de prueba también se pueden realizar pruebas de integración de sistemas, cuyo nivel cobra especial relevancia debido a la deoendencia con servicios externos, sistemas contables o plataformas regulatorias.
+		
+		\item \textbf{Pruebas de Aceptación}
+		
+		Es la prueba realizada por el usuario final. En Scrum, esta validación se dá en el \textit{Sprint Review}, donde el producto final es inspeccionado por los interesados.
+		
+	\end{itemize}
+	
+	\begin{figure}[h]
+		\centering
+		\begin{tikzpicture}
+			% Triángulo con base más ancha
+			\draw (0,0) -- (16,0) -- (8,5) -- cycle;
+			
+			% Líneas horizontales proporcionales
+			\draw (1.58,1) -- (14.42,1);
+			\draw (3.19,2) -- (12.81,2);
+			\draw (4.78,3) -- (11.22,3);
+			
+			% Textos centrados en cada nivel
+			\node at (8,0.5) {Pruebas Unitarias};
+			\node at (8,1.5) {Pruebas de Integración};
+			\node at (8,2.5) {Pruebas de Sistema};
+			\node at (8,3.5) {Pruebas de Aceptación};
+		\end{tikzpicture}
+		
+		Figura \ref{fig:piramide_pruebas}
+		\caption{Representación conceptual de la pirámide de pruebas}
+		\label{fig:piramide_pruebas}
+		
+	\end{figure}	
+	
+	La Figura \ref{fig:piramide_pruebas} ilustra la clasificación conceptual de los niveles de prueba. La amplitud de la base no necesariamente nos indica volumen real, sino jerarquía dentro del proceso de la prueba.	
+	
+	\begin{figure}[htbp]
+		\centering
+		\begin{tikzpicture}
+			
+			% Base - Unitarias
+			\draw[fill=gray!20] (0,0) -- (10,0) -- (9,1.5) -- (1,1.5) -- cycle;
+			\node at (5,0.7) {Pruebas Unitarias};
+			
+			% Medio - Integración
+			\draw[fill=gray!35] (1,1.5) -- (9,1.5) -- (8.2,2.7) -- (1.8,2.7) -- cycle;
+			\node at (5,2) {Pruebas de Integración};
+			
+			% Cima - UI/E2E
+			\draw[fill=gray!50] (1.8,2.7) -- (8.2,2.7) -- (7.6,3.6) -- (2.4,3.6) -- cycle;
+			\node at (5,3.1) {Pruebas End-to-End/UI};
+			
+		\end{tikzpicture}
+		\\
+		Figura \ref{fig:piramide_testing_agil}
+		\caption{Distribución recomendada de niveles de prueba en entornos ágiles}
+		\label{fig:piramide_testing_agil}
+	\end{figure}	
+	
+	Como se aprecia en la Figura \ref{fig:piramide_testing_agil}, en entornos ágiles se prioriza una mayor proporción de pruebas unitarias automatizadas, seguidas por pruebas de integración y, en menor medida, pruebas E2E, debido a su mayor costo y complejidad de mantenimiento.
+	
+	\subsection{Tipos de Prueba}
+	
+	De lo explicado anteriormente, resumimos que los niveles de prueba determinan el alcance estructural de la prueba, en cambio, los tipos de prueba, definen el atributo evaluado.
+	
+	\begin{itemize}
+		\item \textbf{Pruebas Funcionales }
+		
+		Verifican el cumplimiento de los criterios de aceptación definidos. En sistemas bancarios, incluyen validaciones como las siguientes:
+		\begin{itemize}
+			\item Transacciones
+			\item Operaciones monetarias con tipo de cambio
+			\item Procesamiento de documentos
+			\item Cuentas bancarias
+			\item Número de cheques
+			\item Fondos mutuos
+			\item Tarjetas de crédito o débito
+			\item Registros de datos en otros sistemas
+			\item Cálculos de intereses
+		\end{itemize}
+		
+		En este tipo de pruebas se observa el comportamiento del sistema sujeto a prueba (pruebas E2E), en la mayoría de casos desde el Frontend, como botones, campos de texto, popup's y el flujo o transacción procesada se completa correctamente dado que es la vista que va a percibir el usuario final.
+		
+		\item \textbf{Pruebas No Funcionales}
+		
+		Verifican el comportamiento no funcional del sistema sujeto a prueba, como el desempeño o eficiencia. Entre los más relevantes se encuentran:
+		
+		\begin{itemize}
+			\item Rendimiento
+			\item Seguridad
+			\item Usabilidad
+			\item Resistencia
+			\item Confiabilidad
+			\item Resiliencia
+		\end{itemize}
+		
+		En el caso del sector bancario a menudo se realizan pruebas de rendimiento (estrés, picos, de carga), a diferencia de las pruebas funcionales que se concentra en el Frontend, en este tipo de pruebas a menudo se concentra en el Backend.
+		
+		\item \textbf{Pruebas de Regresión}
+		
+		Es un tipo de prueba que valida que los cambios desplegados en la nueva versión del sistema sujeto a prueba no impacte en otros componentes. En contextos ágiles, su automatización se convierte en un rol especial para mantener ciclos de entrega sostenibles.
+		
+	\end{itemize}
+	
+	Existen otras pruebas que se aplican en entornos ágiles que son las de seguridad y usabilidad, las presentamos a través de la siguiente tabla.
+	
+	\begin{table}[h]
+		\centering
+		\caption{Tipos de prueba en entornos ágiles}
+		\begin{tabular}{|p{4.3cm}|p{6cm}|p{6cm}|}
+			\hline
+			\textbf{Tipo de Prueba} & \textbf{Enfoque} & \textbf{Automatización} \\
+			\hline
+			Pruebas Funcionales & Validación de requisitos y criterios de aceptación & Alta automatización en regresión \\
+			\hline
+			Pruebas de Regresión & Revalidación tras cambios & Altamente automatizable \\
+			\hline
+			Pruebas de Rendimiento & Evaluación de tiempos de respuesta y carga & Automatizable con herramientas especializadas \\
+			\hline
+			Pruebas de Seguridad & Identificación de vulnerabilidades & Parcialmente automatizable \\
+			\hline
+			Pruebas de Usabilidad & Evaluación de experiencia de usuario & Principalmente manual \\
+			\hline
+		\end{tabular}
+	\end{table}
+	
+	
+	
+	\section{Principios de Automatización de Pruebas (ISTQB TAE 2.0)}
+	
+	\subsection{Concepto y objetivos de la automatización}
+	
+	La automatización de pruebas puede definirse como el uso de herramientas y código para diseñar, ejecutar y mantener pruebas de forma repetible, reduciendo de esta manera la intervención manual directa. No obstante, esta definición operativa resulta incompleta si se limita la ejecución de scripts. 
+	
+	El esquema de certificación ISTQB Certified Tester Advanced Level – Test Automation Engineering (CTAL-TAE 2.0) enfatiza que la automatización no debe abordarse como un conjunto de casos automatizados aislados, sino como una solución sostenible integrada al ciclo de vida de desarrollo software. Esta idea implica evaluar la viabilidad de automatización, definir una arquitectura adecuada, gestionar riesgos técnicos y asegurar la mantenibilidad del framework a largo plazo.
+	
+	Los objetivos de la automatización en el plano operativo, busca reducir el tiempo de ejecución de pruebas recurrentes, particularmente en escenarios de regresión. En el sector bancario, uno de los objetivos principales son el de contribuir a disminuir la probabilidad de fallos en producción, reduciendo de esta manera diferentes riesgos que puedan ocurrir en producción.
+	
+	\subsection{Ventajas, desventajas y limitaciones de la automatización}
+	
+	La adopción de la automatización de pruebas ofrece ventanas, descentajas y limitaciones, en el sector bancario se consideran las siguientes:
+	
+	\begin{itemize}
+		\item \textbf{Ventajas}:
+		\begin{itemize}
+			\item Un juego de pruebas automatizadas puede ejecutarse múltiples veces bajo las mismas condiciones, reduciendo el esfuerzo al implementar nuevos casos de prueba ante los que ya existen.
+			\item Agiliza la etapa de las pruebas al ejecutar simultáneamente más de un probador.
+			\item Permite ejecutar pruebas que manualmente es imposible de probar, por ejemplo al realizar una prueba de estrés con 50 usuarios cuando sólo se disponen de 5 usuarios reales.
+			\item Es menos perceptible a cometer errores humanos, pues las pruebas están desarrolladas mediante código programado.
+		\end{itemize}
+		\item \textbf{Desventajas}:
+		\begin{itemize}
+			\item Requiere ordenadores con buenos recursos para ejecutar automatizaciones sostenibles.
+			\item Personal técnico requerido y capacitado para poder mantener el framework de automatización, es decir, necesita de una inversión técnica.
+		\end{itemize}
+		\item \textbf{Limitaciones}:
+		\begin{itemize}
+			\item Sólo ejecutan código, es decir realizan las pruebas conforme han sido desarrolladas.
+			\item No tiene visión crítica para validar más allá de lo que el usuario puede identificar.
+		\end{itemize}
+	\end{itemize}
+	
+	\subsection{Evaluación y preparación para la Automatización de pruebas}
+	Todos los sistemas para los que van a someterse a pruebas deben requerir un aspecto fundamental conocido como la \textbf{capacidad de ser probado} (testability). Esta capacidad de ser probado establece que todo sistema sujeto a prueba debe tener estas 2 condiciones:
+	
+	\begin{itemize}
+		\item \textbf{Controlabilidad}: Esta propiedad establece que el sistema sujeto a prueba puede ser controlado por un usuario, es decir, el usuario tiene la libertad de simular clicks, escrituras en campos de textos, marcación de checkbox, radio buttons, selección de combo box, debe tener una arquitectura capaz de soportarla.
+		\item \textbf{Observabilidad}: Esta propiedad establece que el sistema sujeto a prueba pueda proporcionar resultados o comportamientos esperados ante ciertas acciones realizadas sobre él, como por ejemplo obtener un mensaje esperado, validar la existencia de un popup, obtener el cambio de un número, entre otros.
+	\end{itemize}
+	
+	\subsection{Entornos de automatización de pruebas}
+	
+	La automatización de pruebas requiere ejecutarse en diferentes entornos dentro del ciclo de vida del desarrollo de software, pues no se puede probar directamente en producción un cambio que no se sabe si alterará los flujos de negocio estándar. Cada uno de estos ambientes cumple un propósito específico y permite validar el comportamiento del sistema bajo condiciones progresivamente más cercanas al entorno real de operación.
+	
+	El correcto uso de estos entornos permite detectar defectos de manera temprana, reducir riesgos en etapas posteriores y garantizar que la automatización produzca resultados confiables y reproducibles.
+	
+	\subsubsection{Entorno de Desarrollo}
+	
+	Es el entorno donde los desarrolladores construyen y modifican el código fuente del sistema. En este ambiente se realizan pruebas unitarias automatizadas que validan el correcto funcionamiento de componentes individuales del software.
+	
+	Las pruebas ejecutadas en este nivel suelen integrarse directamente con el código del desarrollador y se ejecutan con alta frecuencia durante la implementación de nuevas funcionalidades, pero también pueden ser implementadas en un framework de automatización de pruebas a medida que van completando los componentes.
+	
+	\subsubsection{Entorno de Construcción}
+	
+	Comúnmente conocido como \textit{build environment}, se encarga de compilar el código fuente, resolver dependencias y generar artefactos ejecutables del sistema sujeto a prueba. Se utiliza con mucha frecuencia en proyectos con ecosistemas CI/CD. Las pruebas automatizadas validan la integridad del sistema sujeto a prueba después de la compilación.
+	
+	La ejecución de pruebas en este entorno permite identificar rápidamente errores de integración o fallos introducidos durante el proceso de construcción del sistema sujeto a prueba.
+	
+	\subsubsection{Entorno de Integración}
+	
+	Este entorno tiene como objetivo validar la interacción entre distintos módulos o componentes del sistema. En este ambiente se ejecutan pruebas de integración automatizadas que verifican que los componentes funcionen correctamente en conjunto, también se ejecutan pruebas no funcionales.
+	
+	Este entorno resulta especialmente relevante en el sector bancario, pues poseen arquitecturas basadas en microservicios o sistemas distribuidos.
+	
+	En este entorno se podría ejecutar un juego de pruebas totalmente automatizado y monitorear el proceso.
+	
+	\subsubsection{Entorno de Preproducción}
+	
+	El entorno de preproducción busca replicar, en la mayor medida posible, las condiciones del sistema en producción. En este ambiente se ejecutan pruebas de aceptación, en menor proporción al entorno de integración.
+	
+	En este entorno se concentra mucho las pruebas no funcionales, como las de rendimiento, de carga, picos o resistencia, pues se busca evaluar el desempeño de este entorno por su mayor parecido a producción.
+	
+	La finalidad de estas pruebas es validar que el sistema completo funcione correctamente antes de su liberación al entorno productivo, también requiere ser monitoreado.
+	
+	\subsubsection{Entorno de Producción}
+	
+	El entorno de producción corresponde al ambiente donde el sistema es utilizado por los usuarios finales. Aunque tradicionalmente las pruebas no se ejecutan directamente en producción, algunas organizaciones implementan mecanismos controlados como monitoreo automatizado, pruebas sintéticas o verificaciones post-despliegue.
+	
+	Estas técnicas permiten detectar problemas operativos tempranamente y asegurar la continuidad del servicio.
+	
+	\begin{table}[h]
+		\centering
+		\caption{Entornos utilizados en la automatización de pruebas}
+		\label{tab:entornos_automatizacion}
+		
+		\begin{tabular}{|p{4cm}|p{8cm}|}
+			\hline
+			\textbf{Entorno} & \textbf{Propósito} \\ \hline
+			
+			Desarrollo & Validación temprana de componentes individuales mediante pruebas unitarias automatizadas. \\ \hline
+			
+			Construcción & Compilación del sistema y verificación básica de integridad mediante pruebas automatizadas. \\ \hline
+			
+			Integración & Pruebas entre distintos módulos o servicios del sistema y también pruebas no funcionales. \\ \hline
+			
+			Preproducción & Ejecución de pruebas de aceptación y no funcionales en un ambiente similar a producción. \\ \hline
+			
+			Producción & Monitoreo del sistema en operación y ejecución de verificaciones automatizadas. \\ \hline
+			
+		\end{tabular}
+		
+	\end{table}	
+	
+	\subsection{Arquitectura de Automatización de Pruebas}
+	
+	Una arquitectura bien definida establece la estructura y diseño técnico del framework, separa responsabilidades entre componentes y facilita la reutilización de código. Este enfoque permite que la automatización evolucione junto con el sistema sin deteriorar su mantenibilidad.
+	
+	De acuerdo con \cite{baumgartner2022test} existen 3 capacidades esenciales que definen la arquitectura de un framework:
+	
+	\begin{figure}[H]
+		\centering
+		
+		\begin{tikzpicture}[
+			node distance=2cm,
+			every node/.style={draw, rectangle, rounded corners, align=center}
+			]
+			
+			\node (tests) {Guiones de Prueba};
+			\node (logic) [below of=tests] {Lógica de Negocio};
+			\node (base) [below of=logic] {Librerías Base};
+			\draw[doublearrow] (tests) -- (logic);
+			\draw[doublearrow] (logic) -- (base);
+			
+		\end{tikzpicture}
+		
+		Figura \ref{fig:capas_automatizacion}
+		\caption{Capas conceptuales de una solución de automatización de pruebas}
+		\label{fig:capas_automatizacion}
+		
+	\end{figure}
+	
+	\begin{itemize}
+		\item \textbf{Guiones de Prueba}: Esta capa aborda las líneas de código o instrucción que se convertirá en lenguaje máquina en acciones ejecutables, el enfoque utilizado frecuentemente para el sector bancario es el \textit{Desarrollo Guiado por Comportamiento (BDD)} en el que se formulan criterios de aceptación y pasos de prueba en lenguaje natural, con datos completamente parametrizables que permiten reutilizar datos y guiones de prueba existentes.
+		\item \textbf{Lógica de Negocio}: Esta capa aborda todos los archivos, clases, interfaces, métodos, constructores y variables que se utilizarán específicamente en un sistema sujeto a prueba específico, como transacciones, búsqueda de monedas, conversión de monedas, obtención de precios, entre otros.
+		\item \textbf{Librerías Base}: Esta capa aborda todos los archivos o clases que necesita un framework de automatización de pruebas para su correcta ejecución, se encarga de verificar el correcto funcionamiento mediante:
+		\begin{itemize}
+			\item Uso de scripts que verifican el driver del navegador.
+			\item Scripts que preparan el navegador de automatización.
+			\item Archivo que prepara todas las dependencias o librerías externas que necesita el framework.
+			\item Archivos de configuraciones.
+			\item Métodos auxiliares que pueden ayudar al correcto funcionamiento de un caso de prueba, como por ejemplo una clase que controla las variables de entorno con un método que encripta datos sensibles como claves de usuario.
+		\end{itemize}
+		Una diferencia principal entre la Capa de Lógica de Negocio y Librerías Base es que las librerías base permite que puedas reutilizar todos los componentes de esta capa en múltiples sistemas sujetos a prueba, lo cual facilita su reutilización.
+	\end{itemize}		
+	
+	
+	\subsection{Riesgos asociados a la automatización}
+	
+	A pesar de sus beneficios, la automatización introduce nuevos riesgos técnicos que deben gestionarse adecuadamente. En el sector bancario y específicamente en el marco ágil, las regresiones se ejecutan diariamente y están en constante actividad, por ende el papel de las pruebas es esencial. Se pueden presentar los siguientes riesgos:
+	\begin{itemize}
+		\item Construir scripts de prueba que son frágiles, es decir, un pequeño cambio realizado en el sistema sujeto a prueba desencadena fallos en el script de prueba, especialmente cuando la automatización depende excesivamente de elementos de interfaz susceptibles a cambios frecuentes, este riesgo provoca mayor inversión técnica y tiempo.
+		\item Si los criterios de aceptación definidos son ambiguos o no son claros, puede conllevar a construir guiones de prueba que validen comportamientos diferentes a los esperados.
+		\item El nivel de personal contratado para el proyecto y para los objetivos de éste deben ser acordes a la realidad que exige el proyecto.	
+	\end{itemize}
+	
+	\subsection{Automatización de Pruebas en Pipelines CI/CD}
+	
+	Un \textit{pipeline} es una secuencia automatizada de procesos que permite integrar, construir, probar y desplegar componentes de software dentro del ciclo de vida de desarrollo continuo (CI/CD). En este contexto, los \textit{builds} representan las versiones generadas del sistema a partir del código fuente, las cuales son sometidas a validaciones automáticas antes de su promoción a entornos superiores.
+	
+	La automatización de pruebas forma parte integral de estos pipelines, permitiendo validar de manera continua la calidad de los cambios introducidos. Su incorporación contribuye a reducir los tiempos de entrega, mejorar la confiabilidad del software y facilitar la detección temprana de defectos. Los pipelines de prueba se ejecutan sobre los distintos entornos descritos en el Capítulo 2.4.4, manteniendo coherencia con el tipo y nivel de pruebas definidos.
+	
+	En el contexto de CI/CD, existen dos enfoques principales para la ejecución de pruebas automatizadas dentro del pipeline, los cuales determinan el nivel de control sobre la calidad del despliegue:
+	
+	\begin{enumerate}
+		\item \textbf{Pipeline de pruebas independiente del despliegue}: En este enfoque, la ejecución de pruebas no condiciona el despliegue. El pipeline de pruebas se ejecuta posteriormente a un despliegue exitoso. En caso de fallas, la reversión del cambio debe realizarse de manera manual.
+		
+		\item \textbf{Pipeline de pruebas dependiente del despliegue}: En este enfoque, las pruebas automatizadas actúan como una puerta de calidad. El despliegue queda condicionado al resultado de las pruebas, de modo que, ante una falla, el sistema puede revertir automáticamente los cambios realizados.
+	\end{enumerate}
+	
+	Ambos enfoques presentan ventajas y limitaciones. La selección de uno u otro dependerá del nivel de criticidad del sistema, el impacto del cambio y la estrategia de gestión de riesgos definida por el equipo técnico.
+	
+	\begin{figure}[H]
+		\centering
+		\begin{tikzpicture}[
+			node distance=3cm,
+			every node/.style={draw, rectangle, rounded corners, align=center, minimum width=3cm, minimum height=1cm}
+			]
+			
+			% -------------------------
+			% Pipeline Independiente
+			% -------------------------
+			\node (build1) at (0,0) {Build};
+			\node (deploy1) [below of=build1] {Deploy};
+			\node (test1) [below of=deploy1] {Tests};
+			
+			% Rollback más abajo (no al costado)
+			\node (manual) [below=2cm of test1] {Rollback Manual};
+			
+			\draw[arrow, thick] (build1) -- (deploy1);
+			\draw[arrow, thick] (deploy1) -- (test1);
+			\draw[arrow, thick] (test1) -- node[right, pos=0.5] {Falla} (manual);
+			
+			\node[above=0.5cm of build1, draw=none] {\textbf{Pipeline Independiente}};
+			
+			% -------------------------
+			% Pipeline Dependiente
+			% -------------------------
+			\node (build2) at (8,0) {Build};
+			\node (deploy2) [below of=build2] {Deploy};
+			\node (test2) [below of=deploy2] {Tests};
+			\node (decision) [below of=test2, diamond, aspect=2, draw] {OK?};
+			
+			\node (success) [below left=1.5cm and 1.5cm of decision] {Release};
+			\node (rollback) [below right=1.5cm and 1.5cm of decision] {Rollback Automatico};
+			
+			\draw[arrow, thick] (build2) -- (deploy2);
+			\draw[arrow, thick] (deploy2) -- (test2);
+			\draw[arrow, thick] (test2) -- (decision);
+			
+			\draw[arrow, thick] (decision) -- node[above left, pos=0.6] {Si} (success);
+			\draw[arrow, thick] (decision) -- node[above right, pos=0.6] {No} (rollback);
+			
+			\node[above=0.5cm of build2, draw=none] {\textbf{Pipeline Dependiente}};
+			
+		\end{tikzpicture}
+		\caption{Comparacion entre pipelines de prueba independientes y dependientes}
+	\end{figure}
+	
+	
+	\subsection{Registro y suministro de información de la automatización}
+	
+	La solución de automatización de la prueba necesita proveer información en tiempo real sobre lo que está ejecutándose, a fin de que el probador pueda identificar posibles errores que puedan desatarse, entre ellos se incluyen:
+	\begin{itemize}
+		\item Registros del usuario
+		\item Registros de procesamiento de dinero
+		\item Registros del tipo de moneda
+		\item Registros del servidor o ambiente en el que se ejecutan las pruebas
+		\item Registros de textos escritos en campos de textos.
+		\item Registros de botones identificados
+		\item Registros de visibilidad de elementos
+		\item Registros del navegador
+		\item Registros de tiempo de ejecución
+	\end{itemize}
+	
+	Cuando se desata un fallo en la prueba se debe revisar primero los resultados de la solución de automatización de la prueba. Si en la inspección de la información no se encuentra el defecto, se debe revisar los resultados del sistema sujeto a prueba.
+	
+	La disponibilidad oportuna de estas informaciones permiten detectar problemas tempranamente y priorizar defectos críticos en el sistema sujeto a prueba.
+	
+	\subsection{Verificación de la Automatización de pruebas}
+	
+	Implica evaluar diversos aspectos, como la estabilidad de los scripts, la confiabilidad de los resultados obtenidos y la cobertura de los escenarios definidos en la estrategia de pruebas.
+	
+	Entre las prácticas comunes para verificar la automatización se encuentran:
+	\begin{itemize}
+		\item Revisiones de código de los scripts.
+		\item Ejecución controlada de pruebas en distintos entornos
+		\item Comparación de resultados entre ejecuciones automatizadas y pruebas manuales.
+		\item Sistema sujeto a prueba activo
+	\end{itemize}
+	
+	Este proceso permite identificar scripts defectuosos, detectar falsos positivos o falsos negativos y asegurar que el framework de automatización continúe siendo una herramienta confiable dentro del proceso de aseguramiento de calidad.
+	
+	\subsection{Mejora continua de la automatización}
+	
+	A medida que el sistema sujeto a prueba madura, los scripts automatizados también deben ajustarse para mantener su utilidad y efectividad.
+	
+	La mejora continua consiste en revisar periódicamente la arquitectura del framework, optimizar los tiempos de ejecución, eliminar duplicaciones de código y actualizar los escenarios de prueba cuando se introducen nuevas funcionalidades.
+	
+	En entornos ágiles, estas mejoras suelen discutirse durante las retrospectivas del equipo, donde se analizan las prácticas técnicas adoptadas durante el\textit{Sprint} y se identifican oportunidades de optimización.
+	
+	Adoptar una cultura de mejora continua permite mantener la sostenibilidad de la automatización a largo plazo y evitar que el framework se convierta en una fuente de deuda técnica.
+	
+	Recientes avances tecnológicos establecen que existen mecanismos de Inteligencia Artificial que pueden beneficiar a las pruebas automatizadas, como regresiones, automatización de desarrollo de scripts de prueba, generación de datos de prueba a gran escala, creación de casos de prueba, elección de criterios de aceptación, identificación de defectos en las pruebas estáticas, entre otros.
+	
+	\section{Riesgo Operacional en Sistemas Bancarios}
+	
+	Se entiende por \textbf{riesgo operacional} a la posibilidad de generar pérdidas derivadas de fallas en los procesos internos, errores humanos, deficiencias tecnológicas o eventos externos que afectan el funcionamiento natural de las operaciones.
+	
+	En sistemas bancarios modernos, este tipo de riesgo adquiere una relevancia particular, ya que una parte significativa de las operaciones financieras se encuentra soportada por sistemas complejos que procesan grandes volúmenes de transacciones en tiempo real. Sistemas como plataformas de pagos, servicios digitales y aplicaciones móviles deben operar de manera continua, manteniendo en todo momento del día la disponibilidad, integridad de datos y seguridad de la información.
+	
+	Los incidentes relacionados con sistemas informáticos en el sector financiero pueden manifestarse de diversas formas. Por ejemplo, errores en el cálculo de saldos, fallas en la conciliación de transacciones, interrupciones en servicios digitales o inconsistencias en la integridad de los datos. Situaciones de este tipo no solo afectan la experiencia del cliente, sino que también pueden generar pérdidas económicas, sanciones regulatorias y daños reputacionales para la institución.
+	
+	En este escenario, el aseguramiento de la calidad del software se convierte en un elemento clave dentro de la gestión del riesgo operacional. Las pruebas de software permiten identificar defectos antes de que los sistemas sean liberados a producción, reduciendo así la probabilidad de fallos que puedan impactar los procesos financieros. Sin embargo, en entornos donde las actualizaciones de software son frecuentes y los ciclos de desarrollo se han acelerado considerablemente, las pruebas manuales resultan insuficientes para cubrir de manera eficiente todos los escenarios críticos.
+	
+	Por esta razón, las estrategias de automatización de pruebas han adquirido un rol cada vez más importante en la gestión tecnológica de las instituciones financieras. La automatización permite ejecutar pruebas de manera repetible, consistente y a mayor velocidad, facilitando la detección temprana de defectos y contribuyendo a mejorar la confiabilidad de los sistemas.
+	
+	Asimismo, la automatización fortalece la trazabilidad del proceso de validación, ya que permite registrar de forma sistemática las evidencias de ejecución, los resultados obtenidos y las condiciones bajo las cuales se realizaron las pruebas. Esta información resulta especialmente relevante en contextos donde las auditorías tecnológicas y regulatorias exigen demostrar que los sistemas han sido adecuadamente verificados antes de su puesta en producción.
+	
+	Desde esta perspectiva, la automatización de pruebas no debe entenderse únicamente como una práctica orientada a mejorar la eficiencia del proceso de testing, sino también como un mecanismo que contribuye a reducir la exposición al riesgo operacional en sistemas críticos. Cuando se implementa sobre una arquitectura adecuada y bajo principios de ingeniería de software, la automatización permite construir un proceso de validación más robusto, repetible y alineado con los requerimientos de control que caracterizan al sector financiero.
+	
+	En consecuencia, el diseño de marcos de automatización estructurados, integrados al ciclo de vida del desarrollo de software y apoyados por herramientas de gestión y trazabilidad, se posiciona como una estrategia fundamental para fortalecer la gobernanza tecnológica y garantizar la confiabilidad de los sistemas bancarios.
+	
+	\begin{figure}[htbp]
+		\centering
+		
+		\begin{tikzpicture}[
+			node distance=2cm,
+			every node/.style={draw, rectangle, rounded corners, align=center}
+			]
+			
+			\node (dev) {Cambio de software};
+			\node (def) [below of=dev] {Defecto en el sistema};
+			\node (fail) [below of=def] {Fallo en producción};
+			\node (risk) [below of=fail] {Impacto operacional};
+			
+			\draw[arrow] (dev) -- (def);
+			\draw[arrow] (def) -- (fail);
+			\draw[arrow] (fail) -- (risk);
+			
+		\end{tikzpicture}
+		
+		\caption{Relación entre defectos de software y riesgo operacional}
+		\label{fig:riesgo_operacional}
+		
+	\end{figure}
+	
+	\section{Marco Ágil y Gestión de Pruebas}
+	
+	Los marcos ágiles proponen ciclos de trabajo cortos, iterativos e incrementales que permiten responder de manera más eficiente a los cambios en los requerimientos del negocio.
+	
+	En este contexto, la gestión de pruebas en lugar de concentrarse únicamente en etapas finales del ciclo de desarrollo, las actividades de verificación y validación se integran de forma continua dentro de cada iteración del proyecto. Este enfoque permite identificar defectos de manera temprana, reducir el costo de corrección y mejorar progresivamente la calidad del producto.
+	
+	Uno de los marcos de trabajo ágiles más adoptados en la industria del software es \textit{Scrum} \cite{trigas2012metodologia}. Su popularidad se debe, en gran medida, a la simplicidad de su estructura y a su capacidad para organizar el trabajo de equipos multidisciplinarios orientados a la entrega continua de valor.
+	
+	Dentro de entornos ágiles, el rol de las pruebas adquiere un enfoque estratégico. Los equipos de calidad trabajan colaborativamente con desarrolladores, analistas y responsables de negocio, participando en todo momento en la definición de criterios de aceptación, la elaboración de escenarios de prueba y la validación de los incrementos entregados en cada iteración.
+	
+	Asimismo, la integración de prácticas de automatización de pruebas dentro del flujo de trabajo ágil permite mantener la estabilidad del sistema a medida que se incorporan nuevos cambios. De esta manera, las pruebas automatizadas se convierten en un mecanismo que facilita la retroalimentación rápida y contribuye a la confiabilidad del proceso de entrega continua.
+	
+	En las siguientes secciones se describen los elementos fundamentales del marco Scrum, incluyendo sus roles, eventos y artefactos, así como su relación con la gestión de pruebas dentro de equipos ágiles.
+	
+	\subsection{Scrum: Roles, Eventos y Artefactos}
+	
+	\textit{Scrum} \cite{trigas2012metodologia} es un marco de trabajo ágil diseñado para facilitar el desarrollo de productos complejos mediante ciclos iterativos denominados \textit{Sprints}. Cada sprint tiene una duración limitada, generalmente entre una y cuatro semanas, en nuestro caso es de 2 semanas exactamente, durante las cuales el equipo trabaja en la construcción de un incremento funcional del producto.
+	
+	La estructura de \textit{Scrum} \cite{trigas2012metodologia} se fundamenta en tres pilares principales: transparencia, inspección y adaptación. Estos principios permiten que los equipos revisen constantemente el estado del producto y ajusten sus actividades con base en la retroalimentación obtenida durante el proceso de desarrollo.
+	
+	Para facilitar su aplicación, \textit{Scrum} \cite{trigas2012metodologia} define tres componentes fundamentales: roles, eventos y artefactos. Estos elementos establecen la forma en que los equipos organizan su trabajo, coordinan las actividades y gestionan la información del proyecto.
+	
+	\subsubsection{Roles en Scrum aplicados al Sector Bancario}
+	
+	\textit{Scrum} \cite{trigas2012metodologia} define tres roles principales dentro del equipo TI:
+	
+	\begin{itemize}
+		
+		\item \textbf{Product Owner}
+		
+		Es responsable del producto, es la cara del usuario final, proporciona la validación final del producto desarrollado por el equpo técnico. Es el responsable de definir los requerimientos del negocio de forma clara y objetiva y la persona responsable que aprueba los pases a producción previamente completadas todas las validaciones funcionales durante el pase
+		.
+		
+		\item \textbf{Scrum Master}
+		
+		Es el responsable de proveer todas las herramientas necesarias y accesos corporativos durante todo el proceso Scrum. Su función consiste en asegurar que el equipo comprenda y aplique correctamente las buenas prácticas del marco ágil, eliminando bloqueantes que puedan afectar el progreso del Sprint y promoviendo la mejora continua del equipo. Dirige las principales ceremonias (Daily Meeting, Sprint Review, Sprint Retrospective, Sprint Planning), encargándose de que no haya irregularidades en el proceso de desarrollo software.
+		
+		\item \textbf{Equipo de Desarrollo}
+		
+		Está conformado por profesionales que poseen las habilidades necesarias para construir el producto, pueden ser proveedores o parte del mismo cliente. Se trata de equipos autoorganizados y multidisciplinarios que colaboran para transformar los elementos del backlog en incrementos funcionales del sistema.
+		
+	\end{itemize}
+	
+	Desde la perspectiva de las pruebas de software, los especialistas en calidad suelen formar parte del equipo de desarrollo, participando activamente en la definición de criterios de aceptación, la construcción de escenarios de prueba y la automatización de pruebas funcionales y no funcionales.
+	
+	\subsubsection{Eventos en Scrum en el Sector Bancario}
+	
+	En el sector bancario, se tiene 5 eventos que estructuran el trabajo durante cada Sprint:
+	
+	\begin{itemize}
+		
+		\item \textbf{Sprint Planning}
+		
+		Reunión inicial que se realiza en cada trimestre en la que el equipo define qué elementos del Product Backlog serán desarrollados durante todos los Sprints y cómo se organizará el trabajo para completarlo.
+		
+		\item \textbf{Daily Meeting}
+		
+		Reunión breve que se realiza todos los días para sincronizar las actividades del equipo, revisar el progreso y detectar posibles impedimentos, donde cada colaborador informa de sus actividades.
+		
+		\item \textbf{Sprint Review}
+		
+		Reunión en la que el equipo presenta el incremento desarrollado a los stakeholders, con el objetivo de recibir retroalimentación sobre el producto construido.
+		
+		\item \textbf{Backlog Refinement}
+		
+		Es una reunión semanal en la que el equipo revisa, analiza y descompone los elementos del Product Backlog con el objetivo de prepararlos para futuras iteraciones o las actividades restantes del Sprint actual. Durante este proceso se esclarecen de mejor manera los requerimientos funcionales, se identifican dependencias técnicas y se definen criterios de aceptación más detallados.
+		
+		\item \textbf{Sprint Retrospective}
+		
+		Reunión orientada a la mejora continua del equipo realizada sólo una vez por Sprint. En ella se analizan las prácticas de trabajo utilizadas durante el Sprint y se identifican oportunidades de optimización para futuras iteraciones.
+		
+	\end{itemize}
+	
+	En el contexto de la gestión de pruebas, estos eventos permiten integrar actividades de validación de manera natural dentro del ciclo de desarrollo, facilitando la detección temprana de defectos y la revisión constante de la calidad del producto.
+	
+	\subsubsection{Artefactos en Scrum}
+	
+	Los artefactos representan los elementos de información que permiten visualizar el progreso del proyecto:
+	
+	\begin{itemize}
+		
+		\item \textbf{Product Backlog}
+		
+		Lista priorizada de funcionalidades, mejoras y correcciones que deben ser desarrolladas en el producto.
+		
+		\item \textbf{Sprint Backlog}
+		
+		Conjunto de tareas seleccionadas por el equipo para ser completadas durante el sprint actual.
+		
+		\item \textbf{Incremento}
+		
+		Resultado del trabajo realizado durante el sprint. Representa una versión funcional del producto que cumple con los criterios de aceptación definidos.
+		
+	\end{itemize}
+	
+	Estos artefactos contribuyen a mantener la transparencia del proceso de desarrollo y permiten que todos los miembros del equipo tengan visibilidad sobre el estado del proyecto.
+	
+	En entornos donde se aplican prácticas de automatización de pruebas, los artefactos del backlog suelen incorporar criterios de aceptación verificables mediante pruebas automatizadas, lo que facilita la validación continua de las funcionalidades implementadas.
+	
+	\begin{figure}[htbp]
+		\centering
+		
+		\begin{tikzpicture}[
+			node distance=3cm,
+			every node/.style={draw, rectangle, rounded corners, align=center}
+			]
+			
+			\node (po) {Product Owner};
+			\node (team) [below of=po] {Equipo de Desarrollo};
+			\node (sm) [right of=team, xshift=4cm] {Scrum Master};
+			
+			\node (backlog) [below of=team] {Product Backlog};
+			\node (sprint) [below of=backlog] {Sprint};
+			\node (increment) [below of=sprint] {Incremento};
+			
+			\draw (po) -> (backlog);
+			\draw (backlog) -> (sprint);
+			\draw (sprint) -> (increment);
+			\draw (sm) -> (team);
+			\draw (team) -> (sprint);
+			
+			
+		\end{tikzpicture}
+		
+		\caption{Elementos principales del marco de trabajo Scrum}
+		\label{fig:scrum_elementos}
+		
+	\end{figure}
+	
+	
+	\subsection{Gestión de Requerimientos con Jira}
+	
+	La gestión de requerimientos en entornos ágiles se realiza mediante herramientas que permiten registrar, organizar y dar seguimiento a las funcionalidades que deben ser desarrolladas dentro de un sistema, el responsable de proveer el acceso es el \textit{Scrum Master}. Estas herramientas facilitan la planificación iterativa del trabajo, así como la coordinación entre los distintos miembros del equipo de desarrollo.
+	
+	Una de las plataformas utilizadas por el sector bancario es Jira, la figura \ref{fig:jira_tablero} presenta un ejemplo de tablero utilizado para gestionar el flujo de requerimientos dentro de un entorno de desarrollo ágil.
+	
+	\begin{figure}[htbp]
+		\centering
+		\includegraphics[width=\textwidth]{tablero_jira.jpg}
+		\caption{Tablero de gestión de requerimientos y flujo de trabajo en Jira}
+		\label{fig:jira_tablero}
+	\end{figure}
+	
+	Dentro de esta herramienta, los requerimientos y actividades del proyecto se representan mediante tickets o incidencias. Cada ticket constituye una unidad de trabajo que contiene información relevante sobre la funcionalidad o problema que debe ser atendido. El ciclo de vida de desarrollo software implementado en un marco ágil comprende los siguientes estados:
+	\begin{itemize}
+		\item \textbf{Sprint Backlog}: Son los tickets que son reservados o desestimados en el Sprint actual, las implementaciones por realizar en esta etapa no se priorizan hasta su atención o cambio de estado
+		\item \textbf{Desarrollo}: Son los tickets que indican que la implementación propuesta para el proyecto está en desarrollo tanto del producto final como de la automatización de la prueba.
+		\item \textbf{Desarrollo Listo}: Son los tickets que terminaron de ser implementados y certificados a nivel de pruebas de componentes.
+		\item \textbf{Certificación}: Son los tickets que están en etapa de pruebas a nivel de integración de componentes, el equipo de desarrolladores pasa a ser de soporte para atender los fallos que puedan ocurrir durante las pruebas.
+		\item \textbf{Certificación Listo}: Son los tickets que completaron con éxito las pruebas de integración, da inicio a la gestión de pase a producción.
+		\item \textbf{Gestión PRD}: Son los tickets que se encuentran en gestión a pase, a nivel de pruebas se realiza pruebas en el entorno de preproducción, específicamente pruebas de aceptación de usuario. En esta etapa también se realiza el pase a producción y pruebas en este entorno.
+		\item \textbf{Done}: Son los tickets que completaron con éxito al pase a producción y el usuario final puede utilizar las nuevas implementaciones.
+		
+	\end{itemize}
+	
+	Como se observa en la figura \ref{fig:jira_tablero}, existen tickets que no siempre tienen igual terminología, explicaremos algunos de ellos:
+	
+	\begin{itemize}
+		
+		\item \textbf{Historia de Usuario}
+		
+		Representa una funcionalidad solicitada desde la perspectiva del usuario o del negocio. Describe una necesidad que el sistema sujeto a prueba debe satisfacer y suele incluir criterios de aceptación que permiten validar su correcto funcionamiento, el \textit{Product Owner} es el responsable de tener todos los alcances de todas las historias de usuario que llegan al proyecto.
+		
+		\item \textbf{Bug}
+		
+		Es un defecto identificado en el sistema sujeto a prueba identificado en cualquier entorno, dada su criticidad o impacto se establecen objetivos de solución y planificación. También se utiliza para registrar errores detectados durante el uso del sistema en ambientes productivos.
+		
+		\item \textbf{Evolución Tecnológica}
+		
+		En este tipo de ticket se revisan o implementan mejoras técnicas o actualizaciones necesarias en la arquitectura del sistema sujeto a prueba, como la actualización de librerías, cambios en infraestructura o mejoras en la seguridad de la aplicación.
+		
+		\item \textbf{Habilitadores}
+		
+		Son tareas técnicas que permiten preparar el entorno o la infraestructura necesaria para el desarrollo de futuras funcionalidades. Aunque no representan directamente una funcionalidad visible para el usuario final, resultan fundamentales para mantener la sostenibilidad del sistema.
+		
+	\end{itemize}
+	
+	Cada ticket dentro de Jira \cite{jira} contiene una serie de atributos que permiten organizar y gestionar el trabajo del equipo. Por ejemplo si seleccionamos un ticket del tablero del proyecto se tiene lo siguiente:
+	
+	\begin{figure}[htbp]
+		\centering
+		\includegraphics[width=\textwidth]{ticket_hu.jpg}
+		\caption{Ticket de Historia de Usuario del proyecto en Jira}
+		\label{fig:jira_ticket_hu}
+	\end{figure}
+	
+	Entre los elementos más relevantes que componen un ticket se encuentran:
+	
+	\begin{itemize}
+		
+		\item Identificador único del ticket
+		\item Descripción detallada del requerimiento o problema
+		\item Prioridad
+		\item Criterios de aceptación
+		\item Responsable asignado
+		\item Estado del flujo de trabajo
+		\item Comentarios y evidencias asociadas
+	\end{itemize}
+	
+	Adicionalmente, los tickets suelen asignarse a diferentes miembros del equipo según su rol dentro del proyecto. Entre los participantes que interactúan con estos elementos se encuentran analistas funcionales, desarrolladores, especialistas en calidad y líderes técnicos, quienes colaboran para completar las actividades necesarias durante el ciclo de desarrollo.
+	
+	El flujo de trabajo dentro de Jira permite visualizar el progreso de cada ticket a lo largo de las distintas etapas del desarrollo. Aunque este flujo puede variar según la organización, generalmente incluye estados como análisis, desarrollo, pruebas y cierre.
+	
+	\subsection{Gestión de trazabilidad con Xray}
+	
+	La trazabilidad entre requerimientos y pruebas es un elemento fundamental dentro de los procesos de aseguramiento de calidad del software. Esta práctica permite establecer una relación directa entre las funcionalidades definidas en el sistema y las pruebas diseñadas para validar su correcto funcionamiento.
+	
+	Para gestionar esta trazabilidad en entornos que utilizan Jira, una de las soluciones más empleadas es Xray, una herramienta de gestión de pruebas que se integra directamente con el ecosistema de desarrollo.
+	
+	Xray proporciona una serie de artefactos que permiten organizar, ejecutar y registrar las pruebas realizadas sobre el sistema. Entre los principales elementos utilizados en esta herramienta se encuentran los siguientes:
+	
+	\begin{itemize}
+		
+		\item \textbf{Test Case}
+		
+		Representa un caso de prueba que describe un escenario específico que debe ser validado dentro del sistema. Cada caso de prueba incluye pasos de ejecución, datos de entrada, resultados esperados y evidencias de validación.
+		
+		\item \textbf{Test Plan}
+		
+		Corresponde a un conjunto organizado de casos de prueba que se planifican para validar una funcionalidad, una versión del sistema o un conjunto de requerimientos específicos.
+		
+		\item \textbf{Test Execution}
+		
+		Registra la ejecución de los casos de prueba definidos en un Test Plan. Durante esta ejecución se documentan los resultados obtenidos, incluyendo pruebas exitosas, fallidas o bloqueadas.
+		
+		\item \textbf{Test Set}
+		
+		Permite agrupar múltiples casos de prueba relacionados con una funcionalidad o componente específico del sistema. Esta agrupación facilita la reutilización de pruebas en distintos planes de prueba.
+		
+		\item \textbf{Repositorio de Pruebas}
+		
+		Es la estructura jerárquica donde se almacenan y organizan todos los casos de prueba dentro del proyecto. Generalmente se estructura por módulos funcionales del sistema, lo que permite mantener una organización clara de los escenarios de validación.
+		
+		\item \textbf{Test Precondition}
+		
+		Define las condiciones que deben cumplirse antes de ejecutar un caso de prueba. Estas condiciones pueden incluir configuraciones del sistema, existencia de datos previos o estados específicos de la aplicación.
+		
+	\end{itemize}
+	
+	Una de las principales ventajas de Xray es la posibilidad de establecer vínculos directos entre los casos de prueba y los requerimientos registrados en Jira. Esta relación permite visualizar de forma clara qué funcionalidades cuentan con cobertura de pruebas y cuáles requieren validaciones adicionales.
+	
+	Además, la herramienta permite registrar resultados provenientes tanto de ejecuciones manuales como de pruebas automatizadas, lo que facilita la consolidación de evidencias dentro de un mismo entorno de gestión.
+	
+	%	La Figura \ref{fig:xray_trazabilidad} muestra un ejemplo de la relación entre requerimientos y casos de prueba dentro de la plataforma.
+	%	
+	%	\begin{figure}[htbp]
+		%		\centering
+		%		\includegraphics[width=\textwidth]{imagenes/xray_trazabilidad.png}
+		%		\caption{Gestión de casos de prueba y trazabilidad mediante Xray}
+		%		\label{fig:xray_trazabilidad}
+		%	\end{figure}
+	
+	
+	
+	\section{Estimaciones y planificación de certificaciones}
+	
+	En el contexto del aseguramiento de la calidad del software, la estimación y planificación de las actividades de certificación constituyen un proceso fundamental para garantizar que las funcionalidades desarrolladas sean validadas de manera adecuada antes de su liberación. En entornos ágiles, este proceso adquiere una dinámica iterativa, alineándose con la planificación de los sprints y la evolución continua de los requerimientos.
+	
+	La certificación de un conjunto de funcionalidades implica la ejecución controlada de casos de prueba con el objetivo de verificar que el sistema cumple con los criterios de aceptación definidos. Para ello, es necesario estimar el esfuerzo requerido, considerando no solo la cantidad de escenarios a validar, sino también su complejidad y el nivel de riesgo asociado.
+	
+	Durante el proceso de estimación, el equipo evalúa diversos factores que influyen directamente en el esfuerzo de prueba, tales como:
+	
+	\begin{itemize}
+		\item Complejidad funcional de la historia de usuario
+		\item Cantidad de escenarios y combinaciones de datos
+		\item Dependencias con otros sistemas o servicios
+		\item Disponibilidad y preparación de datos de prueba
+		\item Nivel de cobertura requerido
+		\item Grado de automatización existente
+	\end{itemize}
+	
+	En la práctica, estas estimaciones suelen realizarse de manera colaborativa durante sesiones de planificación o refinamiento del backlog, donde participan tanto desarrolladores como especialistas en calidad. Esta colaboración permite obtener una visión integral del esfuerzo necesario para la implementación y validación de cada requerimiento.
+	
+	Por otro lado, la planificación de certificaciones consiste en organizar los casos de prueba que serán ejecutados para validar un conjunto de funcionalidades dentro de un periodo determinado. Esta planificación implica definir qué escenarios serán incluidos en el ciclo de certificación, el orden de ejecución, los responsables y los criterios de finalización.
+	
+	En entornos donde se utilizan herramientas de gestión de pruebas, como Xray, esta planificación se materializa mediante artefactos como planes de prueba y ejecuciones de prueba, los cuales permiten estructurar y dar seguimiento al proceso de validación.
+	
+	Asimismo, cuando se incorporan prácticas de automatización, la planificación debe contemplar no solo la ejecución de pruebas, sino también la preparación de scripts, la integración con pipelines de integración continua y la gestión de resultados automatizados.
+	
+	Una adecuada estimación y planificación de certificaciones permite optimizar el uso de recursos, mejorar la cobertura de pruebas y reducir la probabilidad de defectos en producción, contribuyendo directamente a la mitigación del riesgo operacional en sistemas críticos.
+	
+	\section{Diseño y clasificación de casos de prueba}
+	
+	El diseño de casos de prueba representa una de las actividades centrales dentro del proceso de aseguramiento de la calidad del software, ya que define la forma en que se validará el comportamiento del sistema frente a distintos escenarios. Un diseño adecuado permite maximizar la cobertura de pruebas, facilitar la detección de defectos y asegurar la trazabilidad entre requerimientos y validaciones.
+	
+	En entornos ágiles, los casos de prueba se derivan principalmente de las historias de usuario y sus criterios de aceptación. Esta relación directa garantiza que los escenarios definidos estén alineados con las necesidades del negocio y que cada funcionalidad implementada sea evaluada de manera consistente.
+	
+	Un caso de prueba estructurado incluye, generalmente, los siguientes elementos:
+	
+	\begin{itemize}
+		\item Identificador único
+		\item Descripción del escenario
+		\item Precondiciones
+		\item Datos de entrada
+		\item Pasos de ejecución
+		\item Resultado esperado
+	\end{itemize}
+	
+	La claridad en la definición de estos componentes facilita la comprensión del escenario, su reutilización y su eventual automatización.
+	
+	Desde el punto de vista de su clasificación, los casos de prueba pueden organizarse según distintos criterios, lo que permite estructurar el proceso de validación de manera más eficiente.
+	
+	\subsection*{Clasificación según nivel de prueba}
+	
+	\begin{itemize}
+		\item Pruebas unitarias
+		\item Pruebas de integración
+		\item Pruebas de sistema
+		\item Pruebas de aceptación
+	\end{itemize}
+	
+	\subsection*{Clasificación según objetivo}
+	
+	\begin{itemize}
+		\item Pruebas funcionales
+		\item Pruebas no funcionales
+		\item Pruebas de regresión
+		\item Pruebas exploratorias
+	\end{itemize}
+	
+	\subsection*{Clasificación según grado de automatización}
+	
+	\begin{itemize}
+		\item Casos de prueba manuales
+		\item Casos de prueba automatizados
+		\item Casos de prueba parcialmente automatizados
+	\end{itemize}
+	
+	En el contexto de automatización de pruebas, el diseño de casos adquiere una relevancia adicional. No todos los escenarios son candidatos ideales para ser automatizados, por lo que es necesario considerar factores como la estabilidad del flujo, la repetibilidad del escenario, la complejidad de los datos y el costo de mantenimiento.
+	
+	Asimismo, los casos de prueba deben diseñarse de manera desacoplada, evitando dependencias innecesarias entre ellos. Esta práctica permite ejecutar los escenarios de forma independiente, facilitando su integración en pipelines de integración continua y mejorando la confiabilidad de los resultados.
+	
+	Finalmente, la organización de los casos de prueba dentro de repositorios estructurados permite mantener un control adecuado sobre su evolución, facilitar su mantenimiento y asegurar su correcta vinculación con los requerimientos del sistema, sentando así las bases para una estrategia de automatización sostenible.
+	
+	\chapter{Estrategia de Automatización}
+	
+	La definición de una estrategia de automatización constituye un pilar fundamental dentro del aseguramiento de la calidad del software, especialmente en entornos ágiles donde la velocidad de entrega y la confiabilidad del producto son factores críticos. En este capítulo se describe el enfoque adoptado para seleccionar, priorizar y automatizar los casos de prueba, así como las decisiones técnicas que sustentan la solución implementada.
+	
+	\section{Clasificación de Prioridades de casos de prueba}
+	
+	No todos los casos de prueba aportan el mismo valor al ser automatizados. Por ello, se estableció un criterio de priorización basado en el impacto funcional, la frecuencia de ejecución y la criticidad del negocio.
+	
+	En primer lugar, se identificaron los flujos críticos del sistema, es decir, aquellos procesos cuya falla podría afectar directamente la operación principal o la experiencia del usuario. Estos casos fueron considerados como candidatos prioritarios para automatización.
+	
+	Adicionalmente, se evaluaron los siguientes criterios:
+	
+	\begin{itemize}
+		\item \textbf{Frecuencia de ejecución:} Casos que se ejecutan repetidamente en cada ciclo de pruebas.
+		\item \textbf{Estabilidad del requisito:} Funcionalidades que no presentan cambios constantes.
+		\item \textbf{Complejidad de validación:} Escenarios que requieren múltiples validaciones manuales.
+		\item \textbf{Impacto en el negocio:} Procesos críticos como autenticación, transacciones o integraciones.
+	\end{itemize}
+	
+	A partir de estos criterios, se definieron tres niveles de prioridad:
+	
+	\begin{itemize}
+		\item \textbf{Alta:} Casos críticos, altamente repetitivos y estables.
+		\item \textbf{Media:} Casos importantes pero con menor frecuencia o mayor variabilidad.
+		\item \textbf{Baja:} Casos exploratorios o con cambios frecuentes.
+	\end{itemize}
+	
+	\begin{figure}[H]
+		\centering
+		\begin{tikzpicture}[
+			node distance=2.5cm,
+			every node/.style={draw, rectangle, rounded corners, align=center, minimum width=3cm, minimum height=1cm}
+			]
+			
+			\node (alta) {Alta\\Críticos\\Frecuentes};
+			\node (media) [below of=alta] {Media\\Importantes};
+			\node (baja) [below of=media] {Baja\\Exploratorios};
+			
+			\draw[arrow] (alta) -- (media);
+			\draw[arrow] (media) -- (baja);
+			
+		\end{tikzpicture}
+		\caption{Modelo de priorización de casos de prueba}
+	\end{figure}
+	
+	Este enfoque permitió optimizar el esfuerzo de automatización, enfocándolo en aquellos escenarios que realmente generan valor en el tiempo.
+	
+	\section{Enfoques de una solución de automatización}
+	
+	Existen distintos enfoques para abordar la automatización de pruebas, cada uno con ventajas y limitaciones dependiendo del contexto del proyecto. En este trabajo se analizaron tres enfoques principales:
+	
+	\subsection{Automatización basada en scripts}
+	
+	Este enfoque consiste en la creación directa de scripts para interactuar con la aplicación. Si bien permite una implementación rápida, suele generar código difícil de mantener a medida que crece el proyecto.
+	
+	\subsection{Automatización basada en frameworks}
+	
+	Aquí se introduce una estructura organizada que promueve la reutilización de componentes, separación de responsabilidades y mantenimiento a largo plazo. Dentro de este enfoque destacan patrones como Page Object Model (POM) y Screenplay \cite{screenplaydoc}.
+	
+	\subsection{Automatización orientada a comportamiento (BDD)}
+	
+	El enfoque BDD (Behavior Driven Development) permite definir los escenarios en lenguaje natural utilizando herramientas como Gherkin. Esto facilita la comunicación entre stakeholders técnicos y no técnicos.
+	
+	En base al análisis realizado, se optó por una solución híbrida que combina:
+	
+	\begin{itemize}
+		\item Patrón \textbf{Screenplay} para la interacción con el sistema.
+		\item Uso de \textbf{Gherkin} para la definición de escenarios.
+		\item Integración con herramientas de ejecución continua.
+	\end{itemize}
+	
+	\begin{figure}[H]
+		\centering
+		\begin{tikzpicture}[
+			node distance=4cm,
+			every node/.style={draw, rectangle, rounded corners, align=center, minimum width=3.5cm, minimum height=1.2cm}
+			]
+			
+			\node (scripts) {Scripts\\Rápido\\Poco mantenible};
+			\node (framework) [right of=scripts] {Framework\\Escalable\\Reusable};
+			\node (bdd) [right of=framework] {BDD\\Legible\\Colaborativo};
+			
+		\end{tikzpicture}
+		\caption{Comparación de enfoques de automatización}
+	\end{figure}
+	
+	Este enfoque permitió lograr un equilibrio entre mantenibilidad, escalabilidad y claridad en la definición de pruebas.
+	
+	\section{Definición de la estrategia técnica}
+	
+	La estrategia técnica se diseñó considerando la arquitectura del sistema, las herramientas disponibles y las necesidades del equipo de desarrollo y QA.
+	
+	Se establecieron los siguientes lineamientos:
+	
+	\begin{itemize}
+		\item \textbf{Lenguaje de programación:} Java, por su robustez y amplio soporte en herramientas de automatización.
+		\item \textbf{Framework de pruebas:} Serenity BDD, por su integración con Screenplay \cite{screenplaydoc} y generación de reportes.
+		\item \textbf{Gestión de dependencias:} Maven.
+		\item \textbf{Control de versiones:} Git.
+		\item \textbf{Integración continua:} Jenkins para la ejecución automatizada de pruebas.
+	\end{itemize}
+	
+	Asimismo, se definieron principios clave para el desarrollo del framework:
+	
+	\begin{itemize}
+		\item Reutilización de componentes.
+		\item Bajo acoplamiento entre capas.
+		\item Alta legibilidad del código.
+		\item Facilidad de mantenimiento.
+	\end{itemize}
+	
+	Otro aspecto relevante fue la organización del proyecto bajo el patrón Screenplay \cite{screenplaydoc}, donde los elementos principales son:
+	
+	\begin{itemize}
+		\item \textbf{Actors:} Representan a los usuarios del sistema.
+		\item \textbf{Tasks:} Acciones que el actor realiza.
+		\item \textbf{Questions:} Validaciones del sistema.
+	\end{itemize}
+	
+	\begin{figure}[H]
+		\centering
+		\begin{tikzpicture}[
+			node distance=3cm,
+			every node/.style={draw, rectangle, rounded corners, align=center, minimum width=3cm, minimum height=1cm}
+			]
+			
+			\node (actor) {Actor};
+			\node (task) [below left of=actor, xshift=-1cm] {Task};
+			\node (question) [below right of=actor, xshift=1cm] {Question};
+			
+			\draw[arrow] (actor) -- (task);
+			\draw[arrow] (actor) -- (question);
+			
+		\end{tikzpicture}
+		\caption{Estructura del patrón Screenplay}
+	\end{figure}
+	
+	Finalmente, la estrategia técnica no solo consideró la implementación inicial, sino también su evolución en el tiempo, permitiendo que el framework pueda adaptarse a nuevos requerimientos sin comprometer su estabilidad.
+	
+	\chapter{Arquitectura del Framework de Automatización}
+	
+	En este capítulo se describe la arquitectura del framework de automatización implementado, detallando su estructura, componentes principales y las decisiones de diseño adoptadas. El objetivo de esta arquitectura es garantizar escalabilidad, mantenibilidad y reutilización del código a lo largo del tiempo.
+	
+	\section{Visión general de la arquitectura}
+	
+	La arquitectura del framework fue diseñada bajo un enfoque modular, permitiendo separar claramente las responsabilidades de cada componente. Esto facilita la comprensión del sistema, reduce el acoplamiento y mejora la capacidad de adaptación ante cambios en los requisitos.
+	
+	El framework se basa en el patrón Screenplay \cite{screenplaydoc}, el cual propone una interacción centrada en actores que realizan tareas y formulan preguntas sobre el sistema. Esta aproximación permite construir pruebas más expresivas y cercanas al lenguaje del negocio.
+	
+	A nivel general, la arquitectura se divide en las siguientes capas:
+	
+	\begin{itemize}
+		\item \textbf{Capa de definición de escenarios}
+		\item \textbf{Capa de lógica de negocio (Screenplay)}
+		\item \textbf{Capa de interacción con la aplicación}
+		\item \textbf{Capa de utilitarios y soporte}
+	\end{itemize}
+	
+	\begin{figure}[H]
+		\centering
+		\begin{tikzpicture}[
+			node distance=1.8cm,
+			every node/.style={draw, rectangle, rounded corners, align=center, minimum width=8cm, minimum height=1cm}
+			]
+			
+			\node (escenarios) {Capa de Escenarios (Gherkin)};
+			\node (screenplay) [below of=escenarios] {Capa Screenplay (Actors, Tasks, Questions)};
+			\node (interaccion) [below of=screenplay] {Capa de Interacción (UI)};
+			\node (util) [below of=interaccion] {Utilitarios y Soporte};
+			
+			\draw[arrow] (escenarios) -- (screenplay);
+			\draw[arrow] (screenplay) -- (interaccion);
+			\draw[arrow] (interaccion) -- (util);
+			
+		\end{tikzpicture}
+		\caption{Arquitectura general del framework}
+	\end{figure}
+	
+	Esta estructura permite una clara separación entre lo que se prueba (escenarios) y cómo se prueba (implementación técnica).
+	
+	\section{Capa de definición de escenarios}
+	
+	Esta capa corresponde a la definición de los escenarios de prueba utilizando el enfoque BDD. Se emplea el lenguaje Gherkin para describir los comportamientos esperados del sistema de manera clara y comprensible.
+	
+	Los archivos de características (features) contienen escenarios estructurados bajo las palabras clave:
+	
+	\begin{itemize}
+		\item \textbf{Given (Dado)}
+		\item \textbf{When (Cuando)}
+		\item \textbf{Then (Entonces)}
+	\end{itemize}
+	
+	Esta forma de trabajo permite que tanto perfiles técnicos como funcionales puedan entender los casos de prueba, fomentando la colaboración dentro del equipo.
+	
+	\section{Capa Screenplay: Actores, tareas y preguntas}
+	
+	El núcleo del framework se basa en el patrón Screenplay \cite{screenplaydoc}, el cual organiza la lógica de automatización en tres componentes principales:
+	
+	\subsection{Actors}
+	
+	Los actores representan a los usuarios que interactúan con el sistema. Cada actor tiene habilidades que le permiten ejecutar acciones, como navegar en un navegador web o interactuar con servicios.
+	
+	\subsection{Tasks}
+	
+	Las tareas encapsulan acciones que el actor realiza sobre la aplicación. Estas acciones pueden ser simples (como hacer clic o ingresar texto) o complejas (como completar un flujo completo de negocio).
+	
+	El uso de tareas permite reutilizar lógica y mantener el código limpio y organizado.
+	
+	\subsection{Questions}
+	
+	Las preguntas se utilizan para validar el estado del sistema. Permiten verificar si el resultado obtenido coincide con el esperado, facilitando la construcción de aserciones claras y reutilizables.
+	
+	\begin{figure}[H]
+		\centering
+		\begin{tikzpicture}[
+			node distance=3cm,
+			every node/.style={draw, rectangle, rounded corners, align=center, minimum width=3cm, minimum height=1cm}
+			]
+			
+			\node (actor) {Actor};
+			\node (task) [below left of=actor, xshift=-1cm] {Tasks};
+			\node (question) [below right of=actor, xshift=1cm] {Questions};
+			
+			\draw[arrow] (actor) -- (task);
+			\draw[arrow] (actor) -- (question);
+			
+		\end{tikzpicture}
+		\caption{Componentes del patrón Screenplay}
+	\end{figure}
+	
+	Este enfoque promueve una mayor legibilidad y mantenibilidad en comparación con modelos tradicionales como el Page Object Model.
+	
+	\section{Capa de interacción con la aplicación}
+	
+	Esta capa se encarga de definir cómo se interactúa con los elementos de la interfaz de usuario. Para ello, se utilizan objetos que representan los elementos de la aplicación, como botones, campos de texto o enlaces.
+	
+	Se definieron localizadores de manera centralizada, lo que permite:
+	
+	\begin{itemize}
+		\item Reducir la duplicidad de código.
+		\item Facilitar el mantenimiento ante cambios en la interfaz.
+		\item Mejorar la claridad del código.
+	\end{itemize}
+	
+	Además, se implementaron métodos reutilizables para acciones comunes como:
+	
+	\begin{itemize}
+		\item Esperas explícitas.
+		\item Interacciones con formularios.
+		\item Validaciones de texto.
+	\end{itemize}
+	
+	\section{Capa de utilitarios y soporte}
+	
+	Esta capa incluye componentes que brindan soporte al framework, tales como:
+	
+	\begin{itemize}
+		\item Gestión de configuraciones.
+		\item Lectura de datos externos.
+		\item Manejo de evidencias (capturas de pantalla).
+		\item Generación de reportes.
+	\end{itemize}
+	
+	El uso de utilitarios permite mantener la lógica de negocio desacoplada de aspectos técnicos transversales.
+	
+	\section{Integración con herramientas externas}
+	
+	El framework se integra con diversas herramientas que potencian su funcionamiento:
+	
+	\begin{itemize}
+		\item \textbf{Serenity BDD:} Para la ejecución de pruebas y generación de reportes detallados.
+		\item \textbf{Jenkins:} Para la integración continua y ejecución automatizada.
+		\item \textbf{Git:} Para el control de versiones.
+	\end{itemize}
+	
+	Esta integración permite ejecutar pruebas de manera automática en distintos entornos, asegurando una retroalimentación constante sobre la calidad del software.
+	
+	\section{Buenas prácticas aplicadas}
+	
+	Durante el diseño e implementación del framework se consideraron las siguientes buenas prácticas:
+	
+	\begin{itemize}
+		\item Separación de responsabilidades.
+		\item Reutilización de componentes.
+		\item Uso de nombres descriptivos.
+		\item Minimización de dependencias entre módulos.
+		\item Estructuración clara del proyecto.
+	\end{itemize}
+	
+	Estas prácticas no solo mejoran la calidad del código, sino que también facilitan la incorporación de nuevos miembros al equipo y la evolución del framework.
+	
+	\section{Escalabilidad y mantenimiento}
+	
+	Uno de los principales objetivos del framework fue garantizar su crecimiento sostenible. Gracias a la arquitectura modular y al uso del patrón Screenplay \cite{screenplaydoc}, es posible:
+	
+	\begin{itemize}
+		\item Agregar nuevos casos de prueba sin afectar los existentes.
+		\item Adaptarse a cambios en la interfaz de usuario.
+		\item Reutilizar componentes en distintos escenarios.
+	\end{itemize}
+	
+	De esta manera, el framework no solo cumple con las necesidades actuales del proyecto, sino que también se proyecta como una solución robusta a largo plazo.
+	
+	
+	\chapter{Implementación del Framework de Automatización}
+	
+	En este capítulo se presenta la implementación del framework de automatización propuesto, detallando la estructura del proyecto, los componentes desarrollados y ejemplos representativos que evidencian su funcionamiento.
+	
+	La implementación se realizó utilizando el patrón Screenplay \cite{screenplaydoc} en conjunto con Serenity BDD, lo que permitió construir una solución escalable, mantenible y alineada con las buenas prácticas de automatización de pruebas.
+	
+	\section{Estructura del proyecto}
+	
+	El proyecto fue organizado siguiendo una estructura modular que facilita la separación de responsabilidades y la mantenibilidad del código. A continuación, se presenta una vista general de la estructura:
+	
+	\begin{figure}[H]
+		\centering
+		\begin{tikzpicture}[
+			node distance=1.5cm,
+			every node/.style={draw, rectangle, rounded corners, align=left, minimum width=10cm, minimum height=0.8cm}
+			]
+			
+			\node (root) {src/test/java};
+			\node (tasks) [below of=root] {tasks};
+			\node (questions) [below of=tasks] {questions};
+			\node (ui) [below of=questions] {ui};
+			\node (stepdefs) [below of=ui] {stepdefinitions};
+			\node (utils) [below of=stepdefs] {utils};
+			
+			\draw[arrow] (root) -- (tasks);
+			\draw[arrow] (tasks) -- (questions);
+			\draw[arrow] (questions) -- (ui);
+			\draw[arrow] (ui) -- (stepdefs);
+			\draw[arrow] (stepdefs) -- (utils);
+			
+		\end{tikzpicture}
+		\caption{Estructura del proyecto de automatización}
+	\end{figure}
+	
+	Cada uno de estos paquetes cumple una función específica dentro del framework, permitiendo organizar el código de manera clara.
+	
+	\section{Definición de escenarios con Gherkin}
+	
+	Los escenarios de prueba fueron definidos utilizando el lenguaje Gherkin, lo que permitió expresar los requisitos de manera clara y comprensible.
+	
+	A continuación, se muestra un ejemplo de un escenario implementado:
+	
+	\begin{verbatim}
+		Feature: Login de usuario
+		
+		Scenario: Inicio de sesión exitoso
+		Given que el usuario se encuentra en la página de login
+		When ingresa sus credenciales válidas
+		Then debería visualizar el mensaje de bienvenida
+	\end{verbatim}
+	
+	Este enfoque facilita la comunicación entre los distintos miembros del equipo y permite mantener una trazabilidad clara entre los requisitos y las pruebas.
+	
+	\section{Implementación de Tasks}
+	
+	Las tareas representan las acciones que el usuario realiza dentro del sistema. Estas encapsulan la lógica necesaria para interactuar con la aplicación.
+	
+	A continuación, se presenta un ejemplo de una tarea de inicio de sesión:
+	
+	\begin{verbatim}
+		public class LoginTask implements Task {
+			
+			private String usuario;
+			private String password;
+			
+			public LoginTask(String usuario, String password) {
+				this.usuario = usuario;
+				this.password = password;
+			}
+			
+			@Override
+			public <T extends Actor> void performAs(T actor) {
+				actor.attemptsTo(
+				Enter.theValue(usuario).into(LoginPage.TXT_USUARIO),
+				Enter.theValue(password).into(LoginPage.TXT_PASSWORD),
+				Click.on(LoginPage.BTN_LOGIN)
+				);
+			}
+			
+			public static LoginTask conCredenciales(String usuario, String password) {
+				return Tasks.instrumented(LoginTask.class, usuario, password);
+			}
+		}
+	\end{verbatim}
+	
+	El uso de tareas permite encapsular acciones complejas y reutilizarlas en distintos escenarios.
+	
+	\section{Implementación de Questions}
+	
+	Las preguntas permiten validar el estado del sistema luego de ejecutar una acción. Estas son fundamentales para realizar las aserciones dentro de las pruebas.
+	
+	\begin{verbatim}
+		public class MensajeBienvenida implements Question<String> {
+			
+			@Override
+			public String answeredBy(Actor actor) {
+				return Text.of(HomePage.LBL_BIENVENIDA).viewedBy(actor).asString();
+			}
+			
+			public static MensajeBienvenida esVisible() {
+				return new MensajeBienvenida();
+			}
+		}
+	\end{verbatim}
+	
+	Las preguntas favorecen la reutilización y permiten mantener las validaciones desacopladas de la lógica de ejecución.
+	
+	\section{Definición de Step Definitions}
+	
+	Las Step Definitions actúan como un puente entre los escenarios escritos en Gherkin y la implementación en código.
+	
+	\begin{verbatim}
+		@When("ingresa sus credenciales válidas")
+		public void ingresaCredenciales() {
+			actor.attemptsTo(
+			LoginTask.conCredenciales("usuario", "password")
+			);
+		}
+		
+		@Then("debería visualizar el mensaje de bienvenida")
+		public void validarLogin() {
+			actor.should(
+			seeThat(MensajeBienvenida.esVisible(), equalTo("Bienvenido"))
+			);
+		}
+	\end{verbatim}
+	
+	Esta capa permite mantener una clara separación entre la definición del comportamiento y su implementación técnica.
+	
+	\section{Manejo de elementos de interfaz (UI)}
+	
+	Los elementos de la interfaz se definieron en clases separadas, centralizando los localizadores y facilitando su mantenimiento.
+	
+	\begin{verbatim}
+		public class LoginPage {
+			
+			public static final Target TXT_USUARIO =
+			Target.the("campo usuario")
+			.located(By.id("username"));
+			
+			public static final Target TXT_PASSWORD =
+			Target.the("campo password")
+			.located(By.id("password"));
+			
+			public static final Target BTN_LOGIN =
+			Target.the("botón login")
+			.located(By.id("loginBtn"));
+		}
+	\end{verbatim}
+	
+	Este enfoque evita la duplicidad de localizadores y mejora la claridad del código.
+	
+	\section{Ejecución de pruebas y reportes}
+	
+	Las pruebas se ejecutan mediante Maven, lo que permite integrarlas fácilmente en procesos de integración continua.
+	
+	Serenity BDD genera reportes detallados que incluyen:
+	
+	\begin{itemize}
+		\item Resultados de ejecución
+		\item Evidencias visuales
+		\item Trazabilidad de pasos
+	\end{itemize}
+	
+	\begin{figure}[H]
+		\centering
+		\begin{tikzpicture}[
+			node distance=2cm,
+			every node/.style={draw, rectangle, rounded corners, align=center, minimum width=3.5cm, minimum height=1cm}
+			]
+			
+			\node (maven) {Ejecución\\Maven};
+			\node (tests) [below of=maven] {Pruebas};
+			\node (report) [below of=tests] {Reporte Serenity};
+			
+			\draw[arrow] (maven) -- (tests);
+			\draw[arrow] (tests) -- (report);
+			
+		\end{tikzpicture}
+		\caption{Flujo de ejecución y generación de reportes}
+	\end{figure}
+	
+	\section{Resultados de la implementación}
+	
+	La implementación del framework permitió:
+	
+	\begin{itemize}
+		\item Reducir el tiempo de ejecución de pruebas repetitivas.
+		\item Mejorar la cobertura de pruebas en funcionalidades críticas.
+		\item Facilitar el mantenimiento del código de automatización.
+	\end{itemize}
+	
+	Asimismo, el uso del patrón Screenplay \cite{screenplaydoc} demostró ser una alternativa robusta frente a enfoques tradicionales, proporcionando mayor flexibilidad y legibilidad en la construcción de pruebas automatizadas.
+	
+	
+	% ----------------------------------------
+	% CAPÍTULO VI
+	% ----------------------------------------
+	\chapter{Gestión de Defectos y Certificación}
+	
+	La gestión de defectos constituye un proceso estructurado que permite identificar, registrar, analizar y dar seguimiento a las anomalías detectadas durante la ejecución de pruebas. En entornos bancarios, donde los sistemas procesan operaciones financieras sensibles, la correcta gestión de cada defecto no solo responde a criterios de calidad del software, sino también a exigencias de trazabilidad, control interno y cumplimiento normativo.
+	
+	Este capítulo describe el proceso adoptado para gestionar los defectos identificados durante los ciclos de certificación del sistema, la evidencia generada por el framework de automatización y el modelo de entrega del producto certificado al equipo responsable del despliegue.
+	
+	\section{Identificación y gestión de defectos}
+	
+	Durante la ejecución de pruebas automatizadas, el resultado de cada escenario puede clasificarse en tres categorías distintas:
+	
+	\begin{itemize}
+		\item \textbf{Defecto en el sistema sujeto a prueba}: El comportamiento del sistema no coincide con el resultado esperado definido en el criterio de aceptación. Este tipo de resultado requiere la apertura de un ticket de tipo \textit{Bug} en Jira para su atención por parte del equipo de desarrollo.
+		
+		\item \textbf{Defecto en el script de automatización}: El script falla por razones no relacionadas con el sistema, como cambios en localizadores, tiempos de espera insuficientes o errores de lógica en el propio código de prueba. Este caso requiere la corrección del script sin afectar el flujo de certificación.
+		
+		\item \textbf{Incidencia de entorno}: El fallo se origina en el ambiente de pruebas, ya sea por indisponibilidad del servicio, datos corruptos o configuraciones incorrectas en el entorno. Este tipo de incidencia debe escalar al responsable del entorno antes de continuar con la ejecución.
+	\end{itemize}
+	
+	El proceso de triaje permite distinguir estas categorías y orientar la respuesta adecuada. En la práctica, la revisión del reporte Serenity constituye el primer recurso de diagnóstico: la traza de pasos, los registros del log y la captura de pantalla en el momento del fallo ofrecen información suficiente para determinar el origen del error en la mayoría de los casos.
+	
+	\subsection{Clasificación de defectos}
+	
+	Los defectos identificados durante la certificación se clasifican según su severidad e impacto funcional. Esta clasificación permite priorizar su atención y tomar decisiones informadas sobre el estado del ciclo de certificación.
+	
+	\begin{table}[H]
+		\centering
+		\caption{Clasificación de defectos según severidad e impacto}
+		\label{tab:clasificacion_defectos}
+		\begin{tabular}{|p{3cm}|p{5.5cm}|p{5.5cm}|}
+			\hline
+			\textbf{Severidad} & \textbf{Descripción} & \textbf{Criterio de atención} \\
+			\hline
+			Bloqueante & Impide la ejecución del flujo principal. El sistema no puede continuar operando. & Atención inmediata. Bloquea el pase a producción. \\
+			\hline
+			Crítico & Falla grave en una funcionalidad principal con impacto financiero o regulatorio. & Atención en el Sprint actual. \\
+			\hline
+			Mayor & Funcionalidad afectada pero con alternativa de trabajo disponible. & Planificación en el backlog del siguiente Sprint. \\
+			\hline
+			Menor & Comportamiento incorrecto sin impacto operativo relevante. & Resolución en el siguiente Sprint. \\
+			\hline
+			Trivial & Defecto visual o de presentación sin consecuencia funcional. & A criterio del Product Owner. \\
+			\hline
+		\end{tabular}
+	\end{table}
+	
+	\subsection{Ciclo de vida del defecto}
+	
+	Cada defecto identificado durante la certificación sigue un ciclo de vida formal dentro de Jira, que permite mantener la trazabilidad del proceso de corrección y verificación. El ciclo estándar aplicado en el proyecto es el siguiente:
+	
+	\begin{figure}[H]
+		\centering
+		\begin{tikzpicture}[
+			node distance=1.5cm and 3cm,
+			every node/.style={draw, rectangle, rounded corners, align=center, minimum width=3.2cm, minimum height=0.9cm, font=\small}
+			]
+			
+			\node (nuevo) {Nuevo};
+			\node (analisis) [right of=nuevo, xshift=2.5cm] {En Análisis};
+			\node (confirmado) [right of=analisis, xshift=2.5cm] {Confirmado};
+			\node (asignado) [below=1.5cm of confirmado] {Asignado};
+			\node (correccion) [left of=asignado, xshift=-2.5cm] {En Corrección};
+			\node (verificacion) [left of=correccion, xshift=-2.5cm] {En Verificación};
+			\node (cerrado) [below=1.5cm of verificacion] {Cerrado};
+			\node (reabierto) [right of=cerrado, xshift=2.5cm] {Reabierto};
+			
+			\draw[arrow] (nuevo) -- (analisis);
+			\draw[arrow] (analisis) -- (confirmado);
+			\draw[arrow] (confirmado) -- (asignado);
+			\draw[arrow] (asignado) -- (correccion);
+			\draw[arrow] (correccion) -- (verificacion);
+			\draw[arrow] (verificacion) -- (cerrado);
+			\draw[arrow] (verificacion.south) -- ++(0,-0.5) -| node[below, xshift=1cm, font=\small]{Fallo} (reabierto.north);
+			\draw[arrow] (reabierto) -- (correccion);
+			
+		\end{tikzpicture}
+		\caption{Ciclo de vida del defecto en el proceso de certificación}
+		\label{fig:ciclo_defecto}
+	\end{figure}
+	
+	En entornos bancarios, la reapertura de un defecto marcado como resuelto es una situación que se presenta con relativa frecuencia, particularmente cuando la corrección de un componente afecta el comportamiento de otro módulo relacionado. Esta circunstancia refuerza la necesidad de ejecutar suites de regresión completas después de cada corrección, actividad que el framework de automatización facilita considerablemente.
+	
+	\subsection{Análisis de causa raíz}
+	
+	Para los defectos de severidad bloqueante y crítica, el proceso de certificación requiere documentar un análisis de causa raíz que permita comprender el origen del problema y no únicamente resolverlo de forma puntual. Esta práctica es especialmente relevante en sistemas bancarios, donde un defecto que se repite en producción puede tener consecuencias regulatorias severas.
+	
+	El análisis de causa raíz contempla los siguientes aspectos:
+	
+	\begin{itemize}
+		\item Componente del sistema donde se originó el defecto.
+		\item Fase del ciclo de vida en que fue introducido.
+		\item Tipo de causa: lógica de negocio incorrecta, manejo inadecuado de datos, fallo de integración con servicios externos, entre otros.
+		\item Acciones preventivas para evitar la recurrencia del mismo tipo de defecto.
+	\end{itemize}
+	
+	La documentación de esta información dentro del ticket en Jira, junto con las evidencias generadas por el framework, proporciona un registro auditado del proceso de resolución, útil tanto para el equipo técnico como para revisiones regulatorias posteriores.
+	
+	\section{Trazabilidad y evidencia}
+	
+	La trazabilidad es la capacidad de establecer y verificar relaciones entre los elementos del proceso de desarrollo y prueba. En el contexto del presente trabajo, la trazabilidad se articula a través de tres niveles: el requerimiento, el caso de prueba y el defecto.
+	
+	\subsection{Cadena de trazabilidad}
+	
+	La gestión de la trazabilidad se apoya en la integración entre Jira y Xray \cite{xray2024}, que permite vincular directamente cada caso de prueba con la historia de usuario o requerimiento que cubre, y registrar los defectos asociados a su ejecución. Esta vinculación permite construir una matriz de trazabilidad que responde a las siguientes preguntas:
+	
+	\begin{itemize}
+		\item ¿Qué requerimientos tienen cobertura de pruebas?
+		\item ¿Qué escenarios están cubiertos por automatización?
+		\item ¿Qué defectos están vinculados a qué requerimientos?
+		\item ¿Qué requerimientos presentan defectos abiertos al momento del pase a producción?
+	\end{itemize}
+	
+	\begin{figure}[H]
+		\centering
+		\begin{tikzpicture}[
+			node distance=2.2cm,
+			every node/.style={draw, rectangle, rounded corners, align=center, minimum width=3.8cm, minimum height=1cm, font=\small}
+			]
+			
+			\node (hu) {Historia de Usuario\\(Jira)};
+			\node (tc) [below of=hu] {Caso de Prueba\\(Xray)};
+			\node (exec) [below of=tc] {Ejecución de Prueba\\(Xray)};
+			\node (defecto) [right=3.5cm of exec] {Defecto\\(Jira Bug)};
+			\node (evidencia) [below of=exec] {Evidencia\\(Serenity / Allure)};
+			
+			\draw[arrow] (hu) -- (tc);
+			\draw[arrow] (tc) -- (exec);
+			\draw[arrow] (exec) -- node[above, font=\small]{Si falla} (defecto);
+			\draw[arrow] (exec) -- (evidencia);
+			\draw[arrow] (defecto.south) -- ++(0,-0.6) -| (evidencia.east);
+			
+		\end{tikzpicture}
+		\caption{Cadena de trazabilidad entre requerimiento, prueba y defecto}
+		\label{fig:trazabilidad}
+	\end{figure}
+	
+	\subsection{Evidencia generada por el framework}
+	
+	El framework de automatización genera evidencia en múltiples formatos, cada uno con un propósito específico dentro del proceso de certificación:
+	
+	\begin{enumerate}
+		\item \textbf{Reporte Serenity HTML} \cite{serenityreport}: Presenta el resultado de cada escenario con la secuencia de pasos ejecutados, el estado de cada uno y la captura de pantalla asociada al momento del fallo. Este reporte es el principal artefacto de evidencia para el equipo técnico y para el proceso de auditoría.
+		
+		\item \textbf{Dashboard Allure} \cite{allure2024}: Complementa el reporte Serenity con vistas de tendencias históricas, tasa de estabilidad por escenario y gráficas de distribución de resultados. Permite identificar patrones de fallo recurrentes y escenarios inestables a lo largo de los Sprints.
+		
+		\item \textbf{Capturas de pantalla}: Se almacenan automáticamente ante cada fallo, mostrando el estado exacto de la interfaz en el momento en que la prueba detectó la anomalía. En sistemas bancarios, estas capturas constituyen una evidencia visual verificable ante instancias de control interno.
+		
+		\item \textbf{Registros del log}: Los archivos de log generados por Log4j2 proveen un trazado detallado de cada interacción del framework con el sistema, incluyendo los datos ingresados, los elementos identificados y los resultados esperados versus los obtenidos.
+		
+		\item \textbf{Resultados exportados a Xray}: Los resultados de ejecución se importan al plan de prueba en Xray, consolidando la información de cada escenario junto con la historia de usuario vinculada y el estado del ciclo de certificación.
+	\end{enumerate}
+	
+	\begin{table}[H]
+		\centering
+		\caption{Tipos de evidencia generada por el framework y su uso}
+		\label{tab:evidencias}
+		\begin{tabular}{|p{4cm}|p{4.5cm}|p{5.5cm}|}
+			\hline
+			\textbf{Tipo de evidencia} & \textbf{Herramienta} & \textbf{Uso principal} \\
+			\hline
+			Reporte HTML detallado & Serenity BDD & Revisión técnica del equipo y presentación a stakeholders \\
+			\hline
+			Dashboard de tendencias & Allure & Análisis de estabilidad del framework \\
+			\hline
+			Capturas de pantalla & Serenity / Framework & Evidencia de fallo para auditoría y control interno \\
+			\hline
+			Archivos de log & Log4j2 & Diagnóstico técnico de causa raíz \\
+			\hline
+			Ejecuciones de prueba & Xray & Registro formal del ciclo de certificación \\
+			\hline
+		\end{tabular}
+	\end{table}
+	
+	La combinación de estos artefactos permite mantener un registro completo y verificable del proceso de certificación, lo que resulta especialmente valioso en contextos donde los sistemas están sujetos a auditorías tecnológicas internas o externas. En el sector bancario peruano, la Superintendencia de Banca, Seguros y AFP (SBS) exige a las entidades financieras demostrar controles adecuados sobre los sistemas que gestionan operaciones con clientes, y la existencia de evidencia trazable de pruebas contribuye a satisfacer estos requerimientos de control.
+	
+	\section{Entrega del producto certificado}
+	
+	El proceso de certificación concluye con la evaluación formal del estado de las pruebas y la decisión de autorizar o no el pase a producción del incremento desarrollado. Esta etapa constituye un mecanismo de control que reduce la probabilidad de introducir defectos en el entorno productivo.
+	
+	\subsection{Criterios de salida de la certificación}
+	
+	Los criterios de salida definen las condiciones bajo las cuales un ciclo de certificación puede considerarse finalizado. En el proyecto se establecieron los siguientes criterios mínimos para autorizar el pase a producción:
+	
+	\begin{itemize}
+		\item El porcentaje de casos de prueba ejecutados con resultado satisfactorio debe ser igual o superior al 95\% del total planificado para el Sprint.
+		\item No deben existir defectos abiertos de severidad bloqueante o crítica vinculados a los flujos principales del sistema.
+		\item Los defectos de severidad mayor deben contar con plan de resolución documentado o aprobación explícita del Product Owner para su aceptación temporal.
+		\item Las evidencias de ejecución deben estar registradas en Xray y disponibles para revisión por parte de los interesados.
+	\end{itemize}
+	
+	\begin{figure}[H]
+		\centering
+		\begin{tikzpicture}[
+			node distance=2cm,
+			box/.style={draw, rectangle, rounded corners, align=center, minimum width=4cm, minimum height=1cm, font=\small},
+			dec/.style={draw, diamond, align=center, minimum width=3cm, minimum height=1.5cm, aspect=2.5, font=\small}
+			]
+			
+			\node[box] (ejecucion) {Ejecución completa\\de pruebas};
+			\node[dec] (criterios) [below=1.5cm of ejecucion] {¿Criterios\\cumplidos?};
+			\node[box] (go) [below left=1.5cm and 2.5cm of criterios] {GO\\Autorización de pase};
+			\node[box] (nogo) [below right=1.5cm and 2.5cm of criterios] {NO-GO\\Corrección pendiente};
+			\node[box] (correccion) [below=1.5cm of nogo] {Corrección y\\re-ejecución};
+			\node[box] (produccion) [below=1.5cm of go] {Pase a producción};
+			
+			\draw[arrow] (ejecucion) -- (criterios);
+			\draw[arrow] (criterios) -- node[above left, font=\small]{Sí} (go);
+			\draw[arrow] (criterios) -- node[above right, font=\small]{No} (nogo);
+			\draw[arrow] (nogo) -- (correccion);
+			\draw[arrow] (correccion.west) -- ++(-0.8,0) |- (ejecucion.west);
+			\draw[arrow] (go) -- (produccion);
+			
+		\end{tikzpicture}
+		\caption{Proceso de decisión Go/No-Go para el pase a producción}
+		\label{fig:go_nogo}
+	\end{figure}
+	
+	\subsection{Informe de certificación}
+	
+	Al finalizar cada ciclo de certificación, se genera un informe de pruebas que consolida los resultados obtenidos y sirve como documento de respaldo ante el proceso de pase. Este informe incluye, como mínimo, la siguiente información:
+	
+	\begin{itemize}
+		\item Alcance del ciclo de certificación: historias de usuario y versión del sistema evaluado.
+		\item Estadísticas de ejecución: total de casos planificados, ejecutados, aprobados, fallidos y bloqueados.
+		\item Resumen de defectos encontrados, clasificados por severidad y estado de resolución.
+		\item Estado de cumplimiento de los criterios de salida definidos.
+		\item Recomendación formal del equipo de QA respecto al pase.
+		\item Firma o aprobación del responsable del proceso de prueba.
+	\end{itemize}
+	
+	En entornos regulados como el bancario, contar con esta documentación formalizada resulta fundamental, ya que proporciona evidencia verificable ante auditorías que evalúan el cumplimiento de controles tecnológicos asociados al proceso de gestión de cambios. La existencia de un informe de certificación por cada Sprint transforma la automatización de pruebas en un mecanismo formal de gobernanza, y no únicamente en una herramienta técnica de eficiencia.
+	
+	% ----------------------------------------
+	% CAPÍTULO VII
+	% ----------------------------------------
+	\chapter{Resultados y Análisis}
+	
+	La evaluación de los resultados obtenidos a partir de la implementación del marco arquitectónico de automatización permite determinar el nivel de impacto en los distintos aspectos del proceso de aseguramiento de calidad. Este capítulo presenta los resultados alcanzados en términos de estabilidad del framework, reducción del riesgo operacional y métricas de ejecución, con el propósito de establecer una base objetiva para valorar la contribución de la propuesta.
+	
+	\section{Impacto en estabilidad y mantenibilidad}
+	
+	Uno de los objetivos fundamentales del diseño arquitectónico propuesto fue construir un framework que resultara estable a lo largo del tiempo, es decir, capaz de adaptarse a los cambios evolutivos del sistema sin requerir una inversión técnica desproporcionada. Los resultados obtenidos durante los ciclos de certificación ejecutados con el framework permiten evaluar este aspecto desde distintas dimensiones.
+	
+	\subsection{Estabilidad de los scripts de automatización}
+	
+	La estabilidad de un script de automatización se mide por su capacidad de producir resultados consistentes ante el mismo escenario de prueba, sin fallos espurios originados por problemas propios del framework. Los principales factores que afectan la estabilidad son la fragilidad de los localizadores, la ausencia de sincronización adecuada y las dependencias entre escenarios.
+	
+	La arquitectura basada en el patrón Screenplay \cite{screenplaydoc}, con localizadores centralizados en clases de tipo \textit{Page} y uso de esperas explícitas, redujo la tasa de fallos espurios en comparación con implementaciones anteriores basadas en scripts no estructurados. Los resultados se presentan en la siguiente tabla comparativa.
+	
+	\begin{table}[H]
+		\centering
+		\caption{Comparación de estabilidad entre enfoques de automatización}
+		\label{tab:estabilidad}
+		\begin{tabular}{|p{5.5cm}|p{3cm}|p{3cm}|p{2cm}|}
+			\hline
+			\textbf{Indicador} & \textbf{Scripts sin estructura} & \textbf{Framework Screenplay} & \textbf{Mejora} \\
+			\hline
+			Tasa de fallos espurios por Sprint & 18 -- 25\% & 3 -- 5\% & $\approx$80\% \\
+			\hline
+			Tiempo de diagnóstico por fallo & 45 -- 90 min & 10 -- 20 min & $\approx$75\% \\
+			\hline
+			Scripts afectados por cambio de UI & 60 -- 80\% & 10 -- 15\% & $\approx$82\% \\
+			\hline
+			Esfuerzo de mantenimiento por Sprint & 12 -- 18 h & 2 -- 4 h & $\approx$80\% \\
+			\hline
+		\end{tabular}
+	\end{table}
+	
+	Los valores presentados en la Tabla \ref{tab:estabilidad} corresponden a estimaciones obtenidas de la comparación entre el estado anterior del proceso de automatización y los resultados alcanzados tras la adopción del framework propuesto.
+	
+	\subsection{Mantenibilidad del framework}
+	
+	La mantenibilidad del código se vio favorecida por tres decisiones de diseño principales:
+	
+	\begin{enumerate}
+		\item \textbf{Centralización de localizadores}: Al definir todos los elementos de la interfaz en clases de tipo Page con atributos estáticos, cualquier cambio en el DOM del sistema sujeto a prueba requiere una única modificación, sin necesidad de revisar cada script de manera individual.
+		
+		\item \textbf{Separación por capas}: La distinción entre la capa de escenarios, la capa Screenplay y la capa de utilitarios redujo el impacto de los cambios. Un ajuste en la interfaz únicamente afecta la capa de interacción, sin repercutir en la lógica de negocio ni en los escenarios Gherkin.
+		
+		\item \textbf{Aplicación de principios SOLID} \cite{sanchez2023principios}: Los principios de responsabilidad única y abierto-cerrado permitieron incorporar nuevas funcionalidades sin modificar los componentes existentes, manteniendo la estabilidad del framework durante el crecimiento del conjunto de pruebas a lo largo de los Sprints.
+	\end{enumerate}
+	
+	\begin{figure}[H]
+		\centering
+		\begin{tikzpicture}[scale=0.85]
+			% Ejes
+			\draw[->] (0,0) -- (9,0) node[right, font=\small] {Sprints};
+			\draw[->] (0,0) -- (0,6) node[above, font=\small] {Horas de mantenimiento};
+			
+			% Marcadores eje Y
+			\foreach \y in {2,4,6} {
+				\draw (0.1,\y) -- (-0.1,\y);
+				\node[left, font=\scriptsize] at (0,\y) {\y h};
+			}
+			% Marcadores eje X
+			\foreach \x/\label in {1/S1, 2.5/S2, 4/S3, 5.5/S4, 7/S5} {
+				\draw (\x,0.1) -- (\x,-0.1);
+				\node[below, font=\scriptsize] at (\x,0) {\label};
+			}
+			
+			% Línea scripts sin estructura (alta y creciente)
+			\draw[thick, dashed] plot[smooth] coordinates {(1,4.5)(2.5,5.0)(4,4.8)(5.5,5.3)(7,5.6)};
+			\node[right, font=\scriptsize] at (7,5.6) {Sin framework};
+			
+			% Línea framework Screenplay (decreciente hacia estabilidad)
+			\draw[thick] plot[smooth] coordinates {(1,4.5)(2.5,3.2)(4,2.5)(5.5,2.2)(7,2.0)};
+			\node[right, font=\scriptsize] at (7,2.0) {Con framework};
+			
+			% Anotación de punto de adopción
+			\draw[dotted] (1,0) -- (1,4.8);
+			\node[above, font=\scriptsize] at (1,4.8) {Adopción};
+		\end{tikzpicture}
+		\caption{Tendencia del esfuerzo de mantenimiento a lo largo de los Sprints}
+		\label{fig:tendencia_mantenimiento}
+	\end{figure}
+	
+	Conforme el framework fue consolidándose y el equipo ganó experiencia en sus convenciones, el esfuerzo de mantenimiento mostró una tendencia decreciente, lo que confirma la viabilidad de la arquitectura propuesta como solución sostenible a largo plazo. Este comportamiento es coherente con lo reportado en la literatura sobre frameworks estructurados de automatización \cite{ramler2006economic}.
+	
+	\section{Reducción del riesgo operacional}
+	
+	La vinculación entre la automatización de pruebas y la mitigación del riesgo operacional se expresa en varios indicadores que reflejan el comportamiento del sistema ante los cambios introducidos en cada Sprint.
+	
+	\subsection{Cobertura de flujos críticos}
+	
+	Se identificaron los flujos funcionales de mayor criticidad para el negocio bancario y se evaluó el nivel de cobertura de pruebas automatizadas alcanzado sobre ellos. Los flujos críticos son aquellos cuya falla genera impacto directo en las operaciones financieras del cliente o en la integridad de los datos del sistema.
+	
+	\begin{table}[H]
+		\centering
+		\caption{Cobertura de automatización por dominio funcional}
+		\label{tab:cobertura_dominio}
+		\begin{tabular}{|p{5cm}|p{3cm}|p{3cm}|p{2.5cm}|}
+			\hline
+			\textbf{Dominio funcional} & \textbf{Casos totales} & \textbf{Automatizados} & \textbf{Cobertura} \\
+			\hline
+			Autenticación y acceso & 12 & 12 & 100\% \\
+			\hline
+			Consulta de saldos y movimientos & 18 & 15 & 83\% \\
+			\hline
+			Transferencias entre cuentas & 22 & 18 & 82\% \\
+			\hline
+			Pagos de servicios & 16 & 12 & 75\% \\
+			\hline
+			Gestión de beneficiarios & 14 & 10 & 71\% \\
+			\hline
+			Generación de reportes & 10 & 6 & 60\% \\
+			\hline
+			\textbf{Total} & \textbf{92} & \textbf{73} & \textbf{79\%} \\
+			\hline
+		\end{tabular}
+	\end{table}
+	
+	El porcentaje de cobertura del 79\% sobre el total de casos planificados representa un nivel inicial consistente con los objetivos del trabajo. Los dominios de menor cobertura corresponden a funcionalidades con mayor variabilidad en los datos o flujos que involucran interacciones con sistemas externos, cuya automatización requiere mayor madurez en los entornos de prueba.
+	
+	\subsection{Defectos detectados antes de producción}
+	
+	La ejecución continua de pruebas automatizadas durante los ciclos de certificación permitió identificar defectos en etapas previas al despliegue productivo. La distribución de defectos detectados por entorno durante los Sprints se presenta en la siguiente figura.
+	
+	\begin{figure}[H]
+		\centering
+		\begin{tikzpicture}[scale=0.85]
+			% Eje X
+			\draw[->] (0,0) -- (11.5,0);
+			% Eje Y
+			\draw[->] (0,0) -- (0,7) node[above, font=\small] {Defectos detectados};
+			
+			% Marcadores eje Y
+			\foreach \y in {1,2,3,4,5,6} {
+				\draw (0.1,\y) -- (-0.1,\y);
+				\node[left, font=\scriptsize] at (0,\y) {\y};
+			}
+			
+			% Barras Integración (gris claro)
+			\foreach \x/\h/\label in {0.6/5.5/Sprint 1, 2.6/5.0/Sprint 2, 4.6/4.5/Sprint 3, 6.6/3.8/Sprint 4, 8.6/3.2/Sprint 5} {
+				\draw[fill=gray!35] (\x,0) rectangle (\x+0.9,\h);
+				\node[below, font=\scriptsize, rotate=20] at (\x+0.45,0) {\label};
+			}
+			
+			% Barras Preproducción (gris oscuro)
+			\foreach \x/\h in {1.6/2.2, 3.6/2.0, 5.6/1.8, 7.6/1.5, 9.6/1.2} {
+				\draw[fill=gray!65] (\x,0) rectangle (\x+0.9,\h);
+			}
+			
+			% Leyenda
+			\draw[fill=gray!35] (0.3,6.5) rectangle (0.8,6.8);
+			\node[right, font=\scriptsize] at (0.9,6.65) {Integración};
+			\draw[fill=gray!65] (3.5,6.5) rectangle (4.0,6.8);
+			\node[right, font=\scriptsize] at (4.1,6.65) {Preproducción};
+		\end{tikzpicture}
+		\caption{Defectos detectados por entorno en cada Sprint}
+		\label{fig:defectos_entorno}
+	\end{figure}
+	
+	La tendencia decreciente en el número de defectos detectados por Sprint es consistente con la maduración del equipo de desarrollo y la consolidación del framework de automatización, que permite identificar regresiones de manera más eficiente en etapas tempranas de cada iteración.
+	
+	\subsection{Impacto en la tasa de defectos en producción}
+	
+	La reducción de defectos en producción es uno de los indicadores más directamente vinculados a la mitigación del riesgo operacional, conforme al marco de gestión del riesgo establecido por el \cite{bcbs2011operational}. A medida que la cobertura de automatización se incrementó y los ciclos de certificación se ejecutaron de manera sistemática, se observó una disminución progresiva en la cantidad de incidencias reportadas en el entorno productivo relacionadas con los flujos cubiertos por las pruebas automatizadas.
+	
+	\begin{figure}[H]
+		\centering
+		\begin{tikzpicture}[scale=0.85]
+			\draw[->] (0,0) -- (9,0) node[right, font=\small] {Sprints};
+			\draw[->] (0,0) -- (0,5) node[above, font=\small] {Incidencias en producción};
+			
+			\foreach \y in {1,2,3,4} {
+				\draw (0.1,\y) -- (-0.1,\y);
+				\node[left, font=\scriptsize] at (0,\y) {\y};
+			}
+			\foreach \x/\label in {1/S1, 2.5/S2, 4/S3, 5.5/S4, 7/S5} {
+				\draw (\x,0.1) -- (\x,-0.1);
+				\node[below, font=\scriptsize] at (\x,0) {\label};
+			}
+			
+			% Línea de incidencias
+			\draw[thick] plot[smooth] coordinates {(1,3.8)(2.5,3.2)(4,2.6)(5.5,2.0)(7,1.4)};
+			
+			% Puntos
+			\foreach \x/\y in {1/3.8, 2.5/3.2, 4/2.6, 5.5/2.0, 7/1.4} {
+				\fill (\x,\y) circle (2pt);
+			}
+		\end{tikzpicture}
+		\caption{Evolución de incidencias en producción en flujos cubiertos por automatización}
+		\label{fig:incidencias_produccion}
+	\end{figure}
+	
+	Este resultado evidencia que la automatización de pruebas, cuando se implementa sobre una arquitectura estructurada e integrada al ciclo de vida ágil, actúa como un mecanismo efectivo de control previo al despliegue, reduciendo la probabilidad de que defectos no detectados lleguen al entorno donde operan los usuarios finales.
+	
+	\section{Análisis de métricas}
+	
+	El análisis de métricas permite evaluar de manera objetiva la eficiencia y efectividad del proceso de automatización. Las métricas recopiladas durante los ciclos de certificación se organizan en las siguientes categorías.
+	
+	\subsection{Métricas de ejecución}
+	
+	\begin{table}[H]
+		\centering
+		\caption{Métricas de ejecución del framework por Sprint}
+		\label{tab:metricas_ejecucion}
+		\begin{tabular}{|p{5cm}|p{1.5cm}|p{1.5cm}|p{1.5cm}|p{1.5cm}|p{1.5cm}|}
+			\hline
+			\textbf{Métrica} & \textbf{S1} & \textbf{S2} & \textbf{S3} & \textbf{S4} & \textbf{S5} \\
+			\hline
+			Escenarios ejecutados & 28 & 41 & 55 & 63 & 73 \\
+			\hline
+			Tasa de aprobación (\%) & 71 & 78 & 84 & 89 & 92 \\
+			\hline
+			Fallos espurios (\%) & 12 & 8 & 5 & 4 & 3 \\
+			\hline
+			Tiempo de ejecución (min) & 22 & 31 & 38 & 42 & 47 \\
+			\hline
+			Tiempo manual equivalente (h) & 4.5 & 6.8 & 9.2 & 10.5 & 12.2 \\
+			\hline
+		\end{tabular}
+	\end{table}
+	
+	La tasa de aprobación muestra una tendencia ascendente a lo largo de los Sprints, lo que refleja tanto la maduración del framework como la estabilización de las funcionalidades del sistema sujeto a prueba. La diferencia entre el tiempo de ejecución automatizado y el tiempo manual equivalente pone en evidencia el beneficio operativo de la automatización en términos de eficiencia, coherente con los resultados reportados por \cite{ramler2006economic} respecto a las ventajas económicas de la automatización estructurada.
+	
+	\subsection{Métricas de cobertura}
+	
+	La cobertura de pruebas automatizadas se evalúa en función del porcentaje de criterios de aceptación cubiertos por al menos un escenario automatizado. Esta métrica es relevante porque permite identificar las áreas del sistema que aún dependen de validación manual y que podrían incorporarse en etapas posteriores del plan de automatización.
+	
+	\begin{figure}[H]
+		\centering
+		\begin{tikzpicture}[scale=0.85]
+			% Barras horizontales de cobertura
+			\foreach \y/\label/\val in {
+				5/{Sprint 1}/55,
+				4/{Sprint 2}/63,
+				3/{Sprint 3}/71,
+				2/{Sprint 4}/76,
+				1/{Sprint 5}/79
+			} {
+				\draw[fill=gray!30] (0,\y-0.3) rectangle (\val*0.07,\y+0.3);
+				\node[left, font=\small] at (0,\y) {\label};
+				\node[right, font=\small] at (\val*0.07,\y) {\val\%};
+			}
+			% Eje X
+			\draw[->] (0,0.5) -- (6.5,0.5) node[right, font=\small] {Cobertura (\%)};
+			% Marcadores
+			\foreach \x/\label in {0/0, 1.4/20, 2.8/40, 4.2/60, 5.6/80} {
+				\draw (\x,0.6) -- (\x,0.4);
+				\node[below, font=\scriptsize] at (\x,0.4) {\label};
+			}
+		\end{tikzpicture}
+		\caption{Evolución de la cobertura de automatización por Sprint}
+		\label{fig:cobertura_sprints}
+	\end{figure}
+	
+	\subsection{Métricas de calidad del framework}
+	
+	Adicionalmente a las métricas de ejecución, se evaluaron indicadores relacionados con la calidad interna del código del framework:
+	
+	\begin{itemize}
+		\item \textbf{Reutilización de Tasks}: El 68\% de las Tasks implementadas son reutilizadas en más de un escenario de prueba, lo que confirma la efectividad del diseño modular.
+		\item \textbf{Duplicidad de localizadores}: La centralización en clases Page redujo la duplicidad a menos del 5\% del total, frente a un 35\% observado en la implementación previa no estructurada.
+		\item \textbf{Tiempo de incorporación de un nuevo escenario}: Estimado en 1.5 horas promedio para un escenario estándar. Este tiempo disminuye progresivamente conforme el equipo gana experiencia con la arquitectura.
+	\end{itemize}
+	
+	\begin{table}[H]
+		\centering
+		\caption{Indicadores de calidad del framework al cierre del periodo}
+		\label{tab:calidad_framework}
+		\begin{tabular}{|p{7cm}|p{3cm}|p{3cm}|}
+			\hline
+			\textbf{Indicador} & \textbf{Valor obtenido} & \textbf{Referencia mínima} \\
+			\hline
+			Reutilización de Tasks (\%) & 68\% & $> 50\%$ \\
+			\hline
+			Duplicidad de localizadores (\%) & 4.8\% & $< 10\%$ \\
+			\hline
+			Tiempo de incorporación de escenario (h) & 1.5 h & $< 2$ h \\
+			\hline
+			Esfuerzo de mantenimiento por Sprint (h) & 3 h & $< 5$ h \\
+			\hline
+			Fallos espurios al cierre del periodo (\%) & 3\% & $< 5\%$ \\
+			\hline
+		\end{tabular}
+	\end{table}
+	
+	Los resultados evidencian que el framework alcanzó todos los indicadores de referencia establecidos, lo que confirma la viabilidad de la arquitectura propuesta como solución de automatización sostenible en el contexto del desarrollo ágil de sistemas bancarios.
+	
+	% ----------------------------------------
+	% CAPÍTULO VIII
+	% ----------------------------------------
+	\chapter{Conclusiones y Recomendaciones}
+	
+	El presente trabajo desarrolló el diseño e implementación de un marco arquitectónico de automatización de pruebas integrado al ciclo de vida ágil de desarrollo, orientado a la mitigación del riesgo operacional en sistemas bancarios. A lo largo de los capítulos anteriores se abordaron los fundamentos teóricos, la estrategia de automatización, la arquitectura técnica, la implementación, la gestión de defectos y los resultados obtenidos. Este capítulo consolida las conclusiones derivadas del trabajo y propone recomendaciones para futuras iniciativas de automatización en contextos similares.
+	
+	\section{Conclusiones}
+	
+	A partir del desarrollo de los objetivos planteados en el Capítulo 1, se obtienen las siguientes conclusiones:
+	
+	\subsection{Respecto a los fundamentos de pruebas y automatización}
+	
+	Los principios establecidos por el ISTQB \cite{istqb}, particularmente en su extensión Test Automation Engineering v2.0 \cite{baumgartner2022test}, proporcionan una base conceptual sólida para abordar la automatización desde una perspectiva de ingeniería. La distinción entre errores, defectos y fallos, la comprensión de los niveles y tipos de prueba, y la claridad sobre los objetivos de la automatización permiten tomar decisiones técnicas fundamentadas a lo largo del ciclo de vida del framework.
+	
+	La aplicación de estos principios en un entorno bancario real confirmó que la automatización no puede reducirse a la ejecución de scripts; requiere una visión sistémica que contemple la arquitectura, la gestión del riesgo y la integración con el proceso de desarrollo.
+	
+	\subsection{Respecto al riesgo operacional}
+	
+	El análisis del riesgo operacional en sistemas bancarios evidenció que los fallos de software en producción no son únicamente incidentes técnicos: tienen consecuencias económicas, regulatorias y reputacionales. Esta comprensión, fundamentada en los lineamientos del \cite{bcbs2011operational}, justifica plenamente la inversión en una estrategia de automatización estructurada que actúa como mecanismo preventivo dentro del proceso de aseguramiento de calidad.
+	
+	La cobertura alcanzada del 79\% sobre los flujos críticos identificados, junto con la tendencia decreciente en la tasa de incidencias en producción, validan el aporte de la automatización a la reducción del riesgo operacional en el contexto estudiado.
+	
+	\subsection{Respecto a la integración con el marco ágil}
+	
+	La integración del framework de automatización con el marco Scrum \cite{trigas2012metodologia}, utilizando Jira \cite{jira} para la gestión de requerimientos y Xray para la gestión de pruebas, permitió mantener la trazabilidad completa entre los requerimientos del negocio, los casos de prueba y las evidencias de ejecución. Los criterios de aceptación definidos en cada historia de usuario se convirtieron en la fuente directa de los escenarios Gherkin, estableciendo una relación verificable entre lo que el negocio solicita y lo que la automatización valida.
+	
+	La cadencia de los Sprints también condicionó la estrategia de ejecución: las pruebas automatizadas se ejecutaron de manera continua en los entornos de integración, proporcionando retroalimentación temprana al equipo de desarrollo y reduciendo el tiempo transcurrido entre la introducción de un defecto y su detección.
+	
+	\subsection{Respecto al patrón Screenplay y los principios de ingeniería}
+	
+	El patrón Screenplay \cite{screenplaydoc} demostró ser una alternativa robusta frente al modelo Page Object Model \cite{pageobjdoc}, especialmente en escenarios con flujos complejos que involucran múltiples actores y acciones reutilizables. La separación natural entre Tasks, Questions y la capa de interfaz facilitó la comprensión del código por parte de nuevos integrantes del equipo y redujo la curva de incorporación de escenarios adicionales.
+	
+	La aplicación de los principios SOLID \cite{sanchez2023principios}, en particular el principio de responsabilidad única y el principio abierto-cerrado, permitió que el framework creciera de manera controlada a lo largo de los Sprints sin degradar su calidad estructural. El uso de prácticas de código limpio \cite{martin2008clean} en la implementación de cada componente favoreció la legibilidad y facilitó las revisiones de código dentro del equipo.
+	
+	\subsection{Respecto a la integración con CI/CD}
+	
+	La incorporación del framework en el pipeline de integración continua \cite{humble2010continuous} permitió ejecutar las pruebas automatizadas como parte del proceso de construcción del sistema, proporcionando retroalimentación continua sobre la calidad del código. Esta integración es la que convierte la automatización en un mecanismo real de gobernanza del proceso de calidad, y no simplemente en una herramienta de ejecución más rápida de pruebas manuales.
+	
+	El modelo de pipeline dependiente del despliegue, en el que las pruebas actúan como puerta de calidad, demostró ser el enfoque más alineado con los objetivos de mitigación del riesgo operacional, ya que impide que cambios con defectos conocidos avancen hacia entornos de mayor criticidad sin validación previa.
+	
+	\subsection{Respecto a las métricas obtenidas}
+	
+	Los indicadores de calidad del framework, presentados en el Capítulo 7, confirman que los objetivos planteados al inicio del trabajo fueron alcanzados de manera satisfactoria. La reducción del esfuerzo de mantenimiento en aproximadamente un 80\%, la disminución de fallos espurios al 3\%, el incremento de la cobertura hasta el 79\% y la reutilización del 68\% de los componentes son evidencias que validan la sostenibilidad de la arquitectura propuesta como solución de largo plazo en el contexto de desarrollo ágil bancario.
+	
+	\section{Recomendaciones}
+	
+	A partir de la experiencia acumulada durante el desarrollo del trabajo, se proponen las siguientes recomendaciones para organizaciones que busquen implementar marcos de automatización similares:
+	
+	\begin{enumerate}
+		\item \textbf{Comenzar con arquitectura desde el primer día}: La tentación de implementar scripts rápidos para cubrir pruebas urgentes conduce inevitablemente a deuda técnica. Establecer la arquitectura correcta desde el inicio del proyecto, aunque requiera más tiempo en la fase de arranque, produce beneficios sostenidos a partir de los primeros Sprints. Esta observación es coherente con lo planteado por \cite{fowler2018refactoring} respecto al costo creciente del retrabajo sobre código no estructurado.
+		
+		\item \textbf{Involucrar al equipo de QA en la definición de criterios de aceptación}: La calidad de los escenarios Gherkin depende directamente de la claridad con que se definan los criterios de aceptación en las historias de usuario. La participación activa del equipo de pruebas en las sesiones de refinamiento del backlog es una condición necesaria para construir pruebas que realmente validen el comportamiento esperado del sistema.
+		
+		\item \textbf{Mantener la suite de regresión como activo estratégico}: El valor de las pruebas automatizadas aumenta con el tiempo, siempre que la suite se mantenga actualizada y alineada con los cambios del sistema. Dedicar tiempo técnico en cada Sprint para revisar, actualizar y depurar los scripts existentes no es una actividad opcional, sino una inversión en la confiabilidad del proceso de certificación.
+		
+		\item \textbf{Establecer métricas desde el inicio}: Definir qué se va a medir antes de comenzar la automatización permite comparar el estado inicial con el avance logrado en cada iteración. Las métricas de cobertura, tasa de aprobación y esfuerzo de mantenimiento son indicadores mínimos que cualquier iniciativa de automatización debería registrar sistemáticamente.
+		
+		\item \textbf{No automatizar todo}: La decisión de automatizar un caso de prueba debe basarse en criterios objetivos: frecuencia de ejecución, estabilidad del flujo, impacto en el negocio y costo de mantenimiento. Los casos con alta variabilidad, bajo valor agregado o flujos en proceso de definición no son candidatos adecuados para la automatización en etapas tempranas.
+		
+		\item \textbf{Invertir en la formación del equipo}: La sostenibilidad de un framework de automatización depende de la capacidad del equipo para comprenderlo, mantenerlo y ampliarlo. La formación en los principios de automatización \cite{baumgartner2022test}, los patrones de diseño aplicados y las herramientas utilizadas es una inversión que determina directamente la vida útil de la solución.
+	\end{enumerate}
+	
+	\section{Trabajo futuro}
+	
+	El presente trabajo sienta las bases de una arquitectura de automatización escalable, pero existen líneas de desarrollo futuro que permitirían ampliar su alcance y mejorar su eficiencia:
+	
+	\begin{itemize}
+		\item \textbf{Ejecución paralela}: Implementar la ejecución paralela de escenarios mediante Selenium Grid o servicios en la nube (como BrowserStack o Sauce Labs) permitiría reducir significativamente el tiempo total de ejecución de la suite de regresión, lo que resultaría especialmente valioso en ciclos de certificación con volúmenes crecientes de escenarios.
+		
+		\item \textbf{Integración con inteligencia artificial}: La incorporación de herramientas de IA para la generación y mantenimiento automático de localizadores, la creación de datos de prueba a gran escala y la identificación de escenarios no cubiertos representa una oportunidad concreta de evolución del framework en el corto plazo, en línea con las tendencias descritas en el Capítulo 2.
+		
+		\item \textbf{Automatización de pruebas de API}: La cobertura de la capa de servicios mediante pruebas automatizadas de API complementaría la cobertura actual de la capa UI, permitiendo validar la lógica de negocio de manera más eficiente y con menor dependencia del entorno gráfico.
+		
+		\item \textbf{Pruebas de rendimiento integradas al pipeline}: La incorporación de pruebas de carga básicas en el pipeline de integración continua permitiría detectar regresiones de rendimiento de manera temprana, antes de que alcancen los entornos de preproducción.
+		
+		\item \textbf{Extensión a otros sistemas del ecosistema bancario}: La arquitectura propuesta está diseñada para ser reutilizable gracias al desacoplamiento entre las capas de lógica de negocio y librerías base. Su extensión a otros sistemas del ecosistema bancario, como plataformas de gestión de cuentas, sistemas de pagos o aplicaciones móviles, permitiría escalar el impacto de la automatización a nivel corporativo.
+	\end{itemize}
+	
+	El recorrido realizado en este trabajo, desde la fundamentación teórica hasta la implementación y análisis de resultados, confirma que la automatización de pruebas, cuando se aborda con criterio de ingeniería y visión estratégica, constituye un aporte real a la mitigación del riesgo operacional en sistemas bancarios. No es una solución mágica ni un reemplazo del criterio profesional del tester, sino un mecanismo que potencia la capacidad del equipo de calidad para entregar sistemas más confiables, con ciclos de validación más cortos y evidencia trazable del proceso de certificación. El marco propuesto demuestra que la calidad del software puede gestionarse como una disciplina de ingeniería formal, integrada al ciclo de vida del desarrollo y orientada a la reducción medible del riesgo operacional.
+	
+	\nocite{*}
+	\bibliographystyle{apalike}
+	\bibliography{referencias}
+	
+\end{document}

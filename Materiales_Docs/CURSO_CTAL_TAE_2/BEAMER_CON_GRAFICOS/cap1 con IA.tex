@@ -1,0 +1,660 @@
+\documentclass[aspectratio=169]{beamer}
+
+% Tema moderno y profesional
+\usetheme{Madrid}
+\usecolortheme{default}
+
+% Colores corporativos profesionales
+\definecolor{primaryblue}{RGB}{0,102,204}
+\definecolor{accentgreen}{RGB}{0,153,102}
+\definecolor{warningorange}{RGB}{255,153,51}
+\definecolor{premiumgold}{RGB}{255,193,7}
+\definecolor{deepgray}{RGB}{52,58,64}
+\definecolor{lightgray}{RGB}{248,249,250}
+\definecolor{successgreen}{RGB}{40,167,69}
+\definecolor{dangerred}{RGB}{220,53,69}
+
+% Configuración de colores del tema
+\setbeamercolor{structure}{fg=primaryblue}
+\setbeamercolor{frametitle}{bg=primaryblue,fg=white}
+\setbeamercolor{title}{fg=primaryblue}
+\setbeamercolor{author}{fg=deepgray}
+\setbeamercolor{institute}{fg=deepgray}
+\setbeamercolor{date}{fg=deepgray}
+\setbeamercolor{item}{fg=primaryblue}
+\setbeamercolor{enumerate item}{fg=primaryblue}
+
+% Paquetes esenciales
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric,arrows,positioning,shadows,decorations.pathmorphing,backgrounds}
+\usepackage{fontawesome}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{multicol}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+
+% Configuración para logos e imágenes
+\usepackage{eso-pic}
+\graphicspath{{../assets/images/}}
+
+% Estilos personalizados para cajas de contenido
+\newtcolorbox{advantagebox}{
+    colback=successgreen!10,
+    colframe=successgreen,
+    boxrule=1pt,
+    arc=3pt,
+    left=5pt,
+    right=5pt,
+    top=5pt,
+    bottom=5pt
+}
+
+\newtcolorbox{disadvantagebox}{
+    colback=dangerred!10,
+    colframe=dangerred,
+    boxrule=1pt,
+    arc=3pt,
+    left=5pt,
+    right=5pt,
+    top=5pt,
+    bottom=5pt
+}
+
+\newtcolorbox{infobox}{
+    colback=primaryblue!10,
+    colframe=primaryblue,
+    boxrule=1pt,
+    arc=3pt,
+    left=5pt,
+    right=5pt,
+    top=5pt,
+    bottom=5pt
+}
+
+\newtcolorbox{warningbox}{
+    colback=warningorange!10,
+    colframe=warningorange,
+    boxrule=1pt,
+    arc=3pt,
+    left=5pt,
+    right=5pt,
+    top=5pt,
+    bottom=5pt
+}
+
+% Información del documento
+\title[Automatización de Pruebas]{CAPÍTULO 1 - Introducción y Objetivos de la Automatización de Pruebas}
+\subtitle{\faGears\ Curso de Ingeniería de Automatización de la Prueba}
+\author[Carlos Gamarra]{Ingeniero de Automatización\\{\large \textbf{Carlos Gamarra}}\inst{1}}
+\institute[ISTQB]
+\date{\faCalendar\ 26 de Diciembre del 2025}
+
+\begin{document}
+
+% Portada personalizada
+\begin{frame}[plain]
+\begin{tikzpicture}[remember picture,overlay]
+    % Fondo degradado mejorado
+    \fill[primaryblue] (current page.south west) rectangle (current page.north east);
+    \fill[accentgreen!80] (current page.south west) rectangle ([yshift=2cm]current page.south east);
+    \fill[premiumgold!60] (current page.south west) rectangle ([yshift=1cm]current page.south east);
+    
+    % Patrón decorativo
+    \foreach \i in {0,0.5,...,16} {
+        \draw[white,opacity=0.1,line width=1pt] (\i,0) -- (\i,10);
+    }
+    
+    % Contenido principal
+    \node[anchor=center,text=white] at ([yshift=1cm]current page.center) {
+        \begin{minipage}{0.9\textwidth}
+            \centering
+            {\Huge\bfseries CAPÍTULO 1}\\[0.5cm]
+            {\LARGE Introducción y Objetivos de la}\\[0.3cm]
+            {\LARGE\bfseries Ingeniería de Automatización de la Prueba}\\[1cm]
+            {\large\faGears\ Curso de Ingeniería de Automatización de la Prueba}\\[0.5cm]
+            {\large\faGraduationCap\ Carlos Gamarra - Ingeniero de Automatización}\\[0.3cm]
+            {\large\faGraduationCap\ ISTQB}\\[0.3cm]
+            {\large\faCalendar\ 7 de Enero del 2026}
+        \end{minipage}
+    };
+\end{tikzpicture}
+\end{frame}
+% Agenda moderna
+
+\begin{frame}{\faRobot\ Contenido}
+    \begin{tikzpicture}[remember picture,overlay]
+        \fill[primaryblue!5] (current page.south west) rectangle (current page.north east);
+    \end{tikzpicture}
+    \vspace{1cm}
+    \tableofcontents
+\end{frame}
+
+%% ===========================================
+%% SECCIÓN 1: PROPÓSITO DE LA AUTOMATIZACIÓN
+%% ===========================================
+\section{\faLightbulbO\ 1.1 Propósito de la Automatización de Pruebas}
+
+\subsection{\faCheckSquare\ 1.1.1 Ventajas y Desventajas}
+
+\begin{frame}{\faRobot\ ¿Qué es la Automatización de Pruebas?}
+\begin{infobox}
+\textbf{\faLightbulbO\ Definición:}
+La automatización de pruebas es la actividad de desarrollar software capaz de realizar diferentes actividades programadas para validar un sistema específico.
+\end{infobox}
+
+\vspace{0.5cm}
+
+\begin{columns}
+\column{0.5\textwidth}
+\textbf{\faGears\ Actividades Principales:}
+\begin{itemize}
+    \item[\faWrench] Usar herramientas especializadas
+    \item[\faPlay] Ejecución automatizada
+    \item[\faCheckCircle] Comparación de resultados
+\end{itemize}
+
+\column{0.5\textwidth}
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+    % Proceso automatizado
+    \draw[fill=primaryblue!20] (0,0) rectangle (4,3);
+    \node at (2,2.5) {\faDesktop};
+    \node at (2,2) {\footnotesize\textbf{Script}};
+    \node at (2,1.5) {\footnotesize\textbf{Automatizado}};
+    
+    % Flechas
+    \draw[->, thick, primaryblue] (4.2,1.5) -- (5.5,1.5);
+    \node at (6.5,1.5) {\faCheckCircle};
+    \node at (6.5,1) {\footnotesize Resultado};
+\end{tikzpicture}
+\end{center}
+\end{columns}
+
+\vspace{0.3cm}
+\begin{center}
+\colorbox{accentgreen!20}{\textbf{\faRocket\ Objetivo: Validar sistemas de forma eficiente y confiable}}
+\end{center}
+\end{frame}
+
+\begin{frame}{\faThumbsUp\ Ventajas de la Automatización}
+\begin{advantagebox}
+\textbf{\faCheckCircle\ Beneficios Principales:}
+\end{advantagebox}
+
+\begin{columns}
+\column{0.5\textwidth}
+\begin{enumerate}[label=\textcolor{successgreen}{\faCheck\ \arabic*}]
+    \item \textbf{Mayor cobertura} y facilidad de orquestación
+    \item \textbf{Pruebas imposibles} manualmente
+    \item \textbf{Mayor rigor} en validaciones
+    \item \textbf{Velocidad superior} vs manual
+\end{enumerate}
+
+\column{0.5\textwidth}
+\begin{enumerate}[label=\textcolor{successgreen}{\faCheck\ \arabic*}, start=5]
+    \item \textbf{Menor probabilidad} de errores humanos
+    \item \textbf{Retroalimentación rápida} del SUT
+    \item \textbf{Consistencia} en la ejecución
+\end{enumerate}
+\end{columns}
+
+\vspace{0.5cm}
+\begin{center}
+\begin{tikzpicture}
+    \draw[fill=successgreen!20] (-5,-0.5) rectangle (5,0.5);
+    \node at (0,0) {\textbf{\faRocket\ Resultado: Eficiencia y confiabilidad mejoradas}};
+\end{tikzpicture}
+\end{center}
+\end{frame}
+
+\begin{frame}{\faExclamationTriangle\ Desventajas y Limitaciones}
+\begin{disadvantagebox}
+\textbf{\faWarning\ Desafíos a Considerar:}
+\end{disadvantagebox}
+
+\begin{columns}
+\column{0.5\textwidth}
+\textbf{\faMinusCircle\ Desventajas:}
+\begin{enumerate}[label=\textcolor{dangerred}{\faTimes\ \arabic*}]
+    \item Requiere \textbf{inversión técnica} significativa
+    \item \textbf{Tiempo de desarrollo} y mantenimiento
+    \item Necesita \textbf{criterios claros} y objetivos
+    \item Susceptible a \textbf{paradoja del pesticida}
+    \item Riesgo de \textbf{falsos positivos}
+\end{enumerate}
+
+\column{0.5\textwidth}
+\textbf{\faLock\ Limitaciones:}
+\begin{enumerate}[label=\textcolor{warningorange}{\faExclamation\ \arabic*}]
+    \item \textbf{No todo es automatizable}
+    \item Limitado a \textbf{acciones programadas}
+    \item Sin \textbf{razonamiento humano}
+    \item Depende de \textbf{oráculos definidos}
+\end{enumerate}
+\end{columns}
+
+\vspace{0.3cm}
+\begin{warningbox}
+\textbf{\faLightbulbO\ Clave:} La automatización complementa, no reemplaza, las pruebas manuales.
+\end{warningbox}
+\end{frame}
+
+%% ===========================================
+%% SECCIÓN 2: AUTOMATIZACIÓN EN EL CVDS
+%% ===========================================
+\section{\faRecycle\ 1.2 La Automatización de la Prueba en el Ciclo de vida de desarrollo software}
+
+\subsection{\faSitemap\ 1.2.1 Modelos de Desarrollo}
+
+\begin{frame}{\faRecycle\ Automatización en el Ciclo de Vida}
+\begin{infobox}
+\textbf{\faLightbulbO\ Contexto:} La automatización se integra de diferentes formas según el modelo de desarrollo utilizado.
+\end{infobox}
+
+\vspace{0.5cm}
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+    % Modelo Cascada
+    \draw[fill=primaryblue!20] (0,3) rectangle (3,4) node[midway] {\textbf{\faStream\ Cascada}};
+    
+    % Modelo V
+    \draw[fill=accentgreen!20] (4,3) rectangle (7,4) node[midway] {\textbf{\faCode\ Modelo V}};
+    
+    % Modelo Ágil  
+    \draw[fill=warningorange!20] (8,3) rectangle (11,4) node[midway] {\textbf{\faRocket\ Ágil}};
+    
+    % Centro - Automatización
+    \draw[fill=premiumgold!30] (2.5,0.5) rectangle (8.5,2.5) node[midway] {\textbf{\faGears\ Automatización}};
+    
+    % Flechas
+    \draw[->, thick] (1.5,3) -- (5.5,2.5);
+    \draw[->, thick] (5.5,3) -- (5.5,2.5);
+    \draw[->, thick] (9.5,3) -- (5.5,2.5);
+\end{tikzpicture}
+\end{center}
+
+\textbf{\faQuestion\ Pregunta Clave:} ¿Cómo se adapta la automatización a cada metodología?
+\end{frame}
+
+\begin{frame}{\faStream\ Modelo Cascada}
+\begin{columns}
+\column{0.6\textwidth}
+\textbf{\faList\ Características:}
+\begin{enumerate}[label=\textcolor{primaryblue}{\faArrowRight\ \arabic*}]
+    \item \textbf{Lineal y secuencial}
+    \item Cada fase requiere \textbf{aprobación formal}
+    \item Fases: Requisitos → Diseño → Implementación → Verificación → Mantenimiento
+    \item La automatización interviene en \textbf{Implementación y Verificación}
+\end{enumerate}
+
+\column{0.4\textwidth}
+\begin{tikzpicture}[scale=0.7]
+    % Fases del modelo cascada
+    \draw[fill=lightgray] (0,4) rectangle (3,4.5) node[midway] {\tiny Requisitos};
+    \draw[fill=lightgray] (0,3.5) rectangle (3,4) node[midway] {\tiny Diseño};
+    \draw[fill=warningorange!30] (0,3) rectangle (3,3.5) node[midway] {\tiny Implementación};
+    \draw[fill=successgreen!30] (0,2.5) rectangle (3,3) node[midway] {\tiny Verificación};
+    \draw[fill=lightgray] (0,2) rectangle (3,2.5) node[midway] {\tiny Mantenimiento};
+    
+    % Flechas
+    \draw[->, thick] (3.2,3.25) -- (4,3.25);
+    \node at (4.5,3.25) {\faGears};
+    
+    \draw[->, thick] (3.2,2.75) -- (4,2.75);
+    \node at (4.5,2.75) {\faPlay};
+\end{tikzpicture}
+\end{columns}
+
+\vspace{0.3cm}
+\begin{infobox}
+\textbf{\faKey\ Punto Clave:} La automatización se desarrolla después de la implementación y se ejecuta durante la verificación.
+\end{infobox}
+\end{frame}
+
+\begin{frame}{\faCode\ Modelo V - Parte 1}
+\begin{columns}
+\column{0.5\textwidth}
+\textbf{\faCheckSquare\ Características:}
+\begin{enumerate}[label=\textcolor{accentgreen}{\faCheck\ \arabic*}]
+    \item \textbf{Desarrollo y pruebas} paralelos
+    \item Actividades de prueba se definen con \textbf{requisitos}
+    \item \textbf{Niveles de prueba} claramente definidos
+    \item Soporte completo con \textbf{MTAP adecuado}
+\end{enumerate}
+
+\column{0.5\textwidth}
+\begin{center}
+\begin{tikzpicture}[scale=0.7]
+    % Lado izquierdo - Desarrollo
+    \draw[fill=primaryblue!20] (0,4) rectangle (2,4.5) node[midway] {\tiny Requisitos};
+    \draw[fill=primaryblue!20] (0,3.5) rectangle (2,4) node[midway] {\tiny Diseño};
+    \draw[fill=primaryblue!20] (0,3) rectangle (2,3.5) node[midway] {\tiny Código};
+    
+    % Lado derecho - Pruebas
+    \draw[fill=accentgreen!20] (3,4) rectangle (5,4.5) node[midway] {\tiny Aceptación};
+    \draw[fill=accentgreen!20] (3,3.5) rectangle (5,4) node[midway] {\tiny Sistema};
+    \draw[fill=accentgreen!20] (3,3) rectangle (5,3.5) node[midway] {\tiny Integración};
+    \draw[fill=accentgreen!20] (3,2.5) rectangle (5,3) node[midway] {\tiny Componente};
+    
+    % V en el centro
+    \draw[thick, primaryblue] (2,4.25) -- (2.5,2.5) -- (3,4.25);
+    
+    % Automatización
+    \node at (2.5,2) {\faGears};
+    \node at (2.5,1.7) {\tiny MTAP};
+\end{tikzpicture}
+\end{center}
+\end{columns}
+
+\vspace{0.5cm}
+\begin{advantagebox}
+\textbf{\faRocket\ Ventaja Principal:} Un MTAP bien diseñado puede soportar todos los niveles de prueba del Modelo V.
+\end{advantagebox}
+\end{frame}
+
+\begin{frame}{\faCode\ Modelo V - Parte 2}
+\begin{columns}
+\column{0.5\textwidth}
+\textbf{\faLayers\ Niveles de Prueba:}
+\begin{itemize}[label=\textcolor{primaryblue}{\faCircle}]
+    \item \textbf{Componente:} Pruebas unitarias automáticas
+    \item \textbf{Integración de componentes:} APIs y servicios
+    \item \textbf{Sistema:} Funcionalidad end-to-end
+    \item \textbf{Integración de sistemas:} Interfaces externas
+    \item \textbf{Aceptación:} Criterios de negocio
+\end{itemize}
+
+\column{0.5\textwidth}
+\begin{warningbox}
+\textbf{\faExclamationTriangle\ Consideraciones MTAP:}
+\begin{itemize}[label=\textcolor{warningorange}{\faArrowRight}]
+    \item Herramientas diferentes por nivel
+    \item Datos de prueba específicos
+    \item Estrategias de ejecución variadas
+    \item Reporting unificado necesario
+\end{itemize}
+\end{warningbox}
+\end{columns}
+
+\vspace{0.5cm}
+\begin{infobox}
+\textbf{\faInfo\ Recomendación:} Planificar la automatización desde el diseño de requisitos para máxima eficiencia.
+\end{infobox}
+\end{frame}
+
+\begin{frame}{\faRocket\ Modelo Ágil}
+\begin{columns}
+\column{0.5\textwidth}
+\textbf{\faRocket\ Características:}
+\begin{enumerate}[label=\textcolor{successgreen}{\faStar\ \arabic*}]
+    \item \textbf{Más aplicado} actualmente
+    \item \textbf{Rápida implementación} y feedback
+    \item Automatización en \textbf{múltiples niveles}
+    \item \textbf{Integración continua} con pruebas
+\end{enumerate}
+
+\textbf{\faThumbsUp\ Ventajas:}
+\begin{itemize}[label=\textcolor{accentgreen}{\faCheck}]
+    \item Revisiones de código continuas
+    \item Programación en pareja
+    \item Control de versiones integrado
+    \item Ejecución constante de pruebas
+\end{itemize}
+
+\column{0.5\textwidth}
+\textbf{\faExclamationTriangle\ Desafío Principal:}
+\begin{warningbox}
+El alto volumen de desarrollo y ejecuciones puede hacer que las regresiones y mantenimiento se descontrolen, requiriendo \textbf{mayor inversión técnica}.
+\end{warningbox}
+
+\vspace{0.3cm}
+\begin{center}
+\begin{tikzpicture}[scale=0.6]
+    % Sprint cycles
+    \draw[thick, primaryblue] (0,0) circle (1);
+    \node at (0,0.3) {\faRefresh};
+    \node at (0,-0.3) {\tiny Sprint 1};
+    
+    \draw[thick, accentgreen] (2.5,0) circle (1);
+    \node at (2.5,0.3) {\faCode};
+    \node at (2.5,-0.3) {\tiny Sprint 2};
+    
+    \draw[thick, warningorange] (5,0) circle (1);
+    \node at (5,0.3) {\faCheckCircle};
+    \node at (5,-0.3) {\tiny Sprint N};
+    
+    % Flechas
+    \draw[->, thick] (1,0) -- (1.5,0);
+    \draw[->, thick] (3.5,0) -- (4,0);
+    
+    % Automatización continua
+    \node at (2.5,-1.5) {\faGears\ Automatización Continua};
+\end{tikzpicture}
+\end{center}
+\end{columns}
+\end{frame}
+
+%% ===========================================
+%% SECCIÓN 3: SELECCIÓN DE HERRAMIENTAS
+%% ===========================================
+\subsection{\faWrench\ 1.2.2 Selección de Herramientas}
+
+\begin{frame}{\faWrench\ Selección de Herramientas de Automatización}
+\begin{warningbox}
+\textbf{\faExclamationTriangle\ Punto Crítico:} Una mala elección de herramienta es una de las causas principales del fracaso de proyectos de automatización.
+\end{warningbox}
+
+\begin{infobox}
+\textbf{\faTarget\ Objetivo:} Identificar los requisitos principales del proyecto como línea base para la selección de herramientas.
+\end{infobox}
+
+\begin{columns}
+\column{0.5\textwidth}
+\textbf{\faListOl\ Factores Clave:}
+\begin{enumerate}[label=\textcolor{primaryblue}{\faCheck\ \arabic*}]
+    \item \textbf{Análisis del SSP}
+    \item \textbf{Visión a Largo Plazo}
+    \item \textbf{Composición del Equipo}
+    \item \textbf{Lenguaje y Colaboración}
+\end{enumerate}
+
+\column{0.5\textwidth}
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+    % Centro - Herramienta
+    \draw[fill=premiumgold!30] (1,1) rectangle (3,2) node[midway] {\textbf{\faWrench\ Tool}};
+    
+    % Factores alrededor
+    \draw[fill=primaryblue!20] (0,3) rectangle (1.5,3.5) node[midway] {\tiny SSP};
+    \draw[fill=accentgreen!20] (2.5,3) rectangle (4,3.5) node[midway] {\tiny Visión};
+    \draw[fill=warningorange!20] (0,0) rectangle (1.5,0.5) node[midway] {\tiny Equipo};
+    \draw[fill=deepgray!20] (2.5,0) rectangle (4,0.5) node[midway] {\tiny Lenguaje};
+    
+    % Flechas
+    \draw[->, thick] (0.75,3) -- (1.5,2);
+    \draw[->, thick] (3.25,3) -- (2.5,2);
+    \draw[->, thick] (0.75,0.5) -- (1.5,1);
+    \draw[->, thick] (3.25,0.5) -- (2.5,1);
+\end{tikzpicture}
+\end{center}
+\end{columns}
+\end{frame}
+
+\begin{frame}{\faBug\ Análisis del Sistema Sujeto a Prueba}
+\begin{columns}
+\column{0.6\textwidth}
+\textbf{\faSearch\ Principios Fundamentales:}
+\begin{enumerate}[label=\textcolor{primaryblue}{\faArrowRight\ \arabic*}]
+    \item \textbf{Analiza primero el producto}, no las herramientas de moda
+    \item \textbf{Basar decisiones en requisitos}, no en tendencias
+    \item \textbf{Identificar el tipo de sistema}: Web, móvil, desktop, API
+\end{enumerate}
+
+\vspace{0.5cm}
+\begin{warningbox}
+\textbf{\faExclamationTriangle\ Advertencia:} Una herramienta excelente para UI puede ser inútil para APIs.
+\end{warningbox}
+
+\column{0.4\textwidth}
+\begin{center}
+\begin{tikzpicture}[scale=0.7]
+    % Sistema en el centro
+    \draw[fill=lightgray] (1,1.5) rectangle (3.5,3) node[midway] {\textbf{SSP}};
+    
+    % Tipos de sistema
+    \draw[fill=primaryblue!20] (0,3) rectangle (2,4) node[midway] {\tiny Web};
+    \draw[fill=accentgreen!20] (2.5,3) rectangle (4.5,4) node[midway] {\tiny Móvil};
+    \draw[fill=warningorange!20] (0,0.5) rectangle (2,1.5) node[midway] {\tiny Desktop};
+    \draw[fill=premiumgold!20] (2.5,0.5) rectangle (4.5,1.5) node[midway] {\tiny API};
+    
+    % Pregunta
+    \node at (2,0) {\faQuestion};
+\end{tikzpicture}
+\end{center}
+\end{columns}
+\end{frame}
+
+\begin{frame}{\faMoneyBill\ Visión a Largo Plazo y Costos}
+\begin{infobox}
+\textbf{\faLightbulbO\ Concepto Clave:} La automatización es una inversión a largo plazo, no una tarea única.
+\end{infobox}
+
+\begin{columns}
+\column{0.5\textwidth}
+\textbf{\faCalendar\ Consideraciones Temporales:}
+\begin{itemize}[label=\textcolor{primaryblue}{\faClockO}]
+    \item Entender objetivos a \textbf{1-2 años}
+    \item Evaluar capacidad de \textbf{escalamiento}
+    \item Planificar \textbf{mantenimiento continuo}
+\end{itemize}
+
+\column{0.5\textwidth}
+\textbf{\faDollar\ Análisis de Costos:}
+\begin{itemize}[label=\textcolor{warningorange}{\faDollar}]
+    \item \textbf{Open Source} ≠ Sin costos
+    \item Inversión en \textbf{desarrollo}
+    \item Costos de \textbf{mantenimiento}
+    \item \textbf{Especialistas} requeridos
+\end{itemize}
+\end{columns}
+
+\begin{advantagebox}
+\textbf{\faCalculator\ Fórmula:} Costo Total = Licencias + Desarrollo + Mantenimiento + Especialización
+\end{advantagebox}
+\end{frame}
+
+\begin{frame}{\faUsers\ 1.2.3 Composición del Equipo - Parte 1}
+\begin{warningbox}
+\textbf{\faKey\ Principio Fundamental:} La herramienta debe adaptarse al equipo, NO al revés.
+\end{warningbox}
+
+\vspace{0.8cm}
+\begin{columns}
+\column{0.5\textwidth}
+\textbf{\faUser\ Probadores Sin Experiencia:}
+\begin{advantagebox}
+\textbf{Solución:} Herramientas \textbf{Low-code/No-code}
+\begin{itemize}[label=\textcolor{successgreen}{\faCheck}]
+    \item Basadas en palabras clave
+    \item Captura/reproducción
+    \item Curva de aprendizaje rápida
+\end{itemize}
+\end{advantagebox}
+
+\column{0.5\textwidth}
+\textbf{\faCode\ Probadores Técnicos:}
+\begin{infobox}
+\textbf{Solución:} Herramientas \textbf{basadas en scripts}
+\begin{itemize}[label=\textcolor{primaryblue}{\faGears}]
+    \item Programación completa
+    \item Mayor flexibilidad
+    \item Personalización avanzada
+\end{itemize}
+\end{infobox}
+\end{columns}
+\end{frame}
+
+\begin{frame}{\faUsers\ 1.2.3 Composición del Equipo - Parte 2}
+\begin{columns}
+\column{0.5\textwidth}
+\textbf{\faThumbsUp\ Ventajas Low-code/No-code:}
+\begin{itemize}[label=\textcolor{accentgreen}{\faArrowRight}]
+    \item Resultados inmediatos
+    \item Sin barreras técnicas
+    \item Adopción rápida del equipo
+    \item Menor inversión en capacitación
+\end{itemize}
+
+\column{0.5\textwidth}
+\textbf{\faRocket\ Ventajas Scripts:}
+\begin{itemize}[label=\textcolor{primaryblue}{\faCode}]
+    \item Integración con código fuente
+    \item Control total del proceso
+    \item Escalabilidad ilimitada
+    \item Reutilización de componentes
+\end{itemize}
+\end{columns}
+
+\vspace{0.8cm}
+\begin{center}
+\colorbox{premiumgold!20}{\textbf{\faGraduationCap\ Punto de Examen: Este factor es frecuentemente evaluado}}
+\end{center}
+\end{frame}
+
+\begin{frame}{\faCode\ 1.2.4 Lenguaje y Colaboración}
+\begin{infobox}
+\textbf{\faHandshakeO\ Principio de Colaboración:} El lenguaje de automatización debe coincidir con el del SUT.
+\end{infobox}
+
+\begin{columns}
+\column{0.5\textwidth}
+\textbf{\faLightbulbO\ Ejemplo Práctico:}
+\begin{itemize}[label=\textcolor{accentgreen}{\faArrowRight}]
+    \item \textbf{Desarrolladores:} Java
+    \item \textbf{Automatización:} Java + Selenium
+    \item \textbf{Resultado:} Mismo idioma técnico
+\end{itemize}
+
+\textbf{\faThumbsUp\ Beneficios:}
+\begin{itemize}[label=\textcolor{successgreen}{\faCheck}]
+    \item Depuración colaborativa
+    \item Formación cruzada
+    \item Rompe silos organizacionales
+\end{itemize}
+
+\column{0.5\textwidth}
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+    % Desarrolladores
+    \draw[fill=primaryblue!20] (0,2) rectangle (2,3) node[midway] {\textbf{\faUser\ Dev}};
+    \node at (1,1.7) {\tiny Java};
+    
+    % Automatización
+    \draw[fill=accentgreen!20] (3,2) rectangle (5,3) node[midway] {\textbf{\faRobot\ QA}};
+    \node at (4,1.7) {\tiny Java};
+    
+    % Conexión
+    \draw[<->, thick, successgreen] (2,2.5) -- (3,2.5);
+    \node at (2.5,2.8) {\tiny \faHandshakeO};
+    
+    % Resultado
+    \draw[fill=premiumgold!30] (0,0.3) rectangle (5,1.4);
+    \node at (2.5,0.85) {\textbf{\faRocket\ Colaboración}};
+    
+    \draw[->, thick] (2.5,2) -- (2.5,1.4);
+\end{tikzpicture}
+\end{center}
+\end{columns}
+
+\begin{advantagebox}
+\textbf{\faGears\ Resultado:} Mayor eficiencia en resolución de problemas técnicos complejos.
+\end{advantagebox}
+\end{frame}
+
+\end{document}

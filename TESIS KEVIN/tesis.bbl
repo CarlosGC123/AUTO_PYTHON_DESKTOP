@@ -1,0 +1,216 @@
+\begin{thebibliography}{}
+
+\bibitem[Alégroth et~al., 2015]{alégroth2015visual}
+Alégroth, E., Feldt, R., and Ryrholm, L. (2015).
+\newblock Visual {GUI} testing in practice: Challenges, workarounds, and
+  limitations.
+\newblock {\em Empirical Software Engineering}, 20(3):694--744.
+
+\bibitem[{Atlassian}, 2024]{jira}
+{Atlassian} (2024).
+\newblock Jira software: Plan, track, and manage your agile and software
+  development projects.
+\newblock \url{https://www.atlassian.com/software/jira}.
+\newblock Accedido: enero 2025.
+
+\bibitem[{Basel Committee on Banking Supervision}, 2011]{bcbs2011operational}
+{Basel Committee on Banking Supervision} (2011).
+\newblock Principles for the sound management of operational risk.
+\newblock Technical report, Bank for International Settlements, Basilea, Suiza.
+\newblock Disponible en: \url{https://www.bis.org}.
+
+\bibitem[Baumgartner et~al., 2022]{baumgartner2022test}
+Baumgartner, M., Klonk, M., Pichler, C., Seidl, R., and Vosseberg, K. (2022).
+\newblock {\em Certified Tester Advanced Level -- Test Automation Engineering
+  Syllabus v2.0}.
+\newblock International Software Testing Qualifications Board, Bruselas,
+  Bélgica.
+\newblock Disponible en: \url{https://www.istqb.org}.
+
+\bibitem[Beck, 2002]{beck2002tdd}
+Beck, K. (2002).
+\newblock {\em Test Driven Development: By Example}.
+\newblock Addison-Wesley, Boston, MA.
+
+\bibitem[Chernobai et~al., 2011]{chernobai2011operational}
+Chernobai, A., Rachev, S.~T., and Fabozzi, F.~J. (2011).
+\newblock Operational risk: A guide to basel {II} capital requirements, models,
+  and analysis.
+\newblock {\em Journal of Banking \& Finance}, 35(7):1633--1650.
+
+\bibitem[Cohn, 2009]{cohn2009succeeding}
+Cohn, M. (2009).
+\newblock {\em Succeeding with Agile: Software Development Using Scrum}.
+\newblock Addison-Wesley, Upper Saddle River, NJ.
+
+\bibitem[Dustin et~al., 1999]{dustin1999automating}
+Dustin, E., Rashka, J., and Paul, J. (1999).
+\newblock Automated software testing: Introduction, management, and
+  performance.
+\newblock {\em Addison-Wesley}.
+
+\bibitem[Duvall et~al., 2007]{duvall2007ci}
+Duvall, P.~M., Matyas, S., and Glover, A. (2007).
+\newblock {\em Continuous Integration: Improving Software Quality and Reducing
+  Risk}.
+\newblock Addison-Wesley, Upper Saddle River, NJ.
+
+\bibitem[Fioravanti and Nardi, 2018]{fioravanti2018automation}
+Fioravanti, F. and Nardi, P. (2018).
+\newblock A study on regression testing costs and strategies.
+\newblock {\em International Symposium on Software Reliability Engineering
+  Workshops}, pages 27--34.
+
+\bibitem[Fisher and Bradford, 2013]{fisher2013utilizing}
+Fisher, R. and Bradford, P. (2013).
+\newblock Leveraging agile project management tools for test management and
+  defect tracking.
+\newblock {\em International Journal of Agile and Extreme Software
+  Development}, 1(1):22--35.
+
+\bibitem[Fowler, 2018]{fowler2018refactoring}
+Fowler, M. (2018).
+\newblock {\em Refactoring: Improving the Design of Existing Code}.
+\newblock Addison-Wesley, Boston, MA, 2nd edition.
+
+\bibitem[Gamma et~al., 1994]{gamma1994design}
+Gamma, E., Helm, R., Johnson, R., and Vlissides, J. (1994).
+\newblock {\em Design Patterns: Elements of Reusable Object-Oriented Software}.
+\newblock Addison-Wesley, Reading, MA.
+
+\bibitem[Garousi et~al., 2016]{garousi2020survey}
+Garousi, V., Felderer, M., and Mäntylä, M.~V. (2016).
+\newblock The need for multivocal literature reviews in software engineering:
+  Complementing systematic literature reviews with grey literature.
+\newblock {\em International Conference on Evaluation and Assessment in
+  Software Engineering}, pages 1--6.
+
+\bibitem[Humble and Farley, 2010]{humble2010continuous}
+Humble, J. and Farley, D. (2010).
+\newblock {\em Continuous Delivery: Reliable Software Releases Through Build,
+  Test, and Deployment Automation}.
+\newblock Addison-Wesley, Upper Saddle River, NJ.
+
+\bibitem[{International Software Testing Qualifications Board}, 2023]{istqb}
+{International Software Testing Qualifications Board} (2023).
+\newblock {\em Certified Tester Foundation Level Syllabus v4.0}.
+\newblock International Software Testing Qualifications Board, Bruselas,
+  Bélgica.
+\newblock Disponible en: \url{https://www.istqb.org}.
+
+\bibitem[{Jenkins Community}, 2024]{jenkins2024}
+{Jenkins Community} (2024).
+\newblock Jenkins -- the leading open source automation server.
+\newblock \url{https://www.jenkins.io}.
+\newblock Accedido: enero 2025.
+
+\bibitem[Kaner et~al., 1999]{kaner1999testing}
+Kaner, C., Falk, J., and Nguyen, H.~Q. (1999).
+\newblock {\em Testing Computer Software}.
+\newblock John Wiley \& Sons, Nueva York, NY, 2nd edition.
+
+\bibitem[Lam and Pluschkell, 2014]{lam2014automated}
+Lam, S.~K. and Pluschkell, P. (2014).
+\newblock Automated testing in agile development: Practices and limitations.
+\newblock {\em ACM SIGSOFT Software Engineering Notes}, 39(2):1--6.
+
+\bibitem[Martin, 2008]{martin2008clean}
+Martin, R.~C. (2008).
+\newblock {\em Clean Code: A Handbook of Agile Software Craftsmanship}.
+\newblock Prentice Hall, Upper Saddle River, NJ.
+
+\bibitem[Moosa, 2007]{moosa2007operational}
+Moosa, I.~A. (2007).
+\newblock Operational risk management.
+\newblock {\em Journal of Financial Regulation and Compliance}, 15(3):316--330.
+
+\bibitem[Myers et~al., 2011]{myers2011art}
+Myers, G.~J., Sandler, C., and Badgett, T. (2011).
+\newblock {\em The Art of Software Testing}.
+\newblock John Wiley \& Sons, Hoboken, NJ, 3rd edition.
+
+\bibitem[North, 2006]{north2006bdd}
+North, D. (2006).
+\newblock {\em Introducing {BDD}}.
+\newblock Better Software Magazine.
+\newblock Disponible en: \url{https://dannorth.net/introducing-bdd}.
+
+\bibitem[Persson and Yilmaztürk, 2004]{persson2004model}
+Persson, C. and Yilmaztürk, N. (2004).
+\newblock An investigation of difficulties in software test automation for user
+  requirements verification.
+\newblock In {\em Proceedings of the International Conference on Extreme
+  Programming and Agile Processes in Software Engineering}, pages 253--261.
+
+\bibitem[{Qameta Software}, 2024]{allure2024}
+{Qameta Software} (2024).
+\newblock Allure framework -- test report generation.
+\newblock \url{https://allurereport.org}.
+\newblock Accedido: enero 2025.
+
+\bibitem[Ramler and Wolfmaier, 2006]{ramler2006economic}
+Ramler, R. and Wolfmaier, K. (2006).
+\newblock Economic perspectives in test automation: Balancing automated and
+  manual testing with opportunity cost.
+\newblock {\em Proceedings of the International Workshop on Automation of
+  Software Test}, pages 85--91.
+
+\bibitem[Schwaber and Sutherland, 2020]{schwaber2020scrum}
+Schwaber, K. and Sutherland, J. (2020).
+\newblock {\em The Scrum Guide: The Definitive Guide to Scrum: The Rules of the
+  Game}.
+\newblock Scrum.org.
+\newblock Disponible en: \url{https://scrumguides.org}.
+
+\bibitem[{Selenium Project}, 2023]{pageobjdoc}
+{Selenium Project} (2023).
+\newblock Page object models.
+\newblock
+  \url{https://www.selenium.dev/documentation/test\_practices/encouraged/page\_object\_models/}.
+\newblock Accedido: enero 2025.
+
+\bibitem[{Serenity BDD}, 2023]{screenplaydoc}
+{Serenity BDD} (2023).
+\newblock The screenplay pattern.
+\newblock
+  \url{https://serenity-bdd.github.io/docs/screenplay/screenplay\_fundamentals}.
+\newblock Accedido: enero 2025.
+
+\bibitem[{Serenity BDD}, 2024]{serenityreport}
+{Serenity BDD} (2024).
+\newblock Serenity bdd -- living documentation for your tests.
+\newblock \url{https://serenity-bdd.github.io}.
+\newblock Accedido: enero 2025.
+
+\bibitem[Smart, 2014]{smart2014bdd}
+Smart, J.~F. (2014).
+\newblock {\em {BDD} in Action: Behavior-Driven Development for the Whole
+  Software Lifecycle}.
+\newblock Manning Publications, Shelter Island, NY.
+
+\bibitem[Sánchez, 2023]{sanchez2023principios}
+Sánchez, D. (2023).
+\newblock Principios {SOLID}: Guía práctica para el desarrollo orientado a
+  objetos.
+\newblock Medium Engineering Blog.
+\newblock Disponible en:
+  \url{https://medium.com/@diego.sanchez/solid-principles}.
+
+\bibitem[Trigas~Gallego, 2012]{trigas2012metodologia}
+Trigas~Gallego, M. (2012).
+\newblock Metodología {Scrum}.
+\newblock Proyecto de Fin de Carrera, Universitat Oberta de Catalunya.
+\newblock Disponible en: \url{http://openaccess.uoc.edu}.
+
+\bibitem[Whittaker, 2002]{whittaker2002break}
+Whittaker, J.~A. (2002).
+\newblock {\em How to Break Software: A Practical Guide to Testing}.
+\newblock Addison-Wesley, Boston, MA.
+
+\bibitem[{Xpand IT}, 2024]{xray2024}
+{Xpand IT} (2024).
+\newblock Xray -- test management for jira.
+\newblock \url{https://www.getxray.app}.
+\newblock Accedido: enero 2025.
+
+\end{thebibliography}

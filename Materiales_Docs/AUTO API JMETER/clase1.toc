@@ -1,0 +1,17 @@
+\babel@toc {spanish}{}\relax 
+\beamer@sectionintoc {1}{{{\FAtwo \symbol {247}}} 1.1 Bienvenida y Visi\'on del Curso}{3}{0}{1}
+\beamer@subsectionintoc {1}{1}{{{\FAtwo \symbol {159}}} 1.1.1 Objetivos y Alcance}{4}{0}{1}
+\beamer@subsectionintoc {1}{2}{{{\FAtwo \symbol {51}}} 1.1.2 Stack Tecnol\'ogico}{6}{0}{1}
+\beamer@sectionintoc {2}{{{\FAtwo \symbol {73}}} 1.2 Instalaci\'on del Entorno}{9}{0}{2}
+\beamer@subsectionintoc {2}{1}{{{\FAtwo \symbol {49}}} 1.2.1 Java JDK 17}{10}{0}{2}
+\beamer@subsectionintoc {2}{2}{{{\FAone \symbol {96}}} 1.2.2 JMeter y Plugin Manager}{12}{0}{2}
+\beamer@sectionintoc {3}{{{\FAtwo \symbol {47}}} 1.3 Java B\'asico para Scripting en JMeter}{15}{0}{3}
+\beamer@subsectionintoc {3}{1}{{{\FAtwo \symbol {47}}} 1.3.1 Estructuras de Control en Groovy}{16}{0}{3}
+\beamer@subsectionintoc {3}{2}{{{\FAthree \symbol {63}}} 1.3.2 Variables en JMeter}{22}{0}{3}
+\beamer@sectionintoc {4}{{{\FAtwo \symbol {65}}} 1.4 Pruebas de Performance --- ISTQB CT-PT}{24}{0}{4}
+\beamer@subsectionintoc {4}{1}{{{\FAtwo \symbol {8}}} 1.4.1 Definici\'on y Objetivos}{25}{0}{4}
+\beamer@subsectionintoc {4}{2}{{{\FAtwo \symbol {179}}} 1.4.2 Tipos y M\'etricas de Performance}{29}{0}{4}
+\beamer@sectionintoc {5}{{{\FAthree \symbol {6}}} 1.5 TestPlan y Thread Groups}{34}{0}{5}
+\beamer@subsectionintoc {5}{1}{{{\FAtwo \symbol {110}}} 1.5.1 Estructura del Test Plan}{35}{0}{5}
+\beamer@subsectionintoc {5}{2}{{{\FAtwo \symbol {143}}} 1.5.2 Thread Groups --- Usuarios Virtuales}{38}{0}{5}
+\beamer@sectionintoc {6}{{{\FAtwo \symbol {205}}} 1.6 Lecciones Aprendidas}{41}{0}{6}
