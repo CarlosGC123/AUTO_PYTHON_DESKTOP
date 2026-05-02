@@ -1,0 +1,26 @@
+# ==============================================================
+# CONFIGURACIÓN CENTRAL DEL FRAMEWORK
+# ==============================================================
+# Este archivo centraliza TODOS los valores configurables.
+# El código NUNCA debe tener valores hardcodeados.
+
+# ── APLICACIONES ─────────────────────────────────────────────
+# Define cada app de escritorio que el framework puede abrir.
+# El nombre de la clave ("calculator", "notepad") es el que se
+# usa en el código: gestor.IniciarAplicacion("calculator")
+# ==============================================================
+applications:
+
+  calculator:
+    executable: "calc.exe"
+    title_regex: "Calculadora|Calculator"
+    backend: "uia"
+    launch_timeout: 10
+    window_timeout: 15
+
+  notepad:
+    executable:     "notepad.exe"
+    title_regex:    ".*Notepad.*|.*Bloc de notas.*"
+    backend:        "uia"
+    launch_timeout: 10
+    window_timeout: 5

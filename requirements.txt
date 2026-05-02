@@ -1,0 +1,22 @@
+# ==============================================================
+# BDD Desktop Test Automation Framework - Dependencies
+# ==============================================================
+
+# ---- BDD Framework ----
+behave==1.2.6
+
+# ---- Desktop UI Automation ----
+pywinauto==0.6.8
+pyautogui==0.9.54
+Pillow==10.1.0
+
+# ---- Reporting ----
+allure-behave==2.13.2
+allure-python-commons
+
+# ---- Configuration ----
+PyYAML==6.0.1
+
+# ---- Logging / Colores ----
+colorlog==6.7.0               # Colored console log output
+colorama==0.4.6               # ANSI color support en Windows (PyCharm, PowerShell, CMD)

@@ -1,0 +1,52 @@
+# ==============================================================
+# .gitignore — AUTO-PYTHON-DESKTOP
+# ==============================================================
+
+# ── Python ────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.pyc
+*.egg
+*.egg-info/
+dist/
+build/
+wheels/
+*.whl
+.eggs/
+
+# ── Entornos virtuales ────────────────────────────────────────
+.venv/
+venv/
+env/
+ENV/
+.env
+
+# ── IDEs ──────────────────────────────────────────────────────
+.idea/
+.vscode/
+*.iml
+*.iws
+*.ipr
+.DS_Store
+
+# ── Reportes y artefactos de ejecución ───────────────────────
+reports/allure-results/
+reports/screenshots/fallos/
+*.log
+
+# ── Cobertura de código ───────────────────────────────────────
+.coverage
+coverage.xml
+htmlcov/
+.pytest_cache/
+
+# ── Archivos temporales del sistema ──────────────────────────
+Thumbs.db
+desktop.ini
+*.tmp
+*.bak
+*.swp
+*~
+

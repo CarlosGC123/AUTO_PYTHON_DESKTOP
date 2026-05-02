@@ -1,0 +1,19 @@
+# ==============================================================
+# Configuración de entorno: CALIDAD / QA (qa)
+# ==============================================================
+# Solo sobreescribe los valores que difieren de settings-dev.yaml base.
+# Los valores NO definidos aquí se heredan de settings-dev.yaml.
+#
+# Activar: ENTORNO=qa  en  test/resources/conf/run.conf
+# ==============================================================
+
+# ── Tiempos estándar para el entorno de QA ───────────────────
+timeouts:
+  element_wait:    5
+  app_launch:      10
+  after_action:    0.3
+
+# ── Logging estándar en QA ────────────────────────────────────
+logging:
+  level: "INFO"
+
