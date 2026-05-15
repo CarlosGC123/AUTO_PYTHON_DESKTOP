@@ -1,0 +1,12 @@
+\babel@toc {spanish}{}\relax 
+\beamer@sectionintoc {1}{{{\FAthree \symbol {33}}} 4.1 CSV Data Set Config --- Datos de Prueba Masivos}{3}{0}{1}
+\beamer@subsectionintoc {1}{1}{{{\FAthree \symbol {33}}} 4.1.1 Parametrizaci\'on con CSV}{4}{0}{1}
+\beamer@sectionintoc {2}{{{{\FAtwo \symbol {51}}}} 4.2 Funciones Integradas de JMeter}{7}{0}{2}
+\beamer@subsectionintoc {2}{1}{{{\FAtwo \symbol {47}}} 4.2.1 Funciones de Generaci\'on de Datos}{8}{0}{2}
+\beamer@sectionintoc {3}{{{\FAtwo \symbol {174}}} 4.3 Correlaci\'on Avanzada}{12}{0}{3}
+\beamer@subsectionintoc {3}{1}{{{\FAtwo \symbol {174}}} 4.3.1 JSON y Regex Extractors}{13}{0}{3}
+\beamer@sectionintoc {4}{{{\FAthree \symbol {63}}} 4.4 Alcance de Variables y Datos Compartidos}{17}{0}{4}
+\beamer@subsectionintoc {4}{1}{{{\FAthree \symbol {63}}} 4.4.1 Variables Thread-scope vs. Global}{18}{0}{4}
+\beamer@sectionintoc {5}{{{\FAtwo \symbol {174}}} 4.5 Flujo de Correlaci\'on Encadenada}{21}{0}{5}
+\beamer@subsectionintoc {5}{1}{{{\FAtwo \symbol {174}}} 4.5.1 Encadenamiento de Peticiones}{22}{0}{5}
+\beamer@sectionintoc {6}{{{\FAtwo \symbol {205}}} 4.6 Lecciones Aprendidas}{24}{0}{6}

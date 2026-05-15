@@ -1,0 +1,492 @@
+\documentclass[aspectratio=169]{beamer}
+\usetheme{Madrid}
+\usecolortheme{default}
+
+\definecolor{primaryteal}{RGB}{0,150,136}
+\definecolor{accentblue}{RGB}{21,101,192}
+\definecolor{warningorange}{RGB}{255,153,51}
+\definecolor{premiumgold}{RGB}{255,193,7}
+\definecolor{deepgray}{RGB}{52,58,64}
+\definecolor{lightgray}{RGB}{248,249,250}
+\definecolor{successgreen}{RGB}{40,167,69}
+\definecolor{dangerred}{RGB}{220,53,69}
+\definecolor{purplecolor}{RGB}{153,51,255}
+\definecolor{cyancolor}{RGB}{0,172,193}
+
+\setbeamercolor{structure}{fg=primaryteal}
+\setbeamercolor{frametitle}{bg=primaryteal,fg=white}
+\setbeamercolor{title}{fg=primaryteal}
+\setbeamercolor{author}{fg=deepgray}
+\setbeamercolor{institute}{fg=deepgray}
+\setbeamercolor{date}{fg=deepgray}
+\setbeamercolor{item}{fg=primaryteal}
+\setbeamercolor{enumerate item}{fg=primaryteal}
+
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric,arrows,positioning,shadows,decorations.pathmorphing,backgrounds,calc}
+\usepackage{fontawesome}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{multicol}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\usepackage{colortbl}
+\usepackage{eso-pic}
+\graphicspath{{../assets/images/}}
+
+\newtcolorbox{advantagebox}{colback=successgreen!10,colframe=successgreen,boxrule=1pt,arc=3pt,left=5pt,right=5pt,top=5pt,bottom=5pt}
+\newtcolorbox{disadvantagebox}{colback=dangerred!10,colframe=dangerred,boxrule=1pt,arc=3pt,left=5pt,right=5pt,top=5pt,bottom=5pt}
+\newtcolorbox{infobox}{colback=primaryteal!10,colframe=primaryteal,boxrule=1pt,arc=3pt,left=5pt,right=5pt,top=5pt,bottom=5pt}
+\newtcolorbox{warningbox}{colback=warningorange!10,colframe=warningorange,boxrule=1pt,arc=3pt,left=5pt,right=5pt,top=5pt,bottom=5pt}
+\newtcolorbox{keybox}{colback=premiumgold!15,colframe=premiumgold!80!black,boxrule=1pt,arc=3pt,left=5pt,right=5pt,top=5pt,bottom=5pt}
+
+\title[Auto API Karate Java]{CLASE 4 --- Autenticaci\'on y Seguridad en APIs}
+\subtitle{\faGlobe\ Curso de Automatizaci\'on API con Karate y Java}
+\author[Carlos Gamarra]{Ingeniero de Automatizaci\'on\\{\large \textbf{Carlos Gamarra}}\inst{1}}
+
+\begin{document}
+\shorthandoff{"}
+\date{\faCalendar\ 27 de Junio del 2026}
+
+\begin{frame}[plain]
+\begin{tikzpicture}[remember picture,overlay]
+\fill[white] (current page.south west) rectangle (current page.north east);
+\fill[primaryteal!92!black]
+(current page.north west) -- ([xshift=10cm]current page.north west) --
+([xshift=5.5cm]current page.south west) -- (current page.south west) -- cycle;
+\fill[premiumgold]
+([xshift=10cm]current page.north west) -- ([xshift=10.5cm]current page.north west) --
+([xshift=6.0cm]current page.south west) -- ([xshift=5.5cm]current page.south west) -- cycle;
+\fill[accentblue!75]
+([xshift=10.5cm]current page.north west) -- ([xshift=11.0cm]current page.north west) --
+([xshift=6.5cm]current page.south west) -- ([xshift=6.0cm]current page.south west) -- cycle;
+\fill[deepgray!12] (current page.south west) rectangle ([yshift=1.0cm]current page.south east);
+\node[text=premiumgold, font=\scriptsize\bfseries\sffamily, anchor=west]
+at ([xshift=0.55cm, yshift=1.8cm]current page.west) {C\ L\ A\ S\ E};
+\node[text=white, font=\fontsize{90}{90}\selectfont\bfseries, anchor=west]
+at ([xshift=0.4cm, yshift=0.0cm]current page.west) {4};
+\draw[premiumgold!70, line width=1.5pt]
+([xshift=0.55cm, yshift=-1.5cm]current page.west) -- ([xshift=4.8cm, yshift=-1.5cm]current page.west);
+\node[text=white!55, font=\tiny\sffamily, anchor=west]
+at ([xshift=0.55cm, yshift=-1.9cm]current page.west) {\faGlobe\ AUTOMATIZACI\'ON API CON KARATE JAVA};
+\node[text=deepgray!50, font=\tiny\bfseries\sffamily, anchor=west]
+at ([xshift=11.8cm, yshift=2.5cm]current page.west) {CURSO DE AUTOMATIZACI\'ON API --- KARATE JAVA};
+\node[text=primaryteal!90!black, font=\large\bfseries, anchor=west, text width=7.5cm]
+at ([xshift=11.6cm, yshift=1.4cm]current page.west)
+{Autenticaci\'on y\\ Seguridad en APIs\\ Basic, Token y OAuth2};
+\draw[accentblue, line width=2pt]
+([xshift=11.6cm, yshift=0.3cm]current page.west) -- ([xshift=16.0cm, yshift=0.3cm]current page.west);
+\node[text=deepgray, font=\small, anchor=west]
+at ([xshift=11.6cm, yshift=-0.35cm]current page.west) {\faUser\ Carlos Gamarra};
+\node[text=deepgray!70, font=\scriptsize, anchor=west]
+at ([xshift=11.6cm, yshift=-0.95cm]current page.west) {Ingeniero de Automatizaci\'on};
+\node[text=deepgray!60, font=\scriptsize, anchor=west]
+at ([xshift=11.6cm, yshift=-1.5cm]current page.west) {\faCalendar\ 27 de Junio del 2026};
+\end{tikzpicture}
+\end{frame}
+
+\begin{frame}{Contenido}
+\tableofcontents
+\end{frame}
+
+\AtBeginSection[]{
+\begin{frame}{Contenido}
+\tableofcontents[currentsection, sectionstyle=show/shaded, subsectionstyle=show/show/shaded]
+\end{frame}
+}
+\AtBeginSubsection[]{
+\begin{frame}{Contenido}
+\footnotesize\tableofcontents[currentsection, sectionstyle=show/shaded, subsectionstyle=show/shaded/hide]
+\end{frame}
+}
+
+%% ===========================
+%% SECCIÓN 4.1
+%% ===========================
+\section{\texorpdfstring{\faLock}{} 4.1 Basic Auth y API Keys}
+\subsection{\texorpdfstring{\faLock}{} 4.1.1 Autenticaci\'on B\'asica y por Clave}
+
+\begin{frame}{\faLock\ Basic Auth y API Keys en Karate (I/II)}
+\vspace{-0.4em}
+\begin{infobox}
+\small\textbf{\faInfoCircle\ Basic Auth:} Env\'ia usuario y contrase\~na codificados en Base64 en el header \texttt{Authorization}. Karate provee la funci\'on \texttt{karate.toBase64()} o la palabra clave nativa \texttt{configure}.
+\end{infobox}
+\begin{columns}
+\column{0.52\textwidth}
+\begin{keybox}
+\footnotesize
+\textbf{Basic Auth con configure:}\\[1pt]
+\texttt{* configure preConditions =}\\[-1pt]
+\texttt{\ function(req) \{}\\[-1pt]
+\texttt{\ \ req.headers['Authorization'] =}\\[-1pt]
+\texttt{\ \ 'Basic ' + karate.toBase64(}\\[-1pt]
+\texttt{\ \ \ 'admin:Admin1!'); \}}\\[2pt]
+\textbf{Basic Auth manual:}\\[1pt]
+\texttt{* def encoded = karate.toBase64(}\\[-1pt]
+\texttt{\ 'admin:Admin1!')}\\[-1pt]
+\texttt{And header Authorization =}\\[-1pt]
+\texttt{\ 'Basic ' + encoded}
+\end{keybox}
+\column{0.48\textwidth}
+\begin{keybox}
+\footnotesize
+\textbf{API Key en header:}\\[2pt]
+\texttt{* def apiKey = karate.properties}\\[-1pt]
+\texttt{\ ['api.key'] || 'dev-key-12345'}\\[2pt]
+\texttt{And header X-API-Key = apiKey}\\[-1pt]
+\texttt{When method GET}\\[-1pt]
+\texttt{Then status 200}\\[2pt]
+\textbf{API Key en query param:}\\[1pt]
+\texttt{And param api\_key = apiKey}\\[-1pt]
+\texttt{When method GET}\\[-1pt]
+\texttt{Then status 200}\\[2pt]
+\textcolor{dangerred}{\faWarning}\ \textbf{Seguridad:} Nunca codificar keys en el feature; usar \texttt{karate.properties} o variables de entorno.
+\end{keybox}
+\end{columns}
+\end{frame}
+
+\subsection{\texorpdfstring{\faLock}{} 4.1.2 Headers de Seguridad y HTTPS}
+
+\begin{frame}{\faLock\ Headers de Seguridad y HTTPS (II/II)}
+\vspace{-0.4em}
+\begin{infobox}
+\small\textbf{\faInfoCircle\ HTTPS:} Karate verifica certificados SSL por defecto. Para entornos de QA con certificados auto-firmados se desactiva la validaci\'on con \texttt{configure ssl = true}.
+\end{infobox}
+\begin{columns}
+\column{0.5\textwidth}
+\begin{keybox}
+\footnotesize
+\textbf{Deshabilitar validaci\'on SSL (QA):}\\[1pt]
+\texttt{* configure ssl = true}\\[2pt]
+\textbf{Con certificado cliente:}\\[1pt]
+\texttt{* configure ssl =}\\[-1pt]
+\texttt{\ \{ keyStore: 'client.p12',}\\[-1pt]
+\texttt{\ \ storePassword: 'changeit',}\\[-1pt]
+\texttt{\ \ keyStoreType: 'pkcs12' \}}\\[2pt]
+\textbf{Headers de seguridad comunes:}\\[1pt]
+\texttt{And header Content-Type =}\\[-1pt]
+\texttt{\ 'application/json'}\\[-1pt]
+\texttt{And header X-Request-ID =}\\[-1pt]
+\texttt{\ java.util.UUID.randomUUID() + ''}
+\end{keybox}
+\column{0.5\textwidth}
+\begin{keybox}
+\footnotesize
+\textbf{Validar headers de seguridad en resp.:}\\[2pt]
+\texttt{Then status 200}\\[-1pt]
+\texttt{And match responseHeaders}\\[-1pt]
+\texttt{\ ['X-Frame-Options'][0] == 'DENY'}\\[-1pt]
+\texttt{And match responseHeaders}\\[-1pt]
+\texttt{\ ['X-Content-Type-Options'][0]}\\[-1pt]
+\texttt{\ == 'nosniff'}\\[2pt]
+\textbf{Respuesta 401 con body:}\\[1pt]
+\texttt{Then status 401}\\[-1pt]
+\texttt{And match response ==}\\[-1pt]
+\texttt{\ \{ error: 'Unauthorized',}\\[-1pt]
+\texttt{\ \ message: \#string \}}
+\end{keybox}
+\end{columns}
+\end{frame}
+
+%% ===========================
+%% SECCIÓN 4.2
+%% ===========================
+\section{\texorpdfstring{\faKey}{} 4.2 Bearer Token y OAuth2}
+\subsection{\texorpdfstring{\faKey}{} 4.2.1 Flujo Token y Client Credentials}
+
+\begin{frame}{\faKey\ Bearer Token: Login y Reutilizaci\'on (I/II)}
+\vspace{-0.4em}
+\begin{infobox}
+\small\textbf{\faInfoCircle\ Bearer Token:} El patr\'on m\'as com\'un en APIs modernas. Se obtiene en un endpoint de login y se env\'ia en el header \texttt{Authorization: Bearer \{token\}} en cada request posterior.
+\end{infobox}
+\begin{columns}
+\column{0.52\textwidth}
+\begin{keybox}
+\footnotesize
+\textbf{login.feature (utilidad con @ignore):}\\[1pt]
+\texttt{@ignore}\\[-1pt]
+\texttt{Feature: Obtener Bearer Token}\\[2pt]
+\texttt{Scenario:}\\[-1pt]
+\texttt{\ Given url authUrl}\\[-1pt]
+\texttt{\ And path '/auth/login'}\\[-1pt]
+\texttt{\ And request \{}\\[-1pt]
+\texttt{\ \ "username": username,}\\[-1pt]
+\texttt{\ \ "password": password \}}\\[-1pt]
+\texttt{\ When method POST}\\[-1pt]
+\texttt{\ Then status 200}\\[-1pt]
+\texttt{\ * def bearerToken = response.token}
+\end{keybox}
+\column{0.48\textwidth}
+\begin{keybox}
+\footnotesize
+\textbf{Consumir el token en feature:}\\[1pt]
+\texttt{* def auth = callonce read(}\\[-1pt]
+\texttt{\ 'classpath:login.feature')}\\[-1pt]
+\texttt{\ \{ username:'admin',}\\[-1pt]
+\texttt{\ \ password:'Admin1!' \}}\\[2pt]
+\texttt{Scenario: Crear recurso seguro}\\[-1pt]
+\texttt{\ Given url baseUrl}\\[-1pt]
+\texttt{\ And path '/api/v1/pagos'}\\[-1pt]
+\texttt{\ And header Authorization =}\\[-1pt]
+\texttt{\ \ 'Bearer ' + auth.bearerToken}\\[-1pt]
+\texttt{\ And request \{ monto: 500.00 \}}\\[-1pt]
+\texttt{\ When method POST}\\[-1pt]
+\texttt{\ Then status 201}
+\end{keybox}
+\end{columns}
+\end{frame}
+
+\subsection{\texorpdfstring{\faKey}{} 4.2.2 OAuth2: Client Credentials Flow}
+
+\begin{frame}{\faKey\ OAuth2: Client Credentials Flow (II/II)}
+\vspace{-0.4em}
+\begin{infobox}
+\small\textbf{\faInfoCircle\ OAuth2 Client Credentials:} Flujo para sistemas server-to-server. El cliente env\'ia \texttt{client\_id} y \texttt{client\_secret} al Authorization Server y recibe un \texttt{access\_token}.
+\end{infobox}
+\begin{columns}
+\column{0.52\textwidth}
+\begin{keybox}
+\footnotesize
+\textbf{oauth2.feature (utilidad):}\\[1pt]
+\texttt{@ignore}\\[-1pt]
+\texttt{Feature: OAuth2 Client Credentials}\\[2pt]
+\texttt{Scenario:}\\[-1pt]
+\texttt{\ Given url tokenUrl}\\[-1pt]
+\texttt{\ And form field grant\_type =}\\[-1pt]
+\texttt{\ \ 'client\_credentials'}\\[-1pt]
+\texttt{\ And form field client\_id =}\\[-1pt]
+\texttt{\ \ clientId}\\[-1pt]
+\texttt{\ And form field client\_secret =}\\[-1pt]
+\texttt{\ \ clientSecret}\\[-1pt]
+\texttt{\ When method POST}\\[-1pt]
+\texttt{\ Then status 200}\\[-1pt]
+\texttt{\ * def accessToken = response.access\_token}\\[-1pt]
+\texttt{\ * def expiresIn = response.expires\_in}
+\end{keybox}
+\column{0.48\textwidth}
+\begin{keybox}
+\footnotesize
+\textbf{karate-config.js con OAuth2:}\\[1pt]
+\texttt{function fn() \{}\\[-1pt]
+\texttt{\ var oauth = callonce read(}\\[-1pt]
+\texttt{\ \ 'oauth2.feature')}\\[-1pt]
+\texttt{\ \ \{ tokenUrl: 'https://auth.srv',}\\[-1pt]
+\texttt{\ \ \ clientId: 'app-id',}\\[-1pt]
+\texttt{\ \ \ clientSecret: 'secret' \};}\\[-1pt]
+\texttt{\ return \{}\\[-1pt]
+\texttt{\ \ baseUrl: 'https://api.empresa.com',}\\[-1pt]
+\texttt{\ \ accessToken: oauth.accessToken}\\[-1pt]
+\texttt{\ \};}\\[-1pt]
+\texttt{\}}\\[1pt]
+\textcolor{dangerred}{\faWarning}\ No hardcodear secrets; usar variables de entorno o Vault.
+\end{keybox}
+\end{columns}
+\end{frame}
+
+%% ===========================
+%% SECCIÓN 4.3
+%% ===========================
+\section{\texorpdfstring{\faFlask}{} 4.3 Capas del Framework Karate}
+\subsection{\texorpdfstring{\faFlask}{} 4.3.1 Estructura ISTQB en Karate}
+
+\begin{frame}{\faFlask\ Arquitectura por Capas ISTQB en Karate (I/II)}
+\vspace{-0.4em}
+\begin{infobox}
+\small\textbf{\faInfoCircle\ ISTQB CTAL-TAE v2.0} define tres capas en un framework de automatizaci\'on. En Karate estas capas se mapean de forma natural sin c\'odigo Java adicional.
+\end{infobox}
+\begin{columns}
+\column{0.5\textwidth}
+\begin{keybox}
+\footnotesize
+\textbf{Capa de Presentaci\'on (Features):}\\[2pt]
+\textcolor{accentblue}{\faArrowRight}\ Feature files legibles por negocio\\[1pt]
+\textcolor{accentblue}{\faArrowRight}\ Scenario Outline con Examples (DDT)\\[1pt]
+\textcolor{accentblue}{\faArrowRight}\ Tags para selecci\'on por riesgo\\[2pt]
+\textbf{Capa de L\'ogica (Utils/Shared):}\\[2pt]
+\textcolor{accentblue}{\faArrowRight}\ Features de autenticaci\'on reutilizables\\[1pt]
+\textcolor{accentblue}{\faArrowRight}\ Funciones JavaScript de utilidad\\[1pt]
+\textcolor{accentblue}{\faArrowRight}\ Schemas JSON de validaci\'on
+\end{keybox}
+\column{0.5\textwidth}
+\begin{keybox}
+\footnotesize
+\textbf{Capa de Datos (Testdata):}\\[2pt]
+\textcolor{accentblue}{\faArrowRight}\ JSON, CSV, YAML por entorno\\[1pt]
+\textcolor{accentblue}{\faArrowRight}\ \texttt{karate-config.js} centraliza URLs\\[1pt]
+\textcolor{accentblue}{\faArrowRight}\ \texttt{karate-config-qa.js}, \texttt{-prod.js}\\[2pt]
+\textbf{Estructura de carpetas:}\\[1pt]
+\texttt{features/}\\[-1pt]
+\texttt{\ usuarios/ (tests de negocio)}\\[-1pt]
+\texttt{\ shared/ (auth, utils)}\\[-1pt]
+\texttt{testdata/}\\[-1pt]
+\texttt{\ dev/ qa/ (datos por entorno)}
+\end{keybox}
+\end{columns}
+\end{frame}
+
+\subsection{\texorpdfstring{\faFlask}{} 4.3.2 Buenas Pr\'acticas del Framework}
+
+\begin{frame}{\faFlask\ Buenas Pr\'acticas del Framework (II/II)}
+\vspace{-0.4em}
+\begin{columns}
+\column{0.5\textwidth}
+\begin{advantagebox}
+\textbf{\faCheckCircle\ Buenas pr\'acticas:}
+\begin{itemize}[label=\textcolor{successgreen}{\faCheck}, leftmargin=*, topsep=0pt, itemsep=1pt]
+\item Un feature por recurso API (\texttt{usuarios.feature})
+\item \texttt{Background} solo para headers y URL comunes
+\item \texttt{callonce} para autenticaci\'on OAuth2
+\item Schema en archivo JSON separado del feature
+\item Tags \texttt{@smoke}, \texttt{@regression} en todos los scenarios
+\end{itemize}
+\end{advantagebox}
+\column{0.5\textwidth}
+\begin{warningbox}
+\textbf{\faWarning\ Anti-patrones a evitar:}
+\begin{itemize}[label=\textcolor{warningorange}{\faWarning}, leftmargin=*, topsep=0pt, itemsep=1pt]
+\item Hardcodear URLs o tokens en el feature
+\item Scenario que depende del orden de ejecuci\'on
+\item Un solo feature gigante con todo el CRUD
+\item Credenciales en repositorio Git
+\item Ignorar el c\'odigo de respuesta en los asserts
+\end{itemize}
+\end{warningbox}
+\end{columns}
+\end{frame}
+
+%% ===========================
+%% SECCIÓN 4.4 LECCIONES
+%% ===========================
+%%  ===========================
+%% SECCIÓN 4.4
+%% ===========================
+\section{\texorpdfstring{\faStar}{} 4.4 Resumen de la Clase 4}
+
+\begin{frame}{\faStar\ S\'intesis: Lo Esencial de la Clase 4}
+\begin{columns}
+\column{0.5\textwidth}
+\begin{advantagebox}
+\textbf{\faRocket\ Conceptos Aprendidos}
+\begin{itemize}[label=\textcolor{successgreen}{\faCheck}, leftmargin=*]
+\item Basic Auth: \texttt{karate.toBase64} genera header \texttt{Authorization}
+\item API Key en header o query param; nunca hardcodear en features
+\item Bearer Token: feature \texttt{@ignore} + \texttt{callonce} evita login repetido
+\item OAuth2 Client Credentials con \texttt{form field} y \texttt{grant\_type}
+\end{itemize}
+\end{advantagebox}
+\begin{warningbox}
+\textbf{\faExclamationTriangle\ Tareas para Casa}
+\begin{itemize}[label=\textcolor{warningorange}{\faBullseye}, leftmargin=*]
+\item Implementar OAuth2 completo con \texttt{callonce} en \texttt{karate-config.js}
+\item Validar headers de seguridad en al menos 2 endpoints cr\'iticos
+\end{itemize}
+\end{warningbox}
+\column{0.5\textwidth}
+\begin{infobox}
+\textbf{\faDownload\ Elementos Clave}
+\begin{itemize}[label=\textcolor{primaryteal}{\faArrowRight}, leftmargin=*]
+\item \texttt{configure ssl = true} en entornos QA
+\item \texttt{karate.properties} o variables de entorno para credenciales
+\item Capas ISTQB: presentaci\'on / l\'ogica / datos en Karate
+\item Tags obligatorios: \texttt{@smoke}, \texttt{@regression} en cada scenario
+\end{itemize}
+\end{infobox}
+\begin{keybox}
+\textbf{\faArrowRight\ Pr\'oxima Clase}
+\begin{itemize}[label=\textcolor{premiumgold!80!black}{\faStar}, leftmargin=*]
+\item \textbf{Clase 5}: T\'ecnicas ISTQB en Automatizaci\'on API
+\item EP, BVA, Data-Driven, Tags y 7 enfoques CTAL-TAE
+\end{itemize}
+\end{keybox}
+\end{columns}
+\end{frame}
+
+\begin{frame}{\faGraduationCap\ Puntos Clave de la Clase 4}
+\begin{center}
+\begin{tikzpicture}[scale=1.1]
+\draw[fill=accentblue!20, rounded corners=4pt] (0,3.2) rectangle (5.8,5.5);
+\node[font=\scriptsize\bfseries, text=accentblue!80!black] at (2.9,5.25) {\faTag\ Conceptos Fundamentales};
+\node[font=\scriptsize, align=left, text width=5.3cm] at (2.9,4.25) {
+\textbullet\ Basic Auth = \texttt{user:pass} codificado en Base64 en el header\\
+\textbullet\ API Key en header \texttt{X-API-Key} o query param \texttt{api\_key}\\
+\textbullet\ Bearer Token: login en feature \texttt{@ignore}; \texttt{callonce} evita repetici\'on\\
+\textbullet\ Credenciales SIEMPRE en \texttt{karate.properties} o variables de entorno
+};
+\draw[fill=primaryteal!20, rounded corners=4pt] (6.1,3.2) rectangle (11.9,5.5);
+\node[font=\scriptsize\bfseries, text=primaryteal] at (9.0,5.25) {\faTag\ Autenticaci\'on en Karate};
+\node[font=\scriptsize, align=left, text width=5.3cm] at (9.0,4.25) {
+\textbullet\ \texttt{header Authorization = 'Basic ' + base64} --- Basic Auth\\
+\textbullet\ \texttt{header X-API-Key = apiKey} --- API Key en header\\
+\textbullet\ \texttt{form field grant\_type = 'client\_credentials'} --- OAuth2\\
+\textbullet\ \texttt{configure ssl = true} --- deshabilitar SSL en QA
+};
+\draw[fill=premiumgold!25, rounded corners=4pt] (1.5,1.2) rectangle (10.4,2.9);
+\node[font=\scriptsize\bfseries] at (5.95,2.65) {\faLightbulbO\ Seguridad en APIs: aislar credenciales del c\'odigo de prueba};
+\node[font=\scriptsize, align=center] at (5.95,2.15) {\texttt{callonce} para OAuth2 + variables de entorno = framework seguro y eficiente};
+\node[font=\scriptsize] at (5.95,1.65) {\faArrowRight\ Clase 5: T\'ecnicas ISTQB --- EP, BVA, Data-Driven y 7 enfoques};
+\end{tikzpicture}
+\end{center}
+\vspace{0.2cm}
+\begin{center}
+\colorbox{primaryteal!15}{\textbf{\faRocket\ \textexclamdown Autenticaci\'on API dominada! Clase 5: t\'ecnicas ISTQB avanzadas}}
+\end{center}
+\end{frame}
+
+\begin{frame}{\faBookmark\ Lecciones Aprendidas}
+\begin{infobox}
+\textbf{\faStar\ En esta clase aprendimos:}
+\vspace{0.1cm}
+\begin{columns}
+\column{0.5\textwidth}
+\begin{itemize}[label=\textcolor{primaryteal}{\faCheckCircle}, leftmargin=*]
+\item \textbf{Basic Auth:} \texttt{karate.toBase64('user:pass')} genera el header
+\item \textbf{API Key:} en header \texttt{X-API-Key} o query param; nunca hardcodear
+\item \textbf{SSL desactivado (QA):} \texttt{configure ssl = true}
+\item \textbf{Bearer Token:} feature \texttt{@ignore} + \texttt{callonce} = login una vez
+\item \textbf{OAuth2:} \texttt{form field grant\_type} + \texttt{client\_id} + \texttt{client\_secret}
+\end{itemize}
+\column{0.5\textwidth}
+\begin{itemize}[label=\textcolor{primaryteal}{\faCheckCircle}, leftmargin=*]
+\item \textbf{Capas ISTQB:} features / shared / testdata + schemas
+\item \textbf{karate-config.js:} configuraci\'on por entorno \texttt{-qa.js}, \texttt{-prod.js}
+\item \textbf{Un feature por recurso:} mantenibilidad y separaci\'on
+\item \textbf{Secretos:} \texttt{karate.properties} o variables de entorno
+\item \textbf{Headers seguridad:} validar \texttt{X-Frame-Options}, \texttt{X-Content-Type}
+\end{itemize}
+\end{columns}
+\end{infobox}
+\end{frame}
+
+\begin{frame}[plain]
+\begin{tikzpicture}[remember picture,overlay]
+\fill[deepgray!95!black] (current page.south west) rectangle (current page.north east);
+\fill[premiumgold] (current page.north west) rectangle ([yshift=-0.45cm]current page.north east);
+\fill[primaryteal!80] (current page.south west) rectangle ([yshift=0.45cm]current page.south east);
+\draw[white!25, line width=1pt, rounded corners=8pt]
+([xshift=1.5cm, yshift=1.2cm]current page.south west)
+rectangle ([xshift=-1.5cm, yshift=-1.2cm]current page.north east);
+\node[text=premiumgold, font=\fontsize{40}{40}\selectfont]
+at ([yshift=1.5cm]current page.center) {\faGlobe};
+\draw[premiumgold, line width=1.5pt]
+([xshift=-3.5cm, yshift=0.55cm]current page.center) -- ([xshift=3.5cm, yshift=0.55cm]current page.center);
+\node[text=white, font=\Large\bfseries, anchor=center]
+at ([yshift=0.0cm]current page.center) {!`Hasta la Pr\'oxima Clase!};
+\node[text=white, font=\normalsize\bfseries, anchor=center]
+at ([yshift=-0.65cm]current page.center) {Clase 4 --- Autenticaci\'on y Seguridad en APIs};
+\node[text=white!60, font=\small, anchor=center]
+at ([yshift=-1.3cm]current page.center) {Automatizaci\'on API con Karate y Java};
+\node[text=premiumgold!80, font=\footnotesize, anchor=center]
+at ([yshift=-1.9cm]current page.center) {Ingeniero de Automatizaci\'on --- Carlos Gamarra};
+\draw[premiumgold, line width=1.5pt]
+([xshift=-3.5cm, yshift=-2.35cm]current page.center) -- ([xshift=3.5cm, yshift=-2.35cm]current page.center);
+\node[text=primaryteal!60, font=\scriptsize, anchor=center]
+at ([yshift=-2.75cm]current page.center) {\faStar\ !`Nos vemos en la Clase 5! \faStar};
+\end{tikzpicture}
+\end{frame}
+
+\end{document}

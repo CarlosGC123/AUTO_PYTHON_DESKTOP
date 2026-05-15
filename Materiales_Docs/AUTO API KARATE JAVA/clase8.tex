@@ -1,0 +1,435 @@
+\documentclass[aspectratio=169]{beamer}
+\usetheme{Madrid}
+\usecolortheme{default}
+
+\definecolor{primaryteal}{RGB}{0,150,136}
+\definecolor{accentblue}{RGB}{21,101,192}
+\definecolor{warningorange}{RGB}{255,153,51}
+\definecolor{premiumgold}{RGB}{255,193,7}
+\definecolor{deepgray}{RGB}{52,58,64}
+\definecolor{lightgray}{RGB}{248,249,250}
+\definecolor{successgreen}{RGB}{40,167,69}
+\definecolor{dangerred}{RGB}{220,53,69}
+\definecolor{purplecolor}{RGB}{153,51,255}
+\definecolor{cyancolor}{RGB}{0,172,193}
+
+\setbeamercolor{structure}{fg=primaryteal}
+\setbeamercolor{frametitle}{bg=primaryteal,fg=white}
+\setbeamercolor{title}{fg=primaryteal}
+\setbeamercolor{author}{fg=deepgray}
+\setbeamercolor{institute}{fg=deepgray}
+\setbeamercolor{date}{fg=deepgray}
+\setbeamercolor{item}{fg=primaryteal}
+\setbeamercolor{enumerate item}{fg=primaryteal}
+
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric,arrows,positioning,shadows,decorations.pathmorphing,backgrounds,calc}
+\usepackage{fontawesome}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{multicol}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\usepackage{colortbl}
+\usepackage{eso-pic}
+\graphicspath{{../assets/images/}}
+
+\newtcolorbox{advantagebox}{colback=successgreen!10,colframe=successgreen,boxrule=1pt,arc=3pt,left=5pt,right=5pt,top=5pt,bottom=5pt}
+\newtcolorbox{disadvantagebox}{colback=dangerred!10,colframe=dangerred,boxrule=1pt,arc=3pt,left=5pt,right=5pt,top=5pt,bottom=5pt}
+\newtcolorbox{infobox}{colback=primaryteal!10,colframe=primaryteal,boxrule=1pt,arc=3pt,left=5pt,right=5pt,top=5pt,bottom=5pt}
+\newtcolorbox{warningbox}{colback=warningorange!10,colframe=warningorange,boxrule=1pt,arc=3pt,left=5pt,right=5pt,top=5pt,bottom=5pt}
+\newtcolorbox{keybox}{colback=premiumgold!15,colframe=premiumgold!80!black,boxrule=1pt,arc=3pt,left=5pt,right=5pt,top=5pt,bottom=5pt}
+
+\title[Auto API Karate Java]{CLASE 8 --- Proyecto Final y Pipeline CI/CD}
+\subtitle{\faGlobe\ Curso de Automatizaci\'on API con Karate y Java}
+\author[Carlos Gamarra]{Ingeniero de Automatizaci\'on\\{\large \textbf{Carlos Gamarra}}\inst{1}}
+
+\begin{document}
+\shorthandoff{"}
+\date{\faCalendar\ 25 de Julio del 2026}
+
+\begin{frame}[plain]
+\begin{tikzpicture}[remember picture,overlay]
+\fill[white] (current page.south west) rectangle (current page.north east);
+\fill[primaryteal!92!black]
+(current page.north west) -- ([xshift=10cm]current page.north west) --
+([xshift=5.5cm]current page.south west) -- (current page.south west) -- cycle;
+\fill[premiumgold]
+([xshift=10cm]current page.north west) -- ([xshift=10.5cm]current page.north west) --
+([xshift=6.0cm]current page.south west) -- ([xshift=5.5cm]current page.south west) -- cycle;
+\fill[accentblue!75]
+([xshift=10.5cm]current page.north west) -- ([xshift=11.0cm]current page.north west) --
+([xshift=6.5cm]current page.south west) -- ([xshift=6.0cm]current page.south west) -- cycle;
+\fill[deepgray!12] (current page.south west) rectangle ([yshift=1.0cm]current page.south east);
+\node[text=premiumgold, font=\scriptsize\bfseries\sffamily, anchor=west]
+at ([xshift=0.55cm, yshift=1.8cm]current page.west) {C\ L\ A\ S\ E};
+\node[text=white, font=\fontsize{90}{90}\selectfont\bfseries, anchor=west]
+at ([xshift=0.4cm, yshift=0.0cm]current page.west) {8};
+\draw[premiumgold!70, line width=1.5pt]
+([xshift=0.55cm, yshift=-1.5cm]current page.west) -- ([xshift=4.8cm, yshift=-1.5cm]current page.west);
+\node[text=white!55, font=\tiny\sffamily, anchor=west]
+at ([xshift=0.55cm, yshift=-1.9cm]current page.west) {\faGlobe\ AUTOMATIZACI\'ON API CON KARATE JAVA};
+\node[text=deepgray!50, font=\tiny\bfseries\sffamily, anchor=west]
+at ([xshift=11.8cm, yshift=2.5cm]current page.west) {CURSO DE AUTOMATIZACI\'ON API --- KARATE JAVA};
+\node[text=primaryteal!90!black, font=\large\bfseries, anchor=west, text width=7.5cm]
+at ([xshift=11.6cm, yshift=1.4cm]current page.west)
+{Proyecto Final\\ Suite Completa API\\ Pipeline CI/CD};
+\draw[accentblue, line width=2pt]
+([xshift=11.6cm, yshift=0.3cm]current page.west) -- ([xshift=16.0cm, yshift=0.3cm]current page.west);
+\node[text=deepgray, font=\small, anchor=west]
+at ([xshift=11.6cm, yshift=-0.35cm]current page.west) {\faUser\ Carlos Gamarra};
+\node[text=deepgray!70, font=\scriptsize, anchor=west]
+at ([xshift=11.6cm, yshift=-0.95cm]current page.west) {Ingeniero de Automatizaci\'on};
+\node[text=deepgray!60, font=\scriptsize, anchor=west]
+at ([xshift=11.6cm, yshift=-1.5cm]current page.west) {\faCalendar\ 25 de Julio del 2026};
+\end{tikzpicture}
+\end{frame}
+
+\begin{frame}{Contenido}
+\tableofcontents
+\end{frame}
+
+\AtBeginSection[]{
+\begin{frame}{Contenido}
+\tableofcontents[currentsection, sectionstyle=show/shaded, subsectionstyle=show/show/shaded]
+\end{frame}
+}
+\AtBeginSubsection[]{
+\begin{frame}{Contenido}
+\footnotesize\tableofcontents[currentsection, sectionstyle=show/shaded, subsectionstyle=show/shaded/hide]
+\end{frame}
+}
+
+%% ===========================
+%% SECCIÓN 8.1
+%% ===========================
+\section{\texorpdfstring{\faCubes}{} 8.1 Dise\~no de Suite Completa API}
+\subsection{\texorpdfstring{\faCubes}{} 8.1.1 Estrategia por Recurso}
+
+\begin{frame}{\faCubes\ Estrategia de Suite: Un Feature por Recurso (I/II)}
+\vspace{-0.4em}
+\begin{infobox}
+\small\textbf{\faInfoCircle\ Suite por recurso:} La estrategia recomendada organiza los tests en torno a los recursos REST (usuarios, pagos, productos) con cobertura CRUD completa en cada feature.
+\end{infobox}
+\begin{columns}
+\column{0.5\textwidth}
+\begin{keybox}
+\footnotesize
+\textbf{Estructura del proyecto final:}\\[1pt]
+\texttt{features/}\\[-1pt]
+\texttt{\ usuarios/}\\[-1pt]
+\texttt{\ \ crud-usuarios.feature}\\[-1pt]
+\texttt{\ \ busqueda-usuarios.feature}\\[-1pt]
+\texttt{\ pagos/}\\[-1pt]
+\texttt{\ \ crear-pago.feature}\\[-1pt]
+\texttt{\ \ estados-pago.feature}\\[-1pt]
+\texttt{\ productos/}\\[-1pt]
+\texttt{\ \ catalogo.feature}\\[-1pt]
+\texttt{\ \ inventario.feature}\\[-1pt]
+\texttt{\ shared/}\\[-1pt]
+\texttt{\ \ auth/login.feature}\\[-1pt]
+\texttt{\ \ auth/oauth2.feature}\\[-1pt]
+\texttt{\ \ utils/dateUtils.js}\\[-1pt]
+\texttt{\ schemas/}\\[-1pt]
+\texttt{\ \ usuario-schema.json}\\[-1pt]
+\texttt{\ \ pago-schema.json}
+\end{keybox}
+\column{0.5\textwidth}
+\begin{keybox}
+\footnotesize
+\textbf{Criterios de cobertura por recurso:}\\[2pt]
+\textcolor{accentblue}{\faArrowRight}\ GET lista y GET por ID\\[1pt]
+\textcolor{accentblue}{\faArrowRight}\ POST casos v\'alidos (EP v\'alida)\\[1pt]
+\textcolor{accentblue}{\faArrowRight}\ POST casos inv\'alidos (EP + BVA)\\[1pt]
+\textcolor{accentblue}{\faArrowRight}\ PUT/PATCH actualizaci\'on parcial\\[1pt]
+\textcolor{accentblue}{\faArrowRight}\ DELETE y validar 404 posterior\\[1pt]
+\textcolor{accentblue}{\faArrowRight}\ Flujo completo CRUD (end-to-end)\\[2pt]
+\textbf{Distribuci\'on objetivo:}\\[1pt]
+\textcolor{successgreen}{\faCheck}\ 50\% casos positivos (2xx)\\[1pt]
+\textcolor{successgreen}{\faCheck}\ 30\% casos negativos (4xx)\\[1pt]
+\textcolor{successgreen}{\faCheck}\ 20\% casos l\'imite (BVA)
+\end{keybox}
+\end{columns}
+\end{frame}
+
+\subsection{\texorpdfstring{\faCubes}{} 8.1.2 Feature CRUD Completo: Ejemplo}
+
+\begin{frame}{\faCubes\ Feature CRUD Completo: Ejemplo (II/II)}
+\vspace*{-0.65em}
+\begin{infobox}
+\small\textbf{\faInfoCircle\ Feature end-to-end:} Un Scenario puede encadenar m\'ultiples requests guardando el ID creado. As\'i se prueba el flujo real de negocio.
+\end{infobox}
+\begin{keybox}
+\footnotesize
+\textbf{crud-usuarios.feature (flujo e2e):}\\[1pt]
+\texttt{@regression @critical}\\[-1pt]
+\texttt{Feature: CRUD Completo Usuarios}\\[1pt]
+\texttt{Background:}\\[-1pt]
+\texttt{\ * def auth = callonce read('classpath:shared/auth/login.feature')}\\[-1pt]
+\texttt{\ \ \ \{ username:'admin', password:'Admin1!' \}}\\[-1pt]
+\texttt{\ * url baseUrl}\\[1pt]
+\texttt{@smoke}\\[-1pt]
+\texttt{Scenario: CRUD completo usuario}\\[-1pt]
+\texttt{\ \# CREATE}\\[-1pt]
+\texttt{\ Given path '/api/v1/usuarios'}\\[-1pt]
+\texttt{\ And header Authorization = 'Bearer ' + auth.bearerToken}\\[-1pt]
+\texttt{\ And request \{ nombre:'Juan', email:'juan@test.com' \}}\\[-1pt]
+\texttt{\ When method POST\ \ Then status 201}\\[-1pt]
+\texttt{\ * def userId = response.id}\\[-1pt]
+\texttt{\ \# READ}\\[-1pt]
+\texttt{\ Given path '/api/v1/usuarios/' + userId}\\[-1pt]
+\texttt{\ When method GET\ \ Then status 200}\\[-1pt]
+\texttt{\ And match response.nombre == 'Juan'}\\[-1pt]
+\texttt{\ \# DELETE}\\[-1pt]
+\texttt{\ Given path '/api/v1/usuarios/' + userId}\\[-1pt]
+\texttt{\ When method DELETE\ \ Then status 204}
+\end{keybox}
+\end{frame}
+
+%% ===========================
+%% SECCIÓN 8.2
+%% ===========================
+\section{\texorpdfstring{\faCog}{} 8.2 Pipeline CI/CD: Jenkins y GitHub Actions}
+\subsection{\texorpdfstring{\faCog}{} 8.2.1 Configuraci\'on del Pipeline}
+
+\begin{frame}{\faCog\ GitHub Actions: Workflow para Karate (I/II)}
+\vspace{-0.4em}
+\begin{infobox}
+\small\textbf{\faInfoCircle\ GitHub Actions:} Pipeline as Code en \texttt{.github/workflows/karate-tests.yml}. Se ejecuta en cada push a \texttt{main} o en Pull Requests para validar la calidad de la API.
+\end{infobox}
+\begin{columns}
+\column{0.52\textwidth}
+\begin{keybox}
+\footnotesize
+\textbf{.github/workflows/karate-tests.yml:}\\[1pt]
+\texttt{name: Karate API Tests}\\[-1pt]
+\texttt{on:}\\[-1pt]
+\texttt{\ push: \{ branches: [main] \}}\\[-1pt]
+\texttt{\ pull\_request:}\\[-1pt]
+\texttt{\ \ branches: [main, develop]}\\[1pt]
+\texttt{jobs:}\\[-1pt]
+\texttt{\ api-tests:}\\[-1pt]
+\texttt{\ \ runs-on: ubuntu-latest}\\[-1pt]
+\texttt{\ \ steps:}\\[-1pt]
+\texttt{\ \ - uses: actions/checkout@v4}\\[-1pt]
+\texttt{\ \ - uses: actions/setup-java@v4}\\[-1pt]
+\texttt{\ \ \ \ with: \{ java-version: '17' \}}\\[-1pt]
+\texttt{\ \ - name: Run Karate Tests}\\[-1pt]
+\texttt{\ \ \ \ run: mvn test}\\[-1pt]
+\texttt{\ \ \ \ \ -Dkarate.env=qa}\\[-1pt]
+\texttt{\ \ \ \ \ -Dkarate.options=}\\[-1pt]
+\texttt{\ \ \ \ \ \ "--tags @regression and}\\[-1pt]
+\texttt{\ \ \ \ \ \ \ not @wip"}
+\end{keybox}
+\column{0.48\textwidth}
+\begin{keybox}
+\footnotesize
+\textbf{Publicar reporte Allure en GH Actions:}\\[1pt]
+\texttt{\ \ - name: Generate Allure Report}\\[-1pt]
+\texttt{\ \ \ \ if: always()}\\[-1pt]
+\texttt{\ \ \ \ run: mvn allure:report}\\[1pt]
+\texttt{\ \ - name: Upload Report}\\[-1pt]
+\texttt{\ \ \ \ uses: actions/upload-artifact}\\[-1pt]
+\texttt{\ \ \ \ \ @v4}\\[-1pt]
+\texttt{\ \ \ \ with:}\\[-1pt]
+\texttt{\ \ \ \ \ name: allure-report}\\[-1pt]
+\texttt{\ \ \ \ \ path: target/site/}\\[-1pt]
+\texttt{\ \ \ \ \ \ allure-maven-plugin}\\[2pt]
+\textbf{Ventajas:}\\[1pt]
+\textcolor{successgreen}{\faCheck}\ Historial de artifacts por build\\[1pt]
+\textcolor{successgreen}{\faCheck}\ Notificaci\'on en PR si falla\\[1pt]
+\textcolor{successgreen}{\faCheck}\ Gratuito para repos p\'ublicos
+\end{keybox}
+\end{columns}
+\end{frame}
+
+\subsection{\texorpdfstring{\faCog}{} 8.2.2 Jenkins Pipeline para Karate}
+
+\begin{frame}{\faCog\ Jenkins Pipeline para Karate (II/II)}
+\vspace{-0.4em}
+\begin{infobox}
+\small\textbf{\faInfoCircle\ Jenkins:} Pipeline declarativo en \texttt{Jenkinsfile}. Permite stages diferenciados para smoke y regression, con notificaciones y publicaci\'on de Allure integrada.
+\end{infobox}
+\begin{columns}
+\column{0.52\textwidth}
+\begin{keybox}
+\footnotesize
+\textbf{Jenkinsfile declarativo:}\\[1pt]
+\texttt{pipeline \{}\\[-1pt]
+\texttt{\ agent any}\\[-1pt]
+\texttt{\ stages \{}\\[-1pt]
+\texttt{\ \ stage('Smoke Tests') \{}\\[-1pt]
+\texttt{\ \ \ steps \{}\\[-1pt]
+\texttt{\ \ \ \ sh 'mvn test}\\[-1pt]
+\texttt{\ \ \ \ \ -Dkarate.env=qa}\\[-1pt]
+\texttt{\ \ \ \ \ -Dkarate.options=}\\[-1pt]
+\texttt{\ \ \ \ \ \ "--tags @smoke"'}\\[-1pt]
+\texttt{\ \ \ \} \}}\\[-1pt]
+\texttt{\ \ stage('Regression') \{}\\[-1pt]
+\texttt{\ \ \ steps \{}\\[-1pt]
+\texttt{\ \ \ \ sh 'mvn test}\\[-1pt]
+\texttt{\ \ \ \ \ -Dkarate.env=qa}\\[-1pt]
+\texttt{\ \ \ \ \ -Dkarate.options=}\\[-1pt]
+\texttt{\ \ \ \ \ "--tags @regression}\\[-1pt]
+\texttt{\ \ \ \ \ \ and not @wip"'}\\[-1pt]
+\texttt{\ \ \ \} \} \} \}}
+\end{keybox}
+\column{0.48\textwidth}
+\begin{keybox}
+\footnotesize
+\textbf{Publicar Allure en Jenkins:}\\[1pt]
+\texttt{\ post \{}\\[-1pt]
+\texttt{\ \ always \{}\\[-1pt]
+\texttt{\ \ \ allure([}\\[-1pt]
+\texttt{\ \ \ \ reportBuildPolicy:}\\[-1pt]
+\texttt{\ \ \ \ \ 'ALWAYS',}\\[-1pt]
+\texttt{\ \ \ \ results: [[path:}\\[-1pt]
+\texttt{\ \ \ \ \ 'target/allure-results']]}\\[-1pt]
+\texttt{\ \ \ ])}\\[-1pt]
+\texttt{\ \ \}}\\[-1pt]
+\texttt{\ \}}\\[2pt]
+\textbf{Requisitos Jenkins:}\\[1pt]
+\textcolor{accentblue}{\faArrowRight}\ Plugin Allure Jenkins instalado\\[1pt]
+\textcolor{accentblue}{\faArrowRight}\ JDK 17 configurado en herramientas\\[1pt]
+\textcolor{accentblue}{\faArrowRight}\ Maven en PATH o Tool Config
+\end{keybox}
+\end{columns}
+\end{frame}
+
+%% ===========================
+%% SECCIÓN 8.3
+%% ===========================
+\section{\texorpdfstring{\faStar}{} 8.3 Resumen de la Clase 8}
+\subsection{\texorpdfstring{\faGraduationCap}{} 8.3.1 Repaso y Buenas Pr\'acticas}
+
+\begin{frame}{\faStar\ S\'intesis: Lo Esencial de la Clase 8}
+\begin{columns}
+\column{0.5\textwidth}
+\begin{advantagebox}
+\textbf{\faRocket\ Conceptos Aprendidos}
+\begin{itemize}[label=\textcolor{successgreen}{\faCheck}, leftmargin=*]
+\item Suite CRUD completa: features por recurso con EP, BVA y flujo e2e
+\item GitHub Actions: pipeline YAML activado en push/PR con Maven
+\item Jenkins: stages separados Smoke + Regression con Allure plugin
+\item Framework ISTQB completo: 3 capas + 3 enfoques + auth + reporting
+\end{itemize}
+\end{advantagebox}
+\begin{warningbox}
+\textbf{\faExclamationTriangle\ Pr\'oximos Pasos}
+\begin{itemize}[label=\textcolor{warningorange}{\faBullseye}, leftmargin=*]
+\item Explorar Karate con GraphQL, gRPC o WebSocket
+\item Certificar con ISTQB CTAL-TAE v2.0
+\end{itemize}
+\end{warningbox}
+\column{0.5\textwidth}
+\begin{infobox}
+\textbf{\faDownload\ Elementos Clave}
+\begin{itemize}[label=\textcolor{primaryteal}{\faArrowRight}, leftmargin=*]
+\item \texttt{upload-artifact} para conservar reportes Allure en GitHub Actions
+\item \texttt{assertEquals(0, results.getFailCount())} rompe el pipeline
+\item Stages Jenkins: Smoke (\texttt{@smoke}) + Regression (\texttt{@regression})
+\item \texttt{responseTime} + pass rate = quality gates en CI
+\end{itemize}
+\end{infobox}
+\begin{keybox}
+\textbf{\faGraduationCap\ Felicitaciones}
+\begin{itemize}[label=\textcolor{premiumgold!80!black}{\faStar}, leftmargin=*]
+\item Framework Karate API ISTQB completo
+\item \textbf{8 clases:} de HTTP b\'asico a CI/CD con Allure
+\end{itemize}
+\end{keybox}
+\end{columns}
+\end{frame}
+
+\begin{frame}{\faGraduationCap\ Repaso del Curso: Hoja de Ruta}
+\vspace*{-0.65em}
+\begin{infobox}
+\small\textbf{\faBook\ Resumen del curso Automatizaci\'on API con Karate Java:} 8 clases que cubren desde los fundamentos HTTP hasta un pipeline CI/CD completo con Allure.
+\end{infobox}
+\begin{columns}
+\column{0.5\textwidth}
+\begin{keybox}
+\footnotesize
+\textbf{Clases 1--4:} Fundamentos y Autenticaci\'on\\[1pt]
+\textcolor{accentblue}{\faCircle}\ C1: Karate DSL + HTTP + configuraci\'on Maven\\[1pt]
+\textcolor{accentblue}{\faCircle}\ C2: GET/POST/PUT/DELETE + variables\\[1pt]
+\textcolor{accentblue}{\faCircle}\ C3: match avanzado + call + Scenario Outline\\[1pt]
+\textcolor{accentblue}{\faCircle}\ C4: Basic/Bearer/OAuth2 + capas ISTQB\\[2pt]
+\textbf{Clases 5--8:} Madurez y Entrega\\[1pt]
+\textcolor{primaryteal}{\faCircle}\ C5: EP + BVA + DDT + Tags + 7 enfoques\\[1pt]
+\textcolor{primaryteal}{\faCircle}\ C6: Mock Server + multi-entorno + JS utils\\[1pt]
+\textcolor{primaryteal}{\faCircle}\ C7: Karate HTML + Allure + m\'etricas SLA\\[1pt]
+\textcolor{primaryteal}{\faCircle}\ C8: Suite CRUD + GitHub Actions + Jenkins
+\end{keybox}
+\column{0.5\textwidth}
+\begin{advantagebox}
+\textbf{\faCheckCircle\ Competencias ISTQB CTAL-TAE logradas:}
+\begin{itemize}[label=\textcolor{successgreen}{\faCheck}, leftmargin=*, topsep=0pt, itemsep=1pt]
+\item Dise\~nar framework de 3 capas para API
+\item Aplicar EP, BVA y DDT con Scenario Outline
+\item Implementar enfoques DDT, KDT y BDD en un mismo framework
+\item Integrar el framework en un pipeline CI/CD
+\item Analizar resultados con Allure y KPIs
+\end{itemize}
+\end{advantagebox}
+\end{columns}
+\end{frame}
+
+\begin{frame}{\faBookmark\ Lecciones Aprendidas}
+\begin{infobox}
+\textbf{\faStar\ En esta clase aprendimos:}
+\vspace{0.1cm}
+\begin{columns}
+\column{0.5\textwidth}
+\begin{itemize}[label=\textcolor{primaryteal}{\faCheckCircle}, leftmargin=*]
+\item \textbf{Suite por recurso:} un feature por entidad REST; CRUD + EP/BVA
+\item \textbf{Flujo e2e:} guardar \texttt{response.id} y reutilizar en el mismo Scenario
+\item \textbf{GitHub Actions:} pipeline YAML en push y PR; \texttt{upload-artifact}
+\item \textbf{Tags en CI:} excluir \texttt{@wip}; \texttt{@smoke} en stage r\'apido primero
+\item \textbf{Allure artifact:} conservar reporte HTML entre builds
+\end{itemize}
+\column{0.5\textwidth}
+\begin{itemize}[label=\textcolor{primaryteal}{\faCheckCircle}, leftmargin=*]
+\item \textbf{Jenkinsfile:} stages Smoke + Regression con tags diferentes
+\item \textbf{Allure Jenkins:} plugin en \texttt{post \{ always \}} conserva historial
+\item \textbf{Entornos Jenkins:} \texttt{-Dkarate.env=qa} en cada stage
+\item \textbf{Framework completo:} 3 capas, DDT+KDT+BDD, auth y reporting
+\item \textbf{Quality gates:} \texttt{responseTime} + pass rate en el pipeline
+\end{itemize}
+\end{columns}
+\end{infobox}
+\end{frame}
+
+\begin{frame}[plain]
+\begin{tikzpicture}[remember picture,overlay]
+\fill[deepgray!95!black] (current page.south west) rectangle (current page.north east);
+\fill[premiumgold] (current page.north west) rectangle ([yshift=-0.45cm]current page.north east);
+\fill[primaryteal!80] (current page.south west) rectangle ([yshift=0.45cm]current page.south east);
+\draw[white!25, line width=1pt, rounded corners=8pt]
+([xshift=1.5cm, yshift=1.2cm]current page.south west)
+rectangle ([xshift=-1.5cm, yshift=-1.2cm]current page.north east);
+\node[text=premiumgold, font=\fontsize{40}{40}\selectfont]
+at ([yshift=1.5cm]current page.center) {\faGlobe};
+\draw[premiumgold, line width=1.5pt]
+([xshift=-3.5cm, yshift=0.55cm]current page.center) -- ([xshift=3.5cm, yshift=0.55cm]current page.center);
+\node[text=white, font=\Large\bfseries, anchor=center]
+at ([yshift=0.0cm]current page.center) {!`Felicitaciones por Completar el Curso!};
+\node[text=white, font=\normalsize\bfseries, anchor=center]
+at ([yshift=-0.65cm]current page.center) {Automatizaci\'on API con Karate y Java};
+\node[text=white!60, font=\small, anchor=center]
+at ([yshift=-1.3cm]current page.center) {\faGraduationCap\ Framework completo ISTQB CTAL-TAE v2.0};
+\node[text=premiumgold!80, font=\footnotesize, anchor=center]
+at ([yshift=-1.9cm]current page.center) {Ingeniero de Automatizaci\'on --- Carlos Gamarra};
+\draw[premiumgold, line width=1.5pt]
+([xshift=-3.5cm, yshift=-2.35cm]current page.center) -- ([xshift=3.5cm, yshift=-2.35cm]current page.center);
+\node[text=primaryteal!60, font=\scriptsize, anchor=center]
+at ([yshift=-2.75cm]current page.center) {\faStar\ !`Hasta el pr\'oximo curso! \faStar};
+\end{tikzpicture}
+\end{frame}
+
+\end{document}

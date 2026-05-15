@@ -45,334 +45,576 @@
 \newtcolorbox{warningbox}{colback=warningorange!10,colframe=warningorange,boxrule=1pt,arc=3pt,left=5pt,right=5pt,top=5pt,bottom=5pt}
 \newtcolorbox{keybox}{colback=premiumgold!15,colframe=premiumgold!80!black,boxrule=1pt,arc=3pt,left=5pt,right=5pt,top=5pt,bottom=5pt}
 
-\title[Auto Java Web]{CLASE 6 --- Estructura del Proyecto y Configuraci\'on Avanzada}
+\title[Automatizaci\'on Web con Java]{CLASE 6 --- Logs y Reportes en Serenity BDD}
 \subtitle{\faGlobe\ Curso de Automatizaci\'on Web con Java y Patr\'on Screenplay}
 \author[Carlos Gamarra]{Ingeniero de Automatizaci\'on\\{\large \textbf{Carlos Gamarra}}\inst{1}}
 
 \begin{document}
-\date{\faCalendar\ 16 de Noviembre del 2026}
-
-\begin{frame}[plain]
-	\begin{tikzpicture}[remember picture,overlay]
-		\fill[white] (current page.south west) rectangle (current page.north east);
-		\fill[primaryorange!92!black]
-		(current page.north west) -- ([xshift=10cm]current page.north west) --
-		([xshift=5.5cm]current page.south west) -- (current page.south west) -- cycle;
-		\fill[premiumgold]
-		([xshift=10cm]current page.north west) -- ([xshift=10.5cm]current page.north west) --
-		([xshift=6.0cm]current page.south west) -- ([xshift=5.5cm]current page.south west) -- cycle;
-		\fill[accentblue!75]
-		([xshift=10.5cm]current page.north west) -- ([xshift=11.0cm]current page.north west) --
-		([xshift=6.5cm]current page.south west) -- ([xshift=6.0cm]current page.south west) -- cycle;
-		\fill[deepgray!12] (current page.south west) rectangle ([yshift=1.0cm]current page.south east);
-		\node[text=premiumgold, font=\scriptsize\bfseries\sffamily, anchor=west]
-		at ([xshift=0.55cm, yshift=1.8cm]current page.west) {C\ L\ A\ S\ E};
-		\node[text=white, font=\fontsize{90}{90}\selectfont\bfseries, anchor=west]
-		at ([xshift=0.4cm, yshift=0.0cm]current page.west) {6};
-		\draw[premiumgold!70, line width=1.5pt]
-		([xshift=0.55cm, yshift=-1.5cm]current page.west) -- ([xshift=4.8cm, yshift=-1.5cm]current page.west);
-		\node[text=white!55, font=\tiny\sffamily, anchor=west]
-		at ([xshift=0.55cm, yshift=-1.9cm]current page.west) {\faGlobe\ AUTOMATIZACI\'ON WEB CON JAVA Y PATR\'ON SCREENPLAY};
-		\node[text=deepgray!50, font=\tiny\bfseries\sffamily, anchor=west]
-		at ([xshift=11.8cm, yshift=2.5cm]current page.west) {CURSO DE AUTOMATIZACI\'ON WEB --- JAVA SCREENPLAY};
-		\node[text=primaryorange!90!black, font=\large\bfseries, anchor=west, text width=7.5cm]
-		at ([xshift=11.6cm, yshift=1.4cm]current page.west)
-		{Estructura del Proyecto,\\ serenity.conf y\\ Utilidades de Prueba};
-		\draw[accentblue, line width=2pt]
-		([xshift=11.6cm, yshift=0.3cm]current page.west) -- ([xshift=16.0cm, yshift=0.3cm]current page.west);
-		\node[text=deepgray, font=\small, anchor=west]
-		at ([xshift=11.6cm, yshift=-0.35cm]current page.west) {\faUser\ Carlos Gamarra};
-		\node[text=deepgray!70, font=\scriptsize, anchor=west]
-		at ([xshift=11.6cm, yshift=-0.95cm]current page.west) {Ingeniero de Automatizaci\'on};
-		\node[text=deepgray!60, font=\scriptsize, anchor=west]
-		at ([xshift=11.6cm, yshift=-1.5cm]current page.west) {\faCalendar\ 16 de Noviembre del 2026};
-	\end{tikzpicture}
-\end{frame}
-
-\begin{frame}{Contenido}
-	\tableofcontents
-\end{frame}
-
-\AtBeginSection[]{
-	\begin{frame}{Contenido}
-		\tableofcontents[currentsection, sectionstyle=show/shaded, subsectionstyle=show/show/shaded]
+	\shorthandoff{"}
+	\date{\faCalendar\ 17 de Mayo del 2026}
+	
+	\begin{frame}[plain]
+		\begin{tikzpicture}[remember picture,overlay]
+			\fill[white] (current page.south west) rectangle (current page.north east);
+			\fill[primaryorange!92!black]
+			(current page.north west) -- ([xshift=10cm]current page.north west) --
+			([xshift=5.5cm]current page.south west) -- (current page.south west) -- cycle;
+			\fill[premiumgold]
+			([xshift=10cm]current page.north west) -- ([xshift=10.5cm]current page.north west) --
+			([xshift=6.0cm]current page.south west) -- ([xshift=5.5cm]current page.south west) -- cycle;
+			\fill[accentblue!75]
+			([xshift=10.5cm]current page.north west) -- ([xshift=11.0cm]current page.north west) --
+			([xshift=6.5cm]current page.south west) -- ([xshift=6.0cm]current page.south west) -- cycle;
+			\fill[deepgray!12] (current page.south west) rectangle ([yshift=1.0cm]current page.south east);
+			\node[text=premiumgold, font=\scriptsize\bfseries\sffamily, anchor=west]
+			at ([xshift=0.55cm, yshift=1.8cm]current page.west) {C\ L\ A\ S\ E};
+			\node[text=white, font=\fontsize{90}{90}\selectfont\bfseries, anchor=west]
+			at ([xshift=0.4cm, yshift=0.0cm]current page.west) {6};
+			\draw[premiumgold!70, line width=1.5pt]
+			([xshift=0.55cm, yshift=-1.5cm]current page.west) -- ([xshift=4.8cm, yshift=-1.5cm]current page.west);
+			\node[text=white!55, font=\tiny\sffamily, anchor=west]
+			at ([xshift=0.55cm, yshift=-1.9cm]current page.west) {\faGlobe\ AUTOMATIZACI\'ON WEB CON JAVA};
+			\node[text=deepgray!50, font=\tiny\bfseries\sffamily, anchor=west]
+			at ([xshift=11.8cm, yshift=2.5cm]current page.west) {CURSO DE AUTOMATIZACI\'ON WEB --- JAVA SCREENPLAY};
+			\node[text=primaryorange!90!black, font=\large\bfseries, anchor=west, text width=7.5cm]
+			at ([xshift=11.6cm, yshift=1.4cm]current page.west)
+			{Logs y Reportes\\ en Serenity BDD:\\ Evidencias y Datos};
+			\draw[accentblue, line width=2pt]
+			([xshift=11.6cm, yshift=0.3cm]current page.west) -- ([xshift=16.0cm, yshift=0.3cm]current page.west);
+			\node[text=deepgray, font=\small, anchor=west]
+			at ([xshift=11.6cm, yshift=-0.35cm]current page.west) {\faUser\ Carlos Gamarra};
+			\node[text=deepgray!70, font=\scriptsize, anchor=west]
+			at ([xshift=11.6cm, yshift=-0.95cm]current page.west) {Ingeniero de Automatizaci\'on};
+			\node[text=deepgray!60, font=\scriptsize, anchor=west]
+			at ([xshift=11.6cm, yshift=-1.5cm]current page.west) {\faCalendar\ 17 de Mayo del 2026};
+		\end{tikzpicture}
 	\end{frame}
-}
-\AtBeginSubsection[]{
+	
 	\begin{frame}{Contenido}
-		\tableofcontents[currentsection, sectionstyle=show/shaded, subsectionstyle=show/shaded/hide]
+		\tableofcontents
 	\end{frame}
-}
-
-%% ===========================
-%% SECCIÓN 1: ESTRUCTURA DE PAQUETES
-%% ===========================
-\section{\texorpdfstring{\faFolderOpen}{} 6.1 Estructura de Paquetes Maven}
-\subsection{\texorpdfstring{\faFolderOpen}{} 6.1.1 Organizaci\'on del Proyecto}
-
-\begin{frame}{\faFolderOpen\ Estructura Completa del Proyecto Maven}
-	\begin{columns}
-		\column{0.48\textwidth}
+	
+	\AtBeginSection[]{
+		\begin{frame}{Contenido}
+			\tableofcontents[currentsection, sectionstyle=show/shaded, subsectionstyle=show/show/shaded]
+		\end{frame}
+	}
+	\AtBeginSubsection[]{
+		\begin{frame}{Contenido}
+			\tableofcontents[currentsection, sectionstyle=show/shaded, subsectionstyle=show/shaded/hide]
+		\end{frame}
+	}
+	
+	%% ===========================
+	%% SECCI\'ON 6.1
+	%% ===========================
+	\section{\texorpdfstring{\faBarChart}{} 6.1 Reporte Serenity BDD}
+	\subsection{\texorpdfstring{\faBarChart}{} 6.1.1 Generaci\'on y Estructura del Reporte}
+	
+	\begin{frame}{\faBarChart\ Generaci\'on del Reporte Serenity}
+		\begin{infobox}
+			\textbf{\faInfoCircle\ Reporte Serenity:} Al ejecutar \texttt{mvn verify}, Serenity genera autom\'aticamente un reporte HTML completo con resultados, capturas de pantalla, pasos instrumentados y m\'etricas de cobertura.
+		\end{infobox}
+		\textbf{\faTerminal\ Flujo de generaci\'on de reportes:}
 		\begin{keybox}
-			\textbf{\faFolderOpen\ src/test/java/}\\[3pt]
-			\texttt{com.empresa.automation/}\\
-			\texttt{\ tasks/}\\
-			\texttt{\ \ IniciarSesion.java}\\
-			\texttt{\ \ Navegar.java}\\
-			\texttt{\ \ CrearUsuario.java}\\
-			\texttt{\ interactions/}\\
-			\texttt{\ \ SubirArchivo.java}\\
-			\texttt{\ questions/}\\
-			\texttt{\ \ ContadorDeItems.java}\\
-			\texttt{\ targets/}\\
-			\texttt{\ \ LoginPage.java}\\
-			\texttt{\ \ DashboardPage.java}\\
-			\texttt{\ steps/}\\
-			\texttt{\ \ LoginSteps.java}\\
-			\texttt{\ runner/}\\
-			\texttt{\ \ RunnerAcceptanceTests.java}\\
-			\texttt{\ hooks/}\\
-			\texttt{\ \ Hooks.java}\\
-			\texttt{\ util/}\\
-			\texttt{\ \ GeneradorDatos.java}\\
-			\texttt{\ \ LectorYaml.java}
+			\texttt{mvn verify}\\[-1pt]
+			\texttt{\ \textrightarrow\ compile}\\[-1pt]
+			\texttt{\ \textrightarrow\ test-compile}\\[-1pt]
+			\texttt{\ \textrightarrow\ integration-test}\\[-1pt]
+			\texttt{\ \ \ (ejecuta Cucumber + Serenity)}\\[-1pt]
+			\texttt{\ \textrightarrow\ verify}\\[-1pt]
+			\texttt{\ \ \ (serenity-maven-plugin)}\\[-1pt]
+			\texttt{\ \textrightarrow\ \textbf{target/site/serenity/index.html}}
 		\end{keybox}
-		\column{0.52\textwidth}
+	\end{frame}
+	
+	\begin{frame}{\faBarChart\ Artefactos generados por Serenity}
+		\textbf{\faFolderOpen\ Estructura de artefactos en \texttt{target/}:}
 		\begin{keybox}
-			\textbf{\faFolderOpen\ src/test/resources/}\\[3pt]
-			\texttt{features/}\\
-			\texttt{\ login.feature}\\
-			\texttt{\ dashboard.feature}\\
-			\texttt{serenity.conf}\\
-			\texttt{logback-test.xml}\\
-			\texttt{test-data.yaml}
+			\texttt{target/}\\[-1pt]
+			\texttt{\ site/serenity/}\\[-1pt]
+			\texttt{\ \ index.html\ \ \ \ \textleftarrow\ reporte principal}\\[-1pt]
+			\texttt{\ \ features/\ \ \ \ \ \textleftarrow\ por feature}\\[-1pt]
+			\texttt{\ \ requirements/\ \textleftarrow\ por etiqueta}\\[-1pt]
+			\texttt{\ \ results/\ \ \ \ \ \ \textleftarrow\ por escenario}\\[-1pt]
+			\texttt{\ serenity-reports/}\\[-1pt]
+			\texttt{\ \ *.json\ \ \ \ \ \ \ \textleftarrow\ datos crudos}\\[-1pt]
+			\texttt{\ screenshots/}\\[-1pt]
+			\texttt{\ \ *.png\ \ \ \ \ \ \ \ \textleftarrow\ capturas}
 		\end{keybox}
 		\begin{infobox}
-			\textbf{\faInfoCircle\ Convenciones clave:}
-			\begin{itemize}[label=\textcolor{primaryorange}{\faCircle}]
-				\item \textbf{tasks/}: una clase por Task, nombre en verbo (IniciarSesion, CrearUsuario)
-				\item \textbf{targets/}: una clase por p\'agina, campos \texttt{public static Target}
-				\item \textbf{questions/}: una clase por pregunta, nombre en sustantivo
-				\item \textbf{steps/}: clases de Cucumber Step Definitions por feature
-			\end{itemize}
+			\textbf{\faInfoCircle\ Abrir el reporte:} En IntelliJ, clic derecho sobre \texttt{index.html} \textrightarrow\ \emph{Open in \textrightarrow\ Browser}.
 		\end{infobox}
-	\end{columns}
-\end{frame}
-
-%% ===========================
-%% SECCIÓN 2: SERENITY.CONF
-%% ===========================
-\section{\texorpdfstring{\faCogs}{} 6.2 Configuraci\'on con serenity.conf}
-\subsection{\texorpdfstring{\faCogs}{} 6.2.1 serenity.conf Completo}
-
-\begin{frame}{\faCogs\ serenity.conf: Configuraci\'on Central de Serenity}
-	\begin{columns}
-		\column{0.5\textwidth}
-		\textbf{\faCode\ serenity.conf (formato HOCON):}
-		\begin{keybox}
-			\texttt{serenity \{}\\
-			\texttt{\ project.name = "Auto Web Java"}\\
-			\texttt{\ take.screenshots = FOR\_FAILURES}\\
-			\texttt{\ reports.show.step.details = TRUE}\\
-			\texttt{\}}\\[4pt]
-			\texttt{webdriver \{}\\
-			\texttt{\ driver = chrome}\\
-			\texttt{\ autodownload = true}\\
-			\texttt{\ base.url = "https://mi-app.com"}\\
-			\texttt{\ timeouts \{}\\
-			\texttt{\ \ implicit.wait = 0}\\
-			\texttt{\ \ wait.for.element = 10}\\
-			\texttt{\ \ wait.for.timeout = 15000}\\
-			\texttt{\ \}}\\
-			\texttt{\}}\\[4pt]
-			\texttt{environments \{}\\
-			\texttt{\ default.base.url =}\\
-			\texttt{\ \ "https://dev.mi-app.com"}\\
-			\texttt{\ staging.base.url =}\\
-			\texttt{\ \ "https://qa.mi-app.com"}\\
-			\texttt{\}}
-		\end{keybox}
-		\column{0.5\textwidth}
-		\begin{infobox}
-			\textbf{\faInfoCircle\ Opciones de \texttt{take.screenshots}:}\\
-			\texttt{FOR\_FAILURES} --- solo en fallos\\
-			\texttt{AFTER\_EACH\_STEP} --- tras cada paso\\
-			\texttt{BEFORE\_AND\_AFTER\_EACH\_STEP}\\
-			\texttt{ONLY\_ON\_ASSERTION\_FAILURE}\\
-			\texttt{DISABLED} --- desactivar screenshots
-		\end{infobox}
-		\begin{keybox}
-			\textbf{\faCog\ Uso desde c\'odigo:}\\[4pt]
-			\texttt{// Leer propiedad}\\
-			\texttt{EnvironmentVariables env}\\
-			\texttt{\ = new SystemEnvironmentVariables();}\\
-			\texttt{String url = env.getProperty(}\\
-			\texttt{\ "webdriver.base.url");}\\[4pt]
-			\texttt{// En Task: usa la URL base}\\
-			\texttt{Open.browserOn()}\\
-			\texttt{\ .the(new MiPaginaInicio());}
-		\end{keybox}
-	\end{columns}
-\end{frame}
-
-%% ===========================
-%% SECCIÓN 3: HOOKS DE CUCUMBER
-%% ===========================
-\section{\texorpdfstring{\faHourglass}{} 6.3 Hooks de Cucumber}
-\subsection{\texorpdfstring{\faHourglass}{} 6.3.1 @Before y @After}
-
-\begin{frame}{\faHourglass\ Hooks de Cucumber: Setup y Teardown}
-	\begin{columns}
-		\column{0.5\textwidth}
-		\textbf{\faCode\ Hooks.java:}
-		\begin{keybox}
-			\texttt{public class Hooks \{}\\[4pt]
-			\texttt{\ @Before(order = 1)}\\
-			\texttt{\ public void setupEscenario(}\\
-			\texttt{\ \ Scenario scenario) \{}\\
-			\texttt{\ \ OnStage.setTheStage(}\\
-			\texttt{\ \ \ new OnlineCast());}\\
-			\texttt{\ \ System.out.println(}\\
-			\texttt{\ \ \ "Iniciando: " + scenario.getName());}\\
-			\texttt{\ \}}\\[4pt]
-			\texttt{\ @After(order = 1)}\\
-			\texttt{\ public void tearDownEscenario(}\\
-			\texttt{\ \ Scenario scenario) \{}\\
-			\texttt{\ \ if (scenario.isFailed()) \{}\\
-			\texttt{\ \ \ log.error("Fallo: \{\}", scenario.getName());}\\
-			\texttt{\ \ \}}\\
-			\texttt{\ \ OnStage.drawTheCurtain();}\\
-			\texttt{\ \}}\\[4pt]
-			\texttt{\ @Before("@limpieza")}\\
-			\texttt{\ public void limpiarDatos() \{}\\
-			\texttt{\ \ // Preparaci\'on especial para}\\
-			\texttt{\ \ // escenarios con tag @limpieza}\\
-			\texttt{\ \}}\\
-			\texttt{\}}
-		\end{keybox}
-		\column{0.5\textwidth}
-		\begin{infobox}
-			\textbf{\faInfoCircle\ Orden de ejecuci\'on de Hooks:}\\[4pt]
-			Con \texttt{order = 1, 2, 3...} los \texttt{@Before} se ejecutan de menor a mayor y los \texttt{@After} de mayor a menor. Permite controlar el orden preciso de inicializaci\'on y limpieza.
-		\end{infobox}
-		\begin{keybox}
-			\textbf{\faTags\ Hooks condicionales por tag:}\\[4pt]
-			\texttt{@Before("@login")}\\
-			Solo se ejecuta en escenarios con \texttt{@login}.\\[4pt]
-			\texttt{@Before("@api or @web")}\\
-			Se ejecuta si tiene \texttt{@api} o \texttt{@web}.\\[4pt]
-			\texttt{@Before("@smoke and not @skip")}\\
-			Combinaci\'on de condiciones.
-		\end{keybox}
-	\end{columns}
-\end{frame}
-
-%% ===========================
-%% SECCIÓN 4: UTILIDADES
-%% ===========================
-\section{\texorpdfstring{\faWrench}{} 6.4 Utilidades y Datos de Prueba}
-\subsection{\texorpdfstring{\faWrench}{} 6.4.1 Generador de Datos y Logging}
-
-\begin{frame}{\faWrench\ Utilidades: Datos de Prueba y Logging}
-	\begin{columns}
-		\column{0.5\textwidth}
-		\textbf{\faCode\ GeneradorDatos.java (con JavaFaker):}
-		\begin{keybox}
-			\texttt{public class GeneradorDatos \{}\\[4pt]
-			\texttt{\ private static final Faker faker}\\
-			\texttt{\ \ = new Faker(new Locale("es"));}\\[4pt]
-			\texttt{\ public static String email() \{}\\
-			\texttt{\ \ return faker.internet()}\\
-			\texttt{\ \ \ .emailAddress();}\\
-			\texttt{\ \}}\\[4pt]
-			\texttt{\ public static String nombre() \{}\\
-			\texttt{\ \ return faker.name().fullName();}\\
-			\texttt{\ \}}\\[4pt]
-			\texttt{\ public static String telefono() \{}\\
-			\texttt{\ \ return faker.phoneNumber()}\\
-			\texttt{\ \ \ .cellPhone();}\\
-			\texttt{\ \}}\\
-			\texttt{\}}
-		\end{keybox}
-		\column{0.5\textwidth}
-		\textbf{\faCode\ logback-test.xml:}
-		\begin{keybox}
-			\texttt{<configuration>}\\
-			\texttt{\ <appender name="CONSOLE"}\\
-			\texttt{\ \ class="ch.qos.logback}\\
-			\texttt{\ \ .core.ConsoleAppender">}\\
-			\texttt{\ \ <encoder>}\\
-			\texttt{\ \ \ <pattern>\%d\{HH:mm:ss\}}\\
-			\texttt{\ \ \ [\%level] \%logger - \%msg\%n}\\
-			\texttt{\ \ \ </pattern>}\\
-			\texttt{\ \ </encoder>}\\
-			\texttt{\ </appender>}\\
-			\texttt{\ <root level="INFO">}\\
-			\texttt{\ \ <appender-ref ref="CONSOLE"/>}\\
-			\texttt{\ </root>}\\
-			\texttt{</configuration>}
-		\end{keybox}
-		\begin{infobox}
-			\textbf{\faDatabase\ Dependencias en pom.xml:}\\
-			\texttt{com.github.javafaker:javafaker:1.0.2}\\
-			\texttt{ch.qos.logback:logback-classic:1.4.11}
-		\end{infobox}
-	\end{columns}
-\end{frame}
-
-%% ===========================
-%% LECCIONES APRENDIDAS
-%% ===========================
-\section{\texorpdfstring{\faCheckCircle}{} 6.5 Lecciones Aprendidas}
-
-\begin{frame}{\faCheckCircle\ Lecciones Aprendidas --- Clase 6}
-	\begin{infobox}
-		\textbf{\faGraduationCap\ En esta clase aprendimos:}
+	\end{frame}
+	
+	\begin{frame}{\faBarChart\ Navegaci\'on del Reporte Serenity}
+		\vspace{-0.4em}
 		\begin{columns}
 			\column{0.5\textwidth}
+			\begin{keybox}
+				\small
+				\textbf{\faBullseye\ Secciones del reporte:}\\[4pt]
+				\textbf{Test Results} \textrightarrow\ resumen global\\
+				\quad Pass / Fail / Pending / Skipped\\[3pt]
+				\textbf{Features} \textrightarrow\ por archivo .feature\\
+				\quad $\checkmark$ Escenarios pasados / fallados\\[3pt]
+				\textbf{Requirements} \textrightarrow\ por tag de negocio\\
+				\quad Trazabilidad a requisitos\\[3pt]
+				\textbf{Capabilities} \textrightarrow\ agrupaci\'on funcional\\[3pt]
+				\textbf{Test Suite} \textrightarrow\ desglose por clase
+			\end{keybox}
+			\column{0.5\textwidth}
+			\begin{advantagebox}
+				\textbf{\faCheckCircle\ En cada escenario el reporte muestra:}
+				\begin{itemize}[label=\textcolor{successgreen}{\faCheck}, leftmargin=*]
+					\item \textbf{Pasos} Given/When/Then con estado
+					\item \textbf{Capturas de pantalla} por paso
+					\item \textbf{Duraci\'on} de cada paso e escenario
+					\item \textbf{Stack trace} completo si falla
+					\item \textbf{Datos} del \texttt{Examples} (data-driven)
+					\item \textbf{Tags} y m\'etricas de cobertura
+				\end{itemize}
+			\end{advantagebox}
+		\end{columns}
+	\end{frame}
+	
+	\subsection{\texorpdfstring{\faCamera}{} 6.1.2 Configuraci\'on de Capturas de Pantalla}
+	
+	\begin{frame}{\faCamera\ Capturas: Opciones de Configuraci\'on}
+		\textbf{\faCode\ Configuraci\'on en \texttt{serenity.conf}:}
+		\begin{keybox}
+			\texttt{serenity \{}\\[-1pt]
+			\texttt{\ take.screenshots = FOR\_FAILURES}\\[-1pt]
+			\texttt{\}}
+		\end{keybox}
+		\textbf{Opciones disponibles:}
+		\begin{keybox}
+			\texttt{FOR\_FAILURES} \quad\quad\quad\quad\quad\quad\quad\ Solo captura al fallar un paso\\[3pt]
+			\texttt{AFTER\_EACH\_STEP} \quad\quad\quad\quad\quad Captura despu\'es de cada paso\\[3pt]
+			\texttt{BEFORE\_AND\_AFTER\_EACH\_STEP} \quad Antes y despu\'es de cada paso\\[3pt]
+			\texttt{ONLY\_ON\_ASSERTION\_FAILURE} \quad\quad Solo al fallar una aserci\'on\\[3pt]
+			\texttt{DISABLED} \quad\quad\quad\quad\quad\quad\quad\quad\quad Sin capturas (m\'as r\'apido en CI)
+		\end{keybox}
+	\end{frame}
+	
+	\begin{frame}{\faCamera\ Capturas: Recomendaciones y Captura Manual}
+		\begin{warningbox}
+			\textbf{\faWarning\ Recomendaciones por entorno:}
+			\begin{itemize}[label=\textcolor{warningorange}{\faExclamationTriangle}, leftmargin=*]
+				\item En \textbf{desarrollo local}: \texttt{AFTER\_EACH\_STEP} para depuraci\'on exhaustiva
+				\item En \textbf{pipeline CI/CD}: \texttt{FOR\_FAILURES} para no ralentizar la ejecuci\'on
+				\item En \textbf{auditor\'ia / compliance}: \texttt{BEFORE\_AND\_AFTER\_EACH\_STEP} para evidencia completa
+			\end{itemize}
+		\end{warningbox}
+		\textbf{\faCamera\ Captura manual en el Hook \texttt{@After}:}
+		\begin{keybox}
+			\texttt{byte[] sc = ((TakesScreenshot)}\\[-1pt]
+			\texttt{\ BrowseTheWeb.as(actor)}\\[-1pt]
+			\texttt{\ .getDriver())}\\[-1pt]
+			\texttt{\ .getScreenshotAs(OutputType.BYTES);}\\[-1pt]
+			\texttt{scenario.attach(sc,}\\[-1pt]
+			\texttt{\ "image/png", "screenshot");}
+		\end{keybox}
+	\end{frame}
+	
+	%% ===========================
+	%% SECCI\'ON 6.2
+	%% ===========================
+	\section{\texorpdfstring{\faFileText}{} 6.2 Logging con SLF4J y Logback}
+	\subsection{\texorpdfstring{\faFileText}{} 6.2.1 Logger en Tasks e Interactions}
+	
+	\begin{frame}{\faFileText\ Logger SLF4J: Declaraci\'on del Logger}
+		\begin{infobox}
+			\textbf{\faInfoCircle\ SLF4J + Logback:} SLF4J es la fachada de logging est\'andar en Java; Logback es la implementaci\'on. Serenity incluye \textbf{logback-classic} como dependencia transitiva, por lo que solo se configura.
+		\end{infobox}
+		\textbf{\faCode\ Declaraci\'on del Logger en una Task:}
+		\begin{keybox}
+			\small
+			\texttt{import org.slf4j.Logger;}\\[-1pt]
+			\texttt{import org.slf4j.LoggerFactory;}\\[3pt]
+			\texttt{public class IniciarSesion implements Task \{}\\[3pt]
+			\texttt{\ private static final Logger log}\\[-1pt]
+			\texttt{\ \ = LoggerFactory.getLogger(IniciarSesion.class);}\\[3pt]
+			\texttt{\ @Override}\\[-1pt]
+			\texttt{\ public <T extends Actor> void performAs(T actor) \{}\\[-1pt]
+			\texttt{\ \ log.info("Iniciando sesi\'on");}\\[-1pt]
+			\texttt{\ \ // ... l\'ogica de la Task}\texttt{\ \}}\texttt{\}}
+		\end{keybox}
+	\end{frame}
+	
+	\begin{frame}{\faFileText\ Logger SLF4J: Niveles de Log}
+		\textbf{\faList\ Niveles de log disponibles en SLF4J:}
+		\begin{keybox}
+			\small
+			\texttt{log.trace("Mensaje TRACE");}\\
+			\textcolor{deepgray!60}{\scriptsize\ Nivel m\'as detallado (desactivado en prod)}\\[3pt]
+			\texttt{log.debug("Valor: \{\}", objeto);}\\
+			\textcolor{deepgray!60}{\scriptsize\ Depuraci\'on (activar s\'olo al diagnosticar)}\\[3pt]
+			\texttt{log.info("Acci\'on completada: \{\}", accion);}\\
+			\textcolor{deepgray!60}{\scriptsize\ Informaci\'on operacional normal}\\[3pt]
+			\texttt{log.warn("Elemento tardando: \{\}ms", t);}\\
+			\textcolor{deepgray!60}{\scriptsize\ Situaci\'on anormal no cr\'itica}\\[3pt]
+			\texttt{log.error("Fallo al hacer click", ex);}\\
+			\textcolor{deepgray!60}{\scriptsize\ Error cr\'itico con stack trace}
+		\end{keybox}
+		\begin{infobox}
+			\small
+			\textbf{\faLightbulbO\ Buena pr\'actica:} Usar \texttt{log.info} en el \texttt{performAs()} de Tasks. Usar \texttt{log.error} en el bloque \texttt{catch} del Hook \texttt{@After} al detectar fallo del escenario.
+		\end{infobox}
+	\end{frame}
+	
+	\subsection{\texorpdfstring{\faFileText}{} 6.2.2 Configuraci\'on de logback-test.xml}
+	
+	\begin{frame}{\faFileText\ Configuraci\'on de Logback: logback-test.xml}
+		\begin{keybox}
+			\texttt{<configuration>}\\[-1pt]
+			\texttt{\ <appender name="CONSOLE"}\\[-1pt]
+			\texttt{\ \ class="ch.qos.logback.core.ConsoleAppender">}\\[-1pt]
+			\texttt{\ \ <encoder>}\\[-1pt]
+			\texttt{\ \ \ <pattern>}\\[-1pt]
+			\texttt{\ \ \ \ \%d\{HH:mm:ss.SSS\} [\%thread]}\\[-1pt]
+			\texttt{\ \ \ \ \%-5level \%logger\{36\} --- \%msg\%n}\\[-1pt]
+			\texttt{\ \ \ </pattern>}\\[-1pt]
+			\texttt{\ \ </encoder>}\\[-1pt]
+			\texttt{\ </appender>}\\[-1pt]
+			\texttt{\ <logger name="com.empresa.auto" level="DEBUG"/>}\\[-1pt]
+			\texttt{\ <root level="INFO">}\\[-1pt]
+			\texttt{\ \ <appender-ref ref="CONSOLE"/>}\\[-1pt]
+			\texttt{\ </root>}\\[-1pt]
+			\texttt{</configuration>}
+		\end{keybox}
+	\end{frame}
+	
+	\begin{frame}{\faFileText\ Configuraci\'on de Logback: Elementos y Dependencia}
+			\textbf{\faCode\ Archivo \texttt{logback-test.xml} en \texttt{src/test/resources/}:}
+		\begin{infobox}
+			\textbf{\faInfoCircle\ Elementos clave del logback-test.xml:}\\[2pt]
+			\textbf{appender CONSOLE:} salida a la consola de IntelliJ y terminal Maven\\[1pt]
+			\textbf{pattern:} hora, hilo, nivel, logger (m\'ax 36 chars), mensaje\\[1pt]
+			\textbf{logger espec\'ifico:} activa DEBUG solo para el paquete del framework\\[1pt]
+			\textbf{root INFO:} nivel por defecto para librer\'ias externas (Serenity, Cucumber)
+		\end{infobox}
+		\begin{advantagebox}
+			\textbf{\faCheckCircle\ Dependencia en \texttt{pom.xml}:}\\[1pt]
+			\texttt{<dependency>}\\[-1pt]
+			\texttt{\ <groupId>ch.qos.logback</groupId>}\\[-1pt]
+			\texttt{\ <artifactId>logback-classic</artifactId>}\\[-1pt]
+			\texttt{\ <scope>test</scope>}\\[-1pt]
+			\texttt{</dependency>}
+		\end{advantagebox}
+	\end{frame}
+	
+	%% ===========================
+	%% SECCI\'ON 6.3
+	%% ===========================
+	\section{\texorpdfstring{\faBug}{} 6.3 An\'alisis de Fallos en el Reporte}
+	\subsection{\texorpdfstring{\faBug}{} 6.3.1 Interpretaci\'on de Evidencia}
+	
+	\begin{frame}{\faBug\ An\'alisis de Fallos: Las tres capas de evidencia}
+		\vspace{-1em}
+		\begin{infobox}
+			\textbf{\faInfoCircle\ Flujo de diagn\'ostico:} Cuando un test falla, Serenity genera evidencia en tres capas: el \textbf{mensaje de aserci\'on}, la \textbf{captura de pantalla} y el \textbf{stack trace}. Leer las tres capas en orden permite ubicar la causa ra\'iz.
+		\end{infobox}
+		\begin{keybox}
+			\textbf{Capa 1 --- Mensaje de aserci\'on:}\\[3pt]
+			\texttt{AssertionError:}\\
+			\texttt{Expected: is "Panel Admin"}\\
+			\texttt{\ \ but: was "Error de autenticaci\'on"}\\[1pt]
+			\textcolor{successgreen}{\faCheckCircle}\ \emph{El Step \texttt{@Then} fall\'o}\\[1pt]
+			\textbf{Capa 2 --- Captura de pantalla:}\\[1pt]
+			\quad Muestra el estado real del navegador cuando se lanz\'o la excepci\'on\\[1pt]
+			\textbf{Capa 3 --- Stack trace:}\\[1pt]
+			\quad Muestra exactamente qu\'e l\'inea del c\'odigo fall\'o
+		\end{keybox}
+	\end{frame}
+	
+	\begin{frame}{\faBug\ An\'alisis de Fallos: Ejemplo de Stack Trace}
+		\textbf{\faCode\ Stack trace t\'ipico en el reporte Serenity:}
+		\begin{keybox}
+			\texttt{ScreenplayAssertionError:}\\[-1pt]
+			\texttt{\ Carlos.should(seeThat(...)):}\\[-1pt]
+			\texttt{\ Expected: is <true>}\\[-1pt]
+			\texttt{\ but: was <false>}\\[4pt]
+			\texttt{at LoginSteps.veResultado(LoginSteps.java:45)}\\[4pt]
+			\texttt{Caused by: AssertionError:}\\[-1pt]
+			\texttt{\ ElementoEsVisible.answeredBy()}\\[-1pt]
+			\texttt{\ returned false after 3 retries}\\[-1pt]
+			\texttt{at ElementoEsVisible.answeredBy(ElementoEsVisible.java:28)}
+		\end{keybox}
+		\begin{infobox}
+			\small
+			\textbf{\faInfoCircle\ Interpretaci\'on:} El error en \texttt{LoginSteps.java:45} se origin\'o cuando \texttt{seeThat()} llam\'o a \texttt{ElementoEsVisible.answeredBy()}, que retorn\'o \texttt{false} despu\'es de 3 reintentos.
+		\end{infobox}
+	\end{frame}
+	
+	\begin{frame}{\faBug\ Protocolo de Diagn\'ostico de Fallos}
+		\begin{columns}
+			\column{0.5\textwidth}
+			\begin{keybox}
+				\small
+				\textbf{\faListOl\ Pasos para diagnosticar:}\\[4pt]
+				\textbf{1.} Abrir \texttt{target/site/serenity/index.html}\\
+				\textcolor{accentblue}{\faArrowRight}\ ir al escenario fallado\\[3pt]
+				\textbf{2.} Identificar el paso rojo (fallo)\\
+				\textcolor{accentblue}{\faArrowRight}\ leer el mensaje de aserci\'on\\[3pt]
+				\textbf{3.} Ver la captura del paso fallado\\
+				\textcolor{accentblue}{\faArrowRight}\ \textquestiondown qu\'e mostraba la pantalla?\\[3pt]
+				\textbf{4.} Expandir el stack trace\\
+				\textcolor{accentblue}{\faArrowRight}\ identificar la l\'inea exacta\\[3pt]
+				\textbf{5.} Revisar los logs de consola\\
+				\textcolor{accentblue}{\faArrowRight}\ buscar \texttt{ERROR} o \texttt{WARN} relacionados\\[3pt]
+				\textbf{6.} Reproducir en modo debug local\\
+				\textcolor{accentblue}{\faArrowRight}\ activar \texttt{AFTER\_EACH\_STEP}
+			\end{keybox}
+			\column{0.5\textwidth}
+			\begin{warningbox}
+				\textbf{\faWarning\ Causas frecuentes de fallo:}
+				\begin{itemize}[label=\textcolor{warningorange}{\faTimes}, leftmargin=*]
+					\item \textbf{Localizador roto:} el XPath ya no encuentra el elemento (cambio en HTML)
+					\item \textbf{Tiempo de espera insuficiente:} \texttt{serenity.timeout} muy corto para la respuesta del SUT
+					\item \textbf{Datos de prueba inv\'alidos:} credenciales expiradas o entorno incorrecto
+					\item \textbf{Orden de ejecuci\'on:} escenarios con dependencias de estado
+					\item \textbf{Elemento en modal/iframe:} olvidar cambiar el contexto del driver
+				\end{itemize}
+			\end{warningbox}
+		\end{columns}
+	\end{frame}
+	
+	%% ===========================
+	%% SECCI\'ON 6.4 CTAL TAE
+	%% ===========================
+	\section{\texorpdfstring{\faDatabase}{} 6.4 Registro, An\'alisis e Informes de la SAP según ISTQB CTAL TAE v2.0}
+	\subsection{\texorpdfstring{\faDatabase}{} 6.4.1 Fuentes de Datos y Registro SAP}
+	
+	\begin{frame}{\faDatabase\ Fuentes de Datos para Recopilaci\'on}
+		\begin{infobox}
+			\textbf{\faInfoCircle\ CTAL TAE:} Una soluci\'on de automatizaci\'on de la prueba (SAP) debe recopilar datos de m\'ultiples fuentes para proporcionar un rastro de auditor\'ia completo.
+		\end{infobox}
+		\begin{columns}
+			\column{0.5\textwidth}
+			\begin{keybox}
+				\textbf{\faServer\ Registros del SSP (Sistema Sujeto a Prueba):}
+				\begin{itemize}[label=\textcolor{accentblue}{\faCircle}, leftmargin=*]
+					\item Interfaz de usuario web/m\'ovil
+					\item Interfaz de programaci\'on de aplicaci\'on (IPA/API)
+					\item Registros de aplicaci\'on
+					\item Servidores web y bases de datos
+				\end{itemize}
+			\end{keybox}
+			\column{0.5\textwidth}
+			\begin{keybox}
+				\textbf{\faCogs\ Otros registros clave:}
+				\begin{itemize}[label=\textcolor{primaryorange}{\faCircle}, leftmargin=*]
+					\item Registros del \textbf{MTAP} (Marco de Trabajo de Automatizaci\'on)
+					\item Registros de \textbf{construcci\'on} (build)
+					\item Registros de \textbf{despliegue} (deploy)
+					\item Registros de \textbf{producci\'on} (an\'alisis de tendencias)
+					\item \textbf{Capturas y grabaciones} de pantalla
+				\end{itemize}
+			\end{keybox}
+		\end{columns}
+		\begin{advantagebox}
+			\small
+			\textbf{\faLightbulbO\ Clave:} Las mejoras al software de pruebas subyacente (por ejemplo, registrar hora de inicio/fin) se aplican autom\'aticamente a \textbf{todos} los scripts de nivel superior.
+		\end{advantagebox}
+	\end{frame}
+	
+	\begin{frame}{\faFileText\ ¿Qu\'e registrar en el Log del SAP?}
+		\begin{keybox}
+			\small
+			\textbf{\faListOl\ Informaci\'on obligatoria en el registro SAP:}\\[5pt]
+			\textbf{1. Identificaci\'on del caso de prueba:} nombre, hora de inicio y fin de la ejecuci\'on\\[3pt]
+			\textbf{2. Estado de ejecuci\'on:} \textcolor{successgreen}{\textbf{PASO}} \textbar\ \textcolor{dangerred}{\textbf{FALLO SSP}} \textbar\ \textcolor{warningorange}{\textbf{FALLO SAP}} --- definiciones claras y consistentes\\[3pt]
+			\textbf{3. Pasos detallados:} registro de cada acci\'on con cronolog\'ia\\[3pt]
+			\textbf{4. Capturas de pantalla:} especialmente al producirse un fallo\\[3pt]
+			\textbf{5. Volcados y trazas de pila:} guardarlos cuando falla un juego de prueba\\[3pt]
+			\textbf{6. Contadores:} en pruebas de fiabilidad/estr\'es (cu\'antos ciclos se ejecutaron)\\[3pt]
+			\textbf{7. Valores aleatorios:} registrar par\'ametros/pasos aleatorios para reproducir el fallo
+		\end{keybox}
+		\begin{warningbox}
+			\small
+			\textbf{\faWarning\ Reproducibilidad:} Todas las acciones deben registrarse de forma que los registros, o partes de ellos, puedan \textbf{reproducirse} para volver a ejecutar la prueba con los mismos pasos y la misma cronolog\'ia.
+		\end{warningbox}
+	\end{frame}
+	
+	\begin{frame}{\faExchange\ --- Correlaci\'on SAP--SSP (II/II)}
+		\vspace{-1em}
+		\begin{infobox}
+			\textbf{\faInfoCircle\ Correlaci\'on:} Relacionar los registros SAP con los registros del SSP es clave para identificar la \textbf{causa ra\'iz}: \textquestiondown defecto en el sistema o defecto en el script de prueba?
+		\end{infobox}
+		\vspace{-0.8em}
+		\begin{columns}
+			\column{0.5\textwidth}
+			\begin{keybox}
+				\small
+				\textbf{\faLink\ ID de Correlaci\'on (Trace ID):}\\[4pt]
+				\quad Identificador \'unico a\~nadido a cada interacci\'on (UI o IPA).\\[4pt]
+				\quad Permite \textbf{trazar el comportamiento} del sistema a trav\'es de todos los componentes.\\[4pt]
+				\quad El SAP lo registra para vincular el fallo del test con la llamada exacta en el SSP.\\[4pt]
+				\textbf{Ejemplo:} \texttt{X-Trace-Id: a3f7-9c21}
+			\end{keybox}
+			\column{0.5\textwidth}
+			\begin{warningbox}
+				\small
+				\textbf{\faSearch\ Pasos de an\'alisis (CTAL TAE 6.1.2):}
+				\begin{enumerate}[leftmargin=*]
+					\item \textbf{\textquestiondown Es un fallo conocido?} Revisar historial de ejecuciones
+					\item Identificar el \textbf{paso exacto} en que fall\'o
+					\item Analizar capturas, logs IPA y red
+					\item Si el SSP muestra el estado correcto \textrightarrow\ defecto en el \textbf{SAP}
+					\item Si el entorno no estaba disponible \textrightarrow\ fallo de \textbf{entorno}, no de c\'odigo
+				\end{enumerate}
+			\end{warningbox}
+		\end{columns}
+	\end{frame}
+	
+	\subsection{\texorpdfstring{\faBarChart}{} 6.4.2 Informe de Avance, Paneles e IA}
+	
+	\begin{frame}{\faFileO\ Informe de Avance e Implicados}
+		\begin{columns}
+			\column{0.5\textwidth}
+			\begin{infobox}
+				\small
+				\textbf{\faClipboard\ Contenido del informe de avance:}
+				\begin{itemize}[label=\textcolor{primaryorange}{\faCheck}, leftmargin=*]
+					\item Resultados de prueba (pasados/fallados)
+					\item Informaci\'on del SSP y del entorno
+					\item \textbf{Historial} de ejecuciones anteriores (tendencias)
+					\item Qui\'en report\'o y qui\'en debe investigar el fallo
+					\item Seguimiento de la correcci\'on del defecto
+				\end{itemize}
+			\end{infobox}
+			\column{0.5\textwidth}
+			\begin{keybox}
+				\small
+				\textbf{\faUsers\ Audiencias y niveles de detalle:}\\[4pt]
+				\textcolor{dangerred}{\faBriefcase}\ \textbf{Gesti\'on:} tendencias, proporci\'on pas/fallo, fiabilidad SAP\\[4pt]
+				\textcolor{accentblue}{\faCogs}\ \textbf{T\'ecnicos} (IAP, l\'ider): detalles de bajo nivel, trazas, logs\\[4pt]
+				\textcolor{successgreen}{\faUser}\ \textbf{Operativos} (PO, negocio): m\'etricas de uso del producto\\[6pt]
+				\footnotesize\textit{Un mismo informe puede generarse en versiones diferenciadas por destinatario.}
+			\end{keybox}
+		\end{columns}
+	\end{frame}
+	
+	\begin{frame}{\faTachometer\ Paneles de Control e IA/ML}
+		\begin{columns}
+			\column{0.5\textwidth}
+			\begin{advantagebox}
+				\small
+				\textbf{\faBarChart\ Paneles de control modernos:}
+				\begin{itemize}[label=\textcolor{successgreen}{\faCheck}, leftmargin=*]
+					\item Agregan datos de: logs de ejecuci\'on, herramientas de gesti\'on de proyecto y repositorios de c\'odigo
+					\item \textbf{Sem\'aforos} de color para estado general (rojo/amarillo/verde)
+					\item Gr\'aficos de tendencias: agrupamiento de defectos, propagaci\'on por entorno, degradaci\'on de rendimiento
+					\item El personal directivo puede \textbf{profundizar} desde el resumen al detalle
+				\end{itemize}
+			\end{advantagebox}
+			\column{0.5\textwidth}
+			\begin{warningbox}
+				\small
+				\textbf{\faAndroid\ IA/ML en an\'alisis de logs (CTAL CT-IA):}\\[4pt]
+				Algunas herramientas modernas incorporan \textbf{aprendizaje autom\'atico} para:
+				\begin{itemize}[label=\textcolor{warningorange}{\faLightbulbO}, leftmargin=*]
+					\item Encontrar \textbf{localizadores da\~nados} autom\'aticamente
+					\item Determinar si el fallo es del \textbf{SSP o del SAP}
+					\item \textbf{Agrupar defectos comunes} en los informes
+					\item Analizar grandes vol\'umenes de logs en segundos
+				\end{itemize}
+			\end{warningbox}
+		\end{columns}
+	\end{frame}
+	
+	%% ===========================
+	%% SECCI\'ON 6.5 LECCIONES
+	%% ===========================
+	\section{\texorpdfstring{\faCheckCircle}{} 6.5 Lecciones Aprendidas}
+	
+	\begin{frame}{\faCheckCircle\ Lecciones Aprendidas --- Clase 6}
+		\begin{infobox}
+			\textbf{\faGraduationCap\ En esta clase aprendimos (Reporte Serenity):}
+		\end{infobox}
+		\begin{columns}[t]
+			\column{0.5\textwidth}
 			\begin{itemize}[label=\textcolor{primaryorange}{\faCheckCircle}]
-				\item \textbf{Estructura de paquetes Maven:} tasks, interactions, questions, targets, steps, runner, hooks, util
-				\item \textbf{serenity.conf (HOCON):} configuraci\'on del driver, base URL, timeouts y environments (dev/qa)
-				\item \textbf{screenshots:} opciones \texttt{FOR\_FAILURES}, \texttt{AFTER\_EACH\_STEP} y otras
+				\item \textbf{mvn verify} genera el reporte en \texttt{target/site/serenity/index.html} mediante el \texttt{serenity-maven-plugin}
+				\item \textbf{Secciones del reporte:} Test Results, Features, Requirements, Capabilities
+				\item \textbf{Cada escenario:} pasos con estado, capturas, duración y stack trace
 			\end{itemize}
 			\column{0.5\textwidth}
 			\begin{itemize}[label=\textcolor{primaryorange}{\faCheckCircle}]
-				\item \textbf{Hooks.java:} \texttt{@Before/@After} con orden (\texttt{order}), hooks condicionales por tag
-				\item \textbf{OnStage:} setup y teardown con \texttt{setTheStage()} y \texttt{drawTheCurtain()}
-				\item \textbf{Utilidades:} GeneradorDatos con JavaFaker, logging con SLF4J + Logback
+				\item \textbf{take.screenshots:} opciones \texttt{FOR\_FAILURES}, \texttt{AFTER\_EACH\_STEP}, \texttt{DISABLED}
+				\item \textbf{FOR\_FAILURES en CI}, \texttt{AFTER\_EACH\_STEP} en desarrollo local
+				\item \textbf{Captura manual} con \texttt{TakesScreenshot} en el Hook \texttt{@After}
 			\end{itemize}
 		\end{columns}
-	\end{infobox}
-	\begin{keybox}
-		\textbf{\faLightbulbO\ Pr\'oxima Clase:} Implementaremos el \textbf{Runner de Cucumber}, generaremos \textbf{reportes Serenity y Allure}, construiremos un \textbf{pipeline CI/CD completo} y repasaremos las \textbf{buenas pr\'acticas SOLID} para el Patr\'on Screenplay.
-	\end{keybox}
-\end{frame}
-
-\begin{frame}[plain]
-	\begin{tikzpicture}[remember picture,overlay]
-		\fill[deepgray!95!black] (current page.south west) rectangle (current page.north east);
-		\fill[premiumgold] (current page.north west) rectangle ([yshift=-0.45cm]current page.north east);
-		\fill[primaryorange!80] (current page.south west) rectangle ([yshift=0.45cm]current page.south east);
-		\draw[white!25, line width=1pt, rounded corners=8pt]
-		([xshift=1.5cm, yshift=1.2cm]current page.south west)
-		rectangle ([xshift=-1.5cm, yshift=-1.2cm]current page.north east);
-		\node[text=premiumgold, font=\fontsize{28}{28}\selectfont]
-		at ([yshift=1.9cm]current page.center) {\faGlobe};
-		\draw[premiumgold, line width=1.5pt]
-		([xshift=-3.5cm, yshift=0.9cm]current page.center) -- ([xshift=3.5cm, yshift=0.9cm]current page.center);
-		\node[text=white, font=\Large\bfseries, anchor=center]
-		at ([yshift=0.35cm]current page.center) {!`Hasta la Pr\'oxima Clase!};
-		\node[text=white, font=\normalsize\bfseries, anchor=center]
-		at ([yshift=-0.3cm]current page.center) {Clase 6 --- Estructura del Proyecto y Configuraci\'on};
-		\node[text=white!60, font=\small, anchor=center]
-		at ([yshift=-0.95cm]current page.center) {Automatizaci\'on Web con Java y Patr\'on Screenplay};
-		\node[text=premiumgold!80, font=\footnotesize, anchor=center]
-		at ([yshift=-1.55cm]current page.center) {Ingeniero de Automatizaci\'on --- Carlos Gamarra};
-		\draw[premiumgold, line width=1.5pt]
-		([xshift=-3.5cm, yshift=-2.05cm]current page.center) -- ([xshift=3.5cm, yshift=-2.05cm]current page.center);
-		\node[text=primaryorange!60, font=\scriptsize, anchor=center]
-		at ([yshift=-2.5cm]current page.center) {\faStar\ !`Nos vemos en la Clase 7! \faStar};
-	\end{tikzpicture}
-\end{frame}
-
+	\end{frame}
+	
+	\begin{frame}{\faCheckCircle\ Lecciones Aprendidas --- Clase 6}
+		\begin{infobox}
+			\textbf{\faGraduationCap\ En esta clase aprendimos (Logging y Diagn\'ostico):}
+		\end{infobox}
+		\begin{columns}[t]
+			\column{0.5\textwidth}
+			\begin{itemize}[label=\textcolor{primaryorange}{\faCheckCircle}]
+				\item \textbf{SLF4J + Logback:} \texttt{LoggerFactory.getLogger(Clase.class)}
+				\item \textbf{Niveles:} TRACE, DEBUG, INFO, WARN, ERROR --- uso correcto por contexto
+				\item \textbf{logback-test.xml:} appender CONSOLE, logger espec\'ifico DEBUG para el paquete del framework, root INFO para librer\'ias externas
+			\end{itemize}
+			\column{0.5\textwidth}
+			\begin{itemize}[label=\textcolor{primaryorange}{\faCheckCircle}]
+				\item \textbf{Protocolo de diagn\'ostico:} mensaje \textrightarrow\ captura \textrightarrow\ stack trace \textrightarrow\ logs
+				\item \textbf{Causas frecuentes:} localizador roto, timeout insuficiente, datos inv\'alidos
+				\item \textbf{Reproducir en debug:} activar \texttt{AFTER\_EACH\_STEP} localmente
+			\end{itemize}
+		\end{columns}
+	\end{frame}
+	
+	\begin{frame}{\faCheckCircle\ Lecciones Aprendidas --- Clase 6}
+		\begin{columns}[t]
+			\column{0.5\textwidth}
+			\begin{itemize}[label=\textcolor{primaryorange}{\faCheckCircle}]
+				\item \textbf{Fuentes SAP/SSP:} logs de UI, IPA, app, servidor, build y deploy
+				\item \textbf{Registro SAP:} estado (PASO/FALLO SSP/FALLO SAP), cronolog\'ia, capturas, trazas, reproducibilidad
+				\item \textbf{ID de correlaci\'on:} vincula el fallo del test con la llamada exacta en el SSP
+			\end{itemize}
+			\column{0.5\textwidth}
+			\begin{itemize}[label=\textcolor{primaryorange}{\faCheckCircle}]
+				\item \textbf{Informe de avance:} contenido diferenciado por audiencia (gesti\'on/t\'ecnico/operativo)
+				\item \textbf{Paneles de control:} sem\'aforos, tendencias, agrupamiento de defectos
+				\item \textbf{IA/ML:} detecci\'on autom\'atica de localizadores da\~nados y clasificaci\'on SSP vs SAP
+			\end{itemize}
+		\end{columns}
+		
+		\begin{keybox}
+			\textbf{\faLightbulbO\ Pr\'oxima Clase:} Exploraremos c\'omo \textbf{GitHub Copilot} y \textbf{ChatGPT} aceleran la escritura de Tasks, Step Definitions y escenarios Gherkin, y aprenderemos las \textbf{buenas pr\'acticas} para validar el c\'odigo generado por IA.
+		\end{keybox}
+	\end{frame}
+	
+	\begin{frame}[plain]
+		\begin{tikzpicture}[remember picture,overlay]
+			\fill[deepgray!95!black] (current page.south west) rectangle (current page.north east);
+			\fill[premiumgold] (current page.north west) rectangle ([yshift=-0.45cm]current page.north east);
+			\fill[primaryorange!80] (current page.south west) rectangle ([yshift=0.45cm]current page.south east);
+			\draw[white!25, line width=1pt, rounded corners=8pt]
+			([xshift=1.5cm, yshift=1.2cm]current page.south west)
+			rectangle ([xshift=-1.5cm, yshift=-1.2cm]current page.north east);
+			\node[text=premiumgold, font=\fontsize{40}{40}\selectfont]
+			at ([yshift=1.5cm]current page.center) {\faGlobe};
+			\draw[premiumgold, line width=1.5pt]
+			([xshift=-3.5cm, yshift=0.55cm]current page.center) -- ([xshift=3.5cm, yshift=0.55cm]current page.center);
+			\node[text=white, font=\Large\bfseries, anchor=center]
+			at ([yshift=0.0cm]current page.center) {!`Hasta la Pr\'oxima Clase!};
+			\node[text=white, font=\normalsize\bfseries, anchor=center]
+			at ([yshift=-0.65cm]current page.center) {Clase 6 --- Logs y Reportes en Serenity BDD};
+			\node[text=white!60, font=\small, anchor=center]
+			at ([yshift=-1.3cm]current page.center) {Automatizaci\'on Web con Java y Patr\'on Screenplay};
+			\node[text=premiumgold!80, font=\footnotesize, anchor=center]
+			at ([yshift=-1.9cm]current page.center) {Ingeniero de Automatizaci\'on --- Carlos Gamarra};
+			\draw[premiumgold, line width=1.5pt]
+			([xshift=-3.5cm, yshift=-2.35cm]current page.center) -- ([xshift=3.5cm, yshift=-2.35cm]current page.center);
+			\node[text=primaryorange!60, font=\scriptsize, anchor=center]
+			at ([yshift=-2.75cm]current page.center) {\faStar\ !`Nos vemos en la Clase 7! \faStar};
+		\end{tikzpicture}
+	\end{frame}
+	
 \end{document}

@@ -1,0 +1,13 @@
+\babel@toc {spanish}{}\relax 
+\beamer@sectionintoc {1}{{{\FAone \symbol {255}}} 6.1 Reporte Serenity BDD}{3}{0}{1}
+\beamer@subsectionintoc {1}{1}{{{\FAone \symbol {255}}} 6.1.1 Generaci\'on y Estructura del Reporte}{4}{0}{1}
+\beamer@subsectionintoc {1}{2}{{{\FAtwo \symbol {19}}} 6.1.2 Configuraci\'on de Capturas de Pantalla}{8}{0}{1}
+\beamer@sectionintoc {2}{{{\FAtwo \symbol {112}}} 6.2 Logging con SLF4J y Logback}{11}{0}{2}
+\beamer@subsectionintoc {2}{1}{{{\FAtwo \symbol {112}}} 6.2.1 Logger en Tasks e Interactions}{12}{0}{2}
+\beamer@subsectionintoc {2}{2}{{{\FAtwo \symbol {112}}} 6.2.2 Configuraci\'on de logback-test.xml}{15}{0}{2}
+\beamer@sectionintoc {3}{{{\FAtwo \symbol {13}}} 6.3 An\'alisis de Fallos en el Reporte}{18}{0}{3}
+\beamer@subsectionintoc {3}{1}{{{\FAtwo \symbol {13}}} 6.3.1 Interpretaci\'on de Evidencia}{19}{0}{3}
+\beamer@sectionintoc {4}{{{\FAthree \symbol {63}}} 6.4 CTAL TAE: Registro, An\'alisis e Informes}{23}{0}{4}
+\beamer@subsectionintoc {4}{1}{{{\FAthree \symbol {63}}} 6.4.1 Fuentes de Datos y Registro SAP}{24}{0}{4}
+\beamer@subsectionintoc {4}{2}{{{\FAone \symbol {255}}} 6.4.2 Informe de Avance, Paneles e IA}{28}{0}{4}
+\beamer@sectionintoc {5}{{{\FAtwo \symbol {205}}} 6.5 Lecciones Aprendidas}{31}{0}{5}

@@ -1,0 +1,16 @@
+\babel@toc {spanish}{}\relax 
+\beamer@sectionintoc {1}{{{\FAtwo \symbol {1}}} 5.1 T\'ecnicas de Dise\~no de Pruebas ISTQB}{3}{0}{1}
+\beamer@subsectionintoc {1}{1}{{{\FAtwo \symbol {1}}} 5.1.1 De las T\'ecnicas al Framework}{4}{0}{1}
+\beamer@sectionintoc {2}{{{\FAthree \symbol {63}}} 5.2 Data-Driven Testing con Scenario Outline}{7}{0}{2}
+\beamer@subsectionintoc {2}{1}{{{\FAthree \symbol {63}}} 5.2.1 Scenario Outline con Examples}{8}{0}{2}
+\beamer@subsectionintoc {2}{2}{{{\FAthree \symbol {63}}} 5.2.2 EP y BVA en la Tabla de Datos}{11}{0}{2}
+\beamer@sectionintoc {3}{{{\FAtwo \symbol {164}}} 5.3 Keyword-Driven Testing con Screenplay}{13}{0}{3}
+\beamer@subsectionintoc {3}{1}{{{\FAtwo \symbol {164}}} 5.3.1 Tasks como Keywords}{14}{0}{3}
+\beamer@subsectionintoc {3}{2}{{{\FAtwo \symbol {164}}} 5.3.2 Interactions como Macro-Keywords}{16}{0}{3}
+\beamer@sectionintoc {4}{{{\FAthree \symbol {36}}} 5.4 Risk-Based Testing con Tags}{18}{0}{4}
+\beamer@subsectionintoc {4}{1}{{{\FAthree \symbol {36}}} 5.4.1 Categorizaci\'on por Riesgo}{19}{0}{4}
+\beamer@sectionintoc {5}{{{\FAtwo \symbol {8}}} 5.5 Enfoques de Automatizaci\'on ISTQB CTAL-TAE v2.0}{22}{0}{5}
+\beamer@subsectionintoc {5}{1}{{{\FAtwo \symbol {8}}} 5.5.1 Captura y Reproducci\'on --- Guionizado Lineal}{23}{0}{5}
+\beamer@subsectionintoc {5}{2}{{{\FAthree \symbol {6}}} 5.5.2 Guionizado Estructurado --- TDD}{27}{0}{5}
+\beamer@subsectionintoc {5}{3}{{{\FAthree \symbol {63}}} 5.5.3 DDT y KDT --- BDD}{30}{0}{5}
+\beamer@sectionintoc {6}{{{\FAtwo \symbol {205}}} 5.6 Lecciones Aprendidas}{35}{0}{6}

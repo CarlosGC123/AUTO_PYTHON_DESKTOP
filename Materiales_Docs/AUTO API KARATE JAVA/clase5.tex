@@ -1,0 +1,503 @@
+\documentclass[aspectratio=169]{beamer}
+\usetheme{Madrid}
+\usecolortheme{default}
+
+\definecolor{primaryteal}{RGB}{0,150,136}
+\definecolor{accentblue}{RGB}{21,101,192}
+\definecolor{warningorange}{RGB}{255,153,51}
+\definecolor{premiumgold}{RGB}{255,193,7}
+\definecolor{deepgray}{RGB}{52,58,64}
+\definecolor{lightgray}{RGB}{248,249,250}
+\definecolor{successgreen}{RGB}{40,167,69}
+\definecolor{dangerred}{RGB}{220,53,69}
+\definecolor{purplecolor}{RGB}{153,51,255}
+\definecolor{cyancolor}{RGB}{0,172,193}
+
+\setbeamercolor{structure}{fg=primaryteal}
+\setbeamercolor{frametitle}{bg=primaryteal,fg=white}
+\setbeamercolor{title}{fg=primaryteal}
+\setbeamercolor{author}{fg=deepgray}
+\setbeamercolor{institute}{fg=deepgray}
+\setbeamercolor{date}{fg=deepgray}
+\setbeamercolor{item}{fg=primaryteal}
+\setbeamercolor{enumerate item}{fg=primaryteal}
+
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric,arrows,positioning,shadows,decorations.pathmorphing,backgrounds,calc}
+\usepackage{fontawesome}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{multicol}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\usepackage{colortbl}
+\usepackage{eso-pic}
+\graphicspath{{../assets/images/}}
+
+\newtcolorbox{advantagebox}{colback=successgreen!10,colframe=successgreen,boxrule=1pt,arc=3pt,left=5pt,right=5pt,top=5pt,bottom=5pt}
+\newtcolorbox{disadvantagebox}{colback=dangerred!10,colframe=dangerred,boxrule=1pt,arc=3pt,left=5pt,right=5pt,top=5pt,bottom=5pt}
+\newtcolorbox{infobox}{colback=primaryteal!10,colframe=primaryteal,boxrule=1pt,arc=3pt,left=5pt,right=5pt,top=5pt,bottom=5pt}
+\newtcolorbox{warningbox}{colback=warningorange!10,colframe=warningorange,boxrule=1pt,arc=3pt,left=5pt,right=5pt,top=5pt,bottom=5pt}
+\newtcolorbox{keybox}{colback=premiumgold!15,colframe=premiumgold!80!black,boxrule=1pt,arc=3pt,left=5pt,right=5pt,top=5pt,bottom=5pt}
+
+\title[Auto API Karate Java]{CLASE 5 --- T\'ecnicas ISTQB en Automatizaci\'on API}
+\subtitle{\faGlobe\ Curso de Automatizaci\'on API con Karate y Java}
+\author[Carlos Gamarra]{Ingeniero de Automatizaci\'on\\{\large \textbf{Carlos Gamarra}}\inst{1}}
+
+\begin{document}
+\shorthandoff{"}
+\date{\faCalendar\ 4 de Julio del 2026}
+
+\begin{frame}[plain]
+\begin{tikzpicture}[remember picture,overlay]
+\fill[white] (current page.south west) rectangle (current page.north east);
+\fill[primaryteal!92!black]
+(current page.north west) -- ([xshift=10cm]current page.north west) --
+([xshift=5.5cm]current page.south west) -- (current page.south west) -- cycle;
+\fill[premiumgold]
+([xshift=10cm]current page.north west) -- ([xshift=10.5cm]current page.north west) --
+([xshift=6.0cm]current page.south west) -- ([xshift=5.5cm]current page.south west) -- cycle;
+\fill[accentblue!75]
+([xshift=10.5cm]current page.north west) -- ([xshift=11.0cm]current page.north west) --
+([xshift=6.5cm]current page.south west) -- ([xshift=6.0cm]current page.south west) -- cycle;
+\fill[deepgray!12] (current page.south west) rectangle ([yshift=1.0cm]current page.south east);
+\node[text=premiumgold, font=\scriptsize\bfseries\sffamily, anchor=west]
+at ([xshift=0.55cm, yshift=1.8cm]current page.west) {C\ L\ A\ S\ E};
+\node[text=white, font=\fontsize{90}{90}\selectfont\bfseries, anchor=west]
+at ([xshift=0.4cm, yshift=0.0cm]current page.west) {5};
+\draw[premiumgold!70, line width=1.5pt]
+([xshift=0.55cm, yshift=-1.5cm]current page.west) -- ([xshift=4.8cm, yshift=-1.5cm]current page.west);
+\node[text=white!55, font=\tiny\sffamily, anchor=west]
+at ([xshift=0.55cm, yshift=-1.9cm]current page.west) {\faGlobe\ AUTOMATIZACI\'ON API CON KARATE JAVA};
+\node[text=deepgray!50, font=\tiny\bfseries\sffamily, anchor=west]
+at ([xshift=11.8cm, yshift=2.5cm]current page.west) {CURSO DE AUTOMATIZACI\'ON API --- KARATE JAVA};
+\node[text=primaryteal!90!black, font=\large\bfseries, anchor=west, text width=7.5cm]
+at ([xshift=11.6cm, yshift=1.4cm]current page.west)
+{T\'ecnicas ISTQB\\ en Automatizaci\'on\\ de Pruebas API};
+\draw[accentblue, line width=2pt]
+([xshift=11.6cm, yshift=0.3cm]current page.west) -- ([xshift=16.0cm, yshift=0.3cm]current page.west);
+\node[text=deepgray, font=\small, anchor=west]
+at ([xshift=11.6cm, yshift=-0.35cm]current page.west) {\faUser\ Carlos Gamarra};
+\node[text=deepgray!70, font=\scriptsize, anchor=west]
+at ([xshift=11.6cm, yshift=-0.95cm]current page.west) {Ingeniero de Automatizaci\'on};
+\node[text=deepgray!60, font=\scriptsize, anchor=west]
+at ([xshift=11.6cm, yshift=-1.5cm]current page.west) {\faCalendar\ 4 de Julio del 2026};
+\end{tikzpicture}
+\end{frame}
+
+\begin{frame}{Contenido}
+\tableofcontents
+\end{frame}
+
+\AtBeginSection[]{
+\begin{frame}{Contenido}
+\tableofcontents[currentsection, sectionstyle=show/shaded, subsectionstyle=show/show/shaded]
+\end{frame}
+}
+\AtBeginSubsection[]{
+\begin{frame}{Contenido}
+\footnotesize\tableofcontents[currentsection, sectionstyle=show/shaded, subsectionstyle=show/shaded/hide]
+\end{frame}
+}
+
+%% ===========================
+%% SECCIÓN 5.1
+%% ===========================
+\section{\texorpdfstring{\faFlask}{} 5.1 EP y BVA en Par\'ametros API}
+\subsection{\texorpdfstring{\faFlask}{} 5.1.1 Clases de Equivalencia en Endpoints}
+
+\begin{frame}{\faFlask\ EP y BVA: De ISTQB a Karate (I/II)}
+\vspace{-0.4em}
+\begin{infobox}
+\small\textbf{\faInfoCircle\ CTAL-TAE v2.0:} EP y BVA se aplican a los par\'ametros de entrada de la API: campos del body JSON, query params y path variables. Cada clase de equivalencia se convierte en una fila de \texttt{Examples}.
+\end{infobox}
+\begin{columns}
+\column{0.52\textwidth}
+\begin{keybox}
+\footnotesize
+\textbf{Regla: campo \texttt{monto} (\$10--\$9999.99):}\\[2pt]
+\textbf{Clases EP:}\\[1pt]
+V\'alida: 10 $\leq$ monto $\leq$ 9999.99\\
+Inv\'alida A: monto $<$ 10\\
+Inv\'alida B: monto $>$ 9999.99\\[2pt]
+\textbf{BVA --- valores l\'imite:}\\[1pt]
+\texttt{9.99} (inv\'alido, l\'imite inferior)\\
+\texttt{10.00} (v\'alido, l\'imite inferior)\\
+\texttt{9999.99} (v\'alido, l\'imite superior)\\
+\texttt{10000.00} (inv\'alido, l\'imite superior)
+\end{keybox}
+\column{0.48\textwidth}
+\begin{keybox}
+\footnotesize
+\textbf{En Karate Scenario Outline:}\\[1pt]
+\texttt{Scenario Outline: Crear pago}\\[-1pt]
+\texttt{\ Given url baseUrl}\\[-1pt]
+\texttt{\ And path '/api/v1/pagos'}\\[-1pt]
+\texttt{\ And request}\\[-1pt]
+\texttt{\ \ \{ "monto": <monto> \}}\\[-1pt]
+\texttt{\ When method POST}\\[-1pt]
+\texttt{\ Then status <codigo>}\\[2pt]
+\texttt{\ Examples:}\\[-1pt]
+\texttt{\ \# EP v\'alida}\\[-1pt]
+\texttt{\ | monto\ \ | codigo |}\\[-1pt]
+\texttt{\ | 500\ \ \ | 201\ \ \ |}\\[-1pt]
+\texttt{\ \# BVA l\'imites}\\[-1pt]
+\texttt{\ | 9.99\ \ | 422\ \ \ |}\\[-1pt]
+\texttt{\ | 10.00\ | 201\ \ \ |}\\[-1pt]
+\texttt{\ | 9999.99| 201\ \ \ |}\\[-1pt]
+\texttt{\ | 10000\ | 422\ \ \ |}
+\end{keybox}
+\end{columns}
+\end{frame}
+
+\subsection{\texorpdfstring{\faFlask}{} 5.1.2 BVA en Path Variables y Query Params}
+
+\begin{frame}{\faFlask\ EP/BVA en Path Variables y Query Params (II/II)}
+\vspace{-0.4em}
+\begin{infobox}
+\small\textbf{\faInfoCircle\ Path y Query:} Los path variables (\texttt{/api/v1/usuarios/\{id\}}) y query params tambi\'en tienen clases de equivalencia. Un ID negativo o cero es siempre clase inv\'alida.
+\end{infobox}
+\begin{columns}
+\column{0.5\textwidth}
+\begin{keybox}
+\footnotesize
+\textbf{EP para path variable \texttt{id}:}\\[2pt]
+V\'alida: id entero positivo existente\\
+Inv\'alida A: id = 0\\
+Inv\'alida B: id negativo\\
+Inv\'alida C: id no existe (404)\\
+Inv\'alida D: id no num\'erico (400)\\[2pt]
+\textbf{Examples para GET /usuarios/\{id\}:}\\[1pt]
+\texttt{| id\ \ \ \ | codigo |}\\[-1pt]
+\texttt{| 1\ \ \ \ \ | 200\ \ \ |}\\[-1pt]
+\texttt{| 0\ \ \ \ \ | 400\ \ \ |}\\[-1pt]
+\texttt{| -1\ \ \ \ | 400\ \ \ |}\\[-1pt]
+\texttt{| 99999\ | 404\ \ \ |}\\[-1pt]
+\texttt{| abc\ \ \ | 400\ \ \ |}
+\end{keybox}
+\column{0.5\textwidth}
+\begin{keybox}
+\footnotesize
+\textbf{EP para query param \texttt{pagina}:}\\[2pt]
+V\'alida: entero $\geq$ 1\\
+Inv\'alida: 0, negativo, string, ausente\\[2pt]
+\texttt{Examples:}\\[-1pt]
+\texttt{| pagina | codigo | desc\ \ \ \ \ \ |}\\[-1pt]
+\texttt{| 1\ \ \ \ \ | 200\ \ \ | v\'alido\ \ \ |}\\[-1pt]
+\texttt{| 10\ \ \ \ | 200\ \ \ | v\'alido\ \ \ |}\\[-1pt]
+\texttt{| 0\ \ \ \ \ | 400\ \ \ | inv\'alido\ |}\\[-1pt]
+\texttt{| -5\ \ \ \ | 400\ \ \ | inv\'alido\ |}\\[-1pt]
+\texttt{| abc\ \ \ | 400\ \ \ | no num\'er.|}
+\end{keybox}
+\end{columns}
+\end{frame}
+
+%% ===========================
+%% SECCIÓN 5.2
+%% ===========================
+\section{\texorpdfstring{\faDatabase}{} 5.2 Data-Driven y Tags en API}
+\subsection{\texorpdfstring{\faDatabase}{} 5.2.1 Scenario Outline y Ejecuci\'on Selectiva}
+
+\begin{frame}{\faDatabase\ Data-Driven Testing en Karate (I/II)}
+\vspace{-0.4em}
+\begin{infobox}
+\small\textbf{\faInfoCircle\ DDT en API:} Karate permite tres formas de data-driven: \texttt{Examples} en el feature, archivo JSON con \texttt{call} o archivo CSV con \texttt{karate.readAsTable}. Cada fila genera un test independiente.
+\end{infobox}
+\begin{columns}
+\column{0.52\textwidth}
+\begin{keybox}
+\footnotesize
+\textbf{Examples con anotaci\'on EP/BVA:}\\[1pt]
+\texttt{Scenario Outline: Login API DDT}\\[-1pt]
+\texttt{\ Given url baseUrl}\\[-1pt]
+\texttt{\ And path '/auth/login'}\\[-1pt]
+\texttt{\ And request \{ user: '<u>',}\\[-1pt]
+\texttt{\ \ pass: '<p>' \}}\\[-1pt]
+\texttt{\ When method POST}\\[-1pt]
+\texttt{\ Then status <codigo>}\\[2pt]
+\texttt{\ Examples:}\\[-1pt]
+\texttt{\ \# EP v\'alida}\\[-1pt]
+\texttt{\ | u\ \ \ \ | p\ \ \ \ \ | codigo |}\\[-1pt]
+\texttt{\ | admin\ | Adm1!\ | 200\ \ \ |}\\[-1pt]
+\texttt{\ \# EP inv\'alida}\\[-1pt]
+\texttt{\ | admin\ | mala\ \ | 401\ \ \ |}\\[-1pt]
+\texttt{\ | \ \ \ \ \ | Adm1!\ | 400\ \ \ |}\\[-1pt]
+\texttt{\ \# BVA}\\[-1pt]
+\texttt{\ | a\ \ \ \ | A1!\ \ \ | 400\ \ \ |}
+\end{keybox}
+\column{0.48\textwidth}
+\begin{keybox}
+\footnotesize
+\textbf{DDT desde JSON con call:}\\[2pt]
+\texttt{* def testData = read(}\\[-1pt]
+\texttt{\ 'testdata/login-cases.json')}\\[2pt]
+\texttt{* call read('login.feature')}\\[-1pt]
+\texttt{\ testData}\\[2pt]
+\textbf{login-cases.json:}\\[1pt]
+\texttt{[}\\[-1pt]
+\texttt{\ \{ "u":"admin","p":"Adm1!",}\\[-1pt]
+\texttt{\ \ "codigo":200,"desc":"EP valida"\},}\\[-1pt]
+\texttt{\ \{ "u":"admin","p":"mala",}\\[-1pt]
+\texttt{\ \ "codigo":401,"desc":"EP invalida"\},}\\[-1pt]
+\texttt{\ \{ "u":"","p":"Adm1!",}\\[-1pt]
+\texttt{\ \ "codigo":400,"desc":"BVA"\}}\\[-1pt]
+\texttt{]}
+\end{keybox}
+\end{columns}
+\end{frame}
+
+\subsection{\texorpdfstring{\faDatabase}{} 5.2.2 Tags y Ejecuci\'on Selectiva por Riesgo}
+
+\begin{frame}{\faDatabase\ Tags y Ejecuci\'on Selectiva por Riesgo (II/II)}
+\vspace{-0.4em}
+\begin{infobox}
+\small\textbf{\faInfoCircle\ Risk-Based Testing:} Los tags de Karate permiten priorizar la ejecuci\'on de escenarios seg\'un el riesgo del negocio. Se aplican a nivel de \texttt{Feature} o \texttt{Scenario}.
+\end{infobox}
+\begin{columns}
+\column{0.5\textwidth}
+\begin{keybox}
+\footnotesize
+\textbf{Convenci\'on de tags API:}\\[2pt]
+\texttt{@smoke} \textrightarrow\ verifica endpoints cr\'iticos\\[1pt]
+\texttt{@regression} \textrightarrow\ suite completa\\[1pt]
+\texttt{@critical} \textrightarrow\ flujos de negocio clave\\[1pt]
+\texttt{@security} \textrightarrow\ pruebas de autenticaci\'on\\[1pt]
+\texttt{@performance} \textrightarrow\ tiempo de respuesta\\[1pt]
+\texttt{@wip} \textrightarrow\ en desarrollo\\[2pt]
+\textbf{Ejemplo en feature:}\\[1pt]
+\texttt{@regression @critical}\\[-1pt]
+\texttt{Scenario: Crear pago exitoso}
+\end{keybox}
+\column{0.5\textwidth}
+\begin{keybox}
+\footnotesize
+\textbf{Ejecuci\'on selectiva Maven:}\\[2pt]
+\texttt{\# Solo smoke:}\\[-1pt]
+\texttt{mvn test -Dkarate.options=}\\[-1pt]
+\texttt{\ "--tags @smoke"}\\[2pt]
+\texttt{\# Regression sin wip:}\\[-1pt]
+\texttt{mvn test -Dkarate.options=}\\[-1pt]
+\texttt{\ "--tags @regression and not @wip"}\\[2pt]
+\texttt{\# S\'olo seguridad:}\\[-1pt]
+\texttt{mvn test -Dkarate.options=}\\[-1pt]
+\texttt{\ "--tags @security"}\\[2pt]
+\textcolor{warningorange}{\faWarning}\ Excluir \texttt{@wip} en pipeline CI/CD.
+\end{keybox}
+\end{columns}
+\end{frame}
+
+%% ===========================
+%% SECCIÓN 5.3
+%% ===========================
+\section{\texorpdfstring{\faBook}{} 5.3 Enfoques ISTQB CTAL-TAE en API}
+\subsection{\texorpdfstring{\faBook}{} 5.3.1 Los 7 Enfoques en Contexto API}
+
+\begin{frame}{\faBook\ 7 Enfoques ISTQB CTAL-TAE v2.0 en API}
+\vspace*{-0.65em}
+\begin{infobox}
+\small\textbf{\faInfoCircle\ CTAL-TAE v2.0} define 7 enfoques de automatizaci\'on. En contexto API, los enfoques de mayor valor son DDT, KDT y BDD, que Karate implementa de forma nativa.
+\end{infobox}
+\vspace{0.1em}
+\begin{columns}
+\column{0.5\textwidth}
+\begin{keybox}
+\footnotesize
+\textbf{Enfoques en el curso Karate:}\\[2pt]
+\textbf{1.} Captura/Reproducci\'on \textrightarrow\ no aplica en API\\[1pt]
+\textbf{2.} Guionizado Lineal \textrightarrow\ features simples, sin call\\[1pt]
+\textbf{3.} Guionizado Estructurado \textrightarrow\ features con \texttt{shared/}\\[1pt]
+\textbf{4.} TDD \textrightarrow\ test del contrato API antes del desarrollo
+\end{keybox}
+\column{0.5\textwidth}
+\begin{keybox}
+\footnotesize
+\textbf{Enfoques de alta madurez (este curso):}\\[2pt]
+\textbf{5.} \textcolor{accentblue}{\faDatabase}\ DDT \textrightarrow\ \texttt{Scenario Outline + Examples}\\[1pt]
+\textbf{6.} \textcolor{accentblue}{\faKey}\ KDT \textrightarrow\ features de utilidad reutilizables\\[1pt]
+\textbf{7.} \textcolor{accentblue}{\faComments}\ BDD \textrightarrow\ Karate DSL es BDD nativo\\[2pt]
+\begin{advantagebox}
+\small\textbf{\faCheckCircle\ Este curso:} DDT + KDT + BDD en Karate = 3 enfoques ISTQB de mayor madurez en un solo framework de API Testing.
+\end{advantagebox}
+\end{keybox}
+\end{columns}
+\end{frame}
+
+\subsection{\texorpdfstring{\faBook}{} 5.3.2 Contract Testing: TDD en APIs}
+
+\begin{frame}{\faBook\ Contract Testing: TDD en APIs}
+\vspace{-0.4em}
+\begin{infobox}
+\small\textbf{\faInfoCircle\ TDD en API:} Escribir el feature Karate con el contrato esperado \textbf{antes} de que el backend est\'e implementado. El feature falla (RED) hasta que el endpoint existe y cumple el contrato (GREEN).
+\end{infobox}
+\begin{columns}
+\column{0.52\textwidth}
+\begin{keybox}
+\footnotesize
+\textbf{Contrato API antes del desarrollo:}\\[1pt]
+\texttt{@contract @wip}\\[-1pt]
+\texttt{Feature: Contrato POST /api/v1/pagos}\\[2pt]
+\texttt{Scenario: Pago v\'alido devuelve 201}\\[-1pt]
+\texttt{\ Given url baseUrl}\\[-1pt]
+\texttt{\ And path '/api/v1/pagos'}\\[-1pt]
+\texttt{\ And request \{}\\[-1pt]
+\texttt{\ \ "monto": 500.00,}\\[-1pt]
+\texttt{\ \ "moneda": "PEN",}\\[-1pt]
+\texttt{\ \ "destinatario": "user-42" \}}\\[-1pt]
+\texttt{\ When method POST}\\[-1pt]
+\texttt{\ Then status 201}\\[-1pt]
+\texttt{\ And match response.id == \#number}\\[-1pt]
+\texttt{\ And match response.estado ==}\\[-1pt]
+\texttt{\ \ 'PENDIENTE'}
+\end{keybox}
+\column{0.48\textwidth}
+\begin{keybox}
+\footnotesize
+\textbf{Ciclo TDD en API:}\\[2pt]
+\textcolor{dangerred}{\faCircle}\ \textbf{RED:} feature escrito, endpoint no existe\\
+\texttt{\ Then status 201 --- FALLA (404)}\\[1pt]
+\textcolor{successgreen}{\faCircle}\ \textbf{GREEN:} backend implementa el endpoint\\
+\texttt{\ Then status 201 --- PASA}\\[1pt]
+\textcolor{accentblue}{\faCircle}\ \textbf{REFACTOR:} agregar validaciones schema\\
+\texttt{\ And match response == pagoSchema}\\[2pt]
+\textbf{Ventaja:} el feature es la especificaci\'on\\
+del contrato API; vive en Git con el c\'odigo.
+\end{keybox}
+\end{columns}
+\end{frame}
+
+%% ===========================
+%% SECCIÓN 5.4 LECCIONES
+%% ===========================
+%%  ===========================
+%% SECCIÓN 5.4
+%% ===========================
+\section{\texorpdfstring{\faStar}{} 5.4 Resumen de la Clase 5}
+
+\begin{frame}{\faStar\ Síntesis: Lo Esencial de la Clase 5}
+\begin{columns}
+\column{0.5\textwidth}
+\begin{advantagebox}
+\textbf{\faRocket\ Conceptos Aprendidos}
+\begin{itemize}[label=\textcolor{successgreen}{\faCheck}, leftmargin=*]
+\item EP en API: clases válida e inválida para body, path vars y query params
+\item BVA: valores límite en campos numéricos de los endpoints
+\item Scenario Outline con tabla \texttt{Examples} para DDT
+\item 7 Enfoques ISTQB: DDT, KDT y BDD son los de mayor madurez en Karate
+\end{itemize}
+\end{advantagebox}
+\begin{warningbox}
+\textbf{\faExclamationTriangle\ Tareas para Casa}
+\begin{itemize}[label=\textcolor{warningorange}{\faBullseye}, leftmargin=*]
+\item Crear suite completa con EP, BVA y tags para el módulo de pagos
+\item Configurar CI/CD para excluir \texttt{@wip} y ejecutar sólo \texttt{@regression}
+\end{itemize}
+\end{warningbox}
+\column{0.5\textwidth}
+\begin{infobox}
+\textbf{\faDownload\ Elementos Clave}
+\begin{itemize}[label=\textcolor{primaryteal}{\faArrowRight}, leftmargin=*]
+\item Tags: \texttt{@smoke}, \texttt{@regression}, \texttt{@critical}, \texttt{@wip}
+\item \texttt{call read('f.feature') dataArray} --- DDT con array JSON
+\item \texttt{karate.readAsTable('data.csv')} --- datos CSV
+\item TDD: escribir el contrato antes del endpoint (\texttt{@contract})
+\end{itemize}
+\end{infobox}
+\begin{keybox}
+\textbf{\faArrowRight\ Próxima Clase}
+\begin{itemize}[label=\textcolor{premiumgold!80!black}{\faStar}, leftmargin=*]
+\item \textbf{Clase 6}: Capas del Framework y Mock Server
+\item Multi-entorno, \texttt{karate.start} y JavaScript avanzado
+\end{itemize}
+\end{keybox}
+\end{columns}
+\end{frame}
+
+\begin{frame}{\faGraduationCap\ Puntos Clave de la Clase 5}
+\begin{center}
+\begin{tikzpicture}[scale=1.1]
+\draw[fill=accentblue!20, rounded corners=4pt] (0,3.2) rectangle (5.8,5.5);
+\node[font=\scriptsize\bfseries, text=accentblue!80!black] at (2.9,5.25) {\faTag\ Conceptos Fundamentales};
+\node[font=\scriptsize, align=left, text width=5.3cm] at (2.9,4.25) {
+\textbullet\ EP en API: valid / invalid-low / invalid-high / wrong-type\\
+\textbullet\ BVA: min-1, min, max, max+1 en campos numéricos del request\\
+\textbullet\ Tags ISTQB: \texttt{@smoke} (rápido) \textrightarrow\ \texttt{@regression} (completo)\\
+\textbullet\ TDD: feature como contrato; falla hasta que el endpoint existe
+};
+\draw[fill=primaryteal!20, rounded corners=4pt] (6.1,3.2) rectangle (11.9,5.5);
+\node[font=\scriptsize\bfseries, text=primaryteal] at (9.0,5.25) {\faTag\ Sintaxis DDT y Tags};
+\node[font=\scriptsize, align=left, text width=5.3cm] at (9.0,4.25) {
+\textbullet\ \texttt{Scenario Outline: } + \texttt{Examples:} --- datos en tabla\\
+\textbullet\ \texttt{call read('feat') dataArray} --- DDT con array JSON\\
+\textbullet\ \texttt{-Dkarate.options="--tags @smoke"} --- ejecución selectiva\\
+\textbullet\ \texttt{@contract @wip} + \texttt{method POST} + \texttt{status 201}
+};
+\draw[fill=premiumgold!25, rounded corners=4pt] (1.5,1.2) rectangle (10.4,2.9);
+\node[font=\scriptsize\bfseries] at (5.95,2.65) {\faLightbulbO\ EP + BVA + DDT + Tags = cobertura ISTQB completa en Karate};
+\node[font=\scriptsize, align=center] at (5.95,2.15) {Karate implementa nativamente DDT, KDT y BDD: los 3 enfoques de mayor madurez CTAL-TAE};
+\node[font=\scriptsize] at (5.95,1.65) {\faArrowRight\ Clase 6: Capas del framework, Mock Server y JavaScript avanzado};
+\end{tikzpicture}
+\end{center}
+\vspace{0.2cm}
+\begin{center}
+\colorbox{primaryteal!15}{\textbf{\faRocket\ ¡Técnicas ISTQB aplicadas! Clase 6: arquitectura y Mock Server}}
+\end{center}
+\end{frame}
+
+\begin{frame}{\faBookmark\ Lecciones Aprendidas}
+\begin{infobox}
+\textbf{\faStar\ En esta clase aprendimos:}
+\vspace{0.1cm}
+\begin{columns}
+\column{0.5\textwidth}
+\begin{itemize}[label=\textcolor{primaryteal}{\faCheckCircle}, leftmargin=*]
+\item \textbf{EP en API:} clases válida e inválida para body, path vars y params
+\item \textbf{BVA en API:} límites (min-1, min, max, max+1) en campos numéricos
+\item \textbf{Scenario Outline:} tabla Examples con comentarios \texttt{\#} para EP/BVA
+\item \textbf{DDT con JSON:} \texttt{call read('f.feature') dataArray} por elemento
+\item \textbf{Tags de riesgo:} \texttt{@smoke}, \texttt{@regression}, \texttt{@critical}, \texttt{@security}
+\end{itemize}
+\column{0.5\textwidth}
+\begin{itemize}[label=\textcolor{primaryteal}{\faCheckCircle}, leftmargin=*]
+\item \textbf{7 Enfoques ISTQB:} DDT, KDT y BDD son los de mayor madurez en API
+\item \textbf{Karate = BDD nativo:} el feature DSL es especificación ejecutable
+\item \textbf{KDT en Karate:} features utilitarios (\texttt{auth.feature}) son Keywords
+\item \textbf{TDD en API:} contrato antes del endpoint; \texttt{@contract @wip}
+\item \textbf{CI/CD:} excluir \texttt{@wip}; ejecutar sólo \texttt{@regression} en master
+\end{itemize}
+\end{columns}
+\end{infobox}
+\end{frame}
+
+\begin{frame}[plain]
+\begin{tikzpicture}[remember picture,overlay]
+\fill[deepgray!95!black] (current page.south west) rectangle (current page.north east);
+\fill[premiumgold] (current page.north west) rectangle ([yshift=-0.45cm]current page.north east);
+\fill[primaryteal!80] (current page.south west) rectangle ([yshift=0.45cm]current page.south east);
+\draw[white!25, line width=1pt, rounded corners=8pt]
+([xshift=1.5cm, yshift=1.2cm]current page.south west)
+rectangle ([xshift=-1.5cm, yshift=-1.2cm]current page.north east);
+\node[text=premiumgold, font=\fontsize{40}{40}\selectfont]
+at ([yshift=1.5cm]current page.center) {\faGlobe};
+\draw[premiumgold, line width=1.5pt]
+([xshift=-3.5cm, yshift=0.55cm]current page.center) -- ([xshift=3.5cm, yshift=0.55cm]current page.center);
+\node[text=white, font=\Large\bfseries, anchor=center]
+at ([yshift=0.0cm]current page.center) {!`Hasta la Pr\'oxima Clase!};
+\node[text=white, font=\normalsize\bfseries, anchor=center]
+at ([yshift=-0.65cm]current page.center) {Clase 5 --- T\'ecnicas ISTQB en Automatizaci\'on API};
+\node[text=white!60, font=\small, anchor=center]
+at ([yshift=-1.3cm]current page.center) {Automatizaci\'on API con Karate y Java};
+\node[text=premiumgold!80, font=\footnotesize, anchor=center]
+at ([yshift=-1.9cm]current page.center) {Ingeniero de Automatizaci\'on --- Carlos Gamarra};
+\draw[premiumgold, line width=1.5pt]
+([xshift=-3.5cm, yshift=-2.35cm]current page.center) -- ([xshift=3.5cm, yshift=-2.35cm]current page.center);
+\node[text=primaryteal!60, font=\scriptsize, anchor=center]
+at ([yshift=-2.75cm]current page.center) {\faStar\ !`Nos vemos en la Clase 6! \faStar};
+\end{tikzpicture}
+\end{frame}
+
+\end{document}

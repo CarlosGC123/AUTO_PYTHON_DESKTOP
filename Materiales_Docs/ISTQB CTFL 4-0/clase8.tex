@@ -1,0 +1,655 @@
+\documentclass[aspectratio=169]{beamer}
+
+\usetheme{Madrid}
+\usecolortheme{default}
+
+\definecolor{primaryblue}{RGB}{0,102,204}
+\definecolor{accentgreen}{RGB}{0,153,102}
+\definecolor{warningorange}{RGB}{255,153,51}
+\definecolor{premiumgold}{RGB}{255,193,7}
+\definecolor{deepgray}{RGB}{52,58,64}
+\definecolor{lightgray}{RGB}{248,249,250}
+\definecolor{successgreen}{RGB}{40,167,69}
+\definecolor{dangerred}{RGB}{220,53,69}
+
+\setbeamercolor{structure}{fg=primaryblue}
+\setbeamercolor{frametitle}{bg=primaryblue,fg=white}
+\setbeamercolor{title}{fg=primaryblue}
+\setbeamercolor{item}{fg=primaryblue}
+
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric,arrows,positioning,backgrounds}
+\usepackage{fontawesome}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{multicol}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins}
+
+\newtcolorbox{advantagebox}{colback=successgreen!10,colframe=successgreen,boxrule=1pt,arc=3pt,left=4pt,right=4pt,top=4pt,bottom=4pt}
+\newtcolorbox{disadvantagebox}{colback=dangerred!10,colframe=dangerred,boxrule=1pt,arc=3pt,left=4pt,right=4pt,top=4pt,bottom=4pt}
+\newtcolorbox{infobox}{colback=primaryblue!10,colframe=primaryblue,boxrule=1pt,arc=3pt,left=4pt,right=4pt,top=4pt,bottom=4pt}
+\newtcolorbox{warningbox}{colback=warningorange!10,colframe=warningorange,boxrule=1pt,arc=3pt,left=4pt,right=4pt,top=4pt,bottom=4pt}
+\newtcolorbox{goldbox}{colback=premiumgold!15,colframe=premiumgold,boxrule=1pt,arc=3pt,left=4pt,right=4pt,top=4pt,bottom=4pt}
+
+\title[ISTQB CTFL 4.0]{CLASE 8 -- Gestión (Parte II), Herramientas y Repaso Final}
+\subtitle{\faGraduationCap\ Curso Preparatorio ISTQB\textregistered\ CTFL v4.0}
+\author[Instructor]{{\large \textbf{Curso ISTQB CTFL 4.0}}}
+\institute[ISTQB]{Probador Certificado de Nivel Básico -- ISTQB\textregistered\ v4.0}
+\date{\faCalendar\ 2026}
+
+\begin{document}
+
+\begin{frame}[plain]
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[primaryblue] (current page.south west) rectangle (current page.north east);
+  \fill[premiumgold!80] (current page.south west) rectangle ([yshift=2cm]current page.south east);
+  \fill[accentgreen!60] (current page.south west) rectangle ([yshift=1cm]current page.south east);
+  \foreach \i in {0,0.5,...,17}{
+    \draw[white,opacity=0.08,line width=1pt] (\i,0) -- (\i,10);
+  }
+  \node[anchor=center,text=white] at ([yshift=0.8cm]current page.center){
+    \begin{minipage}{0.92\textwidth}\centering
+      {\Huge\bfseries \faTrophy\ CLASE 8 -- FINAL}\\[0.4cm]
+      {\LARGE Métricas, Defectos, Herramientas y Repaso}\\[0.3cm]
+      {\large Cap. 5 Parte II + Cap. 6 + Simulacro de Examen}\\[0.5cm]
+      {\large\faBook\ Monitorización · GC · Gestión Defectos · Herramientas · Automatización}\\[0.3cm]
+      {\large\faCalendar\ 2026 \quad \faClockO\ 2 Horas}
+    \end{minipage}
+  };
+\end{tikzpicture}
+\end{frame}
+
+\begin{frame}{\faList\ Contenido de la Clase 8}
+\begin{columns}
+\column{0.5\textwidth}
+\textbf{\faBookmark\ Cap. 5 Parte II -- Gestión}
+\begin{itemize}
+  \item[\faCircle] 5.3.1 Métricas de prueba
+  \item[\faCircle] 5.3.2 Informes de prueba
+  \item[\faCircle] 5.3.3 Comunicación del estado
+  \item[\faCircle] 5.4 Gestión de configuración
+  \item[\faCircle] 5.5 Gestión de defectos
+\end{itemize}
+\vspace{0.2cm}
+\textbf{\faBookmark\ Cap. 6 -- Herramientas de Prueba}
+\begin{itemize}
+  \item[\faCircle] 6.1 Tipos de herramientas
+  \item[\faCircle] 6.2 Ventajas y riesgos de automatización
+\end{itemize}
+\column{0.5\textwidth}
+\textbf{\faBookmark\ Repaso Final}
+\begin{itemize}
+  \item[\faCircle] Mapa completo del programa de estudio
+  \item[\faCircle] Simulacro de examen (10 preguntas)
+\end{itemize}
+\vspace{0.3cm}
+\begin{goldbox}
+\textbf{\faStar\ OA del examen:}\\
+FL-5.3.1 (K1) · FL-5.3.2 (K2) · FL-5.3.3 (K2)\\
+FL-5.4.1 (K2) · FL-5.5.1 (K3)\\
+FL-6.1.1 (K2) · FL-6.2.1 (K1)
+\end{goldbox}
+\end{columns}
+\end{frame}
+
+%% ============================================================
+%% SECCIÓN 5.3: MÉTRICAS E INFORMES
+%% ============================================================
+\section{\faBarChart\ Cap. 5.3 -- Monitorización, Métricas e Informes}
+
+\begin{frame}{\faBarChart\ 5.3.1 -- Métricas de Prueba (K1)}
+\begin{goldbox}
+\textbf{\faStar\ FL-5.3.1 (K1):} Recordar las métricas utilizadas para la monitorización de la prueba.
+\end{goldbox}
+\vspace{0.1cm}
+\begin{columns}
+\column{0.5\textwidth}
+\begin{infobox}
+\textbf{\faClipboard\ Métricas de avance de prueba:}
+\begin{itemize}
+  \item Implementación de casos: planificados vs creados
+  \item Preparación del entorno
+  \item Ejecutados: no/pasados/fallados/bloqueados
+  \item Tiempo de prueba por actividad
+\end{itemize}
+\end{infobox}
+\vspace{0.1cm}
+\begin{warningbox}
+\textbf{\faBug\ Métricas de defectos:}
+\begin{itemize}
+  \item Número de defectos encontrados/abiertos/cerrados
+  \item Prioridades de defectos
+  \item Densidad de defectos (defectos/KLOC)
+  \item Tasa de detección de defectos
+\end{itemize}
+\end{warningbox}
+\column{0.5\textwidth}
+\begin{advantagebox}
+\textbf{\faServer\ Métricas de calidad del producto:}
+\begin{itemize}
+  \item Disponibilidad del sistema
+  \item Tiempo de respuesta (MTTF)
+\end{itemize}
+\end{advantagebox}
+\vspace{0.1cm}
+\begin{infobox}
+\textbf{\faCogs\ Otras métricas:}
+\begin{itemize}
+  \item \textbf{Riesgo:} nivel de riesgo residual
+  \item \textbf{Cobertura:} requisitos cubiertos, código cubierto
+  \item \textbf{Coste:} coste de prueba, coste de calidad organizativa
+  \item \textbf{Proyecto:} compleción de tareas, uso de recursos
+\end{itemize}
+\end{infobox}
+\end{columns}
+\end{frame}
+
+\begin{frame}{\faFileAlt\ 5.3.2 -- Informes de Prueba (K2)}
+\begin{goldbox}
+\textbf{\faStar\ FL-5.3.2 (K2):} Comparar los tipos de informes de prueba. Referencia: \textbf{ISO/IEC/IEEE 29119-3}.
+\end{goldbox}
+\vspace{0.2cm}
+\begin{columns}
+\column{0.5\textwidth}
+\begin{infobox}
+\textbf{\faClockO\ INFORME DE AVANCE:}\\[0.1cm]
+\textit{Periódico durante la ejecución}
+\begin{itemize}
+  \item Período cubierto por el informe
+  \item Avance real vs plan
+  \item Obstáculos encontrados
+  \item Métricas del período
+  \item Nuevos riesgos identificados
+  \item Plan para el siguiente período
+\end{itemize}
+\end{infobox}
+\column{0.5\textwidth}
+\begin{warningbox}
+\textbf{\faFlagCheckered\ INFORME DE COMPLECIÓN:}\\[0.1cm]
+\textit{Al final de una etapa o proyecto}
+\begin{itemize}
+  \item Resumen de todas las actividades
+  \item Evaluación de la calidad del sistema
+  \item Desviaciones del plan original
+  \item Obstáculos encontrados y resueltos
+  \item Métricas totales acumuladas
+  \item Riesgos sin mitigar
+  \item Defectos sin resolver
+  \item Lecciones aprendidas
+\end{itemize}
+\end{warningbox}
+\end{columns}
+\vspace{0.2cm}
+\begin{goldbox}
+\footnotesize\textbf{\faStar\ Audiencias distintas:} Los informes deben adaptarse. Dirección: resumen ejecutivo. Equipo técnico: detalle de defectos y cobertura.
+\end{goldbox}
+\end{frame}
+
+\begin{frame}{\faComments\ 5.3.3 -- Comunicación del Estado de la Prueba (K2)}
+\begin{goldbox}
+\textbf{\faStar\ FL-5.3.3 (K2):} Describir las formas de comunicar el estado de la prueba.
+\end{goldbox}
+\vspace{0.2cm}
+\begin{columns}
+\column{0.5\textwidth}
+\begin{infobox}
+\textbf{\faComments\ Canales de comunicación:}
+\begin{itemize}
+  \item[\faMicrophone] \textbf{Verbal:} reuniones diarias, conversaciones
+  \item[\faTachometer] \textbf{Dashboards:} tableros CI/CD, burn-down charts, radiadores de información
+  \item[\faEnvelope] \textbf{Canales electrónicos:} correo electrónico, chat (Teams, Slack)
+  \item[\faCloud] \textbf{Documentación online:} wikis, portales de proyecto
+  \item[\faFile] \textbf{Informes formales:} Word, PDF, herramientas de gestión
+\end{itemize}
+\column{0.5\textwidth}
+\begin{warningbox}
+\textbf{\faSitemap\ Consideraciones contextuales:}
+\begin{itemize}
+  \item Equipos \textbf{distribuidos}: comunicación más formal
+  \item Equipos \textbf{co-ubicados}: comunicación informal suficiente
+  \item Entornos \textbf{regulados}: documentación formal obligatoria
+  \item DevOps: dashboards y alertas automáticas en el pipeline
+\end{itemize}
+\end{warningbox}
+\end{columns}
+\end{frame}
+
+%% ============================================================
+%% SECCIÓN 5.4: GESTIÓN DE CONFIGURACIÓN
+%% ============================================================
+\section{\faFolderOpen\ Cap. 5.4 -- Gestión de Configuración}
+
+\begin{frame}{\faFolderOpen\ 5.4 -- Gestión de Configuración (K2)}
+\begin{goldbox}
+\textbf{\faStar\ FL-5.4.1 (K2):} Explicar cómo la gestión de configuración apoya la prueba.
+\end{goldbox}
+\vspace{0.2cm}
+\begin{infobox}
+\textbf{Gestión de Configuración (GC):} proceso de identificar, controlar y rastrear los \textbf{productos de trabajo} como elementos de configuración. Asegura la \textbf{reproducibilidad} de los resultados de prueba.
+\end{infobox}
+\vspace{0.2cm}
+\begin{columns}
+\column{0.5\textwidth}
+\textbf{Elementos de configuración típicos:}
+\begin{itemize}
+  \item[\faFile] Planes y estrategias de prueba
+  \item[\faList] Condiciones, casos y scripts de prueba
+  \item[\faBarChart] Resultados de prueba, registros, informes
+  \item[\faCode] Código fuente y compilaciones
+  \item[\faDatabase] Datos de prueba
+\end{itemize}
+\column{0.5\textwidth}
+\begin{advantagebox}
+\textbf{\faCheck\ La GC garantiza:}
+\begin{itemize}
+  \item \textbf{Identificación única} de cada elemento
+  \item \textbf{Control de versiones}: qué cambió, cuándo, por quién
+  \item \textbf{Seguimiento de cambios} mediante control formal
+  \item \textbf{Referencias precisas} en la documentación de prueba
+  \item Posibilidad de volver a una \textbf{línea base} anterior
+\end{itemize}
+\end{advantagebox}
+\end{columns}
+\vspace{0.2cm}
+\begin{goldbox}
+\footnotesize\textbf{\faStar\ DevOps:} la GC se automatiza en pipelines con IC/EC/DC. Herramientas: Git, SVN, Jira, Jenkins, GitHub Actions.
+\end{goldbox}
+\end{frame}
+
+%% ============================================================
+%% SECCIÓN 5.5: GESTIÓN DE DEFECTOS
+%% ============================================================
+\section{\faBug\ Cap. 5.5 -- Gestión de Defectos}
+
+\begin{frame}{\faBug\ 5.5 -- Gestión de Defectos (K3) -- Parte 1}
+\begin{goldbox}
+\textbf{\faStar\ FL-5.5.1 (K3):} Construir un informe de defecto a partir de un caso de prueba dado.
+\end{goldbox}
+\vspace{0.2cm}
+\begin{infobox}
+\textbf{Flujo del ciclo de vida de un defecto:}
+\end{infobox}
+\vspace{0.1cm}
+\begin{center}
+\begin{tikzpicture}[scale=0.7]
+  \draw[fill=dangerred!15,draw=dangerred,thick,rounded corners=3pt] (0,0) rectangle (2.5,0.9);
+  \node[font=\small] at (1.25,0.45) {\textbf{1. Registrar}};
+  \draw[->,thick] (2.5,0.45) -- (3.5,0.45);
+  \draw[fill=warningorange!15,draw=warningorange,thick,rounded corners=3pt] (3.5,0) rectangle (6,0.9);
+  \node[font=\small] at (4.75,0.45) {\textbf{2. Analizar}};
+  \draw[->,thick] (6,0.45) -- (7,0.45);
+  \draw[fill=primaryblue!15,draw=primaryblue,thick,rounded corners=3pt] (7,0) rectangle (9.5,0.9);
+  \node[font=\small] at (8.25,0.45) {\textbf{3. Decidir}};
+  \draw[->,thick] (9.5,0.45) -- (10.5,0.45);
+  \draw[fill=successgreen!15,draw=successgreen,thick,rounded corners=3pt] (10.5,0) rectangle (13,0.9);
+  \node[font=\small] at (11.75,0.45) {\textbf{4. Cerrar}};
+\end{tikzpicture}
+\end{center}
+\vspace{0.1cm}
+\begin{columns}
+\column{0.5\textwidth}
+\textbf{Decisiones posibles (paso 3):}
+\begin{itemize}
+  \item[\faCheck] \textbf{Arreglar:} se corrige el defecto
+  \item[\faClock] \textbf{Mantener / Aplazar:} diferido a versión futura
+  \item[\faTimes] \textbf{Rechazar:} no es un defecto
+  \item[\faEquals] \textbf{Duplicado:} ya registrado previamente
+\end{itemize}
+\column{0.5\textwidth}
+\begin{warningbox}
+\textbf{\faInfoCircle\ Ámbito:}\\
+La gestión de defectos aplica tanto a prueba \textbf{dinámica} como a \textbf{estática}. Las anomalías encontradas en revisiones también se registran con este proceso.
+\end{warningbox}
+\end{columns}
+\end{frame}
+
+\begin{frame}{\faBug\ 5.5 -- Informe de Defecto: Campos Clave (K3) -- Parte 2}
+\begin{columns}
+\column{0.5\textwidth}
+\begin{infobox}
+\textbf{Campos obligatorios del informe:}
+\begin{itemize}
+  \item[\faKey] \textbf{ID único} del defecto
+  \item[\faFile] \textbf{Título/Resumen} descriptivo
+  \item[\faCalendar] Fecha de detección
+  \item[\faBuilding] Organización que reporta
+  \item[\faUser] Autor y rol
+  \item[\faCode] Objeto de prueba (versión)
+  \item[\faServer] Entorno de prueba
+  \item[\faCogs] Contexto (fase CVDS, técnica)
+\end{itemize}
+\end{infobox}
+\column{0.5\textwidth}
+\begin{warningbox}
+\textbf{Campos de descripción y estado:}
+\begin{itemize}
+  \item[\faList] Pasos para \textbf{reproducir} el fallo
+  \item[\faChartBar] Resultados \textbf{esperados vs reales}
+  \item[\faLogs] Logs, capturas de pantalla, grabaciones
+  \item[\faExclamation] \textbf{Severidad:} impacto en implicados
+  \item[\faArrowUp] \textbf{Prioridad:} urgencia de corrección
+  \item[\faCircle] \textbf{Estado:} abierto, aplazado, duplicado, a la espera de corrección, a la espera de confirmación, reabierto, cerrado, rechazado
+  \item[\faLink] Referencias a casos de prueba
+\end{itemize}
+\end{warningbox}
+\end{columns}
+\end{frame}
+
+%% ============================================================
+%% SECCIÓN 6.1: HERRAMIENTAS
+%% ============================================================
+\section{\faWrench\ Cap. 6 -- Herramientas de Prueba}
+
+\begin{frame}{\faWrench\ 6.1 -- Tipos de Herramientas de Prueba (K2) -- Parte 1}
+\begin{goldbox}
+\textbf{\faStar\ FL-6.1.1 (K2):} Dar ejemplos de los tipos de herramientas de prueba.
+\end{goldbox}
+\vspace{0.1cm}
+\begin{infobox}
+\textbf{Cualquier herramienta de apoyo a la prueba = herramienta de prueba.} No se limita a las herramientas de ejecución automática.
+\end{infobox}
+\vspace{0.1cm}
+\begin{columns}
+\column{0.5\textwidth}
+\begin{infobox}
+\textbf{\faClipboard\ Gestión:}\\
+\footnotesize CVDS, requisitos, pruebas, defectos, configuración.\\
+Ej: Jira, TestRail, Azure DevOps
+\end{infobox}
+\vspace{0.1cm}
+\begin{warningbox}
+\textbf{\faSearch\ Prueba estática:}\\
+\footnotesize Herramientas de revisión, análisis estático.\\
+Ej: SonarQube, Checkstyle, ESLint
+\end{warningbox}
+\vspace{0.1cm}
+\begin{advantagebox}
+\textbf{\faPencil\ Diseño e implementación:}\\
+\footnotesize Generación de casos de prueba, datos, procedimientos.\\
+Ej: generadores de datos de prueba
+\end{advantagebox}
+\column{0.5\textwidth}
+\begin{infobox}
+\textbf{\faPlay\ Ejecución y cobertura:}\\
+\footnotesize Automatización de pruebas, medición de cobertura.\\
+Ej: Selenium, Cypress, JUnit, Istanbul
+\end{infobox}
+\vspace{0.1cm}
+\begin{warningbox}
+\textbf{\faBarChart\ No funcionales:}\\
+\footnotesize Rendimiento, seguridad, usabilidad.\\
+Ej: JMeter, OWASP ZAP, Axe
+\end{warningbox}
+\vspace{0.1cm}
+\begin{advantagebox}
+\textbf{\faCogs\ DevOps y colaboración:}\\
+\footnotesize Pipeline IC/EC, construcción, comunicación.\\
+Ej: Jenkins, GitHub Actions, Slack
+\end{advantagebox}
+\end{columns}
+\end{frame}
+
+\begin{frame}{\faWrench\ 6.1 -- Herramientas de Prueba (K2) -- Parte 2}
+\begin{columns}
+\column{0.5\textwidth}
+\begin{infobox}
+\textbf{\faCloud\ Escalabilidad y despliegue:}\\[0.1cm]
+Herramientas de virtualización, contenedores y VMs para crear y destruir entornos de prueba de forma dinámica.\\[0.1cm]
+\textbf{Ejemplos:} Docker, Kubernetes, VirtualBox, Terraform, servicios Cloud (AWS, Azure, GCP)
+\end{infobox}
+\column{0.5\textwidth}
+\begin{goldbox}
+\textbf{\faStar\ Punto clave del examen:}\\[0.2cm]
+La categorización de herramientas \textbf{no es estricta}. Una misma herramienta puede servir para múltiples propósitos.\\[0.2cm]
+Por ejemplo: Jira sirve para \textbf{gestión de proyectos, defectos y requisitos}.\\[0.2cm]
+Cualquier herramienta que \textbf{apoye} actividades de prueba se considera una herramienta de prueba.
+\end{goldbox}
+\end{columns}
+\end{frame}
+
+\begin{frame}{\faRobot\ 6.2 -- Ventajas y Riesgos de la Automatización (K1)}
+\begin{goldbox}
+\textbf{\faStar\ FL-6.2.1 (K1):} Recordar las ventajas y los riesgos de la automatización de la prueba.
+\end{goldbox}
+\vspace{0.1cm}
+\begin{columns}
+\column{0.5\textwidth}
+\begin{advantagebox}
+\textbf{\faThumbsUp\ BENEFICIOS:}
+\begin{itemize}
+  \item Ahorro de tiempo en \textbf{regresión}
+  \item Ahorro en \textbf{datos de prueba y comparación}
+  \item Prevención de \textbf{errores humanos}
+  \item Evaluación \textbf{objetiva} (cobertura)
+  \item Acceso a información de \textbf{gestión}: estadísticas, gráficos
+  \item Menor tiempo hasta la \textbf{detección}
+  \item Más tiempo para \textbf{diseñar} nuevas pruebas manuales
+\end{itemize}
+\end{advantagebox}
+\column{0.5\textwidth}
+\begin{disadvantagebox}
+\textbf{\faTimes\ RIESGOS:}
+\begin{itemize}
+  \item \textbf{Expectativas poco realistas} (facilidad, funcionalidad)
+  \item \textbf{Estimaciones imprecisas} de tiempo y coste
+  \item Uso \textbf{inapropiado} (cuando manual es mejor)
+  \item \textbf{Dependencia excesiva}: ignorar el pensamiento crítico
+  \item \textbf{Dependencia del vendedor}: quiebra, retirada, soporte
+  \item \textbf{Código abierto abandonado}: sin soporte
+  \item \textbf{Incompatibilidad} con la plataforma
+  \item \textbf{Requisitos regulatorios} de seguridad no cubiertos
+\end{itemize}
+\end{disadvantagebox}
+\end{columns}
+\end{frame}
+
+%% ============================================================
+%% REPASO GLOBAL
+%% ============================================================
+\section{\faBook\ Repaso Global del Curso}
+
+\begin{frame}{\faMap\ Mapa del Programa de Estudio ISTQB CTFL 4.0}
+\begin{columns}
+\column{0.5\textwidth}
+\begin{infobox}
+\textbf{\faCheck\ Capítulo 1 -- Fundamentos (Clases 1 y 2):}
+\begin{itemize}
+  \item Qué es probar, errores/defectos/fallos
+  \item 7 Principios · 7 Actividades · Trazabilidad
+  \item Roles · Competencias · Equipo completo · Independencia
+\end{itemize}
+\end{infobox}
+\vspace{0.1cm}
+\begin{warningbox}
+\textbf{\faCheck\ Capítulo 2 -- CVDS (Clase 3):}
+\begin{itemize}
+  \item Modelos, DGP, DGPA, DGC
+  \item DevOps, Shift-left, Retrospectivas
+  \item 5 Niveles · 4 Tipos · Confirmación · Regresión · Mantenimiento
+\end{itemize}
+\end{warningbox}
+\column{0.5\textwidth}
+\begin{advantagebox}
+\textbf{\faCheck\ Capítulo 3 -- Estática (Clase 4):}
+\begin{itemize}
+  \item Productos examinables · Valor
+  \item Estática vs dinámica
+  \item 5 actividades · 6 roles · 4 tipos revisión
+\end{itemize}
+\end{advantagebox}
+\vspace{0.1cm}
+\begin{infobox}
+\textbf{\faCheck\ Capítulo 4 -- Técnicas (Clases 5 y 6):}
+\begin{itemize}
+  \item Caja negra: PE, AVF, TD, TE
+  \item Caja blanca: sentencia, rama
+  \item Experiencia: predicción, exploratoria, checklist
+  \item Colaboración: HU, criterios, ATDD
+\end{itemize}
+\end{infobox}
+\end{columns}
+\end{frame}
+
+\begin{frame}{\faMap\ Mapa del Programa (cont.) + Distribución del Examen}
+\begin{columns}
+\column{0.5\textwidth}
+\begin{infobox}
+\textbf{\faCheck\ Capítulo 5 -- Gestión (Clases 7 y 8):}
+\begin{itemize}
+  \item Plan · Estimación (3 puntos) · Priorización
+  \item Pirámide · Cuadrantes de Marick
+  \item Riesgo (producto vs proyecto)
+  \item Análisis y control del riesgo
+  \item Métricas · Informes · GC · Defectos
+\end{itemize}
+\end{infobox}
+\vspace{0.1cm}
+\begin{advantagebox}
+\textbf{\faCheck\ Capítulo 6 -- Herramientas (Clase 8):}
+\begin{itemize}
+  \item 7 tipos de herramientas
+  \item Ventajas y riesgos de automatización
+\end{itemize}
+\end{advantagebox}
+\column{0.5\textwidth}
+\begin{goldbox}
+\textbf{\faStar\ Distribución del examen CTFL 4.0:}\\[0.1cm]
+\small
+\begin{tabular}{lcc}
+\toprule
+\textbf{Cap.} & \textbf{\%} & \textbf{Preguntas} \\
+\midrule
+Cap. 1 & 21\% & 8 \\
+Cap. 2 & 16\% & 6 \\
+Cap. 3 & 14\% & 5 \\
+Cap. 4 & 24\% & 9 \\
+Cap. 5 & 21\% & 8 \\
+Cap. 6 & 4\% & 2 \\
+\midrule
+\textbf{Total} & \textbf{100\%} & \textbf{38 preguntas} \\
+\bottomrule
+\end{tabular}\\[0.2cm]
+\footnotesize Tiempo: 60 min. Nota mínima: 65\% (25/38)
+\end{goldbox}
+\end{columns}
+\end{frame}
+
+%% ============================================================
+%% SIMULACRO DE EXAMEN
+%% ============================================================
+\section{\faBrain\ Simulacro de Examen Final}
+
+\begin{frame}{\faBrain\ Simulacro de Examen -- Preguntas 1-3}
+\begin{goldbox}
+\textbf{\faQuestion\ P1 (K3 -- Cap.5):} La estimación de una tarea tiene $a=3$, $m=6$, $b=15$ horas. ¿Cuál es la SD?\\[0.1cm]
+a) 2 \quad b) \textbf{2 horas: $(15-3)/6=2$} \faCheckCircle \quad c) 3 \quad d) 4
+\end{goldbox}
+\vspace{0.2cm}
+\begin{infobox}
+\textbf{\faQuestion\ P2 (K2 -- Cap.3):} ¿Qué tipo de revisión produce el mayor número de anomalías con métricas documentadas?\\[0.1cm]
+a) Revisión informal \quad b) Walkthrough \quad c) Revisión técnica \quad \textbf{d) Inspección} \faCheckCircle
+\end{infobox}
+\vspace{0.2cm}
+\begin{warningbox}
+\textbf{\faQuestion\ P3 (K2 -- Cap.4):} ¿Qué garantiza la cobertura al 100\% de ramas pero NO garantiza la cobertura de sentencias al 100\%?\\[0.1cm]
+a) 100\% sentencias \quad \textbf{b) 100\% ramas sí garantiza 100\% sentencias (subsunción)} \faCheckCircle \quad c) Solo 100\% sentencias \quad d) Ninguna garantiza la otra
+\end{warningbox}
+\end{frame}
+
+\begin{frame}{\faBrain\ Simulacro de Examen -- Preguntas 4-6}
+\begin{advantagebox}
+\textbf{\faQuestion\ P4 (K2 -- Cap.1):} ¿Qué principio de prueba se relaciona directamente con el concepto de Pareto (regla 80/20)?\\[0.1cm]
+a) Las pruebas se desgastan \quad b) La prueba temprana ahorra \quad \textbf{c) Los defectos se agrupan} \faCheckCircle \quad d) La falacia de la ausencia de defectos
+\end{advantagebox}
+\vspace{0.2cm}
+\begin{goldbox}
+\textbf{\faQuestion\ P5 (K3 -- Cap.4):} Un sistema tiene 4 estados y 8 transiciones válidas. Si se han practicado las 8 transiciones válidas, ¿qué cobertura se ha alcanzado con el criterio ``Transiciones válidas'' (Conmutador 0)?\\[0.1cm]
+\textbf{a) 100\%} \faCheckCircle \quad b) 50\% \quad c) 75\% \quad d) Depende del número de transiciones inválidas
+\end{goldbox}
+\vspace{0.2cm}
+\begin{infobox}
+\textbf{\faQuestion\ P6 (K2 -- Cap.2):} ¿Cuál es la principal razón por la que la prueba de regresión es la principal candidata a la automatización?\\[0.1cm]
+a) Es barata de implementar \quad b) Solo aplica a sistemas web \quad \textbf{c) Debe ejecutarse repetidamente con cada cambio en el sistema} \faCheckCircle \quad d) Detecta siempre nuevos defectos
+\end{infobox}
+\end{frame}
+
+\begin{frame}{\faBrain\ Simulacro de Examen -- Preguntas 7-10}
+\begin{warningbox}
+\textbf{\faQuestion\ P7 (K2 -- Cap.6):} ¿Cuál de los siguientes es un RIESGO de la automatización de la prueba?\\[0.1cm]
+a) Reducción del tiempo de ejecución de regresión \quad b) Consistencia en los resultados \quad \textbf{c) Dependencia excesiva que lleva a ignorar el pensamiento crítico} \faCheckCircle \quad d) Medición objetiva de cobertura
+\end{warningbox}
+\vspace{0.2cm}
+\begin{advantagebox}
+\textbf{\faQuestion\ P8 (K2 -- Cap.5):} ¿Cuál es la diferencia entre el informe de avance y el informe de compleción?\\[0.1cm]
+a) Son el mismo documento con distinto nombre \quad b) El informe de avance es más detallado \quad \textbf{c) El de avance es periódico durante la ejecución; el de compleción es al final de una etapa} \faCheckCircle \quad d) El informe de compleción no incluye métricas
+\end{advantagebox}
+\vspace{0.2cm}
+\begin{goldbox}
+\textbf{\faQuestion\ P9 (K1 -- Cap.1):} ¿Cuántos objetivos de negocio (Business Outcomes) tiene el programa de estudio CTFL 4.0?\\[0.1cm]
+a) 7 \quad b) 10 \quad \textbf{c) 14} \faCheckCircle \quad d) 6\\[0.2cm]
+\textbf{\faQuestion\ P10 (K2 -- Cap.3):} El análisis estático es MÁS EFICIENTE que la prueba dinámica para:
+a) Detectar fallos en tiempo de ejecución \quad b) Medir el rendimiento del sistema \quad \textbf{c) Encontrar defectos directamente en el código y otros artefactos sin ejecutar el software} \faCheckCircle \quad d) Verificar la usabilidad
+\end{goldbox}
+\end{frame}
+
+%% ============================================================
+%% CIERRE DEL CURSO
+%% ============================================================
+\section{\faTrophy\ Cierre del Curso ISTQB CTFL 4.0}
+
+\begin{frame}{\faTrophy\ Resumen del Curso Completo}
+\begin{columns}
+\column{0.5\textwidth}
+\textbf{\faCheckCircle\ 8 Clases completadas:}
+\begin{itemize}
+  \item[\faStar] C1: Fundamentos, Errores, Defectos, Fallos
+  \item[\faStar] C2: 7 Principios, Actividades, Roles, Competencias
+  \item[\faStar] C3: CVDS, DevOps, Shift-Left, Niveles, Tipos
+  \item[\faStar] C4: Prueba Estática, Revisiones, Inspección
+  \item[\faStar] C5: Caja Negra (PE, AVF, TD, TE)
+  \item[\faStar] C6: Caja Blanca, Experiencia, ATDD
+  \item[\faStar] C7: Planificación, Estimación, Riesgo
+  \item[\faStar] C8: Métricas, GC, Defectos, Herramientas
+\end{itemize}
+\column{0.5\textwidth}
+\begin{goldbox}
+\textbf{\faBullseye\ Para el examen:}
+\begin{itemize}
+  \item 38 preguntas de opción múltiple
+  \item 60 minutos (puede variar)
+  \item Nota mínima: 65\% = 25/38 correctas
+  \item Niveles K1 (recordar), K2 (comprender), K3 (aplicar)
+  \item Revisa: los 7 principios, fórmulas de AVF y estimación, tipos de revisión, cuadrantes y pirámide
+\end{itemize}
+\end{goldbox}
+\end{columns}
+\end{frame}
+
+\begin{frame}[plain]
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[primaryblue] (current page.south west) rectangle (current page.north east);
+  \fill[premiumgold!90] (current page.south west) rectangle ([yshift=2.5cm]current page.south east);
+  \fill[accentgreen!70] (current page.south west) rectangle ([yshift=1.2cm]current page.south east);
+  \foreach \i in {0,0.5,...,17}{
+    \draw[white,opacity=0.06,line width=1pt] (\i,0) -- (\i,10);
+  }
+  \node[anchor=center,text=white] at ([yshift=0.8cm]current page.center){
+    \begin{minipage}{0.90\textwidth}\centering
+      {\Huge\bfseries \faTrophy\ CURSO COMPLETADO}\\[0.4cm]
+      {\LARGE ISTQB\textregistered\ CTFL 4.0}\\[0.2cm]
+      {\large\bfseries Probador Certificado de Nivel Básico}\\[0.6cm]
+      {\large\faCheckCircle\ 6 Capítulos · 8 Clases · 38 Preguntas de Examen}\\[0.4cm]
+      {\large\faStar\ Todo el material del programa de estudio cubierto}\\[0.5cm]
+      {\normalsize \faGraduationCap\ \textbf{¡Éxito en tu certificación ISTQB CTFL 4.0!}}\\[0.3cm]
+      {\normalsize\faBook\ ``La prueba muestra la presencia de defectos, no su ausencia'' -- Buxton 1970}
+    \end{minipage}
+  };
+\end{tikzpicture}
+\end{frame}
+
+\end{document}

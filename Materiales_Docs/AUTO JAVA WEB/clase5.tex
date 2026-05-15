@@ -1,4 +1,4 @@
-\documentclass[aspectratio=169]{beamer}
+﻿\documentclass[aspectratio=169]{beamer}
 \usetheme{Madrid}
 \usecolortheme{default}
 
@@ -45,354 +45,871 @@
 \newtcolorbox{warningbox}{colback=warningorange!10,colframe=warningorange,boxrule=1pt,arc=3pt,left=5pt,right=5pt,top=5pt,bottom=5pt}
 \newtcolorbox{keybox}{colback=premiumgold!15,colframe=premiumgold!80!black,boxrule=1pt,arc=3pt,left=5pt,right=5pt,top=5pt,bottom=5pt}
 
-\title[Auto Java Web]{CLASE 5 --- Targets, Questions y Step Definitions Avanzados}
+\title[Automatización Web con Java]{CLASE 4 --- Capas ISTQB: Implementaci\'on por Capas del Framework}
 \subtitle{\faGlobe\ Curso de Automatizaci\'on Web con Java y Patr\'on Screenplay}
 \author[Carlos Gamarra]{Ingeniero de Automatizaci\'on\\{\large \textbf{Carlos Gamarra}}\inst{1}}
 
 \begin{document}
-\date{\faCalendar\ 2 de Noviembre del 2026}
-
-\begin{frame}[plain]
-	\begin{tikzpicture}[remember picture,overlay]
-		\fill[white] (current page.south west) rectangle (current page.north east);
-		\fill[primaryorange!92!black]
-		(current page.north west) -- ([xshift=10cm]current page.north west) --
-		([xshift=5.5cm]current page.south west) -- (current page.south west) -- cycle;
-		\fill[premiumgold]
-		([xshift=10cm]current page.north west) -- ([xshift=10.5cm]current page.north west) --
-		([xshift=6.0cm]current page.south west) -- ([xshift=5.5cm]current page.south west) -- cycle;
-		\fill[accentblue!75]
-		([xshift=10.5cm]current page.north west) -- ([xshift=11.0cm]current page.north west) --
-		([xshift=6.5cm]current page.south west) -- ([xshift=6.0cm]current page.south west) -- cycle;
-		\fill[deepgray!12] (current page.south west) rectangle ([yshift=1.0cm]current page.south east);
-		\node[text=premiumgold, font=\scriptsize\bfseries\sffamily, anchor=west]
-		at ([xshift=0.55cm, yshift=1.8cm]current page.west) {C\ L\ A\ S\ E};
-		\node[text=white, font=\fontsize{90}{90}\selectfont\bfseries, anchor=west]
-		at ([xshift=0.4cm, yshift=0.0cm]current page.west) {5};
-		\draw[premiumgold!70, line width=1.5pt]
-		([xshift=0.55cm, yshift=-1.5cm]current page.west) -- ([xshift=4.8cm, yshift=-1.5cm]current page.west);
-		\node[text=white!55, font=\tiny\sffamily, anchor=west]
-		at ([xshift=0.55cm, yshift=-1.9cm]current page.west) {\faGlobe\ AUTOMATIZACI\'ON WEB CON JAVA Y PATR\'ON SCREENPLAY};
-		\node[text=deepgray!50, font=\tiny\bfseries\sffamily, anchor=west]
-		at ([xshift=11.8cm, yshift=2.5cm]current page.west) {CURSO DE AUTOMATIZACI\'ON WEB --- JAVA SCREENPLAY};
-		\node[text=primaryorange!90!black, font=\large\bfseries, anchor=west, text width=7.5cm]
-		at ([xshift=11.6cm, yshift=1.4cm]current page.west)
-		{Targets, Questions\\ y Step Definitions\\ Avanzados con Serenity};
-		\draw[accentblue, line width=2pt]
-		([xshift=11.6cm, yshift=0.3cm]current page.west) -- ([xshift=16.0cm, yshift=0.3cm]current page.west);
-		\node[text=deepgray, font=\small, anchor=west]
-		at ([xshift=11.6cm, yshift=-0.35cm]current page.west) {\faUser\ Carlos Gamarra};
-		\node[text=deepgray!70, font=\scriptsize, anchor=west]
-		at ([xshift=11.6cm, yshift=-0.95cm]current page.west) {Ingeniero de Automatizaci\'on};
-		\node[text=deepgray!60, font=\scriptsize, anchor=west]
-		at ([xshift=11.6cm, yshift=-1.5cm]current page.west) {\faCalendar\ 2 de Noviembre del 2026};
-	\end{tikzpicture}
-\end{frame}
-
-\begin{frame}{Contenido}
-	\tableofcontents
-\end{frame}
-
-\AtBeginSection[]{
-	\begin{frame}{Contenido}
-		\tableofcontents[currentsection, sectionstyle=show/shaded, subsectionstyle=show/show/shaded]
+	\shorthandoff{"}
+	\date{\faCalendar\ 9 de Mayo del 2026}
+	
+	\begin{frame}[plain]
+		\begin{tikzpicture}[remember picture,overlay]
+			\fill[white] (current page.south west) rectangle (current page.north east);
+			\fill[primaryorange!92!black]
+			(current page.north west) -- ([xshift=10cm]current page.north west) --
+			([xshift=5.5cm]current page.south west) -- (current page.south west) -- cycle;
+			\fill[premiumgold]
+			([xshift=10cm]current page.north west) -- ([xshift=10.5cm]current page.north west) --
+			([xshift=6.0cm]current page.south west) -- ([xshift=5.5cm]current page.south west) -- cycle;
+			\fill[accentblue!75]
+			([xshift=10.5cm]current page.north west) -- ([xshift=11.0cm]current page.north west) --
+			([xshift=6.5cm]current page.south west) -- ([xshift=6.0cm]current page.south west) -- cycle;
+			\fill[deepgray!12] (current page.south west) rectangle ([yshift=1.0cm]current page.south east);
+			\node[text=premiumgold, font=\scriptsize\bfseries\sffamily, anchor=west]
+			at ([xshift=0.55cm, yshift=1.8cm]current page.west) {C\ L\ A\ S\ E};
+			\node[text=white, font=\fontsize{90}{90}\selectfont\bfseries, anchor=west]
+			at ([xshift=0.4cm, yshift=0.0cm]current page.west) {5};
+			\draw[premiumgold!70, line width=1.5pt]
+			([xshift=0.55cm, yshift=-1.5cm]current page.west) -- ([xshift=4.8cm, yshift=-1.5cm]current page.west);
+			\node[text=white!55, font=\tiny\sffamily, anchor=west]
+			at ([xshift=0.55cm, yshift=-1.9cm]current page.west) {\faGlobe\ AUTOMATIZACI\'ON WEB CON JAVA};
+			\node[text=deepgray!50, font=\tiny\bfseries\sffamily, anchor=west]
+			at ([xshift=11.8cm, yshift=2.5cm]current page.west) {CURSO DE AUTOMATIZACI\'ON WEB};
+			\node[text=primaryorange!90!black, font=\large\bfseries, anchor=west, text width=7.5cm]
+			at ([xshift=11.6cm, yshift=1.4cm]current page.west)
+			{Técnicas ISTQB \\ según el estándar\\ CTAL TAE v2.0};
+			\draw[accentblue, line width=2pt]
+			([xshift=11.6cm, yshift=0.3cm]current page.west) -- ([xshift=16.0cm, yshift=0.3cm]current page.west);
+			\node[text=deepgray, font=\small, anchor=west]
+			at ([xshift=11.6cm, yshift=-0.35cm]current page.west) {\faUser\ Carlos Gamarra};
+			\node[text=deepgray!70, font=\scriptsize, anchor=west]
+			at ([xshift=11.6cm, yshift=-0.95cm]current page.west) {Ingeniero de Automatizaci\'on};
+			\node[text=deepgray!60, font=\scriptsize, anchor=west]
+			at ([xshift=11.6cm, yshift=-1.5cm]current page.west) {\faCalendar\ 10 de Mayo del 2026};
+		\end{tikzpicture}
 	\end{frame}
-}
-\AtBeginSubsection[]{
+	
 	\begin{frame}{Contenido}
-		\tableofcontents[currentsection, sectionstyle=show/shaded, subsectionstyle=show/shaded/hide]
+		\tableofcontents
 	\end{frame}
-}
-
-%% ===========================
-%% SECCIÓN 1: TARGETS
-%% ===========================
-\section{\texorpdfstring{\faCrosshairs}{} 5.1 Targets: Localizadores en Screenplay}
-\subsection{\texorpdfstring{\faCrosshairs}{} 5.1.1 Definici\'on y uso de Targets}
-
-\begin{frame}{\faCrosshairs\ Target: El Localizador del Patr\'on Screenplay}
-	\begin{infobox}
-		\textbf{\faInfoCircle\ Target:} Encapsulaci\'on de un localizador Selenium (\texttt{By}) con un nombre descriptivo. Permiten que los reportes Serenity muestren nombres legibles en lugar de selectores CSS o XPath.
-	\end{infobox}
-	\begin{columns}
-		\column{0.5\textwidth}
-		\textbf{\faCode\ Definici\'on de Targets:}
-		\begin{keybox}
-			\texttt{// Por cadena CSS/XPath}\\
-			\texttt{Target CAMPO\_EMAIL = Target.the(}\\
-			\texttt{\ "campo email").locatedBy(}\\
-			\texttt{\ "#email");}\\[4pt]
-			\texttt{// Con By de Selenium}\\
-			\texttt{Target BTN\_INGRESAR = Target.the(}\\
-			\texttt{\ "bot\'on ingresar").located(}\\
-			\texttt{\ By.cssSelector(".btn-primary"));}\\[4pt]
-			\texttt{// Con XPath}\\
-			\texttt{Target MENSAJE\_ERROR = Target.the(}\\
-			\texttt{\ "mensaje de error").locatedBy(}\\
-			\texttt{\ "//div[@class='alert-danger']");}
-		\end{keybox}
-		\column{0.5\textwidth}
-		\textbf{\faCogs\ Organizaci\'on en clases de Targets:}
-		\begin{keybox}
-			\texttt{// Clase LoginPage (Solo Targets)}\\
-			\texttt{public class LoginPage \{}\\[4pt]
-			\texttt{\ public static Target CAMPO\_EMAIL}\\
-			\texttt{\ \ = Target.the("campo email")}\\
-			\texttt{\ \ .locatedBy("#email");}\\[4pt]
-			\texttt{\ public static Target CAMPO\_CLAVE}\\
-			\texttt{\ \ = Target.the("campo clave")}\\
-			\texttt{\ \ .locatedBy("#password");}\\[4pt]
-			\texttt{\ public static Target BTN\_LOGIN}\\
-			\texttt{\ \ = Target.the("bot\'on login")}\\
-			\texttt{\ \ .locatedBy("button[type='submit']");}\\
-			\texttt{\}}
-		\end{keybox}
-	\end{columns}
-\end{frame}
-
-\subsection{\texorpdfstring{\faCrosshairs}{} 5.1.2 Targets Din\'amicos}
-
-\begin{frame}{\faCrosshairs\ Targets Din\'amicos con Par\'ametros}
-	\begin{columns}
-		\column{0.5\textwidth}
+	
+	\AtBeginSection[]{
+		\begin{frame}{Contenido}
+			\tableofcontents[currentsection, sectionstyle=show/shaded, subsectionstyle=show/show/shaded]
+		\end{frame}
+	}
+	\AtBeginSubsection[]{
+		\begin{frame}{Contenido}
+			{\footnotesize\tableofcontents[currentsection, sectionstyle=show/shaded, subsectionstyle=show/shaded/hide]}
+		\end{frame}
+	}
+	
+	%% ===========================
+	%% SECCI\'ON 5.1
+	%% ===========================
+	\section{\texorpdfstring{\faFlask}{} 5.1 T\'ecnicas de Dise\~no de Pruebas ISTQB}
+	\subsection{\texorpdfstring{\faFlask}{} 5.1.1 De las T\'ecnicas al Framework}
+	
+	\begin{frame}{\faFlask\ T\'ecnicas ISTQB: Aplicaci\'on en Automatizaci\'on (I/II)}
+		\vspace{-0.5em}
 		\begin{infobox}
-			\textbf{\faInfoCircle\ Target din\'amico:} Cuando el localizador necesita un valor variable (por ejemplo, localizar una fila de tabla por nombre), se usa un \textbf{Target parametrizado} con \texttt{\{0\}} como placeholder.
+			\footnotesize\textbf{\faLightbulbO\ CTAL-TAE v2.0:} Las t\'ecnicas ISTQB en automatizaci\'on definen \textbf{c\'omo estructurar los datos de prueba} y \textbf{c\'omo organizar los escenarios Cucumber}.
 		\end{infobox}
-		\textbf{\faCode\ Definici\'on de Target din\'amico:}
-		\begin{keybox}
-			\texttt{Target FILA\_USUARIO = Target.the(}\\
-			\texttt{\ "fila del usuario \{0\}").locatedBy(}\\
-			\texttt{\ "//tr[td[text()='\{0\}']]");}
-		\end{keybox}
-		\textbf{\faCode\ Uso del Target din\'amico:}
-		\begin{keybox}
-			\texttt{actor.attemptsTo(}\\
-			\texttt{\ Click.on(TABLA.FILA\_USUARIO}\\
-			\texttt{\ \ .of("Carlos Gamarra"))}\\
-			\texttt{);}
-		\end{keybox}
-		\column{0.5\textwidth}
-		\begin{advantagebox}
-			\textbf{\faCheckCircle\ Ventaja:} El reporte Serenity mostrar\'a ``Click on fila del usuario Carlos Gamarra'' en lugar de un XPath complejo. Mejora enormemente la legibilidad del reporte.
-		\end{advantagebox}
-		\begin{keybox}
-			\textbf{\faTable\ Target de n-\'esimo elemento:}\\[4pt]
-			\texttt{Target ITEMS\_LISTA = Target.the(}\\
-			\texttt{\ "item \{0\} de la lista")}\\
-			\texttt{\ .locatedBy("ul.items li:nth-child(\{0\})");}\\[4pt]
-			\texttt{// Uso:}\\
-			\texttt{Click.on(ITEMS\_LISTA.of("3"))}
-		\end{keybox}
-	\end{columns}
-\end{frame}
-
-%% ===========================
-%% SECCIÓN 2: QUESTIONS
-%% ===========================
-\section{\texorpdfstring{\faQuestionCircle}{} 5.2 Questions: Verificaciones en Screenplay}
-\subsection{\texorpdfstring{\faQuestionCircle}{} 5.2.1 Questions incorporadas y personalizadas}
-
-\begin{frame}{\faQuestionCircle\ Questions: El Actor Pregunta al Sistema}
-	\begin{infobox}
-		\textbf{\faInfoCircle\ Question\textless T\textgreater:} Interfaz que retorna un valor del sistema para que el Actor lo verifique con \texttt{actor.should()} y Hamcrest Matchers. La respuesta es tipada (String, Boolean, List, etc.)
-	\end{infobox}
-	\begin{columns}
-		\column{0.5\textwidth}
-		\textbf{\faCode\ Questions incorporadas en Serenity:}
-		\begin{keybox}
-			\texttt{// Texto de un elemento}\\
-			\texttt{Text.of(PANEL.TITULO)}\\[4pt]
-			\texttt{// Visibilidad}\\
-			\texttt{Visibility.of(MENSAJE.EXITO)}\\[4pt]
-			\texttt{// T\'itulo de la p\'agina}\\
-			\texttt{CurrentPageTitle.displayed()}\\[4pt]
-			\texttt{// URL actual}\\
-			\texttt{TheCurrentUrl.displayed()}\\[4pt]
-			\texttt{// Atributo de un elemento}\\
-			\texttt{Attribute.of(CAMPO.EMAIL)}\\
-			\texttt{\ .named("value")}\\[4pt]
-			\texttt{// Lista de textos}\\
-			\texttt{Text.ofEach(TABLA.FILAS)}
-		\end{keybox}
-		\column{0.5\textwidth}
-		\textbf{\faCode\ Uso con actor.should():}
-		\begin{keybox}
-			\texttt{actor.should(}\\
-			\texttt{\ seeThat(}\\
-			\texttt{\ \ Text.of(PANEL.TITULO),}\\
-			\texttt{\ \ equalTo("Panel de Admin")))}\\
-			\texttt{);}\\[4pt]
-			\texttt{actor.should(}\\
-			\texttt{\ seeThat(}\\
-			\texttt{\ \ Visibility.of(MENSAJE.EXITO),}\\
-			\texttt{\ \ is(true)))}\\
-			\texttt{);}\\[4pt]
-			\texttt{actor.should(}\\
-			\texttt{\ seeThat(}\\
-			\texttt{\ \ CurrentPageTitle.displayed(),}\\
-			\texttt{\ \ containsString("Dashboard")))}\\
-			\texttt{);}
-		\end{keybox}
-	\end{columns}
-\end{frame}
-
-\subsection{\texorpdfstring{\faQuestionCircle}{} 5.2.2 Question Personalizada}
-
-\begin{frame}{\faQuestionCircle\ Question Personalizada: L\'ogica de Verificaci\'on}
-	\begin{columns}
-		\column{0.5\textwidth}
-		\textbf{\faCode\ Implementar una Question personalizada:}
-		\begin{keybox}
-			\texttt{public class ContadorDeItems}\\
-			\texttt{\ \ implements Question\textless Integer\textgreater \{}\\[4pt]
-			\texttt{\ public static ContadorDeItems}\\
-			\texttt{\ \ enLaTabla() \{}\\
-			\texttt{\ \ return new ContadorDeItems();}\\
-			\texttt{\ \}}\\[4pt]
-			\texttt{\ @Override}\\
-			\texttt{\ public Integer answeredBy(Actor actor) \{}\\
-			\texttt{\ \ return BrowseTheWeb.as(actor)}\\
-			\texttt{\ \ \ .findAll(TABLA.FILAS)}\\
-			\texttt{\ \ \ .size();}\\
-			\texttt{\ \}}\\
-			\texttt{\}}\\[4pt]
-			\texttt{// Uso:}\\
-			\texttt{actor.should(seeThat(}\\
-			\texttt{\ ContadorDeItems.enLaTabla(),}\\
-			\texttt{\ is(greaterThan(0))));}
-		\end{keybox}
-		\column{0.5\textwidth}
-		\begin{keybox}
-			\textbf{Step Definition con Question:}\\[4pt]
-			\texttt{@Then("ve \{int\} productos en la lista")}\\
-			\texttt{public void veProductos(int n) \{}\\
-			\texttt{\ actor.should(}\\
-			\texttt{\ \ seeThat(}\\
-			\texttt{\ \ \ ContadorDeItems.enLaTabla(),}\\
-			\texttt{\ \ \ equalTo(n)))}\\
-			\texttt{\ );}\\
-			\texttt{\}}
-		\end{keybox}
-		\begin{advantagebox}
-			\textbf{\faCheckCircle\ Matchers Hamcrest \'utiles:}\\
-			\texttt{equalTo(v)} --- igual a v\\
-			\texttt{is(true / false)} --- verdadero/falso\\
-			\texttt{containsString("txt")} --- contiene\\
-			\texttt{greaterThan(n)} --- mayor que n\\
-			\texttt{hasSize(n)} --- tama\~no de colecci\'on\\
-			\texttt{not(empty())} --- no vac\'io
-		\end{advantagebox}
-	\end{columns}
-\end{frame}
-
-%% ===========================
-%% SECCIÓN 3: STEP DEFINITIONS COMPLETOS
-%% ===========================
-\section{\texorpdfstring{\faCode}{} 5.3 Step Definitions Completos con Screenplay}
-\subsection{\texorpdfstring{\faCode}{} 5.3.1 Integraci\'on Gherkin con Screenplay}
-
-\begin{frame}{\faCode\ Step Definitions: Conectando Gherkin con Screenplay}
-	\begin{columns}
-		\column{0.5\textwidth}
-		\textbf{\faCode\ LoginSteps.java:}
-		\begin{keybox}
-			\texttt{public class LoginSteps \{}\\[4pt]
-			\texttt{\ @Before}\\
-			\texttt{\ public void setup() \{}\\
-			\texttt{\ \ OnStage.setTheStage(}\\
-			\texttt{\ \ \ new OnlineCast());}\\
-			\texttt{\ \}}\\[4pt]
-			\texttt{\ @Given("el actor navega al login")}\\
-			\texttt{\ public void navegaAlLogin() \{}\\
-			\texttt{\ \ OnStage.theActorCalled("Usuario")}\\
-			\texttt{\ \ .attemptsTo(}\\
-			\texttt{\ \ \ Open.browserOn(}\\
-			\texttt{\ \ \ \ new LoginPage()));}\\
-			\texttt{\ \}}\\[4pt]
-			\texttt{\ @When("ingresa usuario \{string\}"}\\
-			\texttt{\ + " y clave \{string\}")}\\
-			\texttt{\ public void ingresa(String u, String p) \{}\\
-			\texttt{\ \ OnStage.theActorInTheSpotlight()}\\
-			\texttt{\ \ .attemptsTo(IniciarSesion}\\
-			\texttt{\ \ .como(u, p));}\\
-			\texttt{\ \}}
-		\end{keybox}
-		\column{0.5\textwidth}
-		\begin{keybox}
-			\texttt{\ @Then("ve el panel de admin")}\\
-			\texttt{\ public void vePanelAdmin() \{}\\
-			\texttt{\ \ OnStage}\\
-			\texttt{\ \ .theActorInTheSpotlight()}\\
-			\texttt{\ \ .should(seeThat(}\\
-			\texttt{\ \ \ CurrentPageTitle.displayed(),}\\
-			\texttt{\ \ \ containsString("Admin")));}\\
-			\texttt{\ \}}\\[4pt]
-			\texttt{\ @After}\\
-			\texttt{\ public void tearDown() \{}\\
-			\texttt{\ \ OnStage.drawTheCurtain();}\\
-			\texttt{\ \}}\\
-			\texttt{\}}
-		\end{keybox}
-		\begin{infobox}
-			\textbf{\faInfoCircle\ OnStage:} Gestor global de actores en Serenity. \texttt{theActorCalled()} crea o recupera un actor por nombre. \texttt{theActorInTheSpotlight()} obtiene el actor activo.
-		\end{infobox}
-	\end{columns}
-\end{frame}
-
-%% ===========================
-%% LECCIONES APRENDIDAS
-%% ===========================
-\section{\texorpdfstring{\faCheckCircle}{} 5.4 Lecciones Aprendidas}
-
-\begin{frame}{\faCheckCircle\ Lecciones Aprendidas --- Clase 5}
-	\begin{infobox}
-		\textbf{\faGraduationCap\ En esta clase aprendimos:}
+		\vspace{-0.2em}
+		\begin{columns}
+			\column{0.52\textwidth}
+			\begin{keybox}
+				\footnotesize
+				\textbf{\faTable\ T\'ecnica \textrightarrow\ Implementaci\'on:}\\[2pt]
+				\textbf{Partici\'on de Equivalencia (EP)}\\
+				\textcolor{accentblue}{\faArrowRight}\ Filas en tabla \texttt{Examples}\\[1pt]
+				\textbf{An\'alisis de Valores L\'imite (BVA)}\\
+				\textcolor{accentblue}{\faArrowRight}\ Valores extremos en \texttt{Examples}\\[1pt]
+				\textbf{Tabla de Decisi\'on}\\
+				\textcolor{accentblue}{\faArrowRight}\ \texttt{Scenario Outline} multi-columna\\[1pt]
+				\textbf{Transici\'on de Estados}\\
+				\textcolor{accentblue}{\faArrowRight}\ Escenarios encadenados con \texttt{Background}\\[1pt]
+				\textbf{Casos de Uso}\\
+				\textcolor{accentblue}{\faArrowRight}\ Un \texttt{Scenario} por flujo principal/alternativo
+			\end{keybox}
+			\column{0.48\textwidth}
+			\begin{advantagebox}
+				\textbf{\faCheckCircle\ \textquestiondown Por qu\'e aplicarlas?}
+				\begin{itemize}[label=\textcolor{successgreen}{\faCheck}, leftmargin=*]
+					\item \textbf{Reducci\'on} de casos redundantes
+					\item \textbf{Cobertura} sistem\'atica de clases de equivalencia
+					\item \textbf{Datos representativos} sin duplicar esfuerzo
+					\item \textbf{Trazabilidad} ISTQB en el reporte Serenity
+				\end{itemize}
+			\end{advantagebox}
+		\end{columns}
+	\end{frame}
+	
+	\begin{frame}{\faFlask\ T\'ecnicas ISTQB: Partici\'on de Equivalencia (II/II)}
 		\begin{columns}
 			\column{0.5\textwidth}
+			\begin{infobox}
+				\textbf{\faInfoCircle\ Partici\'on de Equivalencia (EP):} Divide el dominio de entrada en \textbf{clases de equivalencia}: valores v\'alidos, inv\'alidos y borde. Solo se prueba \textbf{un representante de cada clase}.
+			\end{infobox}
+			\begin{keybox}
+				\small
+				\textbf{Campo ``edad'' (18--99 a\~nos):}\\[3pt]
+				\texttt{Clase v\'alida:} 18 $\leq$ edad $\leq$ 99\\
+				\texttt{Clase inv\'alida A:} edad $<$ 18\\
+				\texttt{Clase inv\'alida B:} edad $>$ 99\\[3pt]
+				\textbf{Representantes BVA:}\\
+				\texttt{17 | 18 | 99 | 100} (l\'imites)
+			\end{keybox}
+			\column{0.5\textwidth}
+			\textbf{\faCode\ En Gherkin con \texttt{Scenario Outline}:}
+			\begin{keybox}
+				\small
+				\texttt{Scenario Outline: Validar edad}\\[-1pt]
+				\texttt{\ Given el formulario est\'a abierto}\\[-1pt]
+				\texttt{\ When ingresa edad "<edad>"}\\[-1pt]
+				\texttt{\ Then ve "<resultado>"}\\[-1pt]
+				\texttt{\ Examples:}\\[-1pt]
+				\texttt{\ | edad | resultado\ \ \ \ |}\\[-1pt]
+				\texttt{\ | 17\ \ | Error menor\ \ |}\\[-1pt]
+				\texttt{\ | 18\ \ | OK\ \ \ \ \ \ \ \ \ \ \ |}\\[-1pt]
+				\texttt{\ | 50\ \ | OK\ \ \ \ \ \ \ \ \ \ \ |}\\[-1pt]
+				\texttt{\ | 99\ \ | OK\ \ \ \ \ \ \ \ \ \ \ |}\\[-1pt]
+				\texttt{\ | 100\ | Error mayor\ \ |}
+			\end{keybox}
+		\end{columns}
+	\end{frame}
+	
+	%% ===========================
+	%% SECCI\'ON 5.2
+	%% ===========================
+	\section{\texorpdfstring{\faDatabase}{} 5.2 Data-Driven Testing con Scenario Outline}
+	\subsection{\texorpdfstring{\faDatabase}{} 5.2.1 Scenario Outline con Examples}
+	
+	\begin{frame}{\faDatabase\ Scenario Outline: Sintaxis y Par\'ametros (I/II)}
+		\vspace{-0.4em}
+		\begin{columns}
+			\column{0.52\textwidth}
+			\begin{infobox}
+				\small\textbf{\faInfoCircle\ Scenario Outline:} Permite ejecutar el \textbf{mismo escenario} con m\'ultiples conjuntos de datos. Cada fila de \texttt{Examples} genera un test independiente en Serenity.
+			\end{infobox}
+			\textbf{\faCode\ Sintaxis completa:}
+			\begin{keybox}
+				\small
+				\texttt{Scenario Outline: <t\'itulo>}\\[-1pt]
+				\texttt{\ Given <contexto con "<param>">}\\[-1pt]
+				\texttt{\ When <acci\'on con "<param>">}\\[-1pt]
+				\texttt{\ Then <verificaci\'on con "<param>">}\\[2pt]
+				\texttt{\ Examples:}\\[-1pt]
+				\texttt{\ | param1 | param2 | param3 |}\\[-1pt]
+				\texttt{\ | val1a\ | val2a\ | val3a\ |}\\[-1pt]
+				\texttt{\ | val1b\ | val2b\ | val3b\ |}
+			\end{keybox}
+			\column{0.48\textwidth}
+			\textbf{\faCog\ Tipos de par\'ametro en Steps:}
+			\begin{keybox}
+				\small
+				\texttt{\{string\}} --- texto entre comillas\\[2pt]
+				\texttt{\{int\}} --- entero\\[2pt]
+				\texttt{\{float\}} --- decimal\\[2pt]
+				\texttt{\{word\}} --- una palabra sin espacios\\[2pt]
+				\texttt{\{bigdecimal\}} --- n\'umero exacto
+			\end{keybox}
+			\begin{advantagebox}
+				\small
+				\textbf{\faCheckCircle\ Beneficio:} Un escenario cubre EP, BVA y tabla de decisi\'on con una sola definici\'on de Steps.
+			\end{advantagebox}
+		\end{columns}
+	\end{frame}
+	
+	\begin{frame}{\faDatabase\ Scenario Outline: Ejemplo Login (II/II)}
+		\vspace{-0.4em}
+		\begin{columns}
+			\column{0.52\textwidth}
+			\textbf{\faCode\ login.feature:}
+			\begin{keybox}
+				\footnotesize
+				\texttt{@regression}\\[-1pt]
+				\texttt{Scenario Outline: Login con credenciales}\\[-1pt]
+				\texttt{\ Given Carlos navega al sistema}\\[-1pt]
+				\texttt{\ When Carlos inicia sesi\'on con}\\[-1pt]
+				\texttt{\ \ "<usuario>" y "<clave>"}\\[-1pt]
+				\texttt{\ Then Carlos ve "<resultado>"}\\[2pt]
+				\texttt{\ Examples:}\\[-1pt]
+				\texttt{\ | usuario\ | clave\ \ \ | resultado\ \ \ |}\\[-1pt]
+				\texttt{\ | admin\ \ | admin1\ | Panel Admin\ |}\\[-1pt]
+				\texttt{\ | tester\ | test2\ | Dashboard\ \ \ |}\\[-1pt]
+				\texttt{\ | admin\ \ | mala\ \ | Error clave\ |}\\[-1pt]
+				\texttt{\ | \ \ \ \ \ \ \ | admin1 | Error usuario|}
+			\end{keybox}
+			\column{0.48\textwidth}
+			\textbf{\faCode\ LoginSteps.java:}
+			\begin{keybox}
+				\footnotesize
+				\texttt{@When("Carlos inicia sesi\'on}\\[-1pt]
+				\texttt{\ con \{string\} y \{string\}")}\\[-1pt]
+				\texttt{public void iniciarSesion(}\\[-1pt]
+				\texttt{\ String usuario, String clave) \{}\\[-1pt]
+				\texttt{\ theActorInTheSpotLight}\\[-1pt]
+				\texttt{\ .attemptsTo(}\\[-1pt]
+				\texttt{\ \ IniciarSesion}\\[-1pt]
+				\texttt{\ \ .conCredenciales(usuario, clave));}\\[-1pt]
+				\texttt{\}}
+			\end{keybox}
+			\begin{infobox}
+				\small
+				\textbf{\faInfoCircle\ Resultado:} Serenity muestra \textbf{4 tests} con sus capturas de pantalla y el dato de cada fila en el nombre del escenario.
+			\end{infobox}
+		\end{columns}
+	\end{frame}
+	
+	\subsection{\texorpdfstring{\faDatabase}{} 5.2.2 EP y BVA en la Tabla de Datos}
+	
+	\begin{frame}{\faDatabase\ Aplicando EP y BVA en la Tabla Examples}
+		\vspace{-0.4em}
+		\begin{columns}
+			\column{0.5\textwidth}
+			\begin{infobox}
+				\small\textbf{\faInfoCircle\ Estrategia:} Cada fila de \texttt{Examples} representa una \textbf{clase de equivalencia} o un \textbf{valor l\'imite}. Documentar a qu\'e clase pertenece hace la prueba trazable con ISTQB.
+			\end{infobox}
+			\begin{keybox}
+				\footnotesize
+				\textbf{Regla de negocio:} Monto de pago\\
+				entre \$10,00 y \$9.999,99\\[2pt]
+				\textbf{Clases EP:}\\
+				V\'alida: 10 $\leq$ monto $\leq$ 9999,99\\
+				Inv\'alida A: monto $<$ 10\\
+				Inv\'alida B: monto $>$ 9999,99\\[2pt]
+				\textbf{L\'imites BVA:}\\
+				9,99 | 10,00 | 9.999,99 | 10.000,00
+			\end{keybox}
+			\column{0.5\textwidth}
+			\textbf{\faCode\ Examples con documentaci\'on EP/BVA:}
+			\begin{keybox}
+				\footnotesize
+				\texttt{\ Examples:}\\[-1pt]
+				\texttt{\ \# EP: clase v\'alida}\\[-1pt]
+				\texttt{\ | monto\ \ \ | resultado\ \ \ \ \ |}\\[-1pt]
+				\texttt{\ | 500,00\ | Pago OK\ \ \ \ \ \ \ |}\\[-1pt]
+				\texttt{\ \# BVA: l\'imites inferiores}\\[-1pt]
+				\texttt{\ | 9,99\ \ \ | Error: m\'inimo |}\\[-1pt]
+				\texttt{\ | 10,00\ \ | Pago OK\ \ \ \ \ \ \ |}\\[-1pt]
+				\texttt{\ \# BVA: l\'imites superiores}\\[-1pt]
+				\texttt{\ | 9999,99 | Pago OK\ \ \ \ \ \ \ |}\\[-1pt]
+				\texttt{\ | 10000,0 | Error: m\'aximo |}
+			\end{keybox}
+		\end{columns}
+	\end{frame}
+	
+	%% ===========================
+	%% SECCI\'ON 5.3
+	%% ===========================
+	\section{\texorpdfstring{\faKey}{} 5.3 Keyword-Driven Testing con Screenplay}
+	\subsection{\texorpdfstring{\faKey}{} 5.3.1 Tasks como Keywords}
+	
+	\begin{frame}{\faKey\ Tasks como Keywords Reutilizables (I/II)}
+		\vspace{-0.4em}
+		\begin{columns}
+			\column{0.5\textwidth}
+			\begin{infobox}
+				\footnotesize\textbf{\faInfoCircle\ Keyword-Driven Testing:} En Screenplay, las \textbf{Tasks} son keywords at\'omicos con nombre de negocio, combinables para distintos escenarios (ISTQB CTAL-TAE v2.0).
+			\end{infobox}
+			\begin{keybox}
+				\footnotesize
+				\textbf{Keywords at\'omicas (Tasks):}\\[1pt]
+				\texttt{DarClick.enElElemento(target)}\\
+				\textcolor{accentblue}{\faArrowRight}\ KW: \emph{Hacer Clic}\\[1pt]
+				\texttt{EscribirTexto.en(target).con(valor)}\\
+				\textcolor{accentblue}{\faArrowRight}\ KW: \emph{Ingresar Texto}\\[1pt]
+				\texttt{Navegar.aPagina(url)}\\
+				\textcolor{accentblue}{\faArrowRight}\ KW: \emph{Abrir P\'agina}\\[1pt]
+				\texttt{EsperarElemento.visible(target)}\\
+				\textcolor{accentblue}{\faArrowRight}\ KW: \emph{Esperar Elemento}
+			\end{keybox}
+			\column{0.5\textwidth}
+			\begin{keybox}
+				\scriptsize\textbf{\faCode\ EscribirTexto.java:}\\[1pt]
+				\texttt{public class EscribirTexto}\\[-1pt]
+				\texttt{\ \ implements Task \{}\\[1pt]
+				\texttt{\ private final Target target;}\\[-1pt]
+				\texttt{\ private final String valor;}\\[1pt]
+				\texttt{\ public static EscribirTexto}\\[-1pt]
+				\texttt{\ \ en(Target t) \{}\\[-1pt]
+				\texttt{\ \ return new EscribirTexto(t);}\\[-1pt]
+				\texttt{\ \}}\\[1pt]
+				\texttt{\ public EscribirTexto con(String v) \{}\\[-1pt]
+				\texttt{\ \ this.valor = v;}\\[-1pt]
+				\texttt{\ \ return this;}\\[-1pt]
+				\texttt{\ \}}\\[1pt]
+				\texttt{\ @Override}\\[-1pt]
+				\texttt{\ public <T extends Actor>}\\[-1pt]
+				\texttt{\ \ void performAs(T actor) \{}\\[-1pt]
+				\texttt{\ \ target.resolveFor(actor)}\\[-1pt]
+				\texttt{\ \ \ .type(valor);}\\[-1pt]
+				\texttt{\ \}}\\[-1pt]
+				\texttt{\}}
+			\end{keybox}
+		\end{columns}
+	\end{frame}
+	
+	\subsection{\texorpdfstring{\faKey}{} 5.3.2 Interactions como Macro-Keywords}
+	
+	\begin{frame}{\faKey\ Interactions: Composici\'on de Keywords (II/II)}
+		\vspace{-0.4em}
+		\begin{columns}
+			\column{0.5\textwidth}
+			\begin{infobox}
+				\footnotesize\textbf{\faInfoCircle\ Macro-Keyword:} Una Interaction combina Tasks at\'omicas en una acci\'on de negocio reutilizable. El Step Definition solo llama a la macro-keyword.
+			\end{infobox}
+			\begin{keybox}
+				\footnotesize
+				\textbf{Nivel Step:}\\
+				\texttt{actor.attemptsTo(}\\
+				\texttt{\ IniciarSesion.como(u, p));}\\[1pt]
+				\textbf{Nivel Interaction:}\\
+				\texttt{actor.attemptsTo(}\\
+				\texttt{\ EscribirTexto.en(CAMPO\_U).con(u),}\\
+				\texttt{\ EscribirTexto.en(CAMPO\_P).con(p),}\\
+				\texttt{\ DarClick.enElElemento(BTN));}\\[1pt]
+				\textbf{Nivel Task:}\\
+				\texttt{target.resolveFor(actor).type(valor);}
+			\end{keybox}
+			\column{0.5\textwidth}
+			\begin{keybox}
+				\footnotesize
+				\textbf{\faCheckCircle\ Ventajas del modelo:}
+				\begin{itemize}[label=\textcolor{successgreen}{\faCheck}, leftmargin=*, topsep=0pt, itemsep=0pt]
+					\item \textbf{Reutilizaci\'on:} mismos Keywords en m\'ultiples features
+					\item \textbf{Mantenibilidad:} cambio en KW se propaga a todos los escenarios
+					\item \textbf{Legibilidad:} Steps en lenguaje de negocio puro
+					\item \textbf{Trazabilidad ISTQB:} cada KW mapea a una acci\'on del SUT
+				\end{itemize}
+				\textbf{\faTable\ Jerarqu\'ia:} Step \textrightarrow\ Interaction \textrightarrow\ Task \textrightarrow\ Target
+			\end{keybox}
+		\end{columns}
+	\end{frame}
+	
+	%% ===========================
+	%% SECCI\'ON 5.4
+	%% ===========================
+	\section{\texorpdfstring{\faTags}{} 5.4 Risk-Based Testing con Tags}
+	\subsection{\texorpdfstring{\faTags}{} 5.4.1 Categorizaci\'on por Riesgo}
+	
+	\begin{frame}{\faTags\ Tags de Cucumber: Categorizaci\'on por Criticidad}
+		\vspace{-0.4em}
+		\begin{columns}
+			\column{0.5\textwidth}
+			\begin{infobox}
+				\small\textbf{\faInfoCircle\ Risk-Based Testing (ISTQB):} Priorizar la ejecuci\'on de pruebas seg\'un el \textbf{riesgo del negocio}. Los \textbf{tags} de Cucumber etiquetan escenarios por criticidad.
+			\end{infobox}
+			\begin{keybox}
+				\small
+				\textbf{Convenci\'on de tags recomendada:}\\[2pt]
+				\texttt{@smoke} \textrightarrow\ verifica funcionalidad m\'inima\\
+				\quad (ejecuci\'on: $\sim$5 min, post-deploy)\\[2pt]
+				\texttt{@regression} \textrightarrow\ suite completa de regresi\'on\\
+				\quad (ejecuci\'on: $\sim$30 min, CI/CD)\\[2pt]
+				\texttt{@critical} \textrightarrow\ flujos cr\'iticos de negocio\\
+				\quad (login, pago, cierre de cuenta)\\[1pt]
+				\texttt{@wip} \textrightarrow\ en desarrollo, excluir de CI\\[1pt]
+				\texttt{@skip} \textrightarrow\ desactivado temporalmente
+			\end{keybox}
+			\column{0.5\textwidth}
+			\textbf{\faCode\ Aplicaci\'on en .feature:}
+			\begin{keybox}
+				\small
+				\texttt{@regression @critical}\\[-1pt]
+				\texttt{Scenario: Login exitoso como admin}\\[-1pt]
+				\texttt{\ Given Carlos navega al sistema}\\[-1pt]
+				\texttt{\ When Carlos inicia sesi\'on}\\[-1pt]
+				\texttt{\ Then ve el panel de administrador}\\[3pt]
+				\texttt{@smoke}\\[-1pt]
+				\texttt{Scenario: La p\'agina carga correctamente}\\[-1pt]
+				\texttt{\ Given Carlos abre el navegador}\\[-1pt]
+				\texttt{\ Then ve el t\'itulo de la aplicaci\'on}\\[3pt]
+				\texttt{@wip}\\[-1pt]
+				\texttt{Scenario: Nuevo m\'odulo de pagos}\\[-1pt]
+				\texttt{\ \# En desarrollo -- no ejecutar en CI}
+			\end{keybox}
+		\end{columns}
+	\end{frame}
+	
+	\begin{frame}{\faTags\ Ejecuci\'on Selectiva con Expresiones de Tags}
+		\vspace{-0.4em}
+		\begin{columns}
+			\column{0.5\textwidth}
+			\begin{keybox}
+				\footnotesize\textbf{\faTerminal\ Comandos con filtro de tags:}\\[1pt]
+				\texttt{\# Solo smoke tests}\\[-1pt]
+				\texttt{mvn verify}\\[-1pt]
+				\texttt{\ -Dcucumber.filter.tags="@smoke"}\\[1pt]
+				\texttt{\# Regression excluyendo wip}\\[-1pt]
+				\texttt{mvn verify}\\[-1pt]
+				\texttt{\ -Dcucumber.filter.tags=}\\[-1pt]
+				\texttt{\ "@regression and not @wip"}\\[1pt]
+				\texttt{\# Critical o smoke}\\[-1pt]
+				\texttt{mvn verify}\\[-1pt]
+				\texttt{\ -Dcucumber.filter.tags=}\\[-1pt]
+				\texttt{\ "@critical or @smoke"}
+			\end{keybox}
+			\column{0.5\textwidth}
+			\begin{keybox}
+				\footnotesize\textbf{\faCode\ Tag en @CucumberOptions (Runner):}\\[1pt]
+				\texttt{@CucumberOptions(}\\[-1pt]
+				\texttt{\ features = "src/test/resources}\\[-1pt]
+				\texttt{\ \ /features",}\\[-1pt]
+				\texttt{\ glue = "stepdefinition",}\\[-1pt]
+				\texttt{\ tags = "@regression"}\\[-1pt]
+				\texttt{\ \ + " and not @wip"}\\[-1pt]
+				\texttt{)}\\[-1pt]
+				\texttt{public class CucumberTestSuite \{\}}\\[1pt]
+				\textcolor{warningorange}{\faWarning}\ \textbf{Buena pr\'actica:} Nunca dejar \texttt{@wip} en rama main; excluirlo en el runner del pipeline CI/CD.
+			\end{keybox}
+		\end{columns}
+	\end{frame}
+	
+	%% ===========================
+	%% SECCI\'ON 5.5 ENFOQUES ISTQB CTAL-TAE v2.0
+	%% ===========================
+	\section{\texorpdfstring{\faBook}{} 5.5 Enfoques de Automatizaci\'on ISTQB CTAL-TAE v2.0}
+	\subsection{\texorpdfstring{\faBook}{} 5.5.1 Captura y Reproducci\'on --- Guionizado Lineal}
+	
+	\begin{frame}{\faBook\ Enfoques ISTQB CTAL-TAE v2.0: Visi\'on General}
+		\vspace*{-0.65em}
+		\begin{infobox}
+			\small\textbf{\faInfoCircle\ CTAL-TAE v2.0} define \textbf{7 enfoques} de automatizaci\'on. No son excluyentes: un proyecto puede combinar varios seg\'un el contexto, madurez del equipo y tipo de SUT.
+		\end{infobox}
+		\vspace{0.1em}
+		\begin{columns}
+			\column{0.5\textwidth}
+			\begin{keybox}
+				\footnotesize
+				\textbf{Enfoques basados en scripts:}\\[2pt]
+				\textbf{1.} \textcolor{primaryorange}{\faVideoCamera}\ Captura y Reproducci\'on\\[1pt]
+				\textbf{2.} \textcolor{primaryorange}{\faAlignLeft}\ Guionizado Lineal\\[1pt]
+				\textbf{3.} \textcolor{primaryorange}{\faSitemap}\ Guionizado Estructurado\\[1pt]
+				\textbf{4.} \textcolor{primaryorange}{\faCode}\ Desarrollo Guiado por Prueba (TDD)
+			\end{keybox}
+			\column{0.5\textwidth}
+			\begin{keybox}
+				\footnotesize
+				\textbf{Enfoques basados en abstracci\'on:}\\[2pt]
+				\textbf{5.} \textcolor{accentblue}{\faDatabase}\ Prueba Guiada por Datos (DDT)\\[1pt]
+				\textbf{6.} \textcolor{accentblue}{\faKey}\ Prueba Guiada por Palabras Clave (KDT)\\[1pt]
+				\textbf{7.} \textcolor{accentblue}{\faComments}\ Desarrollo Guiado por Comportamiento (BDD)
+			\end{keybox}
+		\end{columns}
+	\end{frame}
+	
+	\begin{frame}{\faVideoCamera\ Enfoque 1: Captura y Reproducci\'on (I/II)}
+		\vspace*{-0.65em}
+		\begin{columns}
+			\column{0.52\textwidth}
+			\begin{infobox}
+				\small\textbf{\faInfoCircle\ Definici\'on:} Una herramienta \textbf{graba} las acciones del usuario y genera un script ejecutable. Al reproducirlo, repite exactamente los mismos pasos grabados.
+			\end{infobox}
+			\begin{keybox}
+				\footnotesize
+				\textbf{Caracter\'isticas:}\\[2pt]
+				\textcolor{accentblue}{\faArrowRight}\ No requiere conocimientos de programaci\'on\\[1pt]
+				\textcolor{accentblue}{\faArrowRight}\ El script generado es lineal y monol\'itico\\[1pt]
+				\textcolor{accentblue}{\faArrowRight}\ Los localizadores suelen ser absolutos (fr\'agiles)\\[1pt]
+				\textcolor{accentblue}{\faArrowRight}\ Herramientas: Selenium IDE, UFT Record \& Run\\[1pt]
+				\textcolor{dangerred}{\faWarning}\ \textbf{Limitaci\'on:} Fr\'agil ante cambios en el DOM; no escala a proyectos grandes.
+			\end{keybox}
+			\column{0.48\textwidth}
+			\begin{keybox}
+				\footnotesize\textbf{\faCode\ Script t\'ipico generado:}\\
+				\texttt{// Auto-generado Selenium IDE}\\[-1pt]
+				\texttt{driver.get("http://app/login");}\\[-1pt]
+				\texttt{driver.findElement(}\\[-1pt]
+				\texttt{\ By.xpath("/html/body/div[2]}\\[-1pt]
+				\texttt{\ /form/input[1]"))}\\[-1pt]
+				\texttt{\ .sendKeys("admin");}\\[-1pt]
+				\texttt{driver.findElement(}\\[-1pt]
+				\texttt{\ By.xpath("/html/body/div[2]}\\[-1pt]
+				\texttt{\ /form/input[2]"))}\\[-1pt]
+				\texttt{\ .sendKeys("1234");}\\[-1pt]
+				\texttt{driver.findElement(}\\[-1pt]
+				\texttt{\ By.id("submitBtn"))}\\[-1pt]
+				\texttt{\ .click();}\\[-1pt]
+				\texttt{Assert.assertEquals(}\\[-1pt]
+				\texttt{\ "Dashboard",}\\[-1pt]
+				\texttt{\ driver.getTitle());}\\[1pt]
+				\textcolor{dangerred}{\faWarning}\ \textbf{Sin Screenplay:} WebDriver puro --- sin Actor ni Tasks.
+			\end{keybox}
+		\end{columns}
+	\end{frame}
+	
+	\begin{frame}{\faAlignLeft\ Enfoque 2: Guionizado Lineal (II/II)}
+		\vspace{-0.4em}
+		\begin{columns}
+			\column{0.52\textwidth}
+			\begin{infobox}
+				\small\textbf{\faInfoCircle\ Definici\'on:} El tester \textbf{escribe manualmente} un script secuencial para un caso espec\'ifico. No hay abstracci\'on ni reutilizaci\'on: cada test es un script independiente.
+			\end{infobox}
+			\begin{keybox}
+				\footnotesize
+				\textbf{Caracter\'isticas:}\\[2pt]
+				\textcolor{accentblue}{\faArrowRight}\ F\'acil de entender para principiantes\\[1pt]
+				\textcolor{accentblue}{\faArrowRight}\ Sin dependencias entre clases\\[1pt]
+				\textcolor{accentblue}{\faArrowRight}\ Alta duplicaci\'on de c\'odigo entre tests\\[1pt]
+				\textcolor{accentblue}{\faArrowRight}\ Mantenimiento costoso al crecer el suite\\[1pt]
+				\textcolor{successgreen}{\faCheckCircle}\ \textbf{Cu\'ando:} POC, scripts de uso \'{u}nico o equipos sin experiencia.
+			\end{keybox}
+			\column{0.48\textwidth}
+			\begin{keybox}
+				\scriptsize\textbf{\faCode\ Script lineal manual:}\\[1pt]
+				\texttt{// TestLoginAdmin.java}\\[-1pt]
+				\texttt{@Test}\\[-1pt]
+				\texttt{public void loginAdmin() \{}\\[-1pt]
+				\texttt{\ driver.get(URL\_LOGIN);}\\[-1pt]
+				\texttt{\ driver.findElement(}\\[-1pt]
+				\texttt{\ \ By.id("usuario"))}\\[-1pt]
+				\texttt{\ \ .sendKeys("admin");}\\[-1pt]
+				\texttt{\ driver.findElement(}\\[-1pt]
+				\texttt{\ \ By.id("clave"))}\\[-1pt]
+				\texttt{\ \ .sendKeys("Admin1!");}\\[-1pt]
+				\texttt{\ driver.findElement(}\\[-1pt]
+				\texttt{\ \ By.id("btnLogin"))}\\[-1pt]
+				\texttt{\ \ .click();}\\[-1pt]
+				\texttt{\ assertTrue(driver}\\[-1pt]
+				\texttt{\ \ .getTitle())}\\[-1pt]
+				\texttt{\ \ .contains("Dashboard"));}\\[-1pt]
+				\texttt{\}}\\[1pt]
+				\textcolor{dangerred}{\faWarning}\ \textbf{Sin Screenplay:} WebDriver puro --- sin Actor ni Tasks.
+			\end{keybox}
+		\end{columns}
+	\end{frame}
+	
+	\subsection{\texorpdfstring{\faSitemap}{} 5.5.2 Guionizado Estructurado --- TDD}
+	
+	\begin{frame}{\faSitemap\ Enfoque 3: Guionizado Estructurado (I/II)}
+		\vspace*{-0.65em}
+		\begin{columns}
+			\column{0.52\textwidth}
+			\begin{infobox}
+				\small\textbf{\faInfoCircle\ Definici\'on:} Introduce \textbf{funciones, m\'etodos y bibliotecas compartidas} reutilizables entre tests. Los scripts dejan de ser monol\'iticos y se organizan en m\'odulos.
+			\end{infobox}
+			\begin{keybox}
+				\footnotesize
+				\textbf{Caracter\'isticas:}\\[2pt]
+				\textcolor{accentblue}{\faArrowRight}\ M\'etodos auxiliares reutilizables (helpers)\\[1pt]
+				\textcolor{accentblue}{\faArrowRight}\ Page Object Model (POM) es su evoluci\'on natural\\[1pt]
+				\textcolor{accentblue}{\faArrowRight}\ Reducen duplicaci\'on respecto al guionizado lineal\\[1pt]
+				\textcolor{accentblue}{\faArrowRight}\ Separan \emph{l\'ogica de prueba} de la \emph{navegaci\'on}\\[1pt]
+				\textcolor{successgreen}{\faCheckCircle}\ En el curso: \textbf{LoginPage}, \textbf{BuscadorPage} y \textbf{util/}.
+			\end{keybox}
+			\column{0.48\textwidth}
+			\begin{keybox}
+				\scriptsize\textbf{\faCode\ Estructura modular:}\\[1pt]
+				\texttt{// LoginHelper.java (helper)}\\[-1pt]
+				\texttt{public static void login(}\\[-1pt]
+				\texttt{\ WebDriver d, String u, String p)\{}\\[-1pt]
+				\texttt{\ d.findElement(By.id("user"))}\\[-1pt]
+				\texttt{\ \ .sendKeys(u);}\\[-1pt]
+				\texttt{\ d.findElement(By.id("pass"))}\\[-1pt]
+				\texttt{\ \ .sendKeys(p);}\\[-1pt]
+				\texttt{\ d.findElement(By.id("btn"))}\\[-1pt]
+				\texttt{\ \ .click();}\\[-1pt]
+				\texttt{\}}\\[1pt]
+				\texttt{// TestAdmin.java (test)}\\[-1pt]
+				\texttt{@Test}\\[-1pt]
+				\texttt{public void loginAdmin() \{}\\[-1pt]
+				\texttt{\ LoginHelper.login(}\\[-1pt]
+				\texttt{\ \ driver,"admin","Adm1!");}\\[-1pt]
+				\texttt{\ // verificaciones...}\\[-1pt]
+				\texttt{\}}\\[2pt]
+				\textcolor{dangerred}{\faWarning}\ \textbf{Sin Screenplay:} WebDriver pasado como par\'ametro --- sin Actor.
+			\end{keybox}
+		\end{columns}
+	\end{frame}
+	
+	\begin{frame}{\faCode\ Enfoque 4: Desarrollo Guiado por Prueba --- TDD (II/II)}
+		\vspace{-0.4em}
+		\begin{columns}
+			\column{0.52\textwidth}
+			\begin{infobox}
+				\small\textbf{\faInfoCircle\ Definici\'on (ISTQB):} Se escriben \textbf{primero las pruebas automatizadas} que fallan (\textcolor{dangerred}{RED}), luego el c\'odigo m\'inimo para que pasen (\textcolor{successgreen}{GREEN}), y finalmente se refactoriza (\textcolor{accentblue}{REFACTOR}).
+			\end{infobox}
+			\begin{keybox}
+				\footnotesize
+				\textbf{Ciclo TDD:}\\[2pt]
+				\textcolor{dangerred}{\faCircle}\ \textbf{RED} --- Escribir test que falla\\[1pt]
+				\textcolor{successgreen}{\faCircle}\ \textbf{GREEN} --- Implementar el m\'inimo\\[1pt]
+				\textcolor{accentblue}{\faCircle}\ \textbf{REFACTOR} --- Limpiar sin romper\\[2pt]
+				\textbf{Aplica a:} l\'ogica de negocio (APIs, services)\\[1pt]
+				\textbf{Herramientas:} JUnit~5, TestNG, AssertJ\\[1pt]
+				\textcolor{warningorange}{\faWarning}\ TDD en UI Web es dif\'icil; mejor en capa de servicios.
+			\end{keybox}
+			\column{0.48\textwidth}
+			\begin{keybox}
+				\footnotesize\textbf{\faCode\ Ciclo TDD en pr\'actica:}\\[1pt]
+				\texttt{// 1. RED: test primero}\\[-1pt]
+				\texttt{@Test}\\[-1pt]
+				\texttt{void calcularDescuento() \{}\\[-1pt]
+				\texttt{\ Descuento d = new Descuento();}\\[-1pt]
+				\texttt{\ // FALLA: clase no existe}\\[-1pt]
+				\texttt{\ assertEquals(90.0,}\\[-1pt]
+				\texttt{\ \ d.aplicar(100.0, 10));}\\[-1pt]
+				\texttt{\}}\\[1pt]
+				\texttt{// 2. GREEN: m\'inimo necesario}\\[-1pt]
+				\texttt{class Descuento \{}\\[-1pt]
+				\texttt{\ double aplicar(double p, int pct)\{}\\[-1pt]
+				\texttt{\ \ return p-(p*pct/100.0);}\\[-1pt]
+				\texttt{\ \}}\\[-1pt]
+				\texttt{\}}\\[1pt]
+				\texttt{// 3. REFACTOR: mejorar}
+			\end{keybox}
+		\end{columns}
+	\end{frame}
+	
+	\subsection{\texorpdfstring{\faDatabase}{} 5.5.3 DDT y KDT --- BDD}
+	
+	\begin{frame}{\faDatabase\ Enfoque 5: Prueba Guiada por Datos --- DDT (I/II)}
+		\vspace*{-0.65em}
+		\begin{columns}
+			\column{0.52\textwidth}
+			\begin{infobox}
+				\small\textbf{\faInfoCircle\ Definici\'on (ISTQB):} La l\'ogica del test se \textbf{separa de los datos}. El mismo script se ejecuta m\'ultiples veces con diferentes conjuntos de datos externos. El script no cambia; solo cambian los datos.
+			\end{infobox}
+			\begin{keybox}
+				\footnotesize
+				\textbf{Caracter\'isticas:}\\[2pt]
+				\textcolor{accentblue}{\faArrowRight}\ Datos en tabla \texttt{Examples}, CSV o BD\\[1pt]
+				\textcolor{accentblue}{\faArrowRight}\ Un script cubre m\'ultiples EP/BVA\\[1pt]
+				\textcolor{accentblue}{\faArrowRight}\ F\'acil de ampliar: agregar fila = nuevo test\\[1pt]
+				\textcolor{accentblue}{\faArrowRight}\ En Cucumber: \texttt{Scenario Outline + Examples}\\[1pt]
+				\textcolor{successgreen}{\faCheckCircle}\ Implementado en la \textbf{Secci\'on 5.2} de esta clase.
+			\end{keybox}
+			\column{0.48\textwidth}
+			\textbf{\faCode\ DDT en Cucumber (visto en \S5.2):}
+			\begin{keybox}
+				\footnotesize
+				\texttt{Scenario Outline: Login DDT}\\[-1pt]
+				\texttt{\ Given Carlos navega al sistema}\\[-1pt]
+				\texttt{\ When inicia sesi\'on con}\\[-1pt]
+				\texttt{\ \ "<usuario>" y "<clave>"}\\[-1pt]
+				\texttt{\ Then Carlos ve "<resultado>"}\\[2pt]
+				\texttt{\ Examples:}\\[-1pt]
+				\texttt{\ \# EP v\'alida}\\[-1pt]
+				\texttt{\ | usuario | clave\ \ | resultado\ |}\\[-1pt]
+				\texttt{\ | admin\ \ | Adm1!\ | Dashboard\ |}\\[-1pt]
+				\texttt{\ \# EP inv\'alida}\\[-1pt]
+				\texttt{\ | admin\ \ | mala\ \ | Error clave|}\\[-1pt]
+				\texttt{\ | \ \ \ \ \ \ | Adm1!\ | Error user\ |}\\[-1pt]
+				\texttt{\ \# BVA}\\[-1pt]
+				\texttt{\ | a\ \ \ \ \ | A1!\ \ \ | Error user\ |}
+			\end{keybox}
+		\end{columns}
+	\end{frame}
+	
+	\begin{frame}{\faKey\ Enfoque 6: Prueba Guiada por Palabras Clave --- KDT (II/II)}
+		\vspace{-0.4em}
+		\begin{columns}
+			\column{0.52\textwidth}
+			\begin{infobox}
+				\small\textbf{\faInfoCircle\ Definici\'on (ISTQB):} Las pruebas se definen como secuencias de \textbf{keywords} (palabras clave de negocio) con sus par\'ametros. Una biblioteca de keywords implementa c\'omo ejecutar cada acci\'on.
+			\end{infobox}
+			\begin{keybox}
+				\footnotesize
+				\textbf{Caracter\'isticas:}\\[2pt]
+				\textcolor{accentblue}{\faArrowRight}\ Keywords = acciones de negocio reutilizables\\[1pt]
+				\textcolor{accentblue}{\faArrowRight}\ Test definido como tabla de keywords + datos\\[1pt]
+				\textcolor{accentblue}{\faArrowRight}\ Herramientas: Robot Framework, FitNesse\\[1pt]
+				\textcolor{accentblue}{\faArrowRight}\ En Screenplay: \textbf{Tasks} son los keywords\\[1pt]
+				\textcolor{successgreen}{\faCheckCircle}\ \textbf{Secci\'on 5.3} implementa KDT con Tasks e Interactions.
+			\end{keybox}
+			\column{0.48\textwidth}
+			\textbf{\faTable\ Test como tabla de keywords:}
+			\begin{keybox}
+				\footnotesize
+				\textbf{Tabla de keywords:}\\[2pt]
+				\texttt{AbrirPagina\ \ http://app/login}\\[1pt]
+				\texttt{EscribirTexto CAMPO\_USUARIO\ admin}\\[1pt]
+				\texttt{EscribirTexto CAMPO\_CLAVE\ \ \ Adm1!}\\[1pt]
+				\texttt{DarClick\ \ \ \ \ BTN\_LOGIN}\\[1pt]
+				\texttt{VerificarTexto TITULO\ \ \ \ \ Dashboard}\\[2pt]
+				\textbf{Mapeo en Screenplay:}\\[2pt]
+				\texttt{actor.attemptsTo(}\\[-1pt]
+				\texttt{\ IniciarSesion.conCredenciales(}\\[-1pt]
+				\texttt{\ \ "admin", "Adm1!"));}\\[-1pt]
+				\texttt{actor.should(seeThat(}\\[-1pt]
+				\texttt{\ TituloEsIgualA.elValor(}\\[-1pt]
+				\texttt{\ \ "Dashboard")));}
+			\end{keybox}
+		\end{columns}
+	\end{frame}
+	
+	\begin{frame}{\faComments\ Enfoque 7: Desarrollo Guiado por Comportamiento --- BDD}
+		\vspace{-0.4em}
+		\begin{columns}
+			\column{0.52\textwidth}
+			\begin{infobox}
+				\small\textbf{\faInfoCircle\ Definici\'on (ISTQB):} Las pruebas se especifican en \textbf{lenguaje natural estructurado} (Given/When/Then) antes de implementar la funcionalidad. Promueve la \textbf{colaboraci\'on} entre negocio, QA y desarrollo.
+			\end{infobox}
+			\begin{keybox}
+				\footnotesize
+				\textbf{Caracter\'isticas:}\\[2pt]
+				\textcolor{accentblue}{\faArrowRight}\ Especificaci\'on ejecutable: el .feature ES el test\\[1pt]
+				\textcolor{accentblue}{\faArrowRight}\ Lenguaje: Gherkin (Given / When / Then)\\[1pt]
+				\textcolor{accentblue}{\faArrowRight}\ Herramientas: Cucumber, SpecFlow, Behave\\[1pt]
+				\textcolor{accentblue}{\faArrowRight}\ Actores: \textbf{3 Amigos} (PO, QA, Dev)\\[1pt]
+				\textcolor{successgreen}{\faCheckCircle}\ Todo el framework del curso aplica BDD con Cucumber.
+			\end{keybox}
+			\column{0.48\textwidth}
+			\textbf{\faCode\ Especificaci\'on BDD en .feature:}
+			\begin{keybox}
+				\footnotesize
+				\texttt{Feature: Gesti\'on de pagos}\\[-1pt]
+				\texttt{\ Como tesorero del sistema}\\[-1pt]
+				\texttt{\ Quiero registrar un pago}\\[-1pt]
+				\texttt{\ Para que quede en el historial}\\[3pt]
+				\texttt{\ Scenario: Registrar pago exitoso}\\[-1pt]
+				\texttt{\ \ Given Carlos ha iniciado sesi\'on}\\[-1pt]
+				\texttt{\ \ And el pago TRX-009 no existe}\\[-1pt]
+				\texttt{\ \ When Carlos registra el pago}\\[-1pt]
+				\texttt{\ \ \ de S/\ 500,00 para TRX-009}\\[-1pt]
+				\texttt{\ \ Then Carlos ve TRX-009}\\[-1pt]
+				\texttt{\ \ \ como "Aprobado"}\\[-1pt]
+				\texttt{\ \ And el historial muestra}\\[-1pt]
+				\texttt{\ \ \ el pago del d\'ia de hoy}
+			\end{keybox}
+		\end{columns}
+	\end{frame}
+	
+	\begin{frame}{\faTable\ Resumen: Los 7 Enfoques ISTQB CTAL-TAE v2.0}
+		\vspace{-0.5em}
+		\begin{infobox}
+			\small\textbf{\faInfoCircle\ Criterios de selecci\'on:} Elegir el enfoque seg\'un la \textbf{madurez del equipo}, \textbf{tipo de SUT} y \textbf{nivel de colaboraci\'on con el negocio}.
+		\end{infobox}
+		\vspace{0.1em}
+		\begin{columns}
+			\column{0.5\textwidth}
+			\begin{keybox}
+				\footnotesize
+				\textbf{Enf.} \textbf{Nombre} \hspace{0.5em} \textbf{Madurez}\\[1pt]
+				\textbf{1} Captura y Reproducci\'on \textrightarrow\ \textcolor{dangerred}{\textbf{Baja}}\\[1pt]
+				\textbf{2} Guionizado Lineal \textrightarrow\ \textcolor{dangerred}{\textbf{Baja}}\\[1pt]
+				\textbf{3} Guionizado Estructurado \textrightarrow\ \textcolor{warningorange}{\textbf{Media}}\\[1pt]
+				\textbf{4} TDD \textrightarrow\ \textcolor{warningorange}{\textbf{Media-Alta}}
+			\end{keybox}
+			\column{0.5\textwidth}
+			\begin{keybox}
+				\footnotesize
+				\textbf{Enf.} \textbf{Nombre} \hspace{0.5em} \textbf{Madurez}\\[1pt]
+				\textbf{5} Data-Driven (DDT) \textrightarrow\ \textcolor{warningorange}{\textbf{Media}}\\[1pt]
+				\textbf{6} Keyword-Driven (KDT) \textrightarrow\ \textcolor{successgreen}{\textbf{Alta}}\\[1pt]
+				\textbf{7} BDD \textrightarrow\ \textcolor{successgreen}{\textbf{Alta}}
+			\end{keybox}
+		\end{columns}
+		\vspace{0.1em}
+		\begin{advantagebox}
+			\footnotesize
+			\textbf{\faCheckCircle\ Este curso aplica:} DDT (\S5.2) + KDT (\S5.3) + BDD (framework Screenplay + Cucumber) = tres enfoques de mayor madurez en un \'{u}nico framework ISTQB-aligned.
+		\end{advantagebox}
+	\end{frame}
+	
+	%% ===========================
+	%% SECCI\'ON 5.6 LECCIONES
+	%% ===========================
+	\section{\texorpdfstring{\faCheckCircle}{} 5.6 Lecciones Aprendidas}
+	
+	\begin{frame}{\faCheckCircle\ Lecciones Aprendidas --- Clase 5 (I/III)}
+		\vspace{-0.6em}
+		\begin{infobox}
+			\footnotesize\textbf{\faGraduationCap\ 7 Enfoques ISTQB CTAL-TAE v2.0:}
+		\end{infobox}
+		{\footnotesize
+			\begin{columns}[t]
+				\column{0.5\textwidth}
+				\begin{itemize}[label=\textcolor{primaryorange}{\faCheckCircle}, leftmargin=1.2em, topsep=0pt, itemsep=0pt]
+					\item \textbf{Captura/Reproducci\'on:} scripts autom\'aticos pero fr\'agiles
+					\item \textbf{Guionizado Lineal:} manual, sin abstracci\'on; para POC
+					\item \textbf{Guionizado Estructurado:} helpers y Page Objects reutilizables
+					\item \textbf{TDD:} RED\textrightarrow\ GREEN\textrightarrow\ REFACTOR; mejor en servicios
+				\end{itemize}
+				\column{0.5\textwidth}
+				\begin{itemize}[label=\textcolor{primaryorange}{\faCheckCircle}, leftmargin=1.2em, topsep=0pt, itemsep=0pt]
+					\item \textbf{DDT:} script separado de datos; cada fila = un test
+					\item \textbf{KDT:} Tasks (at\'omicos) + Interactions (macro-KW)
+					\item \textbf{BDD:} .feature ejecutable; Gherkin = test = documentaci\'on
+				\end{itemize}
+			\end{columns}
+		}
+	\end{frame}
+	
+	\begin{frame}{\faCheckCircle\ Lecciones Aprendidas --- Clase 5 (II/III)}
+		\begin{infobox}
+			\textbf{\faGraduationCap\ En esta clase aprendimos (T\'ecnicas de Dise\~no y Data-Driven):}
+		\end{infobox}
+		\begin{columns}[t]
+			\column{0.5\textwidth}
 			\begin{itemize}[label=\textcolor{primaryorange}{\faCheckCircle}]
-				\item \textbf{Target.the().locatedBy():} definici\'on de localizadores Screenplay con CSS, XPath y \texttt{By.*}
-				\item \textbf{Targets din\'amicos} con placeholder \texttt{\{0\}} para localizadores parametrizados
-				\item \textbf{Organizaci\'on} de Targets en clases por p\'agina/componente
+				\item \textbf{EP (Partici\'on de Equivalencia):} dividir el dominio en clases v\'alida, inv\'alida y borde; un representante por clase en \texttt{Examples}
+				\item \textbf{BVA (An\'alisis de Valores L\'imite):} incluir valores en los l\'imites exactos de cada clase de equivalencia
+				\item \textbf{Tablas de Decisi\'on:} cada combinaci\'on de condiciones se convierte en una fila de \texttt{Examples} en el \texttt{Scenario Outline}
 			\end{itemize}
 			\column{0.5\textwidth}
 			\begin{itemize}[label=\textcolor{primaryorange}{\faCheckCircle}]
-				\item \textbf{Questions incorporadas:} \texttt{Text.of()}, \texttt{Visibility.of()}, \texttt{CurrentPageTitle}, \texttt{Attribute.of()}
-				\item \textbf{Question personalizada:} implementar \texttt{Question\textless T\textgreater} con \texttt{answeredBy(actor)}
-				\item \textbf{actor.should() + seeThat():} patr\'on de aserci\'on con Hamcrest Matchers
-				\item \textbf{OnStage:} gesti\'on de actores en Step Definitions
+				\item \textbf{Scenario Outline:} sintaxis con \texttt{\textless param\textgreater} y tabla \texttt{Examples}; tipos \texttt{\{string\}}, \texttt{\{int\}}, \texttt{\{float\}}
+				\item \textbf{Data-Driven:} cada fila genera un test independiente en Serenity con nombre autom\'atico
+				\item \textbf{Documentar clases EP/BVA} con comentarios \texttt{\#} dentro de la tabla \texttt{Examples}
 			\end{itemize}
 		\end{columns}
-	\end{infobox}
-	\begin{keybox}
-		\textbf{\faLightbulbO\ Pr\'oxima Clase:} Analizaremos la \textbf{estructura completa del proyecto}: packages, convenciones, WebDriverManager con YAML, utilidades (logging, configuraci\'on), hooks de Cucumber y \texttt{serenity.conf}.
-	\end{keybox}
-\end{frame}
-
-\begin{frame}[plain]
-	\begin{tikzpicture}[remember picture,overlay]
-		\fill[deepgray!95!black] (current page.south west) rectangle (current page.north east);
-		\fill[premiumgold] (current page.north west) rectangle ([yshift=-0.45cm]current page.north east);
-		\fill[primaryorange!80] (current page.south west) rectangle ([yshift=0.45cm]current page.south east);
-		\draw[white!25, line width=1pt, rounded corners=8pt]
-		([xshift=1.5cm, yshift=1.2cm]current page.south west)
-		rectangle ([xshift=-1.5cm, yshift=-1.2cm]current page.north east);
-		\node[text=premiumgold, font=\fontsize{28}{28}\selectfont]
-		at ([yshift=1.9cm]current page.center) {\faGlobe};
-		\draw[premiumgold, line width=1.5pt]
-		([xshift=-3.5cm, yshift=0.9cm]current page.center) -- ([xshift=3.5cm, yshift=0.9cm]current page.center);
-		\node[text=white, font=\Large\bfseries, anchor=center]
-		at ([yshift=0.35cm]current page.center) {!`Hasta la Pr\'oxima Clase!};
-		\node[text=white, font=\normalsize\bfseries, anchor=center]
-		at ([yshift=-0.3cm]current page.center) {Clase 5 --- Targets, Questions y Steps Avanzados};
-		\node[text=white!60, font=\small, anchor=center]
-		at ([yshift=-0.95cm]current page.center) {Automatizaci\'on Web con Java y Patr\'on Screenplay};
-		\node[text=premiumgold!80, font=\footnotesize, anchor=center]
-		at ([yshift=-1.55cm]current page.center) {Ingeniero de Automatizaci\'on --- Carlos Gamarra};
-		\draw[premiumgold, line width=1.5pt]
-		([xshift=-3.5cm, yshift=-2.05cm]current page.center) -- ([xshift=3.5cm, yshift=-2.05cm]current page.center);
-		\node[text=primaryorange!60, font=\scriptsize, anchor=center]
-		at ([yshift=-2.5cm]current page.center) {\faStar\ !`Nos vemos en la Clase 6! \faStar};
-	\end{tikzpicture}
-\end{frame}
-
+	\end{frame}
+	
+	\begin{frame}{\faCheckCircle\ Lecciones Aprendidas --- Clase 5 (III/III)}
+		\vspace{-0.5em}
+		\begin{infobox}
+			\footnotesize\textbf{\faGraduationCap\ En esta clase aprendimos (Keyword-Driven y Risk-Based):}
+		\end{infobox}
+		{\footnotesize
+			\begin{columns}[t]
+				\column{0.5\textwidth}
+				\begin{itemize}[label=\textcolor{primaryorange}{\faCheckCircle}, leftmargin=1.2em, topsep=0pt, itemsep=0pt]
+					\item \textbf{Keyword-Driven Testing:} las Tasks son Keywords at\'omicos reutilizables; las Interactions son macro-Keywords que los componen
+					\item \textbf{Jerarqu\'ia:} Step \textrightarrow\ Interaction \textrightarrow\ Task \textrightarrow\ Target
+					\item \textbf{Reutilizaci\'on:} mismo Task en m\'ultiples Interactions y features
+				\end{itemize}
+				\column{0.5\textwidth}
+				\begin{itemize}[label=\textcolor{primaryorange}{\faCheckCircle}, leftmargin=1.2em, topsep=0pt, itemsep=0pt]
+					\item \textbf{Tags de riesgo:} \texttt{@smoke}, \texttt{@regression}, \texttt{@critical}, \texttt{@wip}
+					\item \textbf{Ejecuci\'on selectiva:} \texttt{-Dcucumber.filter.tags} con expresiones \texttt{and/or/not}
+					\item \textbf{Runner por defecto:} excluir \texttt{@wip} en pipeline CI/CD
+				\end{itemize}
+			\end{columns}
+		}
+		\begin{keybox}
+			\footnotesize\textbf{\faLightbulbO\ Pr\'oxima Clase:} Leer reportes Serenity, configurar capturas de pantalla, logging con SLF4J y diagnosticar fallos desde evidencia.\\[1pt]
+			\textbf{\faBook\ Enfoque del curso:} DDT + KDT + BDD en Screenplay + Cucumber = ISTQB CTAL-TAE v2.0.
+		\end{keybox}
+	\end{frame}
+	
+	\begin{frame}[plain]
+		\begin{tikzpicture}[remember picture,overlay]
+			\fill[deepgray!95!black] (current page.south west) rectangle (current page.north east);
+			\fill[premiumgold] (current page.north west) rectangle ([yshift=-0.45cm]current page.north east);
+			\fill[primaryorange!80] (current page.south west) rectangle ([yshift=0.45cm]current page.south east);
+			\draw[white!25, line width=1pt, rounded corners=8pt]
+			([xshift=1.5cm, yshift=1.2cm]current page.south west)
+			rectangle ([xshift=-1.5cm, yshift=-1.2cm]current page.north east);
+			\node[text=premiumgold, font=\fontsize{40}{40}\selectfont]
+			at ([yshift=1.5cm]current page.center) {\faGlobe};
+			\draw[premiumgold, line width=1.5pt]
+			([xshift=-3.5cm, yshift=0.55cm]current page.center) -- ([xshift=3.5cm, yshift=0.55cm]current page.center);
+			\node[text=white, font=\Large\bfseries, anchor=center]
+			at ([yshift=0.0cm]current page.center) {!`Hasta la Pr\'oxima Clase!};
+			\node[text=white, font=\normalsize\bfseries, anchor=center]
+			at ([yshift=-0.65cm]current page.center) {Clase 5 --- T\'ecnicas ISTQB en Automatizaci\'on};
+			\node[text=white!60, font=\small, anchor=center]
+			at ([yshift=-1.3cm]current page.center) {Automatizaci\'on Web con Java y Patr\'on Screenplay};
+			\node[text=premiumgold!80, font=\footnotesize, anchor=center]
+			at ([yshift=-1.9cm]current page.center) {Ingeniero de Automatizaci\'on --- Carlos Gamarra};
+			\draw[premiumgold, line width=1.5pt]
+			([xshift=-3.5cm, yshift=-2.35cm]current page.center) -- ([xshift=3.5cm, yshift=-2.35cm]current page.center);
+			\node[text=primaryorange!60, font=\scriptsize, anchor=center]
+			at ([yshift=-2.75cm]current page.center) {\faStar\ !`Nos vemos en la Clase 6! \faStar};
+		\end{tikzpicture}
+	\end{frame}
 \end{document}

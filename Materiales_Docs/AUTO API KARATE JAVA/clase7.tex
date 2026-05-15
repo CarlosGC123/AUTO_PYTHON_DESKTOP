@@ -1,0 +1,457 @@
+\documentclass[aspectratio=169]{beamer}
+\usetheme{Madrid}
+\usecolortheme{default}
+
+\definecolor{primaryteal}{RGB}{0,150,136}
+\definecolor{accentblue}{RGB}{21,101,192}
+\definecolor{warningorange}{RGB}{255,153,51}
+\definecolor{premiumgold}{RGB}{255,193,7}
+\definecolor{deepgray}{RGB}{52,58,64}
+\definecolor{lightgray}{RGB}{248,249,250}
+\definecolor{successgreen}{RGB}{40,167,69}
+\definecolor{dangerred}{RGB}{220,53,69}
+\definecolor{purplecolor}{RGB}{153,51,255}
+\definecolor{cyancolor}{RGB}{0,172,193}
+
+\setbeamercolor{structure}{fg=primaryteal}
+\setbeamercolor{frametitle}{bg=primaryteal,fg=white}
+\setbeamercolor{title}{fg=primaryteal}
+\setbeamercolor{author}{fg=deepgray}
+\setbeamercolor{institute}{fg=deepgray}
+\setbeamercolor{date}{fg=deepgray}
+\setbeamercolor{item}{fg=primaryteal}
+\setbeamercolor{enumerate item}{fg=primaryteal}
+
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric,arrows,positioning,shadows,decorations.pathmorphing,backgrounds,calc}
+\usepackage{fontawesome}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{multicol}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\usepackage{colortbl}
+\usepackage{eso-pic}
+\graphicspath{{../assets/images/}}
+
+\newtcolorbox{advantagebox}{colback=successgreen!10,colframe=successgreen,boxrule=1pt,arc=3pt,left=5pt,right=5pt,top=5pt,bottom=5pt}
+\newtcolorbox{disadvantagebox}{colback=dangerred!10,colframe=dangerred,boxrule=1pt,arc=3pt,left=5pt,right=5pt,top=5pt,bottom=5pt}
+\newtcolorbox{infobox}{colback=primaryteal!10,colframe=primaryteal,boxrule=1pt,arc=3pt,left=5pt,right=5pt,top=5pt,bottom=5pt}
+\newtcolorbox{warningbox}{colback=warningorange!10,colframe=warningorange,boxrule=1pt,arc=3pt,left=5pt,right=5pt,top=5pt,bottom=5pt}
+\newtcolorbox{keybox}{colback=premiumgold!15,colframe=premiumgold!80!black,boxrule=1pt,arc=3pt,left=5pt,right=5pt,top=5pt,bottom=5pt}
+
+\title[Auto API Karate Java]{CLASE 7 --- Reporting Avanzado: Karate HTML y Allure}
+\subtitle{\faGlobe\ Curso de Automatizaci\'on API con Karate y Java}
+\author[Carlos Gamarra]{Ingeniero de Automatizaci\'on\\{\large \textbf{Carlos Gamarra}}\inst{1}}
+
+\begin{document}
+\shorthandoff{"}
+\date{\faCalendar\ 18 de Julio del 2026}
+
+\begin{frame}[plain]
+\begin{tikzpicture}[remember picture,overlay]
+\fill[white] (current page.south west) rectangle (current page.north east);
+\fill[primaryteal!92!black]
+(current page.north west) -- ([xshift=10cm]current page.north west) --
+([xshift=5.5cm]current page.south west) -- (current page.south west) -- cycle;
+\fill[premiumgold]
+([xshift=10cm]current page.north west) -- ([xshift=10.5cm]current page.north west) --
+([xshift=6.0cm]current page.south west) -- ([xshift=5.5cm]current page.south west) -- cycle;
+\fill[accentblue!75]
+([xshift=10.5cm]current page.north west) -- ([xshift=11.0cm]current page.north west) --
+([xshift=6.5cm]current page.south west) -- ([xshift=6.0cm]current page.south west) -- cycle;
+\fill[deepgray!12] (current page.south west) rectangle ([yshift=1.0cm]current page.south east);
+\node[text=premiumgold, font=\scriptsize\bfseries\sffamily, anchor=west]
+at ([xshift=0.55cm, yshift=1.8cm]current page.west) {C\ L\ A\ S\ E};
+\node[text=white, font=\fontsize{90}{90}\selectfont\bfseries, anchor=west]
+at ([xshift=0.4cm, yshift=0.0cm]current page.west) {7};
+\draw[premiumgold!70, line width=1.5pt]
+([xshift=0.55cm, yshift=-1.5cm]current page.west) -- ([xshift=4.8cm, yshift=-1.5cm]current page.west);
+\node[text=white!55, font=\tiny\sffamily, anchor=west]
+at ([xshift=0.55cm, yshift=-1.9cm]current page.west) {\faGlobe\ AUTOMATIZACI\'ON API CON KARATE JAVA};
+\node[text=deepgray!50, font=\tiny\bfseries\sffamily, anchor=west]
+at ([xshift=11.8cm, yshift=2.5cm]current page.west) {CURSO DE AUTOMATIZACI\'ON API --- KARATE JAVA};
+\node[text=primaryteal!90!black, font=\large\bfseries, anchor=west, text width=7.5cm]
+at ([xshift=11.6cm, yshift=1.4cm]current page.west)
+{Reporting Avanzado\\ Karate HTML Report\\ Allure Framework};
+\draw[accentblue, line width=2pt]
+([xshift=11.6cm, yshift=0.3cm]current page.west) -- ([xshift=16.0cm, yshift=0.3cm]current page.west);
+\node[text=deepgray, font=\small, anchor=west]
+at ([xshift=11.6cm, yshift=-0.35cm]current page.west) {\faUser\ Carlos Gamarra};
+\node[text=deepgray!70, font=\scriptsize, anchor=west]
+at ([xshift=11.6cm, yshift=-0.95cm]current page.west) {Ingeniero de Automatizaci\'on};
+\node[text=deepgray!60, font=\scriptsize, anchor=west]
+at ([xshift=11.6cm, yshift=-1.5cm]current page.west) {\faCalendar\ 18 de Julio del 2026};
+\end{tikzpicture}
+\end{frame}
+
+\begin{frame}{Contenido}
+\tableofcontents
+\end{frame}
+
+\AtBeginSection[]{
+\begin{frame}{Contenido}
+\tableofcontents[currentsection, sectionstyle=show/shaded, subsectionstyle=show/show/shaded]
+\end{frame}
+}
+\AtBeginSubsection[]{
+\begin{frame}{Contenido}
+\footnotesize\tableofcontents[currentsection, sectionstyle=show/shaded, subsectionstyle=show/shaded/hide]
+\end{frame}
+}
+
+%% ===========================
+%% SECCIÓN 7.1
+%% ===========================
+\section{\texorpdfstring{\faTable}{} 7.1 Karate HTML Report Nativo}
+\subsection{\texorpdfstring{\faTable}{} 7.1.1 Estructura y Navegaci\'on del Reporte}
+
+\begin{frame}{\faTable\ Karate HTML Report: Estructura (I/II)}
+\vspace{-0.4em}
+\begin{infobox}
+\small\textbf{\faInfoCircle\ Reporte Nativo:} Karate genera un reporte HTML completo despu\'es de cada ejecuci\'on en \texttt{target/karate-reports/}. No requiere configuraci\'on adicional. Incluye timeline, tags dashboard y detalles de cada step.
+\end{infobox}
+\begin{columns}
+\column{0.5\textwidth}
+\begin{keybox}
+\footnotesize
+\textbf{Archivos generados:}\\[2pt]
+\texttt{target/karate-reports/}\\[-1pt]
+\texttt{\ karate-summary.html\ \ \ \faStar}\\[-1pt]
+\texttt{\ karate-timeline.html}\\[-1pt]
+\texttt{\ features/}\\[-1pt]
+\texttt{\ \ usuarios.crear-usuario.html}\\[-1pt]
+\texttt{\ \ pagos.crear-pago.html}\\[-1pt]
+\texttt{\ karate.log\ (log completo)}\\[2pt]
+\textbf{Secciones del summary:}\\[1pt]
+\textcolor{accentblue}{\faArrowRight}\ Total tests, passed, failed, skipped\\[1pt]
+\textcolor{accentblue}{\faArrowRight}\ Dashboard de tags\\[1pt]
+\textcolor{accentblue}{\faArrowRight}\ Tiempo de ejecuci\'on por feature\\[1pt]
+\textcolor{accentblue}{\faArrowRight}\ Links a cada feature report
+\end{keybox}
+\column{0.5\textwidth}
+\begin{keybox}
+\footnotesize
+\textbf{Secciones del feature report:}\\[2pt]
+\textcolor{accentblue}{\faArrowRight}\ Lista de Scenarios (passed/failed)\\[1pt]
+\textcolor{accentblue}{\faArrowRight}\ Cada step expandible con request/response\\[1pt]
+\textcolor{accentblue}{\faArrowRight}\ Headers, body, status code completos\\[1pt]
+\textcolor{accentblue}{\faArrowRight}\ Variables en cada punto del test\\[2pt]
+\textbf{Timeline:} muestra ejecuci\'on paralela\\[1pt]
+\textcolor{accentblue}{\faArrowRight}\ Threads utilizados\\[1pt]
+\textcolor{accentblue}{\faArrowRight}\ Duraci\'on de cada Scenario\\[1pt]
+\textcolor{accentblue}{\faArrowRight}\ Solapamiento en ejecuci\'on paralela
+\end{keybox}
+\end{columns}
+\end{frame}
+
+\subsection{\texorpdfstring{\faTable}{} 7.1.2 Ejecuci\'on Paralela y Tags Dashboard}
+
+\begin{frame}{\faTable\ Ejecuci\'on Paralela y Tags Dashboard (II/II)}
+\vspace{-0.4em}
+\begin{infobox}
+\small\textbf{\faInfoCircle\ Ejecuci\'on Paralela:} Karate soporta ejecuci\'on paralela de features con \texttt{Runner.path().parallel(n)}. El reporte nativo muestra el timeline de todos los threads autom\'aticamente.
+\end{infobox}
+\begin{columns}
+\column{0.52\textwidth}
+\begin{keybox}
+\footnotesize
+\textbf{KarateRunner.java paralelo:}\\[1pt]
+\texttt{@Test}\\[-1pt]
+\texttt{public void testAll() \{}\\[-1pt]
+\texttt{\ Results results = Runner}\\[-1pt]
+\texttt{\ \ .path("classpath:features")}\\[-1pt]
+\texttt{\ \ .tags("@regression")}\\[-1pt]
+\texttt{\ \ .parallel(4);}\\[1pt]
+\texttt{\ generateAllureReport();}\\[1pt]
+\texttt{\ assertEquals(0,}\\[-1pt]
+\texttt{\ \ results.getFailCount(),}\\[-1pt]
+\texttt{\ \ results.getErrorMessages());}\\[-1pt]
+\texttt{\}}
+\end{keybox}
+\column{0.48\textwidth}
+\begin{keybox}
+\footnotesize
+\textbf{Tags Dashboard en el reporte:}\\[2pt]
+Muestra por tag:\\[1pt]
+\textcolor{accentblue}{\faArrowRight}\ Total scenarios etiquetados\\[1pt]
+\textcolor{accentblue}{\faArrowRight}\ Passed / Failed / Skipped por tag\\[1pt]
+\textcolor{accentblue}{\faArrowRight}\ Click en tag filtra los scenarios\\[2pt]
+\textbf{\'Util para:}\\[1pt]
+\textcolor{successgreen}{\faCheck}\ Ver estado de \texttt{@smoke} en segundos\\[1pt]
+\textcolor{successgreen}{\faCheck}\ Identificar qu\'e features cr\'iticos fallan\\[1pt]
+\textcolor{successgreen}{\faCheck}\ Medir cobertura por \'area funcional
+\end{keybox}
+\end{columns}
+\end{frame}
+
+%% ===========================
+%% SECCIÓN 7.2
+%% ===========================
+\section{\texorpdfstring{\faBarChart}{} 7.2 Allure Framework con Karate}
+\subsection{\texorpdfstring{\faBarChart}{} 7.2.1 Integraci\'on y Configuraci\'on}
+
+\begin{frame}{\faBarChart\ Allure + Karate: Configuraci\'on (I/II)}
+\vspace{-0.4em}
+\begin{infobox}
+\small\textbf{\faInfoCircle\ Allure:} Reportes interactivos con historial de ejecuciones, gr\'aficos de tendencia y an\'alisis de defectos. Requiere el plugin de Maven y la dependencia Allure-Karate.
+\end{infobox}
+\begin{columns}
+\column{0.52\textwidth}
+\begin{keybox}
+\footnotesize
+\textbf{pom.xml --- dependencia Allure:}\\[1pt]
+\texttt{<dependency>}\\[-1pt]
+\texttt{\ <groupId>io.qameta.allure}\\[-1pt]
+\texttt{\ </groupId>}\\[-1pt]
+\texttt{\ <artifactId>allure-karate}\\[-1pt]
+\texttt{\ </artifactId>}\\[-1pt]
+\texttt{\ <version>2.24.0</version>}\\[-1pt]
+\texttt{\ <scope>test</scope>}\\[-1pt]
+\texttt{</dependency>}\\[2pt]
+\textbf{Plugin Maven Allure:}\\[1pt]
+\texttt{<plugin>}\\[-1pt]
+\texttt{\ <groupId>io.qameta.allure}\\[-1pt]
+\texttt{\ </groupId>}\\[-1pt]
+\texttt{\ <artifactId>}\\[-1pt]
+\texttt{\ \ allure-maven</artifactId>}\\[-1pt]
+\texttt{\ <version>2.12.0</version>}\\[-1pt]
+\texttt{</plugin>}
+\end{keybox}
+\column{0.48\textwidth}
+\begin{keybox}
+\footnotesize
+\textbf{Generar reporte Allure:}\\[2pt]
+\texttt{\# Ejecutar tests:}\\[-1pt]
+\texttt{mvn test}\\[2pt]
+\texttt{\# Generar HTML Allure:}\\[-1pt]
+\texttt{mvn allure:report}\\[2pt]
+\texttt{\# Abrir en browser:}\\[-1pt]
+\texttt{mvn allure:serve}\\[2pt]
+\textbf{Archivos generados:}\\[1pt]
+\texttt{target/}\\[-1pt]
+\texttt{\ allure-results/\ (JSON raw)}\\[-1pt]
+\texttt{\ site/allure-maven-plugin/}\\[-1pt]
+\texttt{\ \ (HTML final)}\\[2pt]
+\textcolor{warningorange}{\faWarning}\ Conservar \texttt{allure-results/history/}\\para gr\'aficos de tendencia.
+\end{keybox}
+\end{columns}
+\end{frame}
+
+\subsection{\texorpdfstring{\faBarChart}{} 7.2.2 An\'alisis del Reporte Allure}
+
+\begin{frame}{\faBarChart\ An\'alisis del Reporte Allure (II/II)}
+\vspace{-0.4em}
+\begin{infobox}
+\small\textbf{\faInfoCircle\ Allure Sections:} El reporte Allure organiza los resultados en secciones que facilitan el an\'alisis de calidad y la comunicaci\'on con el equipo.
+\end{infobox}
+\begin{columns}
+\column{0.5\textwidth}
+\begin{keybox}
+\footnotesize
+\textbf{Secciones principales de Allure:}\\[2pt]
+\textbf{Overview:} resumen ejecutivo\\[1pt]
+\textcolor{accentblue}{\faArrowRight}\ Total tests, passed/failed/broken\\[1pt]
+\textcolor{accentblue}{\faArrowRight}\ Donut chart de resultados\\[2pt]
+\textbf{Suites:} jerarqu\'ia por Feature/Scenario\\[1pt]
+\textcolor{accentblue}{\faArrowRight}\ Steps expandibles con attachments\\[2pt]
+\textbf{Behaviors:} stories agrupadas por Epic/Story\\[1pt]
+\textcolor{accentblue}{\faArrowRight}\ Trazabilidad al requerimiento\\[2pt]
+\textbf{Timeline:} distribuci\'on temporal de tests
+\end{keybox}
+\column{0.5\textwidth}
+\begin{keybox}
+\footnotesize
+\textbf{Gr\'aficos de tendencia (historial):}\\[2pt]
+\textcolor{accentblue}{\faArrowRight}\ Trend chart: pasadas vs. fallidas por build\\[1pt]
+\textcolor{accentblue}{\faArrowRight}\ Duration trend: tiempo por ejecuci\'on\\[1pt]
+\textcolor{accentblue}{\faArrowRight}\ Retries: tests inestables (flaky)\\[2pt]
+\textbf{Categories:} clasificar defectos\\[1pt]
+\textcolor{accentblue}{\faArrowRight}\ Product defects (assert fall\'o)\\[1pt]
+\textcolor{accentblue}{\faArrowRight}\ Test defects (NullPointerException)\\[1pt]
+\textcolor{accentblue}{\faArrowRight}\ Broken tests (timeouts, conexi\'on)
+\end{keybox}
+\end{columns}
+\end{frame}
+
+%% ===========================
+%% SECCIÓN 7.3
+%% ===========================
+\section{\texorpdfstring{\faSearch}{} 7.3 M\'etricas de Cobertura API}
+\subsection{\texorpdfstring{\faSearch}{} 7.3.1 An\'alisis de Fallos y KPIs}
+
+\begin{frame}{\faSearch\ M\'etricas y An\'alisis de Fallos}
+\vspace{-0.4em}
+\begin{infobox}
+\small\textbf{\faInfoCircle\ M\'etricas API:} Adem\'as del pass/fail rate, las pruebas API generan m\'etricas \'utiles: cobertura de endpoints, distribuci\'on de status codes esperados y tiempo de respuesta.
+\end{infobox}
+\begin{columns}
+\column{0.5\textwidth}
+\begin{keybox}
+\footnotesize
+\textbf{KPIs de la suite API:}\\[2pt]
+\textbf{Cobertura de endpoints:}\\[1pt]
+\textcolor{accentblue}{\faArrowRight}\ \% endpoints con al menos 1 test\\[1pt]
+\textcolor{accentblue}{\faArrowRight}\ \% endpoints con test de error (4xx)\\[2pt]
+\textbf{Distribuci\'on de casos:}\\[1pt]
+\textcolor{accentblue}{\faArrowRight}\ Tests positivos (2xx) vs negativos (4xx/5xx)\\[1pt]
+\textcolor{accentblue}{\faArrowRight}\ Meta ISTQB: $\geq$ 30\% casos negativos\\[2pt]
+\textbf{Tiempo de respuesta:}\\[1pt]
+\textcolor{accentblue}{\faArrowRight}\ \texttt{And responseTime < 2000} (ms)\\[1pt]
+\textcolor{accentblue}{\faArrowRight}\ Detectar degradaci\'on en el tiempo
+\end{keybox}
+\column{0.5\textwidth}
+\begin{keybox}
+\footnotesize
+\textbf{Validar tiempo de respuesta en Karate:}\\[1pt]
+\texttt{Scenario: SLA de respuesta}\\[-1pt]
+\texttt{\ Given url baseUrl}\\[-1pt]
+\texttt{\ And path '/api/v1/usuarios'}\\[-1pt]
+\texttt{\ When method GET}\\[-1pt]
+\texttt{\ Then status 200}\\[-1pt]
+\texttt{\ And responseTime < 2000}\\[2pt]
+\textbf{An\'alisis de fallos en Allure:}\\[1pt]
+\textcolor{accentblue}{\faArrowRight}\ Inspeccionar el request/response del fallo\\[1pt]
+\textcolor{accentblue}{\faArrowRight}\ Verificar si es \texttt{Product defect} o \texttt{Broken}\\[1pt]
+\textcolor{accentblue}{\faArrowRight}\ Revisar el \texttt{karate.log} para traza completa\\[2pt]
+\textcolor{successgreen}{\faCheckCircle}\ \textbf{Recomendaci\'on:} reportar \texttt{responseTime}\\por endpoint como SLA en el pipeline CI.
+\end{keybox}
+\end{columns}
+\end{frame}
+
+%% ===========================
+%% SECCIÓN 7.4 LECCIONES
+%% ===========================
+%%  ===========================
+%% SECCIÓN 7.4
+%% ===========================
+\section{\texorpdfstring{\faStar}{} 7.4 Resumen de la Clase 7}
+
+\begin{frame}{\faStar\ S\'intesis: Lo Esencial de la Clase 7}
+\begin{columns}
+\column{0.5\textwidth}
+\begin{advantagebox}
+\textbf{\faRocket\ Conceptos Aprendidos}
+\begin{itemize}[label=\textcolor{successgreen}{\faCheck}, leftmargin=*]
+\item Karate HTML Report nativo: cada step muestra request/response
+\item Ejecuci\'on paralela: \texttt{Runner.path().parallel(N)} acelera la suite
+\item Allure + Karate: historial, categories y trend chart por sprint
+\item KPIs API: cobertura de endpoints, \% negativos, \texttt{responseTime}
+\end{itemize}
+\end{advantagebox}
+\begin{warningbox}
+\textbf{\faExclamationTriangle\ Tareas para Casa}
+\begin{itemize}[label=\textcolor{warningorange}{\faBullseye}, leftmargin=*]
+\item Configurar Allure en el proyecto y ejecutar suite en paralelo
+\item Analizar el trend chart e identificar un flaky test
+\end{itemize}
+\end{warningbox}
+\column{0.5\textwidth}
+\begin{infobox}
+\textbf{\faDownload\ Elementos Clave}
+\begin{itemize}[label=\textcolor{primaryteal}{\faArrowRight}, leftmargin=*]
+\item \texttt{target/karate-reports/karate-summary.html} --- siempre disponible
+\item \texttt{Runner.parallel(4)} --- features independientes en paralelo
+\item Dependencia \texttt{allure-karate} en \texttt{pom.xml}
+\item \texttt{And responseTime < 2000} --- SLA en ms
+\end{itemize}
+\end{infobox}
+\begin{keybox}
+\textbf{\faArrowRight\ Pr\'oxima Clase}
+\begin{itemize}[label=\textcolor{premiumgold!80!black}{\faStar}, leftmargin=*]
+\item \textbf{Clase 8}: Proyecto Final y Pipeline CI/CD
+\item Suite completa, Jenkins y GitHub Actions para Karate
+\end{itemize}
+\end{keybox}
+\end{columns}
+\end{frame}
+
+\begin{frame}{\faGraduationCap\ Puntos Clave de la Clase 7}
+\begin{center}
+\begin{tikzpicture}[scale=1.1]
+\draw[fill=accentblue!20, rounded corners=4pt] (0,3.2) rectangle (5.8,5.5);
+\node[font=\scriptsize\bfseries, text=accentblue!80!black] at (2.9,5.25) {\faTag\ Conceptos Fundamentales};
+\node[font=\scriptsize, align=left, text width=5.3cm] at (2.9,4.25) {
+\textbullet\ HTML Report: reporte nativo; cada step con request/response completo\\
+\textbullet\ Timeline: visualiza ejecuci\'on paralela por threads\\
+\textbullet\ Tags Dashboard: filtra smoke vs regression en el reporte\\
+\textbullet\ Fallo en CI: \texttt{getFailCount() > 0} lanza excepci\'on JUnit
+};
+\draw[fill=primaryteal!20, rounded corners=4pt] (6.1,3.2) rectangle (11.9,5.5);
+\node[font=\scriptsize\bfseries, text=primaryteal] at (9.0,5.25) {\faTag\ Allure y KPIs API};
+\node[font=\scriptsize, align=left, text width=5.3cm] at (9.0,4.25) {
+\textbullet\ \texttt{allure-karate} dependencia; \texttt{mvn allure:report}\\
+\textbullet\ Conservar \texttt{history/} para gr\'aficos de tendencia\\
+\textbullet\ Categories: Product defect vs Broken test\\
+\textbullet\ \texttt{And responseTime < 2000} --- SLA validado en el test
+};
+\draw[fill=premiumgold!25, rounded corners=4pt] (1.5,1.2) rectangle (10.4,2.9);
+\node[font=\scriptsize\bfseries] at (5.95,2.65) {\faLightbulbO\ Reporte = evidencia de calidad para stakeholders y CI/CD};
+\node[font=\scriptsize, align=center] at (5.95,2.15) {Karate HTML + Allure + SLA assertions = framework de reporting enterprise-ready};
+\node[font=\scriptsize] at (5.95,1.65) {\faArrowRight\ Clase 8: Proyecto Final --- suite completa y pipeline CI/CD};
+\end{tikzpicture}
+\end{center}
+\vspace{0.2cm}
+\begin{center}
+\colorbox{primaryteal!15}{\textbf{\faRocket\ \textexclamdown Reporting dominado! Clase 8: proyecto final y CI/CD}}
+\end{center}
+\end{frame}
+
+\begin{frame}{\faBookmark\ Lecciones Aprendidas}
+\begin{infobox}
+\textbf{\faStar\ En esta clase aprendimos:}
+\vspace{0.1cm}
+\begin{columns}
+\column{0.5\textwidth}
+\begin{itemize}[label=\textcolor{primaryteal}{\faCheckCircle}, leftmargin=*]
+\item \textbf{Reporte nativo:} \texttt{target/karate-reports/karate-summary.html}
+\item \textbf{Feature report:} cada step con request/response y headers
+\item \textbf{Timeline:} visualiza ejecuci\'on paralela por threads
+\item \textbf{Paralelo:} \texttt{Runner.path().parallel(4)} para features independientes
+\item \textbf{Tags Dashboard:} filtra smoke vs regression en el reporte
+\end{itemize}
+\column{0.5\textwidth}
+\begin{itemize}[label=\textcolor{primaryteal}{\faCheckCircle}, leftmargin=*]
+\item \textbf{Allure:} dependencia \texttt{allure-karate}; \texttt{mvn allure:report}
+\item \textbf{Historial:} conservar \texttt{history/} para trend chart
+\item \textbf{Categories:} distinguir Product defect vs Broken test
+\item \textbf{KPIs:} cobertura endpoints, \% negativos, \texttt{responseTime}
+\item \textbf{Flaky tests:} Allure Retries chart identifica inestabilidad
+\end{itemize}
+\end{columns}
+\end{infobox}
+\end{frame}
+
+\begin{frame}[plain]
+\begin{tikzpicture}[remember picture,overlay]
+\fill[deepgray!95!black] (current page.south west) rectangle (current page.north east);
+\fill[premiumgold] (current page.north west) rectangle ([yshift=-0.45cm]current page.north east);
+\fill[primaryteal!80] (current page.south west) rectangle ([yshift=0.45cm]current page.south east);
+\draw[white!25, line width=1pt, rounded corners=8pt]
+([xshift=1.5cm, yshift=1.2cm]current page.south west)
+rectangle ([xshift=-1.5cm, yshift=-1.2cm]current page.north east);
+\node[text=premiumgold, font=\fontsize{40}{40}\selectfont]
+at ([yshift=1.5cm]current page.center) {\faGlobe};
+\draw[premiumgold, line width=1.5pt]
+([xshift=-3.5cm, yshift=0.55cm]current page.center) -- ([xshift=3.5cm, yshift=0.55cm]current page.center);
+\node[text=white, font=\Large\bfseries, anchor=center]
+at ([yshift=0.0cm]current page.center) {!`Hasta la Pr\'oxima Clase!};
+\node[text=white, font=\normalsize\bfseries, anchor=center]
+at ([yshift=-0.65cm]current page.center) {Clase 7 --- Reporting Avanzado: Karate HTML y Allure};
+\node[text=white!60, font=\small, anchor=center]
+at ([yshift=-1.3cm]current page.center) {Automatizaci\'on API con Karate y Java};
+\node[text=premiumgold!80, font=\footnotesize, anchor=center]
+at ([yshift=-1.9cm]current page.center) {Ingeniero de Automatizaci\'on --- Carlos Gamarra};
+\draw[premiumgold, line width=1.5pt]
+([xshift=-3.5cm, yshift=-2.35cm]current page.center) -- ([xshift=3.5cm, yshift=-2.35cm]current page.center);
+\node[text=primaryteal!60, font=\scriptsize, anchor=center]
+at ([yshift=-2.75cm]current page.center) {\faStar\ !`Nos vemos en la Clase 8! \faStar};
+\end{tikzpicture}
+\end{frame}
+
+\end{document}

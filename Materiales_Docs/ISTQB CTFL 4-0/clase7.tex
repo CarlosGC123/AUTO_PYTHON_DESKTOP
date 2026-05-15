@@ -1,0 +1,659 @@
+\documentclass[aspectratio=169]{beamer}
+
+\usetheme{Madrid}
+\usecolortheme{default}
+
+\definecolor{primaryblue}{RGB}{0,102,204}
+\definecolor{accentgreen}{RGB}{0,153,102}
+\definecolor{warningorange}{RGB}{255,153,51}
+\definecolor{premiumgold}{RGB}{255,193,7}
+\definecolor{deepgray}{RGB}{52,58,64}
+\definecolor{lightgray}{RGB}{248,249,250}
+\definecolor{successgreen}{RGB}{40,167,69}
+\definecolor{dangerred}{RGB}{220,53,69}
+
+\setbeamercolor{structure}{fg=primaryblue}
+\setbeamercolor{frametitle}{bg=primaryblue,fg=white}
+\setbeamercolor{title}{fg=primaryblue}
+\setbeamercolor{item}{fg=primaryblue}
+
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric,arrows,positioning,backgrounds}
+\usepackage{fontawesome}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{multicol}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins}
+
+\newtcolorbox{advantagebox}{colback=successgreen!10,colframe=successgreen,boxrule=1pt,arc=3pt,left=4pt,right=4pt,top=4pt,bottom=4pt}
+\newtcolorbox{disadvantagebox}{colback=dangerred!10,colframe=dangerred,boxrule=1pt,arc=3pt,left=4pt,right=4pt,top=4pt,bottom=4pt}
+\newtcolorbox{infobox}{colback=primaryblue!10,colframe=primaryblue,boxrule=1pt,arc=3pt,left=4pt,right=4pt,top=4pt,bottom=4pt}
+\newtcolorbox{warningbox}{colback=warningorange!10,colframe=warningorange,boxrule=1pt,arc=3pt,left=4pt,right=4pt,top=4pt,bottom=4pt}
+\newtcolorbox{goldbox}{colback=premiumgold!15,colframe=premiumgold,boxrule=1pt,arc=3pt,left=4pt,right=4pt,top=4pt,bottom=4pt}
+
+\title[ISTQB CTFL 4.0]{CLASE 7 -- Gestión de la Prueba (Parte I)}
+\subtitle{\faGraduationCap\ Curso Preparatorio ISTQB\textregistered\ CTFL v4.0}
+\author[Instructor]{{\large \textbf{Curso ISTQB CTFL 4.0}}}
+\institute[ISTQB]{Probador Certificado de Nivel Básico -- ISTQB\textregistered\ v4.0}
+\date{\faCalendar\ 2026}
+
+\begin{document}
+
+\begin{frame}[plain]
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[primaryblue] (current page.south west) rectangle (current page.north east);
+  \fill[accentgreen!80] (current page.south west) rectangle ([yshift=2cm]current page.south east);
+  \fill[premiumgold!60] (current page.south west) rectangle ([yshift=1cm]current page.south east);
+  \foreach \i in {0,0.5,...,17}{
+    \draw[white,opacity=0.08,line width=1pt] (\i,0) -- (\i,10);
+  }
+  \node[anchor=center,text=white] at ([yshift=0.8cm]current page.center){
+    \begin{minipage}{0.92\textwidth}\centering
+      {\Huge\bfseries CLASE 7}\\[0.4cm]
+      {\LARGE Gestión de la Prueba -- Parte I}\\[0.3cm]
+      {\large Planificación, Estimación, Riesgo y Estrategia}\\[0.5cm]
+      {\large\faBook\ Cap. 5: Plan de Prueba · Estimación · Riesgo · Pirámide · Cuadrantes}\\[0.3cm]
+      {\large\faCalendar\ 2026 \quad \faClockO\ 2 Horas}
+    \end{minipage}
+  };
+\end{tikzpicture}
+\end{frame}
+
+\begin{frame}{\faList\ Contenido de la Clase 7}
+\begin{columns}
+\column{0.5\textwidth}
+\textbf{\faBookmark\ Bloque 1 -- Planificación}
+\begin{itemize}
+  \item[\faCircle] 5.1.1 Plan de Prueba (estructura y propósito)
+  \item[\faCircle] 5.1.2 Contribución a la planificación
+  \item[\faCircle] 5.1.3 Criterios de entrada y salida
+  \item[\faCircle] 5.1.4 Técnicas de estimación
+  \item[\faCircle] 5.1.5 Priorización de casos de prueba
+  \item[\faCircle] 5.1.6 Pirámide de prueba
+  \item[\faCircle] 5.1.7 Cuadrantes de prueba
+\end{itemize}
+\column{0.5\textwidth}
+\textbf{\faBookmark\ Bloque 2 -- Gestión del Riesgo}
+\begin{itemize}
+  \item[\faCircle] 5.2.1 Riesgo y nivel de riesgo
+  \item[\faCircle] 5.2.2 Riesgos de producto vs proyecto
+  \item[\faCircle] 5.2.3 Análisis del riesgo de producto
+  \item[\faCircle] 5.2.4 Control del riesgo de producto
+\end{itemize}
+\vspace{0.3cm}
+\begin{goldbox}
+\textbf{\faStar\ OA del examen:}\\
+FL-5.1.1 a FL-5.1.7 (K1/K2/K3)\\
+FL-5.2.1 a FL-5.2.4 (K1/K2)
+\end{goldbox}
+\end{columns}
+\end{frame}
+
+%% ============================================================
+%% SECCIÓN 5.1: PLANIFICACIÓN
+%% ============================================================
+\section{\faCalendar\ Cap. 5.1 -- Planificación de la Prueba}
+
+\begin{frame}{\faCalendar\ 5.1.1 -- El Plan de Prueba (K2)}
+\begin{goldbox}
+\textbf{\faStar\ FL-5.1.1 (K2):} Dar ejemplos del contenido de un plan de prueba.
+\end{goldbox}
+\vspace{0.2cm}
+\begin{infobox}
+\textbf{Plan de Prueba:} documento que describe los medios y el calendario para alcanzar los objetivos de prueba. Referencia: \textbf{ISO/IEC/IEEE 29119-3}.
+\end{infobox}
+\vspace{0.1cm}
+\begin{columns}
+\column{0.5\textwidth}
+\textbf{Propósitos del plan de prueba:}
+\begin{itemize}
+  \item[\faCheck] Documenta los medios y el \textbf{calendario}
+  \item[\faCheck] Asegura el cumplimiento de los \textbf{criterios de salida}
+  \item[\faCheck] Medio de \textbf{comunicación} con el equipo
+  \item[\faCheck] Demuestra conformidad con la \textbf{política de prueba}
+\end{itemize}
+\column{0.5\textwidth}
+\textbf{Contenido típico:}
+\begin{itemize}
+  \item[\faFileText] Contexto de la prueba (alcance, objetivos)
+  \item[\faExclamationCircle] Supuestos y restricciones
+  \item[\faUsers] Implicados y comunicación
+  \item[\faShield] Registro de riesgos
+  \item[\faRoad] Enfoque de prueba
+  \item[\faDollar] Presupuesto y calendario
+\end{itemize}
+\end{columns}
+\end{frame}
+
+\begin{frame}{\faTasks\ 5.1.2 -- Contribución a la Planificación (K1)}
+\begin{goldbox}
+\textbf{\faStar\ FL-5.1.2 (K1):} Recordar las contribuciones de la prueba a la planificación de iteración y release.
+\end{goldbox}
+\vspace{0.2cm}
+\begin{columns}
+\column{0.5\textwidth}
+\begin{infobox}
+\textbf{\faRocket\ Planificación de Release:}
+\begin{itemize}
+  \item Análisis del backlog y las historias de usuario
+  \item Análisis inicial de \textbf{riesgos}
+  \item Estimación del \textbf{esfuerzo de prueba}
+  \item Definición del \textbf{enfoque de prueba}
+  \item Identificación de requisitos del \textbf{entorno de prueba}
+\end{itemize}
+\end{infobox}
+\column{0.5\textwidth}
+\begin{warningbox}
+\textbf{\faCogs\ Planificación de Iteración:}
+\begin{itemize}
+  \item Análisis detallado de \textbf{riesgo}
+  \item Verificar si los elementos son \textbf{comprobables}
+  \item Desglose de la historia en \textbf{tareas de prueba}
+  \item Estimación del esfuerzo de prueba
+  \item Aspectos \textbf{funcionales y no funcionales}
+\end{itemize}
+\end{warningbox}
+\end{columns}
+\end{frame}
+
+\begin{frame}{\faDoorOpen\ 5.1.3 -- Criterios de Entrada y Salida (K2)}
+\begin{goldbox}
+\textbf{\faStar\ FL-5.1.3 (K2):} Explicar los criterios de entrada y salida.
+\end{goldbox}
+\vspace{0.2cm}
+\begin{columns}
+\column{0.5\textwidth}
+\begin{advantagebox}
+\textbf{\faSignIn\ Criterios de ENTRADA} (DoR en Ágil):
+\begin{itemize}
+  \item Disponibilidad de entorno y herramientas
+  \item Testware listo: código, datos, documentos
+  \item Nivel de calidad inicial: \textit{smoke tests} pasaron
+  \item Recursos (probadores, tiempo) disponibles
+\end{itemize}
+\end{advantagebox}
+\column{0.5\textwidth}
+\begin{warningbox}
+\textbf{\faSignOut\ Criterios de SALIDA} (DoD en Ágil):
+\begin{itemize}
+  \item \textbf{Medidas de completitud:} cobertura lograda, defectos sin resolver, densidad de defectos, casos fallidos
+  \item \textbf{Criterios de compleción:} pruebas ejecutadas, análisis estático realizado, defectos notificados, regresión automatizada
+\end{itemize}
+\end{warningbox}
+\end{columns}
+\vspace{0.2cm}
+\begin{goldbox}
+\footnotesize\textbf{\faStar\ En Ágil:}\\
+Criterios de entrada = \textbf{Definición de Preparado (DoR)}\\
+Criterios de salida = \textbf{Definición de Hecho (DoD)}
+\end{goldbox}
+\end{frame}
+
+\begin{frame}{\faRuler\ 5.1.4 -- Técnicas de Estimación (K3) -- Parte 1}
+\begin{goldbox}
+\textbf{\faStar\ FL-5.1.4 (K3):} Aplicar las técnicas de estimación del esfuerzo de prueba.
+\end{goldbox}
+\vspace{0.2cm}
+\begin{columns}
+\column{0.5\textwidth}
+\begin{infobox}
+\textbf{\faChartBar\ Técnica 1 -- Proporciones:}\\[0.1cm]
+\footnotesize Usar ratios de proyectos anteriores.\\[0.1cm]
+\textbf{Ejemplo:} Ratio histórico 3:2 (dev:prueba). Si el desarrollo requiere 600 días, la prueba requiere \textbf{400 días}.\\[0.1cm]
+Ventaja: simple. Desventaja: depende de datos históricos confiables.
+\end{infobox}
+\vspace{0.2cm}
+\begin{warningbox}
+\textbf{\faLineChart\ Técnica 2 -- Extrapolación:}\\[0.1cm]
+\footnotesize Medir el esfuerzo real de forma temprana y extrapolar con un modelo matemático.\\[0.1cm]
+\textbf{Ideal para} CVDS iterativos: promedio de las últimas 3 iteraciones.\\
+\textbf{Ejemplo:} iteraciones con 12, 15, 9 días de prueba → promedio = \textbf{12 días/iteración}
+\end{warningbox}
+\column{0.5\textwidth}
+\begin{advantagebox}
+\textbf{\faUsers\ Técnica 3 -- Delphi Banda Ancha:}\\[0.1cm]
+\footnotesize Proceso de consenso de expertos:
+\begin{enumerate}
+  \item Expertos estiman de forma \textbf{aislada}
+  \item Moderador recoge estimaciones
+  \item Se discuten las desviaciones
+  \item Vuelven a estimar de forma aislada
+  \item Se repite hasta \textbf{consenso}
+\end{enumerate}
+\textbf{Variante Ágil:} Planning Poker (cartas con números de Fibonacci)
+\end{advantagebox}
+\end{columns}
+\end{frame}
+
+\begin{frame}{\faRuler\ 5.1.4 -- Técnica de Tres Puntos (K3) -- Parte 2}
+\begin{goldbox}
+\textbf{\faStar\ Técnica 4 -- Tres Puntos (Three-Point Estimation):}
+\end{goldbox}
+\vspace{0.2cm}
+\begin{infobox}
+Para cada estimación se definen \textbf{tres valores:}\\[0.2cm]
+\begin{itemize}
+  \item $a$ = estimación \textbf{optimista} (todo sale bien)
+  \item $m$ = estimación \textbf{más probable} (condiciones normales)
+  \item $b$ = estimación \textbf{pesimista} (todo sale mal)
+\end{itemize}
+\end{infobox}
+\vspace{0.3cm}
+\begin{columns}
+\column{0.5\textwidth}
+\begin{advantagebox}
+\textbf{Fórmulas:}\\[0.2cm]
+\textbf{Estimación esperada (E):}\\
+$E = \dfrac{a + 4m + b}{6}$\\[0.3cm]
+\textbf{Desviación estándar (SD):}\\
+$SD = \dfrac{b - a}{6}$
+\end{advantagebox}
+\column{0.5\textwidth}
+\begin{warningbox}
+\textbf{Ejemplo:}\\[0.1cm]
+$a = 6$ horas, $m = 9$ horas, $b = 18$ horas\\[0.2cm]
+$E = \dfrac{6 + 4(9) + 18}{6} = \dfrac{60}{6} = \mathbf{10}$ horas\\[0.2cm]
+$SD = \dfrac{18 - 6}{6} = \dfrac{12}{6} = \mathbf{2}$ horas\\[0.2cm]
+\textbf{Resultado:} $E = 10 \pm 2$ horas
+\end{warningbox}
+\end{columns}
+\end{frame}
+
+\begin{frame}{\faSort\ 5.1.5 -- Priorización de Casos de Prueba (K3)}
+\begin{goldbox}
+\textbf{\faStar\ FL-5.1.5 (K3):} Aplicar las técnicas de priorización de casos de prueba.
+\end{goldbox}
+\vspace{0.2cm}
+\begin{columns}
+\column{0.33\textwidth}
+\begin{infobox}
+\textbf{\faShieldAlt\ Basada en Riesgo:}\\[0.1cm]
+\footnotesize Ejecutar primero los casos de prueba que cubren los \textbf{riesgos más importantes}. Mayor nivel de riesgo = mayor prioridad.\\[0.1cm]
+\textbf{Ventaja:} asegura que los defectos más críticos se detecten pronto.
+\end{infobox}
+\column{0.33\textwidth}
+\begin{warningbox}
+\textbf{\faChartPie\ Basada en Cobertura:}\\[0.1cm]
+\footnotesize Ejecutar primero los casos que logran \textbf{mayor cobertura} con menos esfuerzo, o los que añaden más \textbf{cobertura adicional}.\\[0.1cm]
+\textbf{Variante:} cobertura adicional (cada nuevo caso prueba algo no cubierto antes).
+\end{warningbox}
+\column{0.33\textwidth}
+\begin{advantagebox}
+\textbf{\faStar\ Basada en Requisitos:}\\[0.1cm]
+\footnotesize Los casos que cubren los \textbf{requisitos más importantes} (según implicados) se ejecutan primero.\\[0.1cm]
+\textbf{Condiciones:} considerar dependencias entre casos y disponibilidad de recursos.
+\end{advantagebox}
+\end{columns}
+\end{frame}
+
+\begin{frame}{\faPyramid\ 5.1.6 -- Pirámide de Prueba (K1)}
+\begin{goldbox}
+\textbf{\faStar\ FL-5.1.6 (K1):} Recordar los niveles de la pirámide de prueba. Modelo de Mike Cohn (2009).
+\end{goldbox}
+\vspace{0.2cm}
+\begin{columns}
+\column{0.5\textwidth}
+\begin{tikzpicture}[scale=0.85]
+  \draw[fill=dangerred!20,draw=dangerred,thick] (2.5,5.5) -- (5.5,5.5) -- (6.5,7) -- (1.5,7) -- cycle;
+  \node[font=\small,text=dangerred] at (4,6.25) {\textbf{UI / E2E}};
+  \node[font=\tiny,text=dangerred] at (4,5.75) {Pocas, lentas, complejas};
+  \draw[fill=warningorange!20,draw=warningorange,thick] (1.5,3.8) -- (6.5,3.8) -- (7.5,5.5) -- (0.5,5.5) -- cycle;
+  \node[font=\small,text=deepgray] at (4,4.65) {\textbf{Servicio / Integración}};
+  \node[font=\tiny,text=deepgray] at (4,4.15) {Medianas, más estables};
+  \draw[fill=accentgreen!20,draw=accentgreen,thick] (0.5,1.5) -- (7.5,1.5) -- (8.5,3.8) -- (-0.5,3.8) -- cycle;
+  \node[font=\small,text=deepgray] at (4,2.65) {\textbf{Unitarias / Componente}};
+  \node[font=\tiny,text=deepgray] at (4,2.15) {Muchas, rápidas, aisladas, pequeñas};
+  \draw[<->,thick,deepgray] (9,1.5) -- (9,7);
+  \node[font=\tiny,rotate=90,text=deepgray] at (9.4,4.25) {Mayor abstracción};
+\end{tikzpicture}
+\column{0.5\textwidth}
+\begin{advantagebox}
+\textbf{\faClock\ Base ancha (Unitarias):}
+\begin{itemize}
+  \item Muchas pruebas (cientos o miles)
+  \item Ejecución rápida (milisegundos)
+  \item Aisladas, sin dependencias externas
+  \item Bajo coste de mantenimiento
+\end{itemize}
+\end{advantagebox}
+\vspace{0.2cm}
+\begin{warningbox}
+\textbf{\faSlow\ Cima estrecha (UI/E2E):}
+\begin{itemize}
+  \item Pocas pruebas (docenas)
+  \item Ejecución lenta (minutos/horas)
+  \item Frágiles, difíciles de mantener
+  \item Alto coste
+\end{itemize}
+\end{warningbox}
+\end{columns}
+\end{frame}
+
+\begin{frame}{\faThLarge\ 5.1.7 -- Cuadrantes de Prueba (K2) -- Parte 1}
+\begin{goldbox}
+\textbf{\faStar\ FL-5.1.7 (K2):} Resumir los cuadrantes de prueba. Modelo de Brian Marick.
+\end{goldbox}
+\vspace{0.2cm}
+\begin{infobox}
+Los \textbf{cuadrantes de prueba} organizan los tipos de prueba en 2 ejes: \textbf{Tecnología$\leftrightarrow$Negocio} y \textbf{Apoya al equipo$\leftrightarrow$Critica al producto}.
+\end{infobox}
+\vspace{0.2cm}
+\begin{columns}
+\column{0.5\textwidth}
+\begin{advantagebox}
+\textbf{\faCode\ Q1 -- Tecnología + Apoya:}\\
+\footnotesize Prueba de componente e integración.\\
+Automatizadas, integradas en IC.\\
+\textbf{Objetivo:} ayudar al equipo a construir bien el código.
+\end{advantagebox}
+\vspace{0.2cm}
+\begin{infobox}
+\textbf{\faBriefcase\ Q2 -- Negocio + Apoya:}\\
+\footnotesize Funcional, historias de usuario, prototipos UX, API.\\
+Manual o automatizado.\\
+\textbf{Objetivo:} ayudar al equipo a construir la funcionalidad correcta.
+\end{infobox}
+\column{0.5\textwidth}
+\begin{warningbox}
+\textbf{\faUser\ Q3 -- Negocio + Critica:}\\
+\footnotesize Exploratoria, usabilidad, PAU.\\
+Principalmente manuales, orientadas al usuario.\\
+\textbf{Objetivo:} encontrar defectos desde la perspectiva del usuario.
+\end{warningbox}
+\vspace{0.2cm}
+\begin{disadvantagebox}
+\textbf{\faShield\ Q4 -- Tecnología + Critica:}\\
+\footnotesize Pruebas de humo, no funcionales (excepto usabilidad): rendimiento, seguridad, etc.\\
+Principalmente automatizadas.\\
+\textbf{Objetivo:} encontrar defectos técnicos.
+\end{disadvantagebox}
+\end{columns}
+\end{frame}
+
+%% ============================================================
+%% SECCIÓN 5.2: RIESGO
+%% ============================================================
+\section{\faShieldAlt\ Cap. 5.2 -- Gestión del Riesgo}
+
+\begin{frame}{\faExclamationTriangle\ 5.2.1 -- Riesgo y Nivel de Riesgo (K1)}
+\begin{goldbox}
+\textbf{\faStar\ FL-5.2.1 (K1):} Recordar los atributos del riesgo.
+\end{goldbox}
+\vspace{0.3cm}
+\begin{infobox}
+\textbf{Riesgo:} un acontecimiento o amenaza \textbf{potencial} que podría producir un \textbf{efecto adverso}. El riesgo no ha ocurrido aún.
+\end{infobox}
+\vspace{0.3cm}
+\begin{columns}
+\column{0.5\textwidth}
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+  \draw[fill=primaryblue!15,draw=primaryblue,thick,rounded corners=4pt] (0,3) rectangle (3.5,4);
+  \node at (1.75,3.5) {\textbf{Probabilidad}};
+  \draw[fill=dangerred!15,draw=dangerred,thick,rounded corners=4pt] (4,3) rectangle (7.5,4);
+  \node at (5.75,3.5) {\textbf{Impacto}};
+  \draw[->,thick,deepgray] (3.5,3.5) -- (4,3.5) node[midway,above,font=\small] {$\times$};
+  \draw[fill=warningorange!20,draw=warningorange,thick,rounded corners=4pt] (1.5,1) rectangle (5.5,2.5);
+  \node[font=\large\bfseries] at (3.5,1.75) {NIVEL DE RIESGO};
+  \draw[->,thick,deepgray] (3.5,3) -- (3.5,2.5);
+\end{tikzpicture}
+\end{center}
+\column{0.5\textwidth}
+\begin{warningbox}
+\textbf{Nivel de Riesgo:}\\[0.2cm]
+$\text{Nivel} = \text{Probabilidad} \times \text{Impacto}$\\[0.2cm]
+Mayor nivel de riesgo $\Rightarrow$ tratamiento \textbf{más importante} y urgente.\\[0.2cm]
+La gestión del riesgo permite tomar \textbf{decisiones informadas} sobre qué y cuánto probar.
+\end{warningbox}
+\end{columns}
+\end{frame}
+
+\begin{frame}{\faExclamationTriangle\ 5.2.2 -- Riesgos de Producto vs Proyecto (K2)}
+\begin{goldbox}
+\textbf{\faStar\ FL-5.2.2 (K2):} Diferenciar el riesgo de producto del riesgo de proyecto.
+\end{goldbox}
+\vspace{0.1cm}
+\begin{columns}
+\column{0.5\textwidth}
+\begin{disadvantagebox}
+\textbf{\faBug\ RIESGOS DE PRODUCTO:}\\[0.1cm]
+\footnotesize Relacionados con las \textbf{características de calidad} del producto (ISO 25010).\\
+\begin{itemize}
+  \item Funcionalidad incorrecta o ausente
+  \item Cálculos erróneos
+  \item Errores en tiempo de ejecución
+  \item Arquitectura deficiente
+  \item Rendimiento inadecuado
+  \item Problemas de seguridad
+\end{itemize}
+\textbf{Consecuencias:} insatisfacción del usuario, pérdida de ingresos/reputación, multas, daños físicos.
+\end{disadvantagebox}
+\column{0.5\textwidth}
+\begin{warningbox}
+\textbf{\faBriefcase\ RIESGOS DE PROYECTO:}\\[0.1cm]
+\footnotesize Relacionados con la \textbf{gestión del proyecto}:
+\begin{itemize}
+  \item \textbf{Organización:} retrasos, estimaciones imprecisas, costes
+  \item \textbf{Personal:} competencias insuficientes, conflictos, disponibilidad
+  \item \textbf{Técnicos:} alcance cambiante, herramientas
+  \item \textbf{Proveedores:} incumplimiento de contratos, quiebras
+\end{itemize}
+\end{warningbox}
+\end{columns}
+\end{frame}
+
+\begin{frame}{\faMagnifyingGlass\ 5.2.3 -- Análisis del Riesgo de Producto (K2)}
+\begin{goldbox}
+\textbf{\faStar\ FL-5.2.3 (K2):} Analizar el riesgo de producto para determinar la intensidad de la prueba.
+\end{goldbox}
+\vspace{0.2cm}
+\begin{columns}
+\column{0.5\textwidth}
+\begin{infobox}
+\textbf{Fase 1 -- IDENTIFICACIÓN:}
+\begin{itemize}
+  \item Tormenta de ideas
+  \item Talleres de riesgo
+  \item Entrevistas con expertos
+  \item Diagramas causa-efecto
+  \item Listas de comprobación de riesgo
+\end{itemize}
+\end{infobox}
+\vspace{0.2cm}
+\begin{warningbox}
+\textbf{Fase 2 -- EVALUACIÓN:}
+\begin{itemize}
+  \item Categorizar los riesgos
+  \item Determinar probabilidad e impacto
+  \item Calcular nivel de riesgo
+  \item Priorizar por nivel
+  \item \textbf{Cuantitativa:} $P \times I$ numérico
+  \item \textbf{Cualitativa:} matriz de riesgo (A/M/B)
+\end{itemize}
+\end{warningbox}
+\column{0.5\textwidth}
+\begin{advantagebox}
+\textbf{\faCheck\ Resultados del análisis:}
+\begin{itemize}
+  \item Determina el \textbf{alcance} de la prueba
+  \item Selecciona \textbf{niveles y tipos} de prueba
+  \item Selecciona \textbf{técnicas y cobertura}
+  \item Determina el \textbf{esfuerzo} necesario
+  \item \textbf{Prioriza} la ejecución
+  \item Identifica \textbf{actividades adicionales} (revisiones, análisis estático)
+\end{itemize}
+\end{advantagebox}
+\end{columns}
+\end{frame}
+
+\begin{frame}{\faShieldVirus\ 5.2.4 -- Control del Riesgo de Producto (K2)}
+\begin{goldbox}
+\textbf{\faStar\ FL-5.2.4 (K2):} Resumir las medidas de control del riesgo de producto.
+\end{goldbox}
+\vspace{0.2cm}
+\begin{infobox}
+\textbf{Control del riesgo = Mitigación + Monitorización}. Las medidas deben implementarse y su efectividad debe seguirse a lo largo del proyecto.
+\end{infobox}
+\vspace{0.2cm}
+\begin{columns}
+\column{0.5\textwidth}
+\textbf{Opciones de respuesta al riesgo:}
+\begin{itemize}
+  \item[\faShield] \textbf{Mitigar:} reducir la probabilidad o el impacto
+  \item[\faAccept] \textbf{Aceptar:} asumir el riesgo conscientemente
+  \item[\faHandshake] \textbf{Transferir:} seguros, contratos, terceros
+  \item[\faClock] \textbf{Contingencia:} plan de acción si ocurre
+\end{itemize}
+\column{0.5\textwidth}
+\begin{warningbox}
+\textbf{\faCogs\ Medidas de mitigación mediante prueba:}
+\begin{itemize}
+  \item Asignar probadores con \textbf{experiencia adecuada}
+  \item Usar prueba \textbf{independiente}
+  \item Hacer \textbf{revisiones y análisis estático}
+  \item Aplicar \textbf{técnicas y cobertura} adecuadas al riesgo
+  \item Ejecutar \textbf{tipos de prueba} que cubran las características de calidad en riesgo
+  \item Incluir \textbf{prueba dinámica de regresión}
+\end{itemize}
+\end{warningbox}
+\end{columns}
+\end{frame}
+
+%% ============================================================
+%% TABLA DE PALABRAS CLAVE
+%% ============================================================
+\section{\faBook\ Palabras Clave del Capítulo 5 (Parte I)}
+
+\begin{frame}{\faBook\ Palabras Clave -- Cap. 5 Parte I}
+\small
+\begin{columns}
+\column{0.5\textwidth}
+\begin{tabular}{ll}
+\toprule
+\textbf{Español} & \textbf{Inglés} \\
+\midrule
+Criterios de entrada & Entry criteria \\
+Criterios de salida & Exit criteria \\
+Riesgo de producto & Product risk \\
+Riesgo de proyecto & Project risk \\
+Riesgo & Risk \\
+Análisis del riesgo & Risk analysis \\
+Evaluación del riesgo & Risk assessment \\
+Control del riesgo & Risk control \\
+\bottomrule
+\end{tabular}
+\column{0.5\textwidth}
+\begin{tabular}{ll}
+\toprule
+\textbf{Español} & \textbf{Inglés} \\
+\midrule
+Identificación del riesgo & Risk identification \\
+Nivel de riesgo & Risk level \\
+Gestión del riesgo & Risk management \\
+Mitigación del riesgo & Risk mitigation \\
+Pruebas basadas en riesgo & Risk-based testing \\
+Enfoque de prueba & Test approach \\
+Plan de prueba & Test plan \\
+Pirámide de prueba & Test pyramid \\
+Cuadrantes de prueba & Testing quadrants \\
+\bottomrule
+\end{tabular}
+\end{columns}
+\end{frame}
+
+%% ============================================================
+%% RESUMEN + PREGUNTAS
+%% ============================================================
+\section{\faCheckSquare\ Resumen y Preguntas Tipo Examen}
+
+\begin{frame}{\faCheckSquare\ Resumen de la Clase 7}
+\begin{columns}
+\column{0.5\textwidth}
+\textbf{\faCheck\ Lo que aprendimos:}
+\begin{itemize}
+  \item[\faStar] Plan de prueba: propósito y contenido
+  \item[\faStar] DoR (entrada) y DoD (salida) en Ágil
+  \item[\faStar] 4 técnicas de estimación
+  \item[\faStar] Fórmula 3 puntos: $E=(a+4m+b)/6$
+  \item[\faStar] 3 enfoques de priorización
+  \item[\faStar] Pirámide: base=unitarias, tope=UI
+  \item[\faStar] 4 cuadrantes de Marick
+  \item[\faStar] Riesgo = Probabilidad × Impacto
+  \item[\faStar] Producto vs proyecto
+  \item[\faStar] Análisis: identificación + evaluación
+  \item[\faStar] Control: mitigar, aceptar, transferir, contingencia
+\end{itemize}
+\column{0.5\textwidth}
+\begin{infobox}
+\textbf{Clase 8 -- Final y Repaso:}
+\begin{itemize}
+  \item Métricas e informes (5.3)
+  \item Gestión de configuración (5.4)
+  \item Gestión de defectos (5.5)
+  \item Herramientas de prueba (Cap. 6)
+  \item Ventajas y riesgos de automatización
+  \item Repaso global del curso
+  \item Simulacro de examen
+\end{itemize}
+\end{infobox}
+\end{columns}
+\end{frame}
+
+\begin{frame}{\faBrain\ Preguntas Tipo Examen -- Clase 7}
+\begin{goldbox}
+\textbf{\faQuestion\ Pregunta 1 (K3):} Un equipo estima una tarea con $a=4$, $m=8$, $b=18$ horas. Usando el método de tres puntos, ¿cuál es la estimación esperada?\\[0.2cm]
+a) 9 horas\\
+b) \textbf{9 horas: $(4 + 4 \times 8 + 18) / 6 = 54/6 = 9$} \faCheckCircle\\
+c) 10 horas\\
+d) 8 horas
+\end{goldbox}
+\vspace{0.3cm}
+\begin{infobox}
+\textbf{\faQuestion\ Pregunta 2 (K2):} ¿Cuál de los siguientes NO es un riesgo de producto?\\[0.2cm]
+a) Funcionalidad incorrecta del software\\
+b) Problemas de rendimiento\\
+c) Vulnerabilidades de seguridad\\
+d) \textbf{Retrasos en el cronograma del proyecto} \faCheckCircle
+\end{infobox}
+\end{frame}
+
+\begin{frame}{\faBrain\ Preguntas Tipo Examen -- Clase 7 (cont.)}
+\begin{warningbox}
+\textbf{\faQuestion\ Pregunta 3 (K2):} Según el modelo de cuadrantes de prueba de Brian Marick, ¿en qué cuadrante se encuentran las pruebas de rendimiento?\\[0.2cm]
+a) Q1 (tecnología + apoya al equipo)\\
+b) Q2 (negocio + apoya al equipo)\\
+c) Q3 (negocio + critica el producto)\\
+d) \textbf{Q4 (tecnología + critica el producto)} \faCheckCircle
+\end{warningbox}
+\vspace{0.3cm}
+\begin{advantagebox}
+\textbf{\faQuestion\ Pregunta 4 (K1):} Según la pirámide de prueba de Mike Cohn, ¿qué nivel debe tener el mayor número de pruebas?\\[0.2cm]
+a) Pruebas de interfaz de usuario (UI)\\
+b) Pruebas de integración\\
+c) \textbf{Pruebas unitarias / de componente} \faCheckCircle\\
+d) Pruebas de aceptación
+\end{advantagebox}
+\end{frame}
+
+\begin{frame}[plain]
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[primaryblue] (current page.south west) rectangle (current page.north east);
+  \fill[accentgreen!70] (current page.south west) rectangle ([yshift=1.5cm]current page.south east);
+  \node[anchor=center,text=white] at (current page.center){
+    \begin{minipage}{0.85\textwidth}\centering
+      {\Huge\bfseries \faCheckCircle\ Clase 7 Completada}\\[0.5cm]
+      {\LARGE Gestión de la Prueba -- Planificación y Riesgo}\\[0.3cm]
+      {\large Cap. 5 Parte I -- ISTQB CTFL 4.0}\\[0.8cm]
+      {\large\faArrowRight\ Próxima (última) clase: \textbf{Métricas, Defectos, Herramientas y Repaso}}\\[0.3cm]
+      {\large\faBook\ Cap. 5 Parte II + Cap. 6 + Simulacro de Examen}
+    \end{minipage}
+  };
+\end{tikzpicture}
+\end{frame}
+
+\end{document}

@@ -78,7 +78,7 @@
 
 \begin{document}
 	\shorthandoff{"}
-	\date{\faCalendar\ 2 de Mayo del 2026}
+	\date{\faCalendar\ 3 de Mayo del 2026}
 	
 	%% ===========================
 	%% PORTADA
@@ -108,7 +108,7 @@
 			at ([xshift=11.8cm, yshift=2.5cm]current page.west) {CURSO DE AUTOMATIZACI\'ON};
 			\node[text=primaryblue!90!black, font=\large\bfseries, anchor=west, text width=7.5cm]
 			at ([xshift=11.6cm, yshift=1.4cm]current page.west)
-			{Estructura del\\ Framework, BDD\\ y Primera Ejecuci\'on};
+			{Arquitectura del\\ Framework, BDD\\ y Primera Ejecuci\'on};
 			\draw[accentgreen, line width=2pt]
 			([xshift=11.6cm, yshift=0.3cm]current page.west) -- ([xshift=16.0cm, yshift=0.3cm]current page.west);
 			\node[text=deepgray, font=\small, anchor=west]
@@ -116,7 +116,7 @@
 			\node[text=deepgray!70, font=\scriptsize, anchor=west]
 			at ([xshift=11.6cm, yshift=-0.95cm]current page.west) {Ingeniero de Automatizaci\'on};
 			\node[text=deepgray!60, font=\scriptsize, anchor=west]
-			at ([xshift=11.6cm, yshift=-1.5cm]current page.west) {\faCalendar\ 2 de Mayo del 2026};
+			at ([xshift=11.6cm, yshift=-1.5cm]current page.west) {\faCalendar\ 3 de Mayo del 2026};
 		\end{tikzpicture}
 	\end{frame}
 	
@@ -148,33 +148,36 @@
 			\begin{keybox}
 				\small
 				\texttt{main/}\\
+				\texttt{\ hooks/}\\
+				\texttt{\ \ HooksCicloVida.py}\\
 				\texttt{\ interaction/}\\
-				\texttt{\ \ DarClick.py}\\
-				\texttt{\ \ elemento\_es\_visible.py}\\
+				\texttt{\ \ HacerClick.py}\\
 				\texttt{\ page/}\\
 				\texttt{\ \ CalculadoraPage.py}\\
 				\texttt{\ question/}\\
 				\texttt{\ \ ElementoEsVisible.py}\\
+				\texttt{\ \ ElementoEsClickable.py}\\
 				\texttt{\ tasks/}\\
 				\texttt{\ \ CargarDriver.py}\\
 				\texttt{\ util/}\\
-				\texttt{\ \ registrador.py}\\
-				\texttt{\ \ lector\_configuracion.py}
+				\texttt{\ \ Target.py}\\
+				\texttt{\ \ GestionEntorno.py}\\
+				\texttt{\ \ LectorConfiguracion.py}
 			\end{keybox}
 			\column{0.56\textwidth}
 			\begin{advantagebox}
 				\small\textbf{\faMousePointer\ interaction/}\\
-				\small Acciones espec\'ificas y reutilizables sobre la UI del SUT. Pueden derivar de Tasks o de Questions para evitar duplicar c\'odigo.
+				\small Acciones espec\'ificas y reutilizables sobre la UI del SUT. Reciben un \texttt{Target} y el gestor para ejecutar la acci\'on.
 			\end{advantagebox}
 			\begin{advantagebox}
 				\small\textbf{\faMap\ page/}\\
-				\small Localizadores de elementos UI. Cada Page mapea una ventana o panel de la aplicaci\'on.
+				\small Cat\'alogo de \texttt{Target}s --- descriptores puros sin driver. Cada Page mapea una ventana de la app.
 			\end{advantagebox}
 			\begin{keybox}
-				\small\textbf{\faWrench\ util/registrador.py} --- logging configurado.\\[2pt]
-				\small\textbf{\faCog\ util/lector\_configuracion.py} --- lee settings.yaml.
+				\small\textbf{\faWrench\ util/Target.py} --- descriptor inmutable de elemento UI.\\[2pt]
+				\small\textbf{\faCog\ util/GestionEntorno.py} --- entorno y configuraci\'on.
 			\end{keybox}
-			\vspace{4pt}
+			\vspace{-0.3em}
 			{\footnotesize\color{deepgray}\faInfoCircle\ Cada carpeta tiene \textbf{una sola responsabilidad}. Ver capas ISTQB en Clase 4.}
 		\end{columns}
 	\end{frame}
@@ -215,18 +218,20 @@
 	\begin{frame}{\faCog\ Archivos de Configuraci\'on Clave}
 		\begin{columns}[t]
 			\column{0.5\textwidth}
-			\textbf{\faCog\ config/settings.yaml:}
+			\textbf{\faCog\ config/settings-dev.yaml:}
 			\begin{keybox}
-				\texttt{app:}\\
-				\texttt{\ name: Calculadora}\\
-				\texttt{\ backend: uia}\\
-				\texttt{\ timeout: 10}\\[4pt]
-				\texttt{reports:}\\
-				\texttt{\ screenshots\_dir: reports/screenshots}\\
-				\texttt{\ allure\_dir: reports/allure-results}\\[4pt]
-				\texttt{log:}\\
-				\texttt{\ level: INFO}\\
-				\texttt{\ file: reports/ejecucion.log}
+				\small
+				\texttt{applications:}\\
+				\texttt{\ \ calculator:}\\
+				\texttt{\ \ \ \ executable: "calc.exe"}\\
+				\texttt{\ \ \ \ title\_regex: "Calculadora|Calculator"}\\
+				\texttt{\ \ \ \ backend: "uia"}\\
+				\texttt{\ \ \ \ launch\_timeout: 10}\\
+				\texttt{\ \ \ \ window\_timeout: 15}\\[4pt]
+				\texttt{\ \ notepad:}\\
+				\texttt{\ \ \ \ executable: "notepad.exe"}\\
+				\texttt{\ \ \ \ title\_regex: ".*Notepad.*"}\\
+				\texttt{\ \ \ \ backend: "uia"}
 			\end{keybox}
 			\column{0.5\textwidth}
 			\textbf{\faCode\ requirements.txt clave:}
@@ -240,7 +245,7 @@
 				\texttt{pip install -r requirements.txt}
 			\end{keybox}
 			\begin{infobox}
-				\textbf{\faInfoCircle\ settings.yaml} centraliza toda la configuraci\'on. Cambiar de app o entorno no requiere tocar c\'odigo Python.
+				\textbf{\faInfoCircle\ applications:} cada clave es el nombre que se pasa a \texttt{CargarDriver().Abrir}. Agregar una app nueva no requiere tocar c\'odigo Python.
 			\end{infobox}
 		\end{columns}
 	\end{frame}
@@ -392,13 +397,16 @@
 			\column{0.55\textwidth}
 			\textbf{\faCode\ C\'odigo del environment.py:}
 			\begin{keybox}
-				\texttt{def before\_scenario(context, scenario):}\\
-				\texttt{\ \ context.driver = CargarDriver()}\\
-				\texttt{\ \ context.driver.iniciar()}\\[6pt]
+				\small
+				\texttt{from main.hooks.HooksCicloVida}\\
+				\texttt{\ \ import HooksCicloVida}\\[6pt]
 				\texttt{def after\_scenario(context, scenario):}\\
-				\texttt{\ \ if scenario.status == "failed":}\\
-				\texttt{\ \ \ \ tomar\_screenshot(context)}\\
-				\texttt{\ \ context.driver.cerrar()}
+				\texttt{\ \ HooksCicloVida}\\
+				\texttt{\ \ \ \ .despues\_de\_escenario(}\\
+				\texttt{\ \ \ \ \ \ context, scenario)}\\[6pt]
+				\texttt{def after\_all(context):}\\
+				\texttt{\ \ HooksCicloVida}\\
+				\texttt{\ \ \ \ .despues\_de\_todo(context)}
 			\end{keybox}
 			\column{0.42\textwidth}
 			\begin{keybox}
@@ -410,7 +418,7 @@
 				\texttt{reports/allure-results}
 			\end{keybox}
 			\begin{infobox}
-				\small\textbf{\faInfoCircle\ context} es el objeto compartido entre pasos. Permite transferir el driver desde \texttt{before\_scenario} hasta cada step definition.
+				\small\textbf{\faInfoCircle\ environment.py} solo delega --- la l\'ogica real vive en \texttt{HooksCicloVida.py}. Esto permite reutilizar los hooks en otros proyectos sin tocar el archivo de Behave.
 			\end{infobox}
 		\end{columns}
 	\end{frame}
@@ -720,7 +728,7 @@
 		\end{columns}
 	\end{frame}
 	
-	\subsection{\texorpdfstring{\faCode}{} 2.5.2 Constructor \texttt{\_\_init\_\_} y M\'etodo Factory \texttt{@staticmethod}}
+	\subsection{\texorpdfstring{\faCode}{} 2.5.2 Constructor \texttt{\_\_init\_\_} e Inyecci\'on del Target}
 	
 	\begin{frame}{\faCode\ Constructor \texttt{\_\_init\_\_}: Inicializando los Atributos}
 		\vspace{-1.8em}
@@ -751,65 +759,63 @@
 		\end{columns}
 	\end{frame}
 	
-	\begin{frame}{\faCode\ M\'etodo Factory \texttt{@staticmethod}: El Est\'andar del Proyecto}
+	\begin{frame}{\faCode\ El Est\'andar del Proyecto: Target e Inyecci\'on del Gestor}
 		\vspace{-2em}
 		\begin{columns}[t]
 			\column{0.52\textwidth}
 			\begin{keybox}
 				\small
-				\texttt{@staticmethod}\\
-				\texttt{def en(localizador,}\\
-				\texttt{\ \ \ \ \ \ reintentos\_max=3,}\\
-				\texttt{\ \ \ \ \ \ tiempo\_espera=1):}\\
-				\texttt{\ \ return ElementoEsVisible(}\\
-				\texttt{\ \ \ \ localizador,}\\
-				\texttt{\ \ \ \ reintentos\_max,}\\
-				\texttt{\ \ \ \ tiempo\_espera)}\\[4pt]
-				\texttt{\# Uso desde un step:}\\
-				\texttt{ElementoEsVisible.en(}\\
-				\texttt{\ \ CalculadoraPage.DISPLAY)}
+				\texttt{\# Hacer clic sobre un Target:}\\
+				\texttt{HacerClick(}\\
+				\texttt{\ \ CalculadoraPage.BOTON\_5}\\
+				\texttt{).Ejecutar(context.gestor)}\\[6pt]
+				\texttt{\# Verificar visibilidad:}\\
+				\texttt{ElementoEsVisible(}\\
+				\texttt{\ \ CalculadoraPage.RESULTADO,}\\
+				\texttt{\ \ reintentos\_max=3}\\
+				\texttt{).Verificar(context.gestor)}
 			\end{keybox}
 			\begin{keybox}
-				\textbf{@staticmethod} --- decorador que convierte el m\'etodo en est\'atico: se llama desde el nombre de la clase sin crear una instancia primero.
+				\textbf{Patr\'on:} el constructor recibe el \textbf{Target} (\textit{qu\'e} elemento). El m\'etodo recibe el \textbf{gestor} (\textit{c\'omo} resolverlo en runtime).
 			\end{keybox}
 			\column{0.45\textwidth}
 			\begin{keybox}
-				\textbf{return ElementoEsVisible(...)} --- internamente s\'i llama al constructor, pero esconde ese detalle. El step solo ve: \texttt{ElementoEsVisible.en(...)}.
+				\textbf{Target en el constructor} --- separa la definici\'on del localizador de su ejecuci\'on. El Page Object se define una vez y se reutiliza en cualquier Interaction o Question.
 			\end{keybox}
 			\begin{advantagebox}
-				\textbf{\faLightbulbO\ Est\'andar del proyecto:} Cada clase expone un factory con nombre descriptivo --- \texttt{ElementoEsVisible.en}, \texttt{DarClick.en} --- para que los steps se lean como frases en espa\~nol.
+				\textbf{\faLightbulbO\ Est\'andar del proyecto:} Constructor recibe \texttt{Target}; m\'etodo \texttt{Ejecutar/Verificar} recibe \texttt{gestor}. Los steps se leen como frases en espa\~nol.
 			\end{advantagebox}
 		\end{columns}
 	\end{frame}
 	
 	\subsection{\texorpdfstring{\faCode}{} 2.5.3 M\'etodo de Instancia: L\'ogica y \texttt{try/except}}
 	
-	\begin{frame}{\faCode\ M\'etodo de Instancia: \texttt{responder} y \texttt{try/except}}
+	\begin{frame}{\faCode\ M\'etodo de Instancia: \texttt{Verificar} y \texttt{try/except}}
 		\vspace{-1.8em}
 		\begin{columns}[t]
 			\column{0.55\textwidth}
 			\begin{keybox}
 				\scriptsize
-				\texttt{def responder(self, ventana):}\\
-				\texttt{\ \ contador = 0}\\
-				\texttt{\ \ while contador < self.reintentos\_max:}\\
+				\texttt{def Verificar(self, gestor) -> bool:}\\
+				\texttt{\ \ alias = self.\_target.alias}\\
+				\texttt{\ \ elemento = self.\_target}\\
+				\texttt{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ .ObtenerElemento(gestor)}\\
+				\texttt{\ \ for intento in range(}\\
+				\texttt{\ \ \ \ \ \ 1, self.reintentos\_max + 1):}\\
 				\texttt{\ \ \ \ try:}\\
-				\texttt{\ \ \ \ \ \ elem = ventana.child\_window(}\\
-				\texttt{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ **self.localizador)}\\
-				\texttt{\ \ \ \ \ \ if elem.exists():}\\
+				\texttt{\ \ \ \ \ \ if elemento.exists():}\\
 				\texttt{\ \ \ \ \ \ \ \ return True}\\
 				\texttt{\ \ \ \ except Exception:}\\
 				\texttt{\ \ \ \ \ \ pass \# reintenta}\\
-				\texttt{\ \ \ \ contador += 1}\\
-				\texttt{\ \ \ \ time.sleep(self.tiempo\_espera)}\\
+				\texttt{\ \ \ \ time.sleep(self.tiempo\_reintento)}\\
 				\texttt{\ \ return False}
 			\end{keybox}
-				\begin{advantagebox}
-				\small\textbf{Robustez:} El bucle \texttt{while} + \texttt{sleep} hace que la Question sea tolerante a carga lenta, evitando falsos negativos.
+			\begin{advantagebox}
+				\small\textbf{Robustez:} El bucle \texttt{for} + \texttt{sleep} hace que la Question sea tolerante a carga lenta, evitando falsos negativos.
 			\end{advantagebox}
 			\column{0.42\textwidth}
 			\begin{infobox}
-				\small\textbf{M\'etodo de instancia} --- usa \texttt{self} para acceder a los atributos del objeto (\texttt{self.localizador}, \texttt{self.reintentos\_max}). Es el equivalente del m\'etodo \texttt{answeredBy} de Java.
+				\small\textbf{M\'etodo de instancia} --- usa \texttt{self} para acceder a los atributos del objeto (\texttt{self.\_target}, \texttt{self.reintentos\_max}). Es el equivalente del m\'etodo \texttt{answeredBy} de Java.
 			\end{infobox}
 			\begin{keybox}
 				\small\textbf{try/except} --- captura errores en tiempo de ejecuci\'on. Si \texttt{child\_window} falla (elemento a\'un no aparece), \texttt{except} lo captura y el bucle reintenta.\\
@@ -824,28 +830,28 @@
 	\section{\texorpdfstring{\faCheckCircle}{} 2.6 Lecciones Aprendidas}
 	
 	\begin{frame}{\faCheckCircle\ Lecciones Aprendidas --- Clase 2}
-		\vspace{-1.3em}
+		\vspace{-1em}
 		\begin{infobox}
 			\begin{columns}
 				\column{0.5\textwidth}
 				\begin{itemize}[label=\textcolor{primaryblue}{\faCheckCircle}]
 					\item \textbf{Estructura del framework:} main/, test/, config/
-					\item \textbf{Packages main/:} tasks, interactions, question, page, util
+					\item \textbf{Packages main/:} hooks, tasks, interaction, question, page, util
 					\item \textbf{Task vs Interaction:} general vs espec\'ifica reutilizable
 					\item \textbf{BDD:} metodolog\'ia negocio--QA--dev
-					\item \textbf{try/except + while:} robustez en Questions
+					\item \textbf{try/except + for:} robustez
 				\end{itemize}
 				\column{0.5\textwidth}
 				\begin{itemize}[label=\textcolor{primaryblue}{\faCheckCircle}]
 					\item \textbf{Gherkin:} Given/When/Then para Desktop
-					\item \textbf{Behave:} runner Python + hooks environment.py
+					\item \textbf{Behave:} runner Python + hooks en HooksCicloVida
 					\item \textbf{Clase Python:} m\'odulo, class, \_\_init\_\_, self
-					\item \textbf{Factory @staticmethod:} est\'andar del proyecto
+					\item \textbf{Target + gestor:} est\'andar del proyecto
 				\end{itemize}
 			\end{columns}
 		\end{infobox}
 		\begin{keybox}
-			\textbf{\faArrowRight\ Pr\'oxima Clase:} \textbf{Clase 3 --- pywinauto y Localizadores}: c\'omo conectar pywinauto a una app Windows, Accessibility Insights para encontrar elementos, estrategias de localizaci\'on y modelar un Page Object.
+			\textbf{\faArrowRight\ Pr\'oxima Clase:} \textbf{Clase 3 --- pywinauto y Localizadores}: c\'omo conectar pywinauto a una app Windows, Accessibility Insights para encontrar elementos, estrategias de localizaci\'on y el cat\'alogo de Targets.
 		\end{keybox}
 	\end{frame}
 	

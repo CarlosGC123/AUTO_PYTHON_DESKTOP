@@ -1,0 +1,1073 @@
+\documentclass[aspectratio=169]{beamer}
+\usetheme{Madrid}
+\usecolortheme{default}
+
+\definecolor{primaryteal}{RGB}{0,150,136}
+\definecolor{accentblue}{RGB}{21,101,192}
+\definecolor{warningorange}{RGB}{255,153,51}
+\definecolor{premiumgold}{RGB}{255,193,7}
+\definecolor{deepgray}{RGB}{52,58,64}
+\definecolor{lightgray}{RGB}{248,249,250}
+\definecolor{successgreen}{RGB}{40,167,69}
+\definecolor{dangerred}{RGB}{220,53,69}
+\definecolor{purplecolor}{RGB}{153,51,255}
+\definecolor{cyancolor}{RGB}{0,172,193}
+
+\setbeamercolor{structure}{fg=primaryteal}
+\setbeamercolor{frametitle}{bg=primaryteal,fg=white}
+\setbeamercolor{title}{fg=primaryteal}
+\setbeamercolor{author}{fg=deepgray}
+\setbeamercolor{institute}{fg=deepgray}
+\setbeamercolor{date}{fg=deepgray}
+\setbeamercolor{item}{fg=primaryteal}
+\setbeamercolor{enumerate item}{fg=primaryteal}
+
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric,arrows,positioning,shadows,decorations.pathmorphing,backgrounds,calc}
+\usepackage{fontawesome}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{multicol}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\usepackage{colortbl}
+\usepackage{eso-pic}
+\graphicspath{{../assets/images/}}
+
+\newtcolorbox{advantagebox}{colback=successgreen!10,colframe=successgreen,boxrule=1pt,arc=3pt,left=5pt,right=5pt,top=5pt,bottom=5pt}
+\newtcolorbox{disadvantagebox}{colback=dangerred!10,colframe=dangerred,boxrule=1pt,arc=3pt,left=5pt,right=5pt,top=5pt,bottom=5pt}
+\newtcolorbox{infobox}{colback=primaryteal!10,colframe=primaryteal,boxrule=1pt,arc=3pt,left=5pt,right=5pt,top=5pt,bottom=5pt}
+\newtcolorbox{warningbox}{colback=warningorange!10,colframe=warningorange,boxrule=1pt,arc=3pt,left=5pt,right=5pt,top=5pt,bottom=5pt}
+\newtcolorbox{keybox}{colback=premiumgold!15,colframe=premiumgold!80!black,boxrule=1pt,arc=3pt,left=5pt,right=5pt,top=5pt,bottom=5pt}
+
+\title[Auto API Karate Java]{CLASE 1 --- Introducci\'on a Karate Framework}
+\subtitle{\faGlobe\ Curso de Automatizaci\'on API con Karate y Java}
+\author[Carlos Gamarra]{Ingeniero de Automatizaci\'on\\{\large \textbf{Carlos Gamarra}}\inst{1}}
+
+\begin{document}
+\shorthandoff{"}
+\date{\faCalendar\ 6 de Junio del 2026}
+
+\begin{frame}[plain]
+\begin{tikzpicture}[remember picture,overlay]
+\fill[white] (current page.south west) rectangle (current page.north east);
+\fill[primaryteal!92!black]
+(current page.north west) -- ([xshift=10cm]current page.north west) --
+([xshift=5.5cm]current page.south west) -- (current page.south west) -- cycle;
+\fill[premiumgold]
+([xshift=10cm]current page.north west) -- ([xshift=10.5cm]current page.north west) --
+([xshift=6.0cm]current page.south west) -- ([xshift=5.5cm]current page.south west) -- cycle;
+\fill[accentblue!75]
+([xshift=10.5cm]current page.north west) -- ([xshift=11.0cm]current page.north west) --
+([xshift=6.5cm]current page.south west) -- ([xshift=6.0cm]current page.south west) -- cycle;
+\fill[deepgray!12] (current page.south west) rectangle ([yshift=1.0cm]current page.south east);
+\node[text=premiumgold, font=\scriptsize\bfseries\sffamily, anchor=west]
+at ([xshift=0.55cm, yshift=1.8cm]current page.west) {C\ L\ A\ S\ E};
+\node[text=white, font=\fontsize{90}{90}\selectfont\bfseries, anchor=west]
+at ([xshift=0.4cm, yshift=0.0cm]current page.west) {1};
+\draw[premiumgold!70, line width=1.5pt]
+([xshift=0.55cm, yshift=-1.5cm]current page.west) -- ([xshift=4.8cm, yshift=-1.5cm]current page.west);
+\node[text=white!55, font=\tiny\sffamily, anchor=west]
+at ([xshift=0.55cm, yshift=-1.9cm]current page.west) {\faGlobe\ AUTOMATIZACI\'ON API CON KARATE JAVA};
+\node[text=deepgray!50, font=\tiny\bfseries\sffamily, anchor=west]
+at ([xshift=11.8cm, yshift=2.5cm]current page.west) {CURSO DE AUTOMATIZACI\'ON API --- KARATE JAVA};
+\node[text=primaryteal!90!black, font=\large\bfseries, anchor=west, text width=7.5cm]
+at ([xshift=11.6cm, yshift=1.4cm]current page.west)
+{Introducci\'on a\\ Karate DSL\\ y API Testing};
+\draw[accentblue, line width=2pt]
+([xshift=11.6cm, yshift=0.3cm]current page.west) -- ([xshift=16.0cm, yshift=0.3cm]current page.west);
+\node[text=deepgray, font=\small, anchor=west]
+at ([xshift=11.6cm, yshift=-0.35cm]current page.west) {\faUser\ Carlos Gamarra};
+\node[text=deepgray!70, font=\scriptsize, anchor=west]
+at ([xshift=11.6cm, yshift=-0.95cm]current page.west) {Ingeniero de Automatizaci\'on};
+\node[text=deepgray!60, font=\scriptsize, anchor=west]
+at ([xshift=11.6cm, yshift=-1.5cm]current page.west) {\faCalendar\ 6 de Junio del 2026};
+\end{tikzpicture}
+\end{frame}
+
+\begin{frame}{Contenido}
+\tableofcontents
+\end{frame}
+
+\AtBeginSection[]{
+\begin{frame}{Contenido}
+\tableofcontents[currentsection, sectionstyle=show/shaded, subsectionstyle=show/show/shaded]
+\end{frame}
+}
+\AtBeginSubsection[]{
+\begin{frame}{Contenido}
+\footnotesize\tableofcontents[currentsection, sectionstyle=show/shaded, subsectionstyle=show/shaded/hide]
+\end{frame}
+}
+
+%% ===========================
+%% SECCIÓN 1.1
+%% ===========================
+\section{\texorpdfstring{\faRocket}{} 1.1 Bienvenida y Visi\'on General del Curso}
+
+\subsection{\texorpdfstring{\faInfoCircle}{} 1.1.1 \textquestiondown Qu\'e aprender\'as en este curso?}
+
+\begin{frame}{\faRocket\ Bienvenida al Curso de Automatizaci\'on de APIs con Karate}
+\begin{infobox}
+\textbf{\faLightbulbO\ Objetivo del Curso:} Construir un \textbf{framework de automatizaci\'on de APIs profesional} con Karate DSL + Java, aplicando principios ISTQB CTAL-TAE, BDD y buenas pr\'acticas de la industria.
+\end{infobox}
+\begin{columns}
+\column{0.5\textwidth}
+\textbf{\faUsers\ \textquestiondown A qui\'en est\'a dirigido?}
+\begin{itemize}[label=\textcolor{accentblue}{\faCheckCircle}]
+\item QA Testers \textbf{manuales} que prueban APIs con Postman
+\item Personas con nociones b\'asicas de programaci\'on
+\item QA Automatizadores que quieren incorporar API testing
+\end{itemize}
+\column{0.5\textwidth}
+\vspace{-1.2em}
+\begin{center}
+\begin{tikzpicture}[scale=0.85]
+\draw[fill=primaryteal!20, rounded corners=5pt] (0,4.5) rectangle (5,5.5);
+\node[font=\footnotesize\bfseries] at (2.5,5.0) {\faGraduationCap\ QA Manual / Postman};
+\draw[->, thick, primaryteal] (2.5,4.5) -- (2.5,4.0);
+\draw[fill=accentblue!20, rounded corners=5pt] (0,3.0) rectangle (5,4.0);
+\node[font=\footnotesize\bfseries] at (2.5,3.5) {\faCode\ 8 Clases de 2 horas};
+\draw[->, thick, accentblue] (2.5,3.0) -- (2.5,2.5);
+\draw[fill=premiumgold!30, rounded corners=5pt] (0,1.5) rectangle (5,2.5);
+\node[font=\footnotesize\bfseries] at (2.5,2.0) {\faFlask\ Automatizador de APIs};
+\draw[->, thick, premiumgold!80!black] (2.5,1.5) -- (2.5,1.0);
+\draw[fill=successgreen!25, rounded corners=5pt] (0,0.0) rectangle (5,1.0);
+\node[font=\footnotesize\bfseries] at (2.5,0.5) {\faTrophy\ Framework Karate Profesional};
+\end{tikzpicture}
+\end{center}
+\end{columns}
+\end{frame}
+
+\begin{frame}{\faListOl\ Estructura del Curso: 8 Clases}
+\begin{center}
+\begin{tikzpicture}[scale=1.0]
+\foreach \i/\titulo/\mycolor in {
+1/{Intro y Configuraci\'on}/primaryteal,
+2/{Karate DSL: Features}/accentblue,
+3/{Match Avanzado y Datos}/warningorange,
+4/{Autenticaci\'on y Seguridad}/purplecolor,
+5/{Entornos y Performance}/cyancolor,
+6/{Mocks y Contract Testing}/successgreen,
+7/{CI/CD y Reportes}/dangerred,
+8/{Mejora Continua e IA}/premiumgold%
+}{
+\pgfmathsetmacro\xpos{mod(\i-1,4)*3.1}
+\pgfmathsetmacro\ypos{(1-floor((\i-1)/4))*2.1}
+\draw[fill=\mycolor!20, rounded corners=4pt] (\xpos,\ypos) rectangle (\xpos+2.9,\ypos+1.85);
+\node[font=\scriptsize\bfseries, text=\mycolor!80!black] at (\xpos+1.45,\ypos+1.5) {Clase \i};
+\node[font=\scriptsize, align=center, text width=2.7cm] at (\xpos+1.45,\ypos+0.8) {\titulo};
+}
+\end{tikzpicture}
+\end{center}
+\begin{keybox}
+\textbf{\faKey\ Metodolog\'ia:} Cada clase combina \textbf{teor\'ia} + \textbf{demostraci\'on en vivo} + \textbf{pr\'actica guiada}. El framework base ya est\'a creado; lo entenderemos y construiremos juntos.
+\end{keybox}
+\end{frame}
+
+\begin{frame}{\faUsers\ Requisitos Previos y Stack Tecnol\'ogico}
+\begin{columns}
+\column{0.5\textwidth}
+\begin{advantagebox}
+\textbf{\faCheckCircle\ \textquestiondown Qu\'e necesitas saber?}
+\begin{itemize}[label=\textcolor{successgreen}{\faCheck}, leftmargin=*]
+\item Conceptos b\'asicos de Java (variables, clases)
+\item Haber probado APIs con Postman o similar
+\item Entender qu\'e es un endpoint REST
+\item Nociones de Git (clonar, commit)
+\end{itemize}
+\end{advantagebox}
+\begin{warningbox}
+\textbf{\faWarning\ No se requiere:}
+\begin{itemize}[label=\textcolor{warningorange}{\faArrowRight}, leftmargin=*]
+\item Experto en Java
+\item Experiencia previa con automatizaci\'on
+\item Conocer Spring o Hibernate
+\end{itemize}
+\end{warningbox}
+\column{0.5\textwidth}
+\begin{keybox}
+\textbf{\faCode\ Stack Tecnol\'ogico:}
+\begin{itemize}[label=\textcolor{primaryteal}{\faArrowRight}, leftmargin=*]
+\item \textbf{Java 17} --- lenguaje base del proyecto
+\item \textbf{Karate DSL 1.4.x} --- framework API testing
+\item \textbf{Apache Maven 3.9.x} --- gesti\'on de dependencias
+\item \textbf{IntelliJ IDEA} --- IDE recomendado
+\item \textbf{JUnit 5 Platform} --- runner de tests
+\item \textbf{Karate Reports} --- reportes HTML autom\'aticos
+\item \textbf{GitHub Actions} --- CI/CD en la clase 7
+\end{itemize}
+\end{keybox}
+\end{columns}
+\end{frame}
+
+\subsection{\texorpdfstring{\faCloud}{} 1.1.2 \textquestiondown Qu\'e es la Automatizaci\'on de APIs?}
+
+\begin{frame}{\faCloud\ \textquestiondown Qu\'e es la Automatizaci\'on de Pruebas de APIs?}
+\vspace{-1.2em}
+\begin{infobox}
+\textbf{\faLightbulbO\ Definici\'on:} La automatizaci\'on de pruebas de APIs es el uso de \textbf{c\'odigo y frameworks} para enviar requests HTTP y validar responses \textbf{sin intervenci\'on humana manual}, ejecutando cientos de casos en minutos.
+\end{infobox}
+\begin{columns}
+\column{0.5\textwidth}
+\textbf{\faQuestion\ \textquestiondown Qu\'e hace un QA manual hoy?}
+\begin{itemize}[label=\textcolor{dangerred}{\faTimes}]
+\item Abrir Postman manualmente
+\item Escribir el request a mano cada vez
+\item Verificar el response con sus ojos
+\item Repetir en cada entorno (dev/qa/prod)
+\end{itemize}
+\textbf{\faCheckCircle\ \textquestiondown Qu\'e hace la automatizaci\'on?}
+\begin{itemize}[label=\textcolor{successgreen}{\faCheck}]
+\item El \textbf{feature file} env\'ia el request
+\item El \textbf{match} valida el response
+\item El \textbf{runner} ejecuta en paralelo
+\item El \textbf{reporte} documenta todo autom\'aticamente
+\end{itemize}
+\vspace{-1.2em}
+\column{0.5\textwidth}
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\draw[fill=primaryteal!20, rounded corners=4pt] (0,4.0) rectangle (4.5,5.2);
+\node[font=\footnotesize\bfseries] at (2.25,4.9) {\faCode\ Feature File (.feature)};
+\node[font=\scriptsize] at (2.25,4.4) {(Karate DSL + Gherkin)};
+\draw[->, thick, primaryteal] (2.25,4.0) -- (2.25,3.5);
+\draw[fill=accentblue!20, rounded corners=4pt] (0,2.5) rectangle (4.5,3.5);
+\node[font=\footnotesize\bfseries] at (2.25,3.2) {\faCloud\ API REST (HTTP)};
+\node[font=\scriptsize] at (2.25,2.75) {(GET / POST / PUT / DELETE)};
+\draw[->, thick, accentblue] (2.25,2.5) -- (2.25,2.0);
+\draw[fill=successgreen!20, rounded corners=4pt] (0,1.0) rectangle (4.5,2.0);
+\node[font=\footnotesize\bfseries] at (2.25,1.7) {\faCheckCircle\ Resultado};
+\node[font=\scriptsize] at (2.25,1.25) {Pass / Fail + Reporte Karate HTML};
+\end{tikzpicture}
+\end{center}
+\end{columns}
+\end{frame}
+
+\begin{frame}{\faBolt\ Ventajas de Automatizar APIs vs.\ Probar Manualmente}
+\begin{columns}
+\column{0.5\textwidth}
+\begin{advantagebox}
+\textbf{\faThumbsUp\ Ventajas de la Automatizaci\'on}
+\begin{itemize}[label=\textcolor{successgreen}{\faCheck}, leftmargin=*]
+\item \textbf{Velocidad:} 200 requests en segundos
+\item \textbf{Repetibilidad:} mismo resultado cada ejecuci\'on
+\item \textbf{Cobertura:} escenarios positivos Y negativos
+\item \textbf{Regresi\'on:} detecta breaking changes en el API
+\item \textbf{CI/CD:} ejecuta en cada commit sin intervenci\'on
+\end{itemize}
+\end{advantagebox}
+\column{0.5\textwidth}
+\begin{disadvantagebox}
+\textbf{\faThumbsDown\ Cu\'ando NO automatizar una API}
+\begin{itemize}[label=\textcolor{dangerred}{\faTimes}, leftmargin=*]
+\item Endpoints en prototipo que cambian cada d\'ia
+\item Pruebas exploratorias de descubrimiento
+\item Validaci\'on de flujos de negocio complejos
+\item APIs sin contrato definido (sin OpenAPI/Swagger)
+\end{itemize}
+\end{disadvantagebox}
+\end{columns}
+\begin{keybox}
+\textbf{\faKey\ Regla de Oro:} Automatiza APIs que son \textbf{estables}, tienen \textbf{contrato definido} y se ejecutan en \textbf{pipelines de CI/CD}.
+\end{keybox}
+\end{frame}
+
+\begin{frame}{\faExchange\ \textquestiondown Por qu\'e Karate DSL para Automatizar APIs?}
+\begin{infobox}
+\textbf{\faInfoCircle\ Panorama:} Hay varias herramientas para automatizar APIs. Karate DSL se diferencia por ser \textbf{all-in-one}: HTTP + mock + reportes + BDD en un solo framework, sin escribir Step Definitions.
+\end{infobox}
+\begin{columns}
+\column{0.6\textwidth}
+\small\begin{tabular}{l c c c c}
+\toprule
+\textbf{Herramienta} & \textbf{HTTP} & \textbf{Mock} & \textbf{BDD} & \textbf{Sin Java} \\
+\midrule
+\textbf{Karate DSL} & \textcolor{successgreen}{\faCheck} & \textcolor{successgreen}{\faCheck} & \textcolor{successgreen}{\faCheck} & \textcolor{successgreen}{\faCheck} \\
+RestAssured & \textcolor{successgreen}{\faCheck} & \textcolor{dangerred}{\faTimes} & Extra & \textcolor{dangerred}{\faTimes} \\
+Postman/Newman & \textcolor{successgreen}{\faCheck} & Limitado & \textcolor{dangerred}{\faTimes} & \textcolor{successgreen}{\faCheck} \\
+RestTemplate & \textcolor{successgreen}{\faCheck} & \textcolor{dangerred}{\faTimes} & \textcolor{dangerred}{\faTimes} & \textcolor{dangerred}{\faTimes} \\
+\bottomrule
+\end{tabular}
+\column{0.4\textwidth}
+\begin{advantagebox}
+\textbf{\faStar\ Karate destaca por:}
+\begin{itemize}[label=\textcolor{successgreen}{\faCheck}, leftmargin=*]
+\item Tests legibles por el negocio
+\item Mock server integrado
+\item Reportes HTML sin configuraci\'on
+\item Ejecuci\'on paralela nativa
+\item Una sola dependencia Maven
+\end{itemize}
+\end{advantagebox}
+\end{columns}
+\end{frame}
+
+%% ===========================
+%% SECCIÓN 1.2
+%% ===========================
+\section{\texorpdfstring{\faGraduationCap}{} 1.2 Nociones Previas de Automatizaci\'on de APIs}
+
+\subsection{\texorpdfstring{\faLightbulbO}{} 1.2.1 Comprensi\'on de la Automatizaci\'on de APIs}
+
+\begin{frame}{\faLightbulbO\ Comprensi\'on de la Automatizaci\'on: Antes de Codificar}
+\begin{infobox}
+\textbf{\faQuoteLeft\ Consejo:} Antes de escribir un solo escenario, un buen automatizador de APIs \textbf{entiende el contrato} y \textbf{planifica sus validaciones}. Karate solo ejecuta lo que t\'u defines.
+\end{infobox}
+\begin{columns}
+\column{0.5\textwidth}
+\begin{advantagebox}
+\textbf{\faCheckCircle\ Buenas Pr\'acticas}
+\begin{itemize}[label=\textcolor{successgreen}{\faCheck}, leftmargin=*]
+\item \textbf{Lee el contrato OpenAPI/Swagger} antes de automatizar
+\item \textbf{Define} qu\'e validar en cada endpoint (status + schema + datos)
+\item Entiende el \textbf{flujo de negocio} de la API
+\item Clasifica y \textbf{prioriza} endpoints por riesgo e impacto
+\end{itemize}
+\end{advantagebox}
+\column{0.5\textwidth}
+\begin{disadvantagebox}
+\textbf{\faTimes\ Errores Comunes}
+\begin{itemize}[label=\textcolor{dangerred}{\faTimes}, leftmargin=*]
+\item Automatizar \textbf{todos los endpoints} sin analizar
+\item Solo validar el \textbf{status code} sin revisar el body
+\item Ignorar los \textbf{escenarios negativos} (4xx, 5xx)
+\item No verificar \textbf{cambios en el contrato} (schema drift)
+\end{itemize}
+\end{disadvantagebox}
+\end{columns}
+\end{frame}
+
+\begin{frame}{\faListOl\ Reglas de Oro para Automatizaci\'on de APIs}
+\begin{keybox}
+\textbf{\faKey\ Principio Fundamental:} La automatizaci\'on de APIs es una \textbf{red de seguridad} del contrato. Valida que el API sigue cumpliendo su contrato definido tras cada cambio en el c\'odigo.
+\end{keybox}
+\begin{columns}
+\column{0.5\textwidth}
+\begin{itemize}[label=\textcolor{primaryteal}{\faArrowRight}]
+\item \textbf{Valida el contrato:} status + schema + datos de negocio
+\item \textbf{Cubre escenarios negativos:} 400, 401, 403, 404, 500
+\item \textbf{Usa datos externos:} JSON para separar datos de tests
+\item \textbf{Un scenario, una validaci\'on:} scenarios cohesivos y enfocados
+\end{itemize}
+\column{0.5\textwidth}
+\begin{warningbox}
+\textbf{\faExclamationTriangle\ Recuerda siempre:}
+\begin{itemize}[label=\textcolor{warningorange}{\faBullseye}, leftmargin=*]
+\item Cuando falla \textrightarrow\ revisa \textbf{logs del reporte}, no adivines
+\item Status 200 no significa \'exito \textrightarrow\ \textbf{valida el body}
+\item Automatiza APIs \textbf{estables y con contrato}
+\item \textbf{Dise\~na primero}, codifica despu\'es
+\end{itemize}
+\end{warningbox}
+\end{columns}
+\end{frame}
+
+\begin{frame}{\faCloud\ HTTP y REST: Los Cimientos de la Automatizaci\'on de APIs}
+\vspace{-0.4em}
+\begin{infobox}
+\small\textbf{\faInfoCircle\ Fundamento:} Toda automatizaci\'on de APIs se basa en el protocolo HTTP. Antes de escribir un feature de Karate, debemos entender los verbos HTTP y sus c\'odigos de respuesta.
+\end{infobox}
+\begin{columns}
+\column{0.52\textwidth}
+\begin{keybox}
+\footnotesize
+\textbf{Verbos HTTP en Karate:}\\[2pt]
+\textcolor{accentblue}{\faBullseye}\ \textbf{GET} \textemdash\ \texttt{method GET}\\[-1pt]
+\quad Obtener un recurso, sin body\\[1pt]
+\textcolor{successgreen}{\faBullseye}\ \textbf{POST} \textemdash\ \texttt{method POST}\\[-1pt]
+\quad Crear un recurso nuevo, con body\\[1pt]
+\textcolor{warningorange}{\faBullseye}\ \textbf{PUT} \textemdash\ \texttt{method PUT}\\[-1pt]
+\quad Reemplazar recurso completo\\[1pt]
+\textcolor{purplecolor}{\faBullseye}\ \textbf{PATCH} \textemdash\ \texttt{method PATCH}\\[-1pt]
+\quad Modificar campos espec\'ificos\\[1pt]
+\textcolor{dangerred}{\faBullseye}\ \textbf{DELETE} \textemdash\ \texttt{method DELETE}\\[-1pt]
+\quad Eliminar recurso, sin body
+\end{keybox}
+\column{0.48\textwidth}
+\begin{keybox}
+\footnotesize
+\textbf{C\'odigos de Respuesta:}\\[2pt]
+\textcolor{successgreen}{\faCheckCircle}\ \textbf{2xx} \textemdash\ \'Exito\\[-1pt]
+\quad 200 OK, 201 Created, 204 No Content\\[1pt]
+\textcolor{warningorange}{\faWarning}\ \textbf{3xx} \textemdash\ Redirecci\'on\\[-1pt]
+\quad 301 Moved, 304 Not Modified\\[1pt]
+\textcolor{dangerred}{\faTimes}\ \textbf{4xx} \textemdash\ Error del cliente\\[-1pt]
+\quad 400 Bad Request, 401 Unauthorized\\[-1pt]
+\quad 403 Forbidden, 404 Not Found\\[1pt]
+\textcolor{dangerred}{\faBug}\ \textbf{5xx} \textemdash\ Error del servidor\\[-1pt]
+\quad 500 Internal Server Error\\[-1pt]
+\quad 503 Service Unavailable
+\end{keybox}
+\begin{infobox}
+\small\textbf{\faInfoCircle\ En Karate:} \texttt{Then status 200} valida el c\'odigo de respuesta.
+\end{infobox}
+\end{columns}
+\end{frame}
+
+\begin{frame}{\faCloud\ Anatom\'ia de un Request y Response HTTP}
+\vspace{-0.4em}
+\begin{infobox}
+\small\textbf{\faInfoCircle\ Composici\'on:} Todo request HTTP tiene: URL, m\'etodo, headers y body (opcional). El response tiene: status code, headers y body. Karate expone todo como variables directamente.
+\end{infobox}
+\begin{columns}
+\column{0.52\textwidth}
+\begin{keybox}
+\footnotesize
+\textbf{Request HTTP en Karate:}\\[2pt]
+\texttt{Given url 'https://api.ejemplo.com'}\\[-1pt]
+\texttt{And path '/api/v1/users'}\\[-1pt]
+\texttt{And header Content-Type =}\\[-1pt]
+\texttt{\ 'application/json'}\\[-1pt]
+\texttt{And header Authorization =}\\[-1pt]
+\texttt{\ 'Bearer ' + token}\\[-1pt]
+\texttt{And request \{ nombre: 'Ana' \}}\\[-1pt]
+\texttt{When method POST}\\[2pt]
+\textbf{Variables de request:}\\[1pt]
+URL + path \textemdash\ destino del request\\[1pt]
+Headers \textemdash\ auth, content-type\\[1pt]
+Body \textemdash\ datos a enviar (POST/PUT)
+\end{keybox}
+\column{0.48\textwidth}
+\begin{keybox}
+\footnotesize
+\textbf{Variables de response en Karate:}\\[2pt]
+\texttt{response} \textrightarrow\ body JSON autom\'atico\\[1pt]
+\texttt{responseStatus} \textrightarrow\ c\'odigo HTTP\\[1pt]
+\texttt{responseHeaders} \textrightarrow\ headers recibidos\\[1pt]
+\texttt{responseTime} \textrightarrow\ ms de la llamada\\[2pt]
+\textbf{Validaciones b\'asicas:}\\[2pt]
+\texttt{Then status 201}\\[-1pt]
+\texttt{And match response.id == \#number}\\[-1pt]
+\texttt{And match response.nombre == 'Ana'}\\[-1pt]
+\texttt{And assert responseTime < 2000}
+\end{keybox}
+\begin{advantagebox}
+\small\textbf{\faCheckCircle\ Sin Java:} \texttt{response} ya es un objeto JSON navegable. No se necesita \texttt{ObjectMapper} ni clases POJO.
+\end{advantagebox}
+\end{columns}
+\end{frame}
+
+\subsection{\texorpdfstring{\faCode}{} 1.2.2 Karate DSL: Variables, Tipos y Convenciones}
+
+\begin{frame}{\faCode\ Variables en Karate: \texttt{def}, Tipos y Scope}
+\begin{infobox}
+\textbf{\faLightbulbO\ Variables en Karate:} Se definen con \texttt{* def nombre = valor}. Son de tipo din\'amico (como JavaScript) y su scope es el \textbf{scenario completo} o el \textbf{feature} si est\'an en el Background.
+\end{infobox}
+\vspace{0.2cm}
+\textbf{\faCode\ Tipos de datos m\'as usados:}
+\vspace{0.1cm}
+\begin{columns}
+\column{0.5\textwidth}
+\begin{keybox}
+\texttt{// String}\\
+\texttt{* def nombre = 'Carlos Gamarra'}\\[6pt]
+\texttt{// Number}\\
+\texttt{* def userId = 42}\\[6pt]
+\texttt{// Boolean}\\
+\texttt{* def activo = true}\\[6pt]
+\texttt{// JSON object}\\
+\texttt{* def usuario =}\\
+\texttt{\ \{ nombre: 'Ana', rol: 'QA' \}}
+\end{keybox}
+\column{0.5\textwidth}
+\begin{keybox}
+\texttt{// JSON array}\\
+\texttt{* def roles = ['admin', 'qa']}\\[6pt]
+\texttt{// Valor del response}\\
+\texttt{* def nuevoId = response.id}\\[6pt]
+\texttt{// Desde archivo externo}\\
+\texttt{* def testData =}\\
+\texttt{\ read('classpath:testdata/}\\
+\texttt{\ usuarios.json')}\\[6pt]
+\texttt{// Expresi\'on JavaScript}\\
+\texttt{* def ts = function()\{return}\\
+\texttt{\ java.lang.System}\\
+\texttt{\ .currentTimeMillis()\}}
+\end{keybox}
+\end{columns}
+\end{frame}
+
+\begin{frame}{\faCode\ Variables en Karate --- Convenciones y Reutilizaci\'on}
+\begin{keybox}
+\textbf{\faKey\ Regla Karate:} Las variables en Karate son sensibles a may\'usculas y su scope es el scenario. Para compartir entre scenarios, usa el Background o archivos JSON externos.
+\end{keybox}
+\vspace{0.3cm}
+\begin{columns}
+\column{0.5\textwidth}
+\begin{infobox}
+\textbf{\faCode\ Convenciones de Nomenclatura:}
+\begin{itemize}[label=\textcolor{primaryteal}{\faArrowRight}, leftmargin=*]
+\item \textbf{camelCase} \textrightarrow\ variables\\
+\texttt{userId}, \texttt{authToken}, \texttt{baseUrl}
+\item \textbf{Descriptivos:} \texttt{expectedStatus} mejor que \texttt{s}
+\item \textbf{Datos externos:} \texttt{recurso-escenario.json}\\
+\texttt{usuarios-valid.json}
+\item \textbf{Features KDT:} nombre de la acci\'on\\
+\texttt{login.feature}, \texttt{auth-helper.feature}
+\end{itemize}
+\end{infobox}
+\column{0.5\textwidth}
+\begin{advantagebox}
+\textbf{\faCheckCircle\ Llamada a feature reutilizable:}
+\footnotesize
+\vspace{0.2em}
+\texttt{// login.feature reutilizable:}\\[-1pt]
+\texttt{* def result = call read(}\\[-1pt]
+\texttt{\ 'classpath:features/auth/}\\[-1pt]
+\texttt{\ login.feature')}\\[-1pt]
+\texttt{\ \{ user: 'cgamarra',}\\[-1pt]
+\texttt{\ \ pass: 'secret' \}}\\[2pt]
+\texttt{// Usar el token devuelto:}\\[-1pt]
+\texttt{And header Authorization =}\\[-1pt]
+\texttt{\ 'Bearer ' + result.token}
+\end{advantagebox}
+\begin{warningbox}
+\small\textbf{\faWarning\ \texttt{callonce}} ejecuta el feature una sola vez por suite \textemdash\ \'util para login.
+\end{warningbox}
+\end{columns}
+\end{frame}
+
+\begin{frame}{\faCheckCircle\ Match: El Motor de Validaci\'on de Karate}
+\begin{keybox}
+\textbf{\faKey\ Principio:} \texttt{match} reemplaza a AssertJ, Hamcrest y JSONPath en una sola sintaxis declarativa que soporta tipos fuzzy (\texttt{\#string}, \texttt{\#number}) y validaciones de estructura compleja.
+\end{keybox}
+\begin{columns}
+\column{0.5\textwidth}
+\begin{keybox}
+\footnotesize
+\textbf{Matchers b\'asicos:}\\[2pt]
+\texttt{// Igualdad exacta}\\
+\texttt{And match response.nombre == 'Ana'}\\[2pt]
+\texttt{// Tipo fuzzy}\\
+\texttt{And match response.id == \#number}\\
+\texttt{And match response.token == \#string}\\[2pt]
+\texttt{// Campo no nulo}\\
+\texttt{And match response.email == \#notnull}\\[2pt]
+\texttt{// Regex}\\
+\texttt{And match response.fecha ==}\\
+\texttt{\ \#regex \textbackslash\textbackslash d\{4\}-\textbackslash\textbackslash d\{2\}-\textbackslash\textbackslash d\{2\}}\\[2pt]
+\texttt{// Array con tama\~no exacto}\\
+\texttt{And match response == \#[5]}
+\end{keybox}
+\column{0.5\textwidth}
+\begin{keybox}
+\footnotesize
+\textbf{Match en arrays y objetos:}\\[2pt]
+\texttt{// Objeto completo}\\
+\texttt{And match response ==}\\
+\texttt{\ \{ id: \#number, nombre: \#string \}}\\[2pt]
+\texttt{// Cada elemento del array}\\
+\texttt{And match each response ==}\\
+\texttt{\ \{ id: \#number, activo: \#boolean \}}\\[2pt]
+\texttt{// Contiene al menos un elemento}\\
+\texttt{And match response contains}\\
+\texttt{\ \{ nombre: 'Ana' \}}\\[2pt]
+\texttt{// Ignorar campo}\\
+\texttt{And match response ==}\\
+\texttt{\ \{ id: \#ignore, nombre: 'Ana' \}}
+\end{keybox}
+\begin{infobox}
+\small\textbf{\faInfoCircle\ \#ignore} excluye un campo de la validaci\'on. \'Util para timestamps variables.
+\end{infobox}
+\end{columns}
+\end{frame}
+
+\begin{frame}{\faCode\ Sintaxis Gherkin de Karate: Feature, Scenario y Pasos}
+\begin{infobox}
+\textbf{\faLightbulbO\ Karate usa Gherkin} extendido: los pasos \texttt{Given/When/Then} mapean a acciones HTTP directamente, \textbf{sin Step Definitions Java}.
+\end{infobox}
+\begin{columns}
+\column{0.52\textwidth}
+\begin{keybox}
+\footnotesize
+\texttt{Feature: Gesti\'on de Usuarios}\\[2pt]
+\texttt{Background:}\\[-1pt]
+\texttt{\ * url baseUrl}\\[-1pt]
+\texttt{\ \# Setup com\'un a todos los scenarios}\\[2pt]
+\texttt{Scenario: Crear usuario v\'alido}\\[-1pt]
+\texttt{\ Given path '/api/v1/users'}\\[-1pt]
+\texttt{\ And request \{ nombre: 'Carlos' \}}\\[-1pt]
+\texttt{\ When method POST}\\[-1pt]
+\texttt{\ Then status 201}\\[-1pt]
+\texttt{\ And match response.id == \#number}\\[2pt]
+\texttt{Scenario Outline: Crear con datos}\\[-1pt]
+\texttt{\ Given path '/api/v1/users'}\\[-1pt]
+\texttt{\ And request \{ nombre: '\#(nombre)' \}}\\[-1pt]
+\texttt{\ When method POST}\\[-1pt]
+\texttt{\ Then status 201}\\[-1pt]
+\texttt{\ Examples:}\\[-1pt]
+\texttt{\ \ | nombre |}\\[-1pt]
+\texttt{\ \ | Ana\ \ \ |}\\[-1pt]
+\texttt{\ \ | Juan\ \ |}
+\end{keybox}
+\column{0.48\textwidth}
+\begin{advantagebox}
+\textbf{\faCheckCircle\ Palabras clave Karate:}
+\begin{itemize}[label=\textcolor{successgreen}{\faCheck}, leftmargin=*, topsep=0pt, itemsep=2pt]
+\item \texttt{Feature:} grupo de scenarios
+\item \texttt{Background:} setup com\'un a todos
+\item \texttt{Scenario:} caso de prueba individual
+\item \texttt{Scenario Outline:} DDT con datos externos
+\item \texttt{* def} = definir variable
+\item \texttt{Given/When/Then *} = paso Karate
+\end{itemize}
+\end{advantagebox}
+\begin{infobox}
+\small\textbf{\faInfoCircle\ \texttt{*}} es un alias neutral para cualquier paso cuando \texttt{Given/When/Then} no aplica sem\'anticamente.
+\end{infobox}
+\end{columns}
+\end{frame}
+
+%% ===========================
+%% SECCIÓN 1.3
+%% ===========================
+\section{\texorpdfstring{\faDownload}{} 1.3 Manual de Configuraci\'on del Entorno}
+
+\subsection{\texorpdfstring{\faCode}{} 1.3.1 Instalaci\'on de JDK 17, IntelliJ IDEA y Maven}
+
+\begin{frame}{\faCode\ Paso 1: Instalar JDK 17}
+\begin{warningbox}
+\textbf{\faExclamationTriangle\ Versi\'on Requerida:} Java \textbf{17 JDK}. Karate 1.4.x requiere Java 11 m\'inimo; se recomienda Java 17 por GraalVM JS (motor JavaScript embebido).
+\end{warningbox}
+\begin{columns}
+\column{0.55\textwidth}
+\textbf{\faListOl\ Pasos de Instalaci\'on:}
+\begin{enumerate}[label=\textcolor{primaryteal}{\arabic*.}]
+\item Descargar el instalador para Windows Java 17 Development Kit
+\item \textbf{IMPORTANTE}: Marcar \textit{``Set JAVA\_HOME variable''}
+\item Configurar variables de entorno:\\
+\texttt{JAVA\_HOME = ...jdk-17}\\
+\texttt{PATH += \%JAVA\_HOME\%\textbackslash bin}
+\item Verificar en terminal: \texttt{java -version}
+\end{enumerate}
+\column{0.45\textwidth}
+\begin{center}
+\begin{tikzpicture}[scale=0.95]
+\draw[fill=warningorange!20, rounded corners=5pt] (0,4.5) rectangle (5,5.5);
+\node[font=\footnotesize\bfseries] at (2.5,5.0) {\faDownload\ JDK 17};
+\draw[->, thick] (2.5,4.5) -- (2.5,4.0);
+\draw[fill=dangerred!20, rounded corners=5pt] (0,3.0) rectangle (5,4.0);
+\node[font=\footnotesize\bfseries] at (2.5,3.6) {\faCheckSquare\ Set JAVA\_HOME};
+\node[font=\scriptsize, text=dangerred] at (2.5,3.2) {\textexclamdown Paso cr\'itico!};
+\draw[->, thick] (2.5,3.0) -- (2.5,2.5);
+\draw[fill=successgreen!20, rounded corners=5pt] (0,1.5) rectangle (5,2.5);
+\node[font=\footnotesize\bfseries] at (2.5,2.0) {\faTerminal\ Verificar en CMD};
+\draw[->, thick] (2.5,1.5) -- (2.5,1.0);
+\draw[fill=primaryteal!20, rounded corners=5pt] (0,0.0) rectangle (5,1.0);
+\node[font=\footnotesize\bfseries] at (2.5,0.5) {\faCheck\ Java 17 listo para Karate};
+\end{tikzpicture}
+\end{center}
+\end{columns}
+\end{frame}
+
+\begin{frame}{\faCode\ Paso 2: Instalar IntelliJ IDEA Community}
+\begin{infobox}
+\textbf{\faCode\ IntelliJ IDEA Community Edition:} IDE gratuito y profesional de JetBrains, optimizado para Java. Descarga desde \texttt{jetbrains.com/idea}
+\end{infobox}
+\begin{columns}
+\column{0.55\textwidth}
+\textbf{\faListOl\ Plugins Necesarios para Karate:}
+\begin{enumerate}[label=\textcolor{primaryteal}{\arabic*.}]
+\item \textbf{Java} --- soporte completo (incluido en Community)
+\item \textbf{Cucumber for Java} --- soporte .feature + resaltado
+\item \textbf{Gherkin} --- resaltado de archivos \texttt{.feature}
+\item \textbf{Maven Helper} --- an\'alisis de dependencias pom.xml
+\end{enumerate}
+\column{0.45\textwidth}
+\begin{center}
+\begin{tikzpicture}[scale=1.1]
+\draw[fill=primaryteal!25, rounded corners=6pt] (0.5,3.0) rectangle (5.0,5.0);
+\node[font=\normalsize\bfseries, text=primaryteal] at (2.75,4.6) {\faCode\ IntelliJ IDEA};
+\draw[fill=white, rounded corners=3pt] (0.7,3.2) rectangle (4.8,4.3);
+\node[font=\scriptsize] at (2.75,3.95) {Project Tree | Editor | Maven};
+\node[font=\scriptsize] at (2.75,3.6) {Feature files con resaltado};
+\node[font=\scriptsize] at (2.75,3.3) {Terminal Integrado};
+\draw[fill=accentblue!20, rounded corners=4pt] (0.5,1.5) rectangle (5.0,2.8);
+\node[font=\scriptsize\bfseries] at (2.75,2.5) {\faPuzzlePiece\ Plugins};
+\node[font=\scriptsize] at (2.75,2.1) {Cucumber for Java};
+\node[font=\scriptsize] at (2.75,1.75) {Gherkin + Maven Helper};
+\end{tikzpicture}
+\end{center}
+\end{columns}
+\end{frame}
+
+\begin{frame}{\faWrench\ Paso 3: Apache Maven - Instalaci\'on}
+\begin{infobox}
+\textbf{\faInfoCircle\ Apache Maven} es la herramienta que \textbf{compila el proyecto, resuelve dependencias y ejecuta los tests}. El archivo \texttt{pom.xml} es su configuraci\'on central.
+\end{infobox}
+\begin{columns}[t]
+\column{0.5\textwidth}
+\textbf{\faListOl\ Instalar Maven en Windows:}
+\begin{keybox}
+1. Descargar desde \texttt{maven.apache.org}\\
+\quad (Binary zip archive)\\[4pt]
+2. Extraer en \texttt{C:\textbackslash apache-maven-3.x}\\[4pt]
+3. Variables de entorno del sistema:\\
+\quad \texttt{M2\_HOME = C:\textbackslash apache-maven-3.x}\\
+\quad \texttt{PATH += \%M2\_HOME\%\textbackslash bin}\\[4pt]
+4. Verificar con \texttt{mvn -version}
+\end{keybox}
+\column{0.5\textwidth}
+\begin{keybox}
+\textbf{\faCode\ Comandos Maven para Karate:}\\[6pt]
+\texttt{mvn test}\\
+\quad Compila + ejecuta todos los features\\[4pt]
+\texttt{mvn clean test}\\
+\quad Limpia y ejecuta desde cero\\[4pt]
+\texttt{mvn test -Dkarate.env=qa}\\
+\quad Usa la configuraci\'on del entorno qa\\[4pt]
+\texttt{mvn test -Dkarate.options=}\\
+\quad \texttt{"--tags @smoke"}\\
+\quad Solo features con tag @smoke
+\end{keybox}
+\end{columns}
+\end{frame}
+
+\begin{frame}{\faWrench\ Paso 4: Configurar Maven e IntelliJ con Amazon Corretto 21}
+\begin{columns}[t]
+\column{0.5\textwidth}
+\textbf{\faCogs\ Configurar SDK en IntelliJ:}
+\begin{keybox}
+\texttt{File} $\rightarrow$ \texttt{Project Structure}\\[4pt]
+\textbf{Project} $\rightarrow$ \textbf{SDK} $\rightarrow$ \texttt{+ Add SDK}\\[4pt]
+\textbf{Download JDK...}\\
+\quad Vendor: \texttt{Amazon Corretto}\\
+\quad Version: \texttt{21}\\[4pt]
+\textbf{Language Level:} \texttt{21}\\[4pt]
+\textbf{Apply} $\rightarrow$ \textbf{OK}
+\end{keybox}
+\begin{advantagebox}
+\small\textbf{\faCheckCircle\ Amazon Corretto 21:} distribuci\'on gratuita LTS de OpenJDK por AWS, 100\% compatible.
+\end{advantagebox}
+\column{0.5\textwidth}
+\textbf{\faCogs\ Configurar Maven en IntelliJ:}
+\begin{keybox}
+\texttt{File} $\rightarrow$ \texttt{Settings} (Ctrl+Alt+S)\\[4pt]
+\textbf{Build, Execution, Deployment}\\
+$\rightarrow$ \textbf{Build Tools} $\rightarrow$ \textbf{Maven}\\[4pt]
+\textbf{Maven home path:}\\
+\quad Carpeta de instalaci\'on de Maven\\[4pt]
+\textbf{User settings file:}\\
+\quad \texttt{\%USERPROFILE\%/.m2/settings.xml}
+\end{keybox}
+\begin{warningbox}
+\small\textbf{\faTerminal\ Verificar:} \texttt{mvn -version} debe mostrar Maven + \texttt{Java version: 21, vendor: Amazon}.
+\end{warningbox}
+\end{columns}
+\end{frame}
+
+\subsection{\texorpdfstring{\faCog}{} 1.3.2 Estructura del Proyecto Karate y Primera Ejecuci\'on}
+
+\begin{frame}{\faCog\ pom.xml: Dependencia de Karate y Surefire Plugin}
+\vspace{-0.4em}
+\begin{warningbox}
+\textbf{\faExclamationTriangle\ Buena Pr\'actica:} El \texttt{pom.xml} define todas las dependencias. IntelliJ las descarga autom\'aticamente al abrir el proyecto. Verifica que Maven est\'e configurado.
+\end{warningbox}
+\begin{columns}
+\column{0.52\textwidth}
+\begin{keybox}
+\footnotesize
+\textbf{Dependencia principal:}\\[2pt]
+\texttt{<dependency>}\\[-1pt]
+\texttt{\ <groupId>com.intuit.karate</groupId>}\\[-1pt]
+\texttt{\ <artifactId>karate-junit5</artifactId>}\\[-1pt]
+\texttt{\ <version>1.4.0</version>}\\[-1pt]
+\texttt{\ <scope>test</scope>}\\[-1pt]
+\texttt{</dependency>}\\[2pt]
+\textbf{Surefire Plugin (obligatorio):}\\[2pt]
+\texttt{<plugin>}\\[-1pt]
+\texttt{\ <groupId>}\\[-1pt]
+\texttt{\ \ org.apache.maven.plugins}\\[-1pt]
+\texttt{\ </groupId>}\\[-1pt]
+\texttt{\ <artifactId>}\\[-1pt]
+\texttt{\ \ maven-surefire-plugin}\\[-1pt]
+\texttt{\ </artifactId>}\\[-1pt]
+\texttt{\ <version>3.1.2</version>}\\[-1pt]
+\texttt{</plugin>}
+\end{keybox}
+\column{0.48\textwidth}
+\begin{advantagebox}
+\textbf{\faCheckCircle\ \texttt{karate-junit5} incluye:}
+\begin{itemize}[label=\textcolor{successgreen}{\faCheck}, leftmargin=*]
+\item Karate DSL (parser + runtime)
+\item Apache HttpClient 5 (HTTP)
+\item GraalVM JS (scripts JS en features)
+\item Reportes HTML interactivos
+\item JUnit 5 Platform integration
+\end{itemize}
+\end{advantagebox}
+\begin{infobox}
+\small\textbf{\faInfoCircle\ Una sola dependencia} reemplaza: RestAssured + Cucumber + AssertJ + HTMLReport. Todo incluido.
+\end{infobox}
+\end{columns}
+\end{frame}
+
+\begin{frame}{\faCog\ Estructura del Proyecto Karate: Convenciones}
+\vspace{-0.4em}
+\begin{infobox}
+\small\textbf{\faInfoCircle\ Organizaci\'on:} La estructura de carpetas en Karate afecta la legibilidad del reporte y la capacidad de ejecutar subsets de tests por carpeta o tag.
+\end{infobox}
+\begin{columns}
+\column{0.52\textwidth}
+\begin{keybox}
+\footnotesize
+\textbf{Estructura recomendada:}\\[2pt]
+\texttt{src/test/}\\[-1pt]
+\texttt{\ java/runner/}\\[-1pt]
+\texttt{\ \ KarateRunner.java}\\[-1pt]
+\texttt{\ resources/}\\[-1pt]
+\texttt{\ \ karate-config.js}\\[-1pt]
+\texttt{\ \ features/}\\[-1pt]
+\texttt{\ \ \ usuarios/}\\[-1pt]
+\texttt{\ \ \ \ usuarios-crud.feature}\\[-1pt]
+\texttt{\ \ \ pedidos/}\\[-1pt]
+\texttt{\ \ \ \ pedidos-creacion.feature}\\[-1pt]
+\texttt{\ \ \ auth/}\\[-1pt]
+\texttt{\ \ \ \ login.feature}\\[-1pt]
+\texttt{\ \ \ shared/}\\[-1pt]
+\texttt{\ \ \ \ auth-helper.feature}\\[-1pt]
+\texttt{\ \ testdata/}\\[-1pt]
+\texttt{\ \ \ usuarios-valid.json}
+\end{keybox}
+\column{0.48\textwidth}
+\begin{advantagebox}
+\textbf{\faCheckCircle\ Convenciones de naming:}
+\begin{itemize}[label=\textcolor{successgreen}{\faCheck}, leftmargin=*, topsep=0pt, itemsep=2pt]
+\item Feature: \texttt{recurso-accion.feature}
+\item Scenario: frase de intenci\'on descriptiva
+\item Variable: \texttt{camelCase}
+\item Tag: \texttt{@smoke}, \texttt{@regression}
+\item Testdata: \texttt{recurso-escenario.json}
+\end{itemize}
+\end{advantagebox}
+\begin{warningbox}
+\small\textbf{\faWarning\ \texttt{shared/}:} features KDT con \texttt{callonce} para login. No colocar tests ejecutables aqu\'i.
+\end{warningbox}
+\end{columns}
+\end{frame}
+
+\begin{frame}{\faCog\ KarateRunner.java y karate-config.js}
+\vspace{-0.4em}
+\begin{columns}
+\column{0.52\textwidth}
+\begin{keybox}
+\footnotesize
+\textbf{KarateRunner.java:}\\[2pt]
+\texttt{@Suite}\\[-1pt]
+\texttt{@SelectClasspathResource("features")}\\[-1pt]
+\texttt{@ConfigurationParameter(}\\[-1pt]
+\texttt{\ key = Constants.PARALLEL\_COUNT,}\\[-1pt]
+\texttt{\ value = "4")}\\[-1pt]
+\texttt{public class KarateRunner \{\}}\\[2pt]
+\textbf{Ejecutar:}\\[1pt]
+\texttt{mvn test}\\[-1pt]
+\texttt{// Reporte en target/karate-reports/}
+\end{keybox}
+\column{0.48\textwidth}
+\begin{keybox}
+\footnotesize
+\textbf{karate-config.js:}\\[2pt]
+\texttt{function fn() \{}\\[-1pt]
+\texttt{\ var env = karate.env || 'dev';}\\[-1pt]
+\texttt{\ var config = \{}\\[-1pt]
+\texttt{\ \ baseUrl: 'http://localhost:8080',}\\[-1pt]
+\texttt{\ \ timeout: 10000}\\[-1pt]
+\texttt{\ \};}\\[2pt]
+\texttt{\ if (env == 'qa') \{}\\[-1pt]
+\texttt{\ \ config.baseUrl =}\\[-1pt]
+\texttt{\ \ \ 'https://api-qa.ejemplo.com';}\\[-1pt]
+\texttt{\ \}}\\[2pt]
+\texttt{\ karate.configure('ssl', true);}\\[-1pt]
+\texttt{\ return config;}\\[-1pt]
+\texttt{\}}
+\end{keybox}
+\begin{infobox}
+\small\textbf{\faInfoCircle\ Activar env:} \texttt{mvn test -Dkarate.env=qa}
+\end{infobox}
+\end{columns}
+\end{frame}
+
+\begin{frame}{\faCog\ Primera Ejecuci\'on y Lectura del Reporte Karate}
+\vspace{-0.4em}
+\begin{infobox}
+\small\textbf{\faInfoCircle\ Objetivo:} Ejecutar el primer test y entender el reporte HTML que Karate genera autom\'aticamente en \texttt{target/karate-reports/}.
+\end{infobox}
+\begin{columns}
+\column{0.53\textwidth}
+\begin{keybox}
+\footnotesize
+\textbf{features/health/health-check.feature:}\\[2pt]
+\texttt{Feature: Health Check del API}\\[2pt]
+\texttt{Background:}\\[-1pt]
+\texttt{\ * url baseUrl}\\[2pt]
+\texttt{Scenario: API responde correctamente}\\[-1pt]
+\texttt{\ Given path '/actuator/health'}\\[-1pt]
+\texttt{\ When method GET}\\[-1pt]
+\texttt{\ Then status 200}\\[-1pt]
+\texttt{\ And match response.status == 'UP'}\\[-1pt]
+\texttt{\ And assert responseTime < 1000}\\[2pt]
+\texttt{Scenario: Schema del health endpoint}\\[-1pt]
+\texttt{\ Given path '/actuator/health'}\\[-1pt]
+\texttt{\ When method GET}\\[-1pt]
+\texttt{\ Then status 200}\\[-1pt]
+\texttt{\ And match response ==}\\[-1pt]
+\texttt{\ \ \{ status: \#string,}\\[-1pt]
+\texttt{\ \ \ components: \#object \}}
+\end{keybox}
+\column{0.47\textwidth}
+\begin{advantagebox}
+\small\textbf{\faCheckCircle\ Flujo completo:}
+\begin{enumerate}[label=\textcolor{successgreen}{\arabic*.}, leftmargin=*, topsep=0pt, itemsep=1pt]
+\item \texttt{karate-config.js} carga \texttt{baseUrl}
+\item Runner descubre todos los features
+\item Karate ejecuta cada Scenario
+\item Reporte HTML generado en \texttt{target/}
+\end{enumerate}
+\end{advantagebox}
+\begin{keybox}
+\small\textbf{\faBarChart\ En el reporte ver\'as:}\\[2pt]
+\textcolor{successgreen}{\faCheckCircle}\ Request enviado (headers + body)\\[1pt]
+\textcolor{successgreen}{\faCheckCircle}\ Response recibido (status + JSON)\\[1pt]
+\textcolor{successgreen}{\faCheckCircle}\ Resultado de cada match\\[1pt]
+\textcolor{successgreen}{\faCheckCircle}\ Tiempo de respuesta por request
+\end{keybox}
+\end{columns}
+\end{frame}
+
+%% ===========================
+%% SECCIÓN 1.4 LECCIONES
+%% ===========================
+%%  ===========================
+%% SECCIÓN 1.4
+%% ===========================
+\section{\texorpdfstring{\faStar}{} 1.4 Resumen de la Clase 1}
+
+\begin{frame}{\faStar\ S\'intesis: Lo Esencial de la Clase 1}
+\begin{columns}
+\column{0.5\textwidth}
+\begin{advantagebox}
+\textbf{\faRocket\ Conceptos Aprendidos}
+\begin{itemize}[label=\textcolor{successgreen}{\faCheck}, leftmargin=*]
+\item Qu\'e es Karate DSL y por qu\'e elimina el glue code Java
+\item HTTP y REST: verbos GET/POST/PUT/PATCH/DELETE y su sem\'antica
+\item C\'odigos 2xx \textemdash\ \textbf{\'exito}; 4xx \textemdash\ error cliente; 5xx \textemdash\ servidor
+\item Estructura del proyecto: features, runner y karate-config.js
+\end{itemize}
+\end{advantagebox}
+\begin{warningbox}
+\textbf{\faExclamationTriangle\ Tareas para Casa}
+\begin{itemize}[label=\textcolor{warningorange}{\faBullseye}, leftmargin=*]
+\item Crear proyecto Maven con dependencia \texttt{karate-junit5} v1.4+
+\item Escribir primer feature: \texttt{GET /api/health} y verificar \texttt{status 200}
+\end{itemize}
+\end{warningbox}
+\column{0.5\textwidth}
+\begin{infobox}
+\textbf{\faDownload\ Herramientas Configuradas}
+\begin{itemize}[label=\textcolor{primaryteal}{\faArrowRight}, leftmargin=*]
+\item Dependencia \texttt{karate-junit5} v1.4+ en \texttt{pom.xml}
+\item Estructura: features en \texttt{src/test/resources}
+\item \texttt{KarateRunner} con \texttt{@Suite} y \texttt{@SelectPackage}
+\item \texttt{karate-config.js} para URL base por entorno
+\end{itemize}
+\end{infobox}
+\begin{keybox}
+\textbf{\faArrowRight\ Pr\'oxima Clase}
+\begin{itemize}[label=\textcolor{premiumgold!80!black}{\faStar}, leftmargin=*]
+\item \textbf{Clase 2}: Sintaxis Karate: Feature, Background y CRUD
+\item GET con par\'ametros, POST con JSON, PUT y DELETE completos
+\end{itemize}
+\end{keybox}
+\end{columns}
+\end{frame}
+
+\begin{frame}{\faGraduationCap\ Puntos Clave de la Clase 1}
+\begin{center}
+\begin{tikzpicture}[scale=1.1]
+\draw[fill=accentblue!20, rounded corners=4pt] (0,3.2) rectangle (5.8,5.5);
+\node[font=\scriptsize\bfseries, text=accentblue!80!black] at (2.9,5.25) {\faTag\ Conceptos Fundamentales};
+\node[font=\scriptsize, align=left, text width=5.3cm] at (2.9,4.25) {
+\textbullet\ Karate DSL = BDD + cliente HTTP + mock en un solo framework\\
+\textbullet\ Sin glue code Java: el feature file ES el test completo\\
+\textbullet\ \texttt{karate-config.js} centraliza la URL base por entorno\\
+\textbullet\ Paralelismo nativo: \texttt{PARALLEL\_COUNT} en el runner
+};
+\draw[fill=primaryteal!20, rounded corners=4pt] (6.1,3.2) rectangle (11.9,5.5);
+\node[font=\scriptsize\bfseries, text=primaryteal] at (9.0,5.25) {\faTag\ Sintaxis Esencial};
+\node[font=\scriptsize, align=left, text width=5.3cm] at (9.0,4.25) {
+\textbullet\ \texttt{Given url baseUrl} --- establece la URL base\\
+\textbullet\ \texttt{And path '/api/recurso'} --- ruta del endpoint\\
+\textbullet\ \texttt{When method GET} --- ejecuta la petici\'on HTTP\\
+\textbullet\ \texttt{Then status 200} --- valida el c\'odigo de respuesta
+};
+\draw[fill=premiumgold!25, rounded corners=4pt] (1.5,1.2) rectangle (10.4,2.9);
+\node[font=\scriptsize\bfseries] at (5.95,2.65) {\faLightbulbO\ Karate: menos c\'odigo, mayor cobertura API};
+\node[font=\scriptsize, align=center] at (5.95,2.15) {Un feature de 10 l\'ineas reemplaza 50 l\'ineas de Java con RestAssured};
+\node[font=\scriptsize] at (5.95,1.65) {\faArrowRight\ Clase 2: Sintaxis completa --- Feature, Background, Scenario y variables};
+\end{tikzpicture}
+\end{center}
+\vspace{0.2cm}
+\begin{center}
+\colorbox{primaryteal!15}{\textbf{\faRocket\ \textexclamdown Entorno configurado! En la Clase 2 escribimos los primeros tests REST}}
+\end{center}
+\end{frame}
+
+\begin{frame}{\faBookmark\ Lecciones Aprendidas}
+\begin{infobox}
+\textbf{\faStar\ En esta clase aprendimos:}
+\vspace{0.1cm}
+\begin{columns}
+\column{0.5\textwidth}
+\begin{itemize}[label=\textcolor{primaryteal}{\faCheckCircle}, leftmargin=*]
+\item Qu\'e es \textbf{Karate DSL} y por qu\'e elimina el glue code Java
+\item Comparativa: Karate vs Postman, Karate vs RestAssured
+\item Verbos HTTP: GET, POST, PUT, PATCH, DELETE y su sem\'antica
+\item C\'odigos 2xx: 200 OK, 201 Created, 204 No Content
+\item C\'odigos 4xx: 400 Bad Request, 401 Unauthorized, 404 Not Found
+\end{itemize}
+\column{0.5\textwidth}
+\begin{itemize}[label=\textcolor{primaryteal}{\faCheckCircle}, leftmargin=*]
+\item Configurar Maven: dependencia \texttt{karate-junit5} v1.4+ en \texttt{pom.xml}
+\item Estructura: features en \texttt{src/test/resources}; runner en \texttt{src/test/java}
+\item \textbf{KarateRunner:} \texttt{@Suite} con \texttt{@SelectPackage} y paralelismo
+\item \textbf{karate-config.js:} centralizar URL base; activar con \texttt{-Dkarate.env}
+\item Sintaxis b\'asica: \texttt{url}, \texttt{path}, \texttt{method}, \texttt{status}, \texttt{match}
+\end{itemize}
+\end{columns}
+\end{infobox}
+\end{frame}
+
+\begin{frame}[plain]
+\begin{tikzpicture}[remember picture,overlay]
+\fill[deepgray!95!black] (current page.south west) rectangle (current page.north east);
+\fill[premiumgold] (current page.north west) rectangle ([yshift=-0.45cm]current page.north east);
+\fill[primaryteal!80] (current page.south west) rectangle ([yshift=0.45cm]current page.south east);
+\draw[white!25, line width=1pt, rounded corners=8pt]
+([xshift=1.5cm, yshift=1.2cm]current page.south west)
+rectangle ([xshift=-1.5cm, yshift=-1.2cm]current page.north east);
+\node[text=premiumgold, font=\fontsize{40}{40}\selectfont]
+at ([yshift=1.5cm]current page.center) {\faGlobe};
+\draw[premiumgold, line width=1.5pt]
+([xshift=-3.5cm, yshift=0.55cm]current page.center) -- ([xshift=3.5cm, yshift=0.55cm]current page.center);
+\node[text=white, font=\Large\bfseries, anchor=center]
+at ([yshift=0.0cm]current page.center) {!`Hasta la Pr\'oxima Clase!};
+\node[text=white, font=\normalsize\bfseries, anchor=center]
+at ([yshift=-0.65cm]current page.center) {Clase 1 --- Introducci\'on a Karate Framework};
+\node[text=white!60, font=\small, anchor=center]
+at ([yshift=-1.3cm]current page.center) {Automatizaci\'on API con Karate y Java};
+\node[text=premiumgold!80, font=\footnotesize, anchor=center]
+at ([yshift=-1.9cm]current page.center) {Ingeniero de Automatizaci\'on --- Carlos Gamarra};
+\draw[premiumgold, line width=1.5pt]
+([xshift=-3.5cm, yshift=-2.35cm]current page.center) -- ([xshift=3.5cm, yshift=-2.35cm]current page.center);
+\node[text=primaryteal!60, font=\scriptsize, anchor=center]
+at ([yshift=-2.75cm]current page.center) {\faStar\ !`Nos vemos en la Clase 2! \faStar};
+\end{tikzpicture}
+\end{frame}
+
+\end{document}

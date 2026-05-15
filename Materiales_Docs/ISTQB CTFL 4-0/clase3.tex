@@ -1,0 +1,643 @@
+\documentclass[aspectratio=169]{beamer}
+
+\usetheme{Madrid}
+\usecolortheme{default}
+
+\definecolor{primaryblue}{RGB}{0,102,204}
+\definecolor{accentgreen}{RGB}{0,153,102}
+\definecolor{warningorange}{RGB}{255,153,51}
+\definecolor{premiumgold}{RGB}{255,193,7}
+\definecolor{deepgray}{RGB}{52,58,64}
+\definecolor{lightgray}{RGB}{248,249,250}
+\definecolor{successgreen}{RGB}{40,167,69}
+\definecolor{dangerred}{RGB}{220,53,69}
+
+\setbeamercolor{structure}{fg=primaryblue}
+\setbeamercolor{frametitle}{bg=primaryblue,fg=white}
+\setbeamercolor{title}{fg=primaryblue}
+\setbeamercolor{item}{fg=primaryblue}
+
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric,arrows,positioning,backgrounds}
+\usepackage{fontawesome}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{multicol}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins}
+
+\newtcolorbox{advantagebox}{colback=successgreen!10,colframe=successgreen,boxrule=1pt,arc=3pt,left=4pt,right=4pt,top=4pt,bottom=4pt}
+\newtcolorbox{disadvantagebox}{colback=dangerred!10,colframe=dangerred,boxrule=1pt,arc=3pt,left=4pt,right=4pt,top=4pt,bottom=4pt}
+\newtcolorbox{infobox}{colback=primaryblue!10,colframe=primaryblue,boxrule=1pt,arc=3pt,left=4pt,right=4pt,top=4pt,bottom=4pt}
+\newtcolorbox{warningbox}{colback=warningorange!10,colframe=warningorange,boxrule=1pt,arc=3pt,left=4pt,right=4pt,top=4pt,bottom=4pt}
+\newtcolorbox{goldbox}{colback=premiumgold!15,colframe=premiumgold,boxrule=1pt,arc=3pt,left=4pt,right=4pt,top=4pt,bottom=4pt}
+
+\title[ISTQB CTFL 4.0]{CLASE 3 -- Prueba a lo Largo del CVDS}
+\subtitle{\faGraduationCap\ Curso Preparatorio ISTQB\textregistered\ CTFL v4.0}
+\author[Instructor]{{\large \textbf{Curso ISTQB CTFL 4.0}}}
+\institute[ISTQB]{Probador Certificado de Nivel Básico -- ISTQB\textregistered\ v4.0}
+\date{\faCalendar\ 2026}
+
+\begin{document}
+
+\begin{frame}[plain]
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[primaryblue] (current page.south west) rectangle (current page.north east);
+  \fill[accentgreen!80] (current page.south west) rectangle ([yshift=2cm]current page.south east);
+  \fill[premiumgold!60] (current page.south west) rectangle ([yshift=1cm]current page.south east);
+  \foreach \i in {0,0.5,...,17}{
+    \draw[white,opacity=0.08,line width=1pt] (\i,0) -- (\i,10);
+  }
+  \node[anchor=center,text=white] at ([yshift=0.8cm]current page.center){
+    \begin{minipage}{0.92\textwidth}\centering
+      {\Huge\bfseries CLASE 3}\\[0.4cm]
+      {\LARGE Prueba a lo Largo del}\\[0.2cm]
+      {\LARGE Ciclo de Vida de Desarrollo de Software}\\[0.5cm]
+      {\large\faBook\ Cap. 2 -- CVDS, DevOps, Shift-Left, Niveles y Tipos de Prueba}\\[0.3cm]
+      {\large\faCalendar\ 2026 \quad \faClockO\ 2 Horas}
+    \end{minipage}
+  };
+\end{tikzpicture}
+\end{frame}
+
+\begin{frame}{\faList\ Contenido de la Clase 3}
+\begin{columns}
+\column{0.5\textwidth}
+\textbf{\faBookmark\ Bloque 1 -- CVDS y Metodologías}
+\begin{itemize}
+  \item[\faCircle] 2.1 Modelos secuenciales, iterativos e incrementales
+  \item[\faCircle] 2.1.1 Impacto del CVDS en la prueba
+  \item[\faCircle] 2.1.2 Buenas prácticas
+  \item[\faCircle] 2.1.3 DGP, DGPA y DGC (Test-First)
+  \item[\faCircle] 2.1.4 DevOps y la prueba
+  \item[\faCircle] 2.1.5 Shift-Left (desplazamiento a la izquierda)
+  \item[\faCircle] 2.1.6 Retrospectivas y mejora
+\end{itemize}
+\column{0.5\textwidth}
+\textbf{\faBookmark\ Bloque 2 -- Niveles, Tipos y Mantenimiento}
+\begin{itemize}
+  \item[\faCircle] 2.2.1 Cinco niveles de prueba
+  \item[\faCircle] 2.2.2 Cuatro tipos de prueba (ISO 25010)
+  \item[\faCircle] 2.2.3 Confirmación vs. regresión
+  \item[\faCircle] 2.3 Prueba de mantenimiento
+\end{itemize}
+\vspace{0.3cm}
+\begin{goldbox}
+\textbf{\faStar\ OA del examen:}\\
+FL-2.1.1 a FL-2.1.6 (K1/K2)\\
+FL-2.2.1 a FL-2.2.3 (K2) · FL-2.3.1 (K2)
+\end{goldbox}
+\end{columns}
+\end{frame}
+
+%% ============================================================
+%% SECCIÓN 2.1: CVDS
+%% ============================================================
+\section{\faRefresh\ Cap. 2.1 -- CVDS y su Impacto en la Prueba}
+
+\begin{frame}{\faRefresh\ 2.1 -- Modelos de CVDS}
+\begin{infobox}
+El \textbf{Ciclo de Vida de Desarrollo de Software (CVDS)} describe los tipos de actividades y cómo se relacionan lógica y cronológicamente. La \textbf{prueba debe adaptarse al CVDS utilizado}.
+\end{infobox}
+\vspace{0.2cm}
+\begin{columns}
+\column{0.33\textwidth}
+\begin{infobox}
+\textbf{\faArrowDown\ Secuenciales:}
+\begin{itemize}
+  \item[\faArrowRight] Cascada
+  \item[\faArrowRight] Modelo en V
+  \item Progresión lineal
+  \item Prueba al final o en paralelo (V)
+\end{itemize}
+\end{infobox}
+\column{0.33\textwidth}
+\begin{warningbox}
+\textbf{\faRotateLeft\ Iterativos:}
+\begin{itemize}
+  \item[\faArrowRight] Espiral
+  \item[\faArrowRight] Prototipado
+  \item[\faArrowRight] DSDM
+  \item Ciclos repetidos
+\end{itemize}
+\end{warningbox}
+\column{0.33\textwidth}
+\begin{advantagebox}
+\textbf{\faCubes\ Incrementales (Ágil):}
+\begin{itemize}
+  \item[\faArrowRight] Scrum
+  \item[\faArrowRight] Kanban
+  \item[\faArrowRight] SAFe, XP, Lean
+  \item Entregas frecuentes
+\end{itemize}
+\end{advantagebox}
+\end{columns}
+\vspace{0.3cm}
+\begin{goldbox}
+\footnotesize\textbf{\faStar\ En Ágil:} sprints/iteraciones cortas + integración continua = prueba continua en cada iteración. La documentación de prueba puede ser mínima o informal.
+\end{goldbox}
+\end{frame}
+
+\begin{frame}{\faExchangeAlt\ 2.1.1 -- Impacto del CVDS en la Prueba (K2)}
+\begin{goldbox}
+\textbf{\faStar\ FL-2.1.1 (K2):} Dar ejemplos de cómo el ciclo de vida del desarrollo impacta en la prueba.
+\end{goldbox}
+\vspace{0.2cm}
+\begin{columns}
+\column{0.5\textwidth}
+\begin{infobox}
+\textbf{\faClock\ Alcance y cronología:}\\
+\footnotesize En secuencial: prueba al final. En Ágil: prueba en cada sprint. El momento en que se realizan las pruebas cambia completamente.
+\end{infobox}
+\vspace{0.2cm}
+\begin{warningbox}
+\textbf{\faFile\ Documentación:}\\
+\footnotesize En modelos formales: documentación exhaustiva. En Ágil: documentación mínima, casos de prueba como historias de usuario con criterios de aceptación.
+\end{warningbox}
+\column{0.5\textwidth}
+\begin{advantagebox}
+\textbf{\faTasks\ Técnicas:}\\
+\footnotesize Desarrollo orientado a prueba (DGP), BDD, ATDD son propios de entornos ágiles. Modelos formales favorecen técnicas de caja negra/blanca clásicas.
+\end{advantagebox}
+\vspace{0.2cm}
+\begin{infobox}
+\textbf{\faCog\ Automatización:}\\
+\footnotesize En DevOps/Ágil la automatización es esencial. En cascada puede ser más selectiva. Los roles cambian: tester + developer más integrados.
+\end{infobox}
+\end{columns}
+\end{frame}
+
+\begin{frame}{\faCheck\ 2.1.2 -- Buenas Prácticas del CVDS (K1)}
+\begin{goldbox}
+\textbf{\faStar\ FL-2.1.2 (K1):} Identificar buenas prácticas de prueba aplicables a cualquier CVDS.
+\end{goldbox}
+\vspace{0.3cm}
+\begin{columns}
+\column{0.5\textwidth}
+\begin{advantagebox}
+\textbf{\faCheck\ Para cada actividad de desarrollo $\rightarrow$ actividad de prueba correspondiente:}\\
+\footnotesize Las pruebas deben avanzar en paralelo con el desarrollo; cada fase tiene su contraparte de prueba.
+\end{advantagebox}
+\vspace{0.2cm}
+\begin{infobox}
+\textbf{\faCheck\ Cada nivel de prueba tiene objetivos específicos:}\\
+\footnotesize Los niveles no deben solaparse ni repetir pruebas sin valor añadido. Cada nivel apunta a tipos de defectos propios.
+\end{infobox}
+\column{0.5\textwidth}
+\begin{advantagebox}
+\textbf{\faCheck\ El análisis y diseño comienzan con la fase de desarrollo:}\\
+\footnotesize No se espera al código. El diseño de pruebas acompaña al diseño del sistema.
+\end{advantagebox}
+\vspace{0.2cm}
+\begin{warningbox}
+\textbf{\faCheck\ Los probadores participan en revisiones desde los borradores:}\\
+\footnotesize La revisión de requisitos, diseños y prototipos por probadores detecta defectos antes de implementar el software.
+\end{warningbox}
+\end{columns}
+\end{frame}
+
+\begin{frame}{\faCode\ 2.1.3 -- La Prueba como Impulsor del Desarrollo (K1)}
+\begin{goldbox}
+\textbf{\faStar\ FL-2.1.3 (K1):} Recordar las formas en que la prueba impulsa el desarrollo del software.
+\end{goldbox}
+\vspace{0.2cm}
+\begin{columns}
+\column{0.33\textwidth}
+\begin{infobox}
+\textbf{\faCogs\ DGP (TDD):}\\
+\textit{Test-Driven Development}
+\begin{enumerate}
+  \item Escribir \textbf{prueba} que falla
+  \item Escribir \textbf{código} que la haga pasar
+  \item \textbf{Refactorizar}
+\end{enumerate}
+\footnotesize Ciclos de Red-Green-Refactor. Pruebas unitarias. Facilita la refactorización y el diseño emergente.
+\end{infobox}
+\column{0.33\textwidth}
+\begin{warningbox}
+\textbf{\faTasks\ DGPA (ATDD):}\\
+\textit{Acceptance Test-Driven Development}
+\begin{enumerate}
+  \item Criterios de \textbf{aceptación}
+  \item Pruebas de \textbf{aceptación} antes del código
+  \item Implementación
+\end{enumerate}
+\footnotesize Los implicados definen los criterios. Garantiza que el software cumple los requisitos del negocio.
+\end{warningbox}
+\column{0.33\textwidth}
+\begin{advantagebox}
+\textbf{\faComments\ DGC (BDD):}\\
+\textit{Behavior-Driven Development}
+\begin{enumerate}
+  \item \textbf{Given} (dado que)
+  \item \textbf{When} (cuando)
+  \item \textbf{Then} (entonces)
+\end{enumerate}
+\footnotesize Lenguaje natural entendible por todos. Frameworks: Cucumber, JBehave, Behave. Une negocio + técnico.
+\end{advantagebox}
+\end{columns}
+\end{frame}
+
+\begin{frame}{\faInfinity\ 2.1.4 -- DevOps y la Prueba (K2) -- Parte 1}
+\begin{goldbox}
+\textbf{\faStar\ FL-2.1.4 (K2):} Describir las ventajas y los riesgos de DevOps para la prueba.
+\end{goldbox}
+\vspace{0.2cm}
+\begin{infobox}
+\textbf{DevOps} establece una \textbf{cultura organizativa} que une desarrollo y operaciones. Clave: autonomía de equipos, retroalimentación rápida, IC/EC/DC (Integración/Entrega/Despliegue Continuos).
+\end{infobox}
+\vspace{0.2cm}
+\begin{columns}
+\column{0.5\textwidth}
+\textbf{\faThumbsUp\ Ventajas para la prueba:}
+\begin{itemize}
+  \item[\faCheck] Retroalimentación \textbf{rápida} sobre el impacto de los cambios en el código
+  \item[\faCheck] Integración Continua (IC) = ejecución automática de pruebas
+  \item[\faCheck] Entornos de prueba \textbf{estables} (infraestructura como código)
+  \item[\faCheck] Pruebas \textbf{no funcionales} más asequibles (virtualización)
+  \item[\faCheck] \textbf{Menos prueba manual} repetitiva gracias a la automatización
+  \item[\faCheck] Mínimo riesgo de \textbf{regresión}
+\end{itemize}
+\column{0.5\textwidth}
+\begin{disadvantagebox}
+\textbf{\faTimes\ Riesgos:}
+\begin{itemize}
+  \item Definición y mantenimiento del \textbf{pipeline} complejo
+  \item Necesidad de formación en \textbf{herramientas} CI/CD
+  \item Mayores \textbf{recursos} para la automatización
+  \item Riesgo de sobre-automatización (descuidar pruebas exploratorias)
+\end{itemize}
+\end{disadvantagebox}
+\end{columns}
+\end{frame}
+
+\begin{frame}{\faArrowLeft\ 2.1.5 -- Shift-Left: Desplazamiento a la Izquierda (K2)}
+\begin{goldbox}
+\textbf{\faStar\ FL-2.1.5 (K2):} Explicar el valor del desplazamiento a la izquierda (shift-left).
+\end{goldbox}
+\vspace{0.2cm}
+\begin{infobox}
+\textbf{Shift-Left} = realizar pruebas lo \textbf{más temprano posible} en el CVDS. ``Mover la prueba a la izquierda'' en la línea temporal del proyecto, antes de que los defectos sean costosos de corregir.
+\end{infobox}
+\vspace{0.2cm}
+\textbf{Prácticas de Shift-Left:}
+\begin{columns}
+\column{0.5\textwidth}
+\begin{itemize}
+  \item[\faCheck] Revisar especificaciones desde \textbf{perspectiva de prueba} (detectar ambigüedades)
+  \item[\faCheck] Escribir \textbf{casos de prueba antes del código} (TDD, ATDD)
+  \item[\faCheck] Integración Continua / Entrega Continua \textbf{(IC/EC)}
+\end{itemize}
+\column{0.5\textwidth}
+\begin{itemize}
+  \item[\faCheck] Análisis \textbf{estático} antes de la prueba dinámica (linting, análisis de código)
+  \item[\faCheck] Pruebas \textbf{no funcionales} desde el nivel de componente (no solo al final)
+\end{itemize}
+\end{columns}
+\vspace{0.2cm}
+\begin{warningbox}
+\textbf{Formación importante:} el Shift-Left puede requerir capacitación adicional, ya que los desarrolladores deben adquirir habilidades de prueba y los probadores deben entender el código.
+\end{warningbox}
+\end{frame}
+
+\begin{frame}{\faHistory\ 2.1.6 -- Retrospectivas y Mejora Continua (K2)}
+\begin{goldbox}
+\textbf{\faStar\ FL-2.1.6 (K2):} Dar ejemplos de cómo una retrospectiva puede servir de mejora continua.
+\end{goldbox}
+\vspace{0.2cm}
+\begin{infobox}
+\textbf{Retrospectiva:} reunión al final de una iteración o etapa. Preguntas clave:\\
+1. ¿\textbf{Qué tuvo éxito} y debe mantenerse?\\
+2. ¿\textbf{Qué debe mejorar} en la próxima iteración?\\
+3. ¿\textbf{Cómo incorporar} esas mejoras?
+\end{infobox}
+\vspace{0.2cm}
+\begin{columns}
+\column{0.5\textwidth}
+\textbf{\faCheck\ Beneficios documentados:}
+\begin{itemize}
+  \item[\faStar] Mayor \textbf{efectividad y eficiencia} de la prueba
+  \item[\faStar] Mayor \textbf{calidad} de los productos de prueba (testware)
+  \item[\faStar] Aprendizaje del \textbf{equipo} y crecimiento de competencias
+  \item[\faStar] Mayor calidad de la \textbf{base de prueba}
+  \item[\faStar] Mejor \textbf{cooperación} entre desarrollo y prueba
+\end{itemize}
+\column{0.5\textwidth}
+\begin{warningbox}
+\textbf{\faExclamationCircle\ Condición de éxito:}\\
+Los resultados de la retrospectiva deben \textbf{documentarse} y seguirse. Si las mejoras identificadas no se implementan, la retrospectiva pierde su valor.
+\end{warningbox}
+\vspace{0.2cm}
+\begin{goldbox}
+\footnotesize En Scrum: la retrospectiva es un evento formal al final de cada Sprint. En otros modelos: al final de fases, hitos o al final del proyecto.
+\end{goldbox}
+\end{columns}
+\end{frame}
+
+%% ============================================================
+%% SECCIÓN 2.2: NIVELES Y TIPOS
+%% ============================================================
+\section{\faLayerGroup\ Cap. 2.2 -- Niveles y Tipos de Prueba}
+
+\begin{frame}{\faLayerGroup\ 2.2.1 -- Niveles de Prueba (K2) -- Parte 1}
+\begin{goldbox}
+\textbf{\faStar\ FL-2.2.1 (K2):} Distinguir los diferentes niveles de prueba. Existen \textbf{5 niveles} en ISTQB CTFL 4.0.
+\end{goldbox}
+\vspace{0.2cm}
+\begin{columns}
+\column{0.5\textwidth}
+\begin{infobox}
+\textbf{\faCube\ NIVEL 1 -- Prueba de Componente (Unitaria):}\\
+\footnotesize Objeto: componentes de software individualmente.\\
+\textbf{Probadores:} generalmente los propios desarrolladores.\\
+Aislamiento del componente (mocks, stubs, drivers).\\
+\textbf{Objetivo:} reducir riesgo, detectar defectos temprano.\\
+Puede incluir: funcionalidad, robustez, eficiencia, seguridad.
+\end{infobox}
+\vspace{0.2cm}
+\begin{warningbox}
+\textbf{\faLink\ NIVEL 2 -- Prueba de Integración de Componentes:}\\
+\footnotesize Objeto: interfaces y comunicación entre componentes.\\
+\textbf{Estrategias:} ascendente (bottom-up), descendente (top-down), big-bang.\\
+Puede ejecutarse después de la prueba de componente.
+\end{warningbox}
+\column{0.5\textwidth}
+\begin{advantagebox}
+\textbf{\faDesktop\ NIVEL 3 -- Prueba de Sistema:}\\
+\footnotesize Objeto: el sistema completo de principio a fin.\\
+\textbf{Probadores:} equipo independiente (preferible).\\
+Pruebas funcionales Y no funcionales.\\
+ISO/IEC 25010 como referencia de características de calidad.\\
+Puede incluir: rendimiento, seguridad, usabilidad.
+\end{advantagebox}
+\end{columns}
+\end{frame}
+
+\begin{frame}{\faLayerGroup\ 2.2.1 -- Niveles de Prueba (K2) -- Parte 2}
+\begin{columns}
+\column{0.5\textwidth}
+\begin{infobox}
+\textbf{\faCloud\ NIVEL 4 -- Prueba de Integración de Sistemas:}\\
+\footnotesize Objeto: interfaces entre sistemas del ámbito de la prueba y sistemas externos o servicios de terceros.\\
+Verificar comunicación e intercambio de datos.\\
+Puede requerir entornos de prueba especiales (sandbox APIs).
+\end{infobox}
+\vspace{0.2cm}
+\begin{warningbox}
+\textbf{\faUsers\ NIVEL 5 -- Prueba de Aceptación (PAU):}\\
+\footnotesize Objetivo: validar que el sistema está \textbf{listo para el despliegue}.\\
+\textbf{Tipos:}
+\begin{itemize}
+  \item[\faCheck] PAU (Prueba de Aceptación de Usuario)
+  \item[\faCheck] Aceptación Operativa
+  \item[\faCheck] Contractual y de Regulación
+  \item[\faCheck] Alfa (entorno interno) y Beta (usuarios reales)
+\end{itemize}
+\end{warningbox}
+\column{0.5\textwidth}
+\begin{tikzpicture}[scale=0.8]
+  \draw[fill=dangerred!20,draw=dangerred,thick] (1.5,7.5) -- (5.5,7.5) -- (6,8.5) -- (1,8.5) -- cycle;
+  \node[font=\footnotesize,text=dangerred] at (3.5,8) {\textbf{5. Aceptación}};
+  \draw[fill=warningorange!20,draw=warningorange,thick] (1,6.2) -- (6,6.2) -- (6.5,7.2) -- (0.5,7.2) -- cycle;
+  \node[font=\footnotesize,text=deepgray] at (3.5,6.7) {4. Integración Sistemas};
+  \draw[fill=premiumgold!20,draw=premiumgold,thick] (0.5,4.9) -- (6.5,4.9) -- (7,5.9) -- (0,5.9) -- cycle;
+  \node[font=\footnotesize,text=deepgray] at (3.5,5.4) {3. Sistema};
+  \draw[fill=accentgreen!20,draw=accentgreen,thick] (0,3.6) -- (7,3.6) -- (7.5,4.6) -- (-0.5,4.6) -- cycle;
+  \node[font=\footnotesize,text=deepgray] at (3.5,4.1) {2. Integración de Componentes};
+  \draw[fill=primaryblue!20,draw=primaryblue,thick] (-0.5,2.3) -- (7.5,2.3) -- (8,3.3) -- (-1,3.3) -- cycle;
+  \node[font=\footnotesize,text=deepgray] at (3.5,2.8) {1. Componente (Unitaria)};
+\end{tikzpicture}
+\end{columns}
+\end{frame}
+
+\begin{frame}{\faFilter\ 2.2.2 -- Tipos de Prueba (K2)}
+\begin{goldbox}
+\textbf{\faStar\ FL-2.2.2 (K2):} Distinguir entre los diferentes tipos de prueba. Son ortogonales a los niveles.
+\end{goldbox}
+\vspace{0.1cm}
+\begin{columns}
+\column{0.5\textwidth}
+\begin{infobox}
+\textbf{\faTasks\ FUNCIONAL:}\\
+\footnotesize Evalúa lo que el sistema hace. Basada en especificaciones/requisitos. Características ISO 25010: \textbf{completitud, corrección y pertinencia funcional}. Puede hacerse en cualquier nivel.
+\end{infobox}
+\vspace{0.15cm}
+\begin{warningbox}
+\textbf{\faBarChart\ NO FUNCIONAL:}\\
+\footnotesize Evalúa qué tan bien funciona el sistema. Características ISO 25010: \textbf{eficiencia de desempeño, compatibilidad, usabilidad, fiabilidad, seguridad, mantenibilidad, portabilidad}. Frecuentemente ignorada hasta tarde.
+\end{warningbox}
+\column{0.5\textwidth}
+\begin{advantagebox}
+\textbf{\faEyeSlash\ CAJA NEGRA (Basada en especificación):}\\
+\footnotesize Se basa en la \textit{especificación}, sin conocimiento de la estructura interna. Evalúa comportamiento externo. Partición de equivalencia, AVF, tablas de decisión, transiciones de estado.
+\end{advantagebox}
+\vspace{0.15cm}
+\begin{infobox}
+\textbf{\faCode\ CAJA BLANCA (Basada en estructura):}\\
+\footnotesize Se basa en la \textit{estructura interna} del sistema: código, arquitectura, flujo de datos. Cobertura de sentencias, ramas, caminos.
+\end{infobox}
+\end{columns}
+\end{frame}
+
+\begin{frame}{\faRedo\ 2.2.3 -- Prueba de Confirmación y Regresión (K2)}
+\begin{goldbox}
+\textbf{\faStar\ FL-2.2.3 (K2):} Distinguir la prueba de confirmación de la prueba de regresión.
+\end{goldbox}
+\vspace{0.2cm}
+\begin{columns}
+\column{0.5\textwidth}
+\begin{advantagebox}
+\textbf{\faCheck\ PRUEBA DE CONFIRMACIÓN:}\\[0.1cm]
+\textit{¿El defecto ha sido corregido?}\\[0.2cm]
+\footnotesize Se realiza \textbf{después de corregir un defecto} para confirmar que la corrección es efectiva.\\[0.1cm]
+Puede hacerse ejecutando el caso de prueba que originalmente detectó el defecto o con un nuevo caso más amplio.
+\end{advantagebox}
+\column{0.5\textwidth}
+\begin{warningbox}
+\textbf{\faRefresh\ PRUEBA DE REGRESIÓN:}\\[0.1cm]
+\textit{¿El cambio generó nuevos problemas?}\\[0.2cm]
+\footnotesize Se realiza \textbf{después de cualquier cambio} (corrección, nueva característica, refactorización) para verificar que el sistema no ha empeorado.\\[0.1cm]
+Detecta consecuencias adversas no intencionadas.
+\end{warningbox}
+\end{columns}
+\vspace{0.3cm}
+\begin{goldbox}
+\textbf{\faStar\ Clave del examen:} La prueba de regresión es una de las \textbf{principales candidatas a la automatización}. A medida que el sistema crece, la suite de regresión crece y la ejecución manual se vuelve inviable.
+\end{goldbox}
+\end{frame}
+
+%% ============================================================
+%% SECCIÓN 2.3: MANTENIMIENTO
+%% ============================================================
+\section{\faWrench\ Cap. 2.3 -- Prueba de Mantenimiento}
+
+\begin{frame}{\faWrench\ 2.3 -- Prueba de Mantenimiento (K2)}
+\begin{goldbox}
+\textbf{\faStar\ FL-2.3.1 (K2):} Dar ejemplos de la razón por la que se realizan pruebas de mantenimiento.
+\end{goldbox}
+\vspace{0.2cm}
+\begin{infobox}
+\textbf{Prueba de Mantenimiento:} se realiza sobre sistemas en producción después de modificaciones, actualizaciones o migraciones. \textbf{El alcance depende del riesgo del cambio}.
+\end{infobox}
+\vspace{0.2cm}
+\begin{columns}
+\column{0.5\textwidth}
+\textbf{Desencadenantes del mantenimiento:}
+\begin{itemize}
+  \item[\faWrench] \textbf{Modificaciones planificadas:} mejoras de negocio, proyectos de mejora
+  \item[\faBug] \textbf{Correcciones en caliente:} defectos urgentes en producción
+  \item[\faArrowUp] \textbf{Actualizaciones del entorno:} nuevo SO, BBDD, hardware
+  \item[\faExchange] \textbf{Migraciones:} plataforma antigua a nueva
+  \item[\faTrash] \textbf{Retirada:} prueba de migración de datos, archivado
+\end{itemize}
+\column{0.5\textwidth}
+\textbf{Factores que determinan el alcance:}
+\begin{itemize}
+  \item[\faExclamationTriangle] \textbf{Riesgo} de los cambios realizados
+  \item[\faExpand] \textbf{Tamaño} del sistema de producción existente
+  \item[\faEdit] \textbf{Magnitud} del cambio (número de componentes afectados)
+\end{itemize}
+\vspace{0.2cm}
+\begin{warningbox}
+\footnotesize\textbf{Análisis de impacto:} fundamental en el mantenimiento. Determina qué partes del sistema se ven afectadas y cuánto hay que probar.
+\end{warningbox}
+\end{columns}
+\end{frame}
+
+%% ============================================================
+%% TABLA DE PALABRAS CLAVE
+%% ============================================================
+\section{\faBook\ Palabras Clave del Capítulo 2}
+
+\begin{frame}{\faBook\ Palabras Clave -- Cap. 2}
+\small
+\begin{columns}
+\column{0.5\textwidth}
+\begin{tabular}{ll}
+\toprule
+\textbf{Español} & \textbf{Inglés} \\
+\midrule
+Prueba de aceptación & Acceptance testing \\
+Prueba de caja negra & Black-box testing \\
+Integración de componentes & Component integration \\
+Prueba de componente & Component testing \\
+Prueba de confirmación & Confirmation testing \\
+Prueba funcional & Functional testing \\
+Prueba de integración & Integration testing \\
+Prueba de mantenimiento & Maintenance testing \\
+Prueba no funcional & Non-functional testing \\
+\bottomrule
+\end{tabular}
+\column{0.5\textwidth}
+\begin{tabular}{ll}
+\toprule
+\textbf{Español} & \textbf{Inglés} \\
+\midrule
+Prueba de regresión & Regression testing \\
+Desplazamiento a la izquierda & Shift-left \\
+Prueba de integración de sistemas & System integration testing \\
+Prueba de sistema & System testing \\
+Nivel de prueba & Test level \\
+Objeto de prueba & Test object \\
+Tipo de prueba & Test type \\
+Prueba de caja blanca & White-box testing \\
+\bottomrule
+\end{tabular}
+\end{columns}
+\end{frame}
+
+%% ============================================================
+%% RESUMEN + PREGUNTAS
+%% ============================================================
+\section{\faCheckSquare\ Resumen y Preguntas Tipo Examen}
+
+\begin{frame}{\faCheckSquare\ Resumen de la Clase 3}
+\begin{columns}
+\column{0.5\textwidth}
+\textbf{\faCheck\ Lo que aprendimos:}
+\begin{itemize}
+  \item[\faStar] Modelos secuenciales, iterativos e incrementales
+  \item[\faStar] Impacto del CVDS en la prueba
+  \item[\faStar] Buenas prácticas universales
+  \item[\faStar] DGP, DGPA, DGC: prueba como motor
+  \item[\faStar] DevOps: ventajas y riesgos
+  \item[\faStar] Shift-Left: probar antes = coste menor
+  \item[\faStar] Retrospectivas y mejora continua
+  \item[\faStar] 5 niveles de prueba
+  \item[\faStar] 4 tipos: funcional, no funcional, caja negra, caja blanca
+  \item[\faStar] Confirmación vs. regresión
+  \item[\faStar] Prueba de mantenimiento
+\end{itemize}
+\column{0.5\textwidth}
+\begin{infobox}
+\textbf{Clase 4 -- Prueba Estática:}
+\begin{itemize}
+  \item ¿Qué productos son examinables?
+  \item Valor de la prueba estática
+  \item Diferencias estática vs. dinámica
+  \item El proceso de revisión (5 actividades)
+  \item Roles en la revisión
+  \item 4 tipos de revisión
+  \item Factores de éxito
+\end{itemize}
+\end{infobox}
+\end{columns}
+\end{frame}
+
+\begin{frame}{\faBrain\ Preguntas Tipo Examen -- Clase 3}
+\begin{goldbox}
+\textbf{\faQuestion\ Pregunta 1 (K2):} ¿Cuál de las siguientes afirmaciones describe mejor la prueba de regresión?\\[0.2cm]
+a) Confirma que un defecto específico ha sido correctamente corregido\\
+b) Se realiza solo en el último nivel de prueba\\
+c) \textbf{Detecta consecuencias no intencionadas de los cambios en el software} \faCheckCircle\\
+d) Se enfoca en las interfaces entre sistemas externos
+\end{goldbox}
+\vspace{0.3cm}
+\begin{infobox}
+\textbf{\faQuestion\ Pregunta 2 (K1):} En el enfoque DGC (BDD), ¿cuál es el formato de escritura de las pruebas?\\[0.2cm]
+a) Red-Green-Refactor\\
+b) As a [role] I want [goal] so that [value]\\
+c) \textbf{Given / When / Then} \faCheckCircle\\
+d) Plan / Do / Check / Act
+\end{infobox}
+\end{frame}
+
+\begin{frame}{\faBrain\ Preguntas Tipo Examen -- Clase 3 (cont.)}
+\begin{warningbox}
+\textbf{\faQuestion\ Pregunta 3 (K2):} Una empresa actualiza el sistema operativo de sus servidores en producción. ¿Qué tipo de prueba de mantenimiento corresponde realizar?\\[0.2cm]
+a) Corrección en caliente\\
+b) Modificación planificada\\
+c) \textbf{Actualización del entorno de prueba} \faCheckCircle\\
+d) Prueba de retirada
+\end{warningbox}
+\vspace{0.3cm}
+\begin{advantagebox}
+\textbf{\faQuestion\ Pregunta 4 (K2):} ¿Cuál de las siguientes prácticas es un ejemplo de desplazamiento a la izquierda (shift-left)?\\[0.2cm]
+a) Realizar solo pruebas de sistema al final del CVDS\\
+b) Reservar las pruebas de rendimiento para el entorno de producción\\
+c) \textbf{Incluir pruebas no funcionales desde el nivel de componente} \faCheckCircle\\
+d) Automatizar solo las pruebas de regresión al final del proyecto
+\end{advantagebox}
+\end{frame}
+
+\begin{frame}[plain]
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[primaryblue] (current page.south west) rectangle (current page.north east);
+  \fill[accentgreen!70] (current page.south west) rectangle ([yshift=1.5cm]current page.south east);
+  \node[anchor=center,text=white] at (current page.center){
+    \begin{minipage}{0.85\textwidth}\centering
+      {\Huge\bfseries \faCheckCircle\ Clase 3 Completada}\\[0.5cm]
+      {\LARGE Prueba a lo Largo del CVDS}\\[0.3cm]
+      {\large Cap. 2 -- ISTQB CTFL 4.0 Completado}\\[0.8cm]
+      {\large\faArrowRight\ Próxima clase: \textbf{Prueba Estática}}\\[0.3cm]
+      {\large\faBook\ Cap. 3: Revisiones, Análisis Estático y Proceso de Revisión}
+    \end{minipage}
+  };
+\end{tikzpicture}
+\end{frame}
+
+\end{document}

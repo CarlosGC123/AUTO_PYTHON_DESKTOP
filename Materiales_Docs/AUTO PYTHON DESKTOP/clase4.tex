@@ -41,31 +41,70 @@
 \usepackage{eso-pic}
 \graphicspath{{../assets/images/}}
 
-\newtcolorbox{advantagebox}{colback=successgreen!10,colframe=successgreen,boxrule=1pt,arc=3pt,left=5pt,right=5pt,top=5pt,bottom=5pt}
-\newtcolorbox{disadvantagebox}{colback=dangerred!10,colframe=dangerred,boxrule=1pt,arc=3pt,left=5pt,right=5pt,top=5pt,bottom=5pt}
-\newtcolorbox{infobox}{colback=primaryblue!10,colframe=primaryblue,boxrule=1pt,arc=3pt,left=5pt,right=5pt,top=5pt,bottom=5pt}
-\newtcolorbox{warningbox}{colback=warningorange!10,colframe=warningorange,boxrule=1pt,arc=3pt,left=5pt,right=5pt,top=5pt,bottom=5pt}
-\newtcolorbox{keybox}{colback=premiumgold!15,colframe=premiumgold!80!black,boxrule=1pt,arc=3pt,left=5pt,right=5pt,top=5pt,bottom=5pt}
+\newtcolorbox{advantagebox}{
+	colback=successgreen!10,
+	colframe=successgreen,
+	boxrule=1pt,
+	arc=3pt,
+	left=5pt, right=5pt, top=5pt, bottom=5pt
+}
+\newtcolorbox{disadvantagebox}{
+	colback=dangerred!10,
+	colframe=dangerred,
+	boxrule=1pt,
+	arc=3pt,
+	left=5pt, right=5pt, top=5pt, bottom=5pt
+}
+\newtcolorbox{infobox}{
+	colback=primaryblue!10,
+	colframe=primaryblue,
+	boxrule=1pt,
+	arc=3pt,
+	left=5pt, right=5pt, top=5pt, bottom=5pt
+}
+\newtcolorbox{warningbox}{
+	colback=warningorange!10,
+	colframe=warningorange,
+	boxrule=1pt,
+	arc=3pt,
+	left=5pt, right=5pt, top=5pt, bottom=5pt
+}
+\newtcolorbox{keybox}{
+	colback=premiumgold!15,
+	colframe=premiumgold!80!black,
+	boxrule=1pt,
+	arc=3pt,
+	left=5pt, right=5pt, top=5pt, bottom=5pt
+}
 
-\title[Automatización Python Desktop]{CLASE 4 - Conceptos de Automatización e ISTQB}
-\subtitle{\faGraduationCap\ Curso de Automatización Python para Aplicaciones Desktop}
-\author[Carlos Gamarra]{Ingeniero de Automatización\\{\large \textbf{Carlos Gamarra}}\inst{1}}
+\title[Automatizaci\'on Desktop con Python]{CLASE 4 - Capas ISTQB en el Framework Python Desktop}
+\subtitle{\faGraduationCap\ Curso de Automatizaci\'on Python para Aplicaciones Desktop}
+\author[Carlos Gamarra]{Ingeniero de Automatizaci\'on\\{\large \textbf{Carlos Gamarra}}\inst{1}}
 
 \begin{document}
-	\date{\faCalendar\ 28 de Enero del 2026}
-
+	\date{\faCalendar\ 16 de Mayo del 2026}
+	
+	%% ===========================
+	%% PORTADA
+	%% ===========================
 	\begin{frame}[plain]
 		\begin{tikzpicture}[remember picture,overlay]
 			\fill[white] (current page.south west) rectangle (current page.north east);
 			\fill[primaryblue!92!black]
-			(current page.north west) -- ([xshift=10cm]current page.north west) --
-			([xshift=5.5cm]current page.south west) -- (current page.south west) -- cycle;
+			(current page.north west) --
+			([xshift=10cm]current page.north west) --
+			([xshift=5.5cm]current page.south west) --
+			(current page.south west) -- cycle;
 			\fill[premiumgold]
-			([xshift=10cm]current page.north west) -- ([xshift=10.5cm]current page.north west) --
-			([xshift=6.0cm]current page.south west) -- ([xshift=5.5cm]current page.south west) -- cycle;
+			([xshift=10cm]current page.north west) --
+			([xshift=10.5cm]current page.north west) --
+			([xshift=6.0cm]current page.south west) --
+			([xshift=5.5cm]current page.south west) -- cycle;
 			\fill[accentgreen!85]
-			([xshift=10.5cm]current page.north west) -- ([xshift=11.0cm]current page.north west) --
-			([xshift=6.5cm]current page.south west) -- ([xshift=6.0cm]current page.south west) -- cycle;
+			([xshift=10.5cm]current page.north west) --
+			([xshift=11.0cm]current page.north west) --
+			([xshift=6.5cm]current page.south west) --
+			([xshift=6.0cm]current page.south west) -- cycle;
 			\fill[deepgray!12]
 			(current page.south west) rectangle ([yshift=1.0cm]current page.south east);
 			\node[text=premiumgold, font=\scriptsize\bfseries\sffamily, anchor=west]
@@ -73,28 +112,39 @@
 			\node[text=white, font=\fontsize{90}{90}\selectfont\bfseries, anchor=west]
 			at ([xshift=0.4cm, yshift=0.0cm]current page.west) {4};
 			\draw[premiumgold!70, line width=1.5pt]
-			([xshift=0.55cm, yshift=-1.5cm]current page.west) -- ([xshift=4.8cm, yshift=-1.5cm]current page.west);
+			([xshift=0.55cm, yshift=-1.5cm]current page.west) --
+			([xshift=4.8cm, yshift=-1.5cm]current page.west);
 			\node[text=white!55, font=\tiny\sffamily, anchor=west]
-			at ([xshift=0.55cm, yshift=-1.9cm]current page.west) {\faGraduationCap\ AUTOMATIZACIÓN PYTHON PARA APLICACIONES DESKTOP};
+			at ([xshift=0.55cm, yshift=-1.9cm]current page.west)
+			{\faGraduationCap\ AUTOMATIZACI\'ON PYTHON PARA APPS DESKTOP};
 			\node[text=deepgray!50, font=\tiny\bfseries\sffamily, anchor=west]
-			at ([xshift=11.8cm, yshift=2.5cm]current page.west) {CURSO DE AUTOMATIZACIÓN DESKTOP};
+			at ([xshift=11.8cm, yshift=2.5cm]current page.west)
+			{CURSO DE AUTOMATIZACI\'ON DESKTOP};
 			\node[text=primaryblue!90!black, font=\large\bfseries, anchor=west, text width=7.5cm]
 			at ([xshift=11.6cm, yshift=1.4cm]current page.west)
-			{Conceptos de\\ Automatización de Pruebas\\ e ISTQB Aplicado};
+			{Capas según ISTQB\\ CTAL TAE v2.0 en \\ el Framework};
 			\draw[accentgreen, line width=2pt]
-			([xshift=11.6cm, yshift=0.3cm]current page.west) -- ([xshift=16.0cm, yshift=0.3cm]current page.west);
+			([xshift=11.6cm, yshift=0.3cm]current page.west) --
+			([xshift=16.0cm, yshift=0.3cm]current page.west);
 			\node[text=deepgray, font=\small, anchor=west]
-			at ([xshift=11.6cm, yshift=-0.35cm]current page.west) {\faUser\ Carlos Gamarra};
+			at ([xshift=11.6cm, yshift=-0.35cm]current page.west)
+			{\faUser\ Carlos Gamarra};
 			\node[text=deepgray!70, font=\scriptsize, anchor=west]
-			at ([xshift=11.6cm, yshift=-0.95cm]current page.west) {Ingeniero de Automatización};
+			at ([xshift=11.6cm, yshift=-0.95cm]current page.west)
+			{Ingeniero de Automatizaci\'on};
 			\node[text=deepgray!60, font=\scriptsize, anchor=west]
-			at ([xshift=11.6cm, yshift=-1.5cm]current page.west) {\faCalendar\ 28 de Enero del 2026};
+			at ([xshift=11.6cm, yshift=-1.5cm]current page.west)
+			{\faCalendar\ 16 de Mayo del 2026};
 		\end{tikzpicture}
 	\end{frame}
-
+	
+	%% ===========================
+	%% TABLA DE CONTENIDOS
+	%% ===========================
 	\begin{frame}{Contenido}
 		\tableofcontents
 	\end{frame}
+	
 	\AtBeginSection[]{
 		\begin{frame}{Contenido}
 			\tableofcontents[currentsection, sectionstyle=show/shaded, subsectionstyle=show/show/shaded]
@@ -105,421 +155,721 @@
 			\tableofcontents[currentsection, sectionstyle=show/shaded, subsectionstyle=show/shaded/hide]
 		\end{frame}
 	}
-
+	
 	%% ===========================
-	%% SECCIÓN 4.1
+	%% SECCI\'ON 4.1
 	%% ===========================
-	\section{\texorpdfstring{\faFlask}{} 4.1 Fundamentos de la Automatización de Pruebas}
-
-	\subsection{\texorpdfstring{\faBullseye}{} 4.1.1 Proceso de Prueba y Roles}
-
-	\begin{frame}{\faFlask\ El Proceso de Prueba Manual vs. Automatizado}
+	\section{\texorpdfstring{\faCubes}{} 4.1 Modelo de Capas ISTQB CTAL-TAE v2.0}
+	
+	\subsection{\texorpdfstring{\faCubes}{} 4.1.1 Las Tres Capas del Framework}
+	
+	\begin{frame}{\faCubes\ Capas del framework seg\'un ISTQB CTAL-TAE v2.0}
+		\vspace{-0.5em}
 		\begin{infobox}
-			\textbf{\faInfo\ Contexto:} La automatización \textbf{no reemplaza} el proceso de prueba; lo \textbf{acelera y hace repetible}. Entender el proceso de prueba manual es la base para saber qué automatizar.
+			\textbf{\faInfoCircle\ ISTQB CTAL-TAE v2.0} define tres capas en un framework de automatizaci\'on de pruebas. Cada capa tiene una responsabilidad \'unica y \textbf{no debe mezclarse con las otras}.
 		\end{infobox}
 		\begin{center}
-			\begin{tikzpicture}[scale=1.05]
-				\draw[fill=primaryblue!20, rounded corners=4pt] (0,2.5) rectangle (2.2,4.0);
-				\node[font=\scriptsize\bfseries] at (1.1,3.7) {\faEdit\ Planificar};
-				\node[font=\tiny, align=center] at (1.1,3.1) {Definir alcance\\y estrategia};
-
-				\draw[fill=accentgreen!20, rounded corners=4pt] (2.5,2.5) rectangle (4.7,4.0);
-				\node[font=\scriptsize\bfseries] at (3.6,3.7) {\faPencil\ Diseñar};
-				\node[font=\tiny, align=center] at (3.6,3.1) {Casos de prueba\\y datos};
-
-				\draw[fill=warningorange!20, rounded corners=4pt] (5.0,2.5) rectangle (7.2,4.0);
-				\node[font=\scriptsize\bfseries] at (6.1,3.7) {\faCode\ Implementar};
-				\node[font=\tiny, align=center] at (6.1,3.1) {Scripts y\\configuración};
-
-				\draw[fill=purplecolor!15, rounded corners=4pt] (7.5,2.5) rectangle (9.7,4.0);
-				\node[font=\scriptsize\bfseries] at (8.6,3.7) {\faPlay\ Ejecutar};
-				\node[font=\tiny, align=center] at (8.6,3.1) {Correr las\\pruebas};
-
-				\draw[fill=successgreen!20, rounded corners=4pt] (10.0,2.5) rectangle (12.2,4.0);
-				\node[font=\scriptsize\bfseries] at (11.1,3.7) {\faBarChart\ Reportar};
-				\node[font=\tiny, align=center] at (11.1,3.1) {Analizar\\resultados};
-
-				\draw[->, thick] (2.2,3.25) -- (2.5,3.25);
-				\draw[->, thick] (4.7,3.25) -- (5.0,3.25);
-				\draw[->, thick] (7.2,3.25) -- (7.5,3.25);
-				\draw[->, thick] (9.7,3.25) -- (10.0,3.25);
-
-				\draw[fill=premiumgold!25, rounded corners=3pt] (4,0.5) rectangle (8.5,1.8);
-				\node[font=\scriptsize\bfseries] at (6.25,1.5) {\faGears\ Automatización actúa principalmente aquí};
-				\node[font=\tiny, align=center] at (6.25,1.0) {Implementar (scripts) + Ejecutar (runner) + Reportar (Allure)};
-
-				\draw[->, dashed, thick, premiumgold!80!black] (6.1,2.5) -- (6.1,1.8);
-				\draw[->, dashed, thick, premiumgold!80!black] (8.6,2.5) -- (7.8,1.8);
-				\draw[->, dashed, thick, premiumgold!80!black] (11.1,2.5) -- (8.5,1.3);
+			\begin{tikzpicture}[scale=0.9]
+				\draw[fill=primaryblue!20, rounded corners=5pt] (0,3.8) rectangle (14.0,5.4);
+				\node[font=\small\bfseries, text=primaryblue] at (7.0,5.1)
+				{\faFileText\ Guiones de Prueba \normalfont\scriptsize (Test Script Layer)};
+				\node[font=\scriptsize, align=center] at (7.0,4.35)
+				{\texttt{test/resources/features/} $\cdot$ \texttt{test/steps/} $\cdot$ \texttt{test/environment.py} $\cdot$ \texttt{behave.ini}};
+				\draw[fill=premiumgold!25, rounded corners=5pt] (0,2.0) rectangle (14.0,3.6);
+				\node[font=\small\bfseries, text=premiumgold!80!black] at (7.0,3.3)
+				{\faWrench\ Librer\'ias Base \normalfont\scriptsize (Support Libraries Layer)};
+				\node[font=\scriptsize, align=center] at (7.0,2.6)
+				{\texttt{main/hooks/} $\cdot$ \texttt{main/util/} $\cdot$ \texttt{config/settings-*.yaml} $\cdot$ \texttt{requirements.txt}};
+				\draw[fill=successgreen!20, rounded corners=5pt] (0,0.2) rectangle (14.0,1.8);
+				\node[font=\small\bfseries, text=successgreen!80!black] at (7.0,1.5)
+				{\faBuilding\ L\'ogica de Negocio \normalfont\scriptsize (Business Logic Layer)};
+				\node[font=\scriptsize, align=center] at (7.0,0.9)
+				{\texttt{main/page/} $\cdot$ \texttt{main/tasks/} $\cdot$ \texttt{main/interaction/} $\cdot$ \texttt{main/question/} $\cdot$ \textit{todo lo espec\'ifico del SUT}};
 			\end{tikzpicture}
 		\end{center}
 	\end{frame}
-
-	\begin{frame}{\faUsers\ Roles en la Automatización de Pruebas}
+	
+	\begin{frame}{\faCubes\ \textquestiondown Por qu\'e separar en tres capas?}
+		\vspace{-0.8em}
 		\begin{warningbox}
-			\textbf{\faUsers\ En equipos reales:} La automatización involucra varios roles con responsabilidades distintas. Como QA Tester, tu rol evoluciona al aprender automatización.
-		\end{warningbox>
+			\textbf{\faExclamationTriangle\ Principio:} Solo la capa de \textbf{L\'ogica de Negocio} conoce al SUT (Sistema Bajo Prueba). Las otras dos capas son \textbf{gen\'ericas y reutilizables} en cualquier proyecto Python Desktop.
+		\end{warningbox}
+		\vspace{-0.8em}
 		\begin{columns}
-			\column{0.5\textwidth}
-			\begin{center}
-				\begin{tikzpicture}[scale=0.9]
-					\draw[fill=primaryblue!25, rounded corners=5pt] (0,4.0) rectangle (5.5,5.3);
-					\node[font=\scriptsize\bfseries] at (2.75,5.0) {\faUser\ Automatizador (IAP)};
-					\node[font=\tiny, align=center] at (2.75,4.4) {Construye y mantiene el framework.\\Implementa casos de prueba en código.};
-
-					\draw[fill=accentgreen!20, rounded corners=5pt] (0,2.6) rectangle (5.5,3.8);
-					\node[font=\scriptsize\bfseries] at (2.75,3.55) {\faUserMd\ QA Manual + Automation};
-					\node[font=\tiny, align=center] at (2.75,2.95) {Diseña los escenarios en Gherkin.\\Entiende el framework y lo usa.};
-
-					\draw[fill=warningorange!20, rounded corners=5pt] (0,1.2) rectangle (5.5,2.4);
-					\node[font=\scriptsize\bfseries] at (2.75,2.15) {\faBriefcase\ Product Owner / BA};
-					\node[font=\tiny, align=center] at (2.75,1.55) {Valida los criterios de aceptación.\\Lee y aprueba los feature files.};
-				\end{tikzpicture}
-			\end{center}
 			\column{0.5\textwidth}
 			\begin{advantagebox}
-				\textbf{\faStar\ Tu evolución como QA:}
-				\begin{enumerate}[label=\textcolor{successgreen}{\arabic*.}]
-					\item QA Manual: ejecutas pruebas manualmente
-					\item QA Semi-auto: escribes feature files (Gherkin)
-					\item QA Automation: implementas step definitions
-					\item Automation Engineer: construyes el framework
-				\end{enumerate}
-			\end{advantagebox}
-		\end{columns>
-	\end{frame}
-
-	\subsection{\texorpdfstring{\faPyramid}{} 4.1.2 Pirámide de Pruebas y Niveles}
-
-	\begin{frame}{\faSitemap\ La Pirámide de Automatización de Pruebas}
-		\begin{infobox}
-			\textbf{\faLightbulbO\ La Pirámide:} Un modelo que guía \textbf{cuántas pruebas} hacer en cada nivel. La base es más ancha porque las pruebas unitarias son más rápidas, baratas y estables.
-		\end{infobox}
-		\begin{columns}
-			\column{0.5\textwidth}
-			\begin{center}
-				\begin{tikzpicture}[scale=0.9]
-					% UI (top)
-					\fill[dangerred!40] (2.5,4.5) -- (0.5,5.5) -- (4.5,5.5) -- cycle;
-					\node[font=\tiny\bfseries] at (2.5,5.1) {UI / E2E};
-					\node[font=\tiny] at (2.5,4.8) {Pocas, lentas};
-
-					% Integration
-					\fill[warningorange!40] (1.5,3.0) -- (0.0,4.3) -- (5.0,4.3) -- (3.5,3.0) -- cycle;
-					\node[font=\tiny\bfseries] at (2.5,3.95) {Integración};
-					\node[font=\tiny] at (2.5,3.6) {Medianas};
-
-					% Unit (base)
-					\fill[successgreen!40] (0,1.0) -- (0,2.8) -- (5.0,2.8) -- (5.0,1.0) -- cycle;
-					\node[font=\footnotesize\bfseries] at (2.5,2.2) {Pruebas Unitarias};
-					\node[font=\tiny] at (2.5,1.6) {Muchas, rápidas, baratas};
-
-					% Eje derecho
-					\draw[->, thick, deepgray] (5.3,1.0) -- (5.3,5.7);
-					\node[font=\tiny, text=deepgray, rotate=90] at (5.7,3.5) {Costo / Velocidad};
-					\draw[fill=dangerred!20] (5.15,5.0) rectangle (5.45,5.5);
-					\draw[fill=warningorange!20] (5.15,3.5) rectangle (5.45,5.0);
-					\draw[fill=successgreen!20] (5.15,1.0) rectangle (5.45,3.5);
-				\end{tikzpicture}
-			\end{center}
-			\column{0.5\textwidth}
-			\begin{keybox}
-				\textbf{\faDesktop\ Nuestro Curso: Nivel UI}\\
-				En este curso automatizamos a nivel de \textbf{Interfaz de Usuario (UI)} de aplicaciones Desktop. Esto está en la cima de la pirámide — es el nivel de \textbf{pruebas End-to-End}.
-			\end{keybox}
-			\vspace{0.2cm}
-			\begin{warningbox}
-				\textbf{\faExclamationTriangle\ Implicaciones:}
-				\begin{itemize}[label=\textcolor{warningorange}{\faArrowRight}, leftmargin=*]
-					\item Más lentas que pruebas unitarias
-					\item Más frágiles ante cambios de UI
-					\item Mayor valor de negocio
-					\item Requieren la app funcionando
+				\textbf{\faCheckCircle\ Ventajas de las Capas}
+				\begin{itemize}[label=\textcolor{successgreen}{\faCheck}, leftmargin=*]
+					\item \textbf{Mantenimiento localizado}: un cambio de localizador solo toca \texttt{page/}
+					\item \textbf{Reutilizaci\'on}: \texttt{hooks/} y \texttt{util/} sirven para cualquier app
+					\item \textbf{Lectura}: los steps se leen como lenguaje de negocio
+					\item \textbf{Testabilidad}: cada capa puede verificarse por separado
 				\end{itemize}
-			\end{warningbox}
-		\end{columns}
-	\end{frame}
-
-	%% ===========================
-	%% SECCIÓN 4.2
-	%% ===========================
-	\section{\texorpdfstring{\faBook}{} 4.2 Conceptos ISTQB Aplicados}
-
-	\subsection{\texorpdfstring{\faFileText}{} 4.2.1 Términos Esenciales del ISTQB}
-
-	\begin{frame}{\faBook\ Vocabulario ISTQB Esencial para el QA}
-		\begin{infobox}
-			\textbf{\faBook\ ISTQB:} El \textit{International Software Testing Qualifications Board} define el vocabulario estándar de pruebas de software. Conocerlo te da un lenguaje común con cualquier equipo.
-		\end{infobox}
-		\begin{center}
-			\begin{tikzpicture}[scale=1.0]
-				\foreach \i/\term/\def/\mycolor in {
-					1/{Caso de Prueba}/{Conjunto de entradas, precondiciones, pasos y resultado esperado}/primaryblue,
-					2/{Defecto}/{Imperfección en un producto de trabajo que causa fallo}/dangerred,
-					3/{Fallo}/{Manifestación observable de un defecto en ejecución}/warningorange,
-					4/{Suite de Pruebas}/{Conjunto de casos de prueba organizados}/accentgreen,
-					5/{Oracle}/{Mecanismo para determinar si el resultado es correcto}/purplecolor,
-					6/{Testabilidad}/{Grado en que un sistema permite ser probado eficazmente}/cyancolor%
-				}{
-					\pgfmathsetmacro\y{5.5-\i*0.85}
-					\draw[fill=\mycolor!15, rounded corners=3pt] (0,\y) rectangle (13,\y+0.75);
-					\node[font=\scriptsize\bfseries, text=\mycolor!80!black, anchor=west] at (0.2,\y+0.37) {\term};
-					\node[font=\tiny, anchor=east, text width=9cm, align=right] at (12.8,\y+0.37) {\def};
-				}
-			\end{tikzpicture}
-		\end{center}
-	\end{frame}
-
-	\begin{frame}{\faLayers\ Niveles y Tipos de Prueba (ISTQB)}
-		\begin{columns}
-			\column{0.5\textwidth}
-			\textbf{\faLayers\ Niveles de Prueba:}
-			\begin{center}
-				\begin{tikzpicture}[scale=0.85]
-					\foreach \i/\nivel/\mycolor in {
-						1/{Prueba de Sistema (nuestro curso)}/primaryblue,
-						2/{Prueba de Integración}/accentgreen,
-						3/{Prueba de Componente}/warningorange%
-					}{
-						\pgfmathsetmacro\y{3.5-\i*1.1}
-						\draw[fill=\mycolor!20, rounded corners=4pt] (0,\y) rectangle (5.8,\y+0.9);
-						\node[font=\scriptsize, align=center, text width=5.5cm] at (2.9,\y+0.45) {\nivel};
-					}
-				\end{tikzpicture}
-			\end{center}
-			\column{0.5\textwidth}
-			\textbf{\faListUl\ Tipos de Prueba:}
-			\begin{itemize}[label=\textcolor{primaryblue}{\faArrowRight}]
-				\item \textbf{Funcional}: ¿Funciona correctamente?
-				\item \textbf{No Funcional}: ¿Rinde bien?
-				\item \textbf{Caja Negra}: Sin ver el código
-				\item \textbf{Caja Blanca}: Con acceso al código
-				\item \textbf{Regresión}: Cambios no rompieron nada
-				\item \textbf{Humo (Smoke)}: Sanity básico del sistema
-			\end{itemize}
-			\begin{keybox}
-				\textbf{\faKey\ En el Framework:} Nuestras pruebas son \textbf{Funcionales + Caja Negra + Regresión} a nivel de Sistema.
-			\end{keybox}
-		\end{columns}
-	\end{frame}
-
-	\subsection{\texorpdfstring{\faGears}{} 4.2.2 BDD y Gherkin: Conectando Negocio y Técnica}
-
-	\begin{frame}{\faComments\ BDD: Desarrollo Guiado por Comportamiento}
-		\begin{infobox}
-			\textbf{\faBullseye\ BDD - Behaviour Driven Development:} Técnica donde los tests se escriben como \textbf{comportamientos del sistema en lenguaje natural}, legibles tanto por el equipo técnico como por el negocio.
-		\end{infobox>
-		\begin{columns}
-			\column{0.5\textwidth}
-			\textbf{\faQuestion\ ¿Por qué BDD?}
-			\begin{itemize}[label=\textcolor{accentgreen}{\faCheckCircle}]
-				\item \textbf{Lenguaje común}: negocio y técnica se entienden
-				\item \textbf{Criterios de aceptación} como pruebas ejecutables
-				\item \textbf{Documentación viva}: el test ES la documentación
-				\item \textbf{Gherkin}: el lenguaje que usa Behave (nuestro framework)
-			\end{itemize}
-			\vspace{0.2cm}
-			\begin{warningbox}
-				\textbf{\faCogs\ Herramienta:} \textbf{Behave} es el framework BDD de Python. Lee archivos \texttt{.feature} (Gherkin) y ejecuta los step definitions correspondientes.
-			\end{warningbox}
+			\end{advantagebox}
 			\column{0.5\textwidth}
 			\begin{center}
-				\begin{tikzpicture}[scale=0.9]
+				\begin{tikzpicture}[scale=1]
 					\draw[fill=primaryblue!20, rounded corners=4pt] (0,4.5) rectangle (5.5,5.5);
-					\node[font=\scriptsize\bfseries] at (2.75,5.25) {\faBriefcase\ Product Owner / QA};
-					\node[font=\scriptsize] at (2.75,4.75) {Escribe el Feature en Gherkin};
-
-					\draw[->, thick] (2.75,4.5) -- (2.75,4.0);
-
-					\draw[fill=accentgreen!20, rounded corners=4pt] (0,3.0) rectangle (5.5,4.0);
-					\node[font=\scriptsize\bfseries] at (2.75,3.7) {\faFile\ Feature File (.feature)};
-					\node[font=\scriptsize] at (2.75,3.25) {Given / When / Then};
-
-					\draw[->, thick] (2.75,3.0) -- (2.75,2.5);
-
-					\draw[fill=warningorange!20, rounded corners=4pt] (0,1.5) rectangle (5.5,2.5);
-					\node[font=\scriptsize\bfseries] at (2.75,2.25) {\faCode\ Step Definitions (.py)};
-					\node[font=\scriptsize] at (2.75,1.75) {Código Python que ejecuta los pasos};
-
-					\draw[->, thick] (2.75,1.5) -- (2.75,1.0);
-
-					\draw[fill=successgreen!20, rounded corners=4pt] (0,0.0) rectangle (5.5,1.0);
-					\node[font=\scriptsize\bfseries] at (2.75,0.7) {\faBarChart\ Reporte Allure};
-					\node[font=\scriptsize] at (2.75,0.25) {Resultados visuales};
+					\node[font=\scriptsize\bfseries] at (2.75,5.25) {\faFileText\ steps/ + features/};
+					\node[font=\tiny, align=center] at (2.75,4.75) {Orquestan sin l\'ogica t\'ecnica};
+					\draw[->, thick, primaryblue] (2.75,4.5) -- (2.75,4.0);
+					\draw[fill=premiumgold!25, rounded corners=4pt] (0,3.0) rectangle (5.5,4.0);
+					\node[font=\scriptsize\bfseries] at (2.75,3.7) {\faWrench\ hooks/ + util/ + config/};
+					\node[font=\tiny, align=center] at (2.75,3.25) {Soporte transversal --- sin conocer el SUT};
+					\draw[->, thick, premiumgold!80!black] (2.75,3.0) -- (2.75,2.5);
+					\draw[fill=successgreen!20, rounded corners=4pt] (0,1.5) rectangle (5.5,2.5);
+					\node[font=\scriptsize\bfseries] at (2.75,2.25) {\faBuilding\ page/ tasks/ interaction/ question/};
+					\node[font=\tiny, align=center] at (2.75,1.75) {Conoce el SUT: localizadores y acciones};
+					\draw[->, thick, successgreen] (2.75,1.5) -- (2.75,1.0);
+					\draw[fill=deepgray!15, rounded corners=4pt] (0,0.0) rectangle (5.5,1.0);
+					\node[font=\scriptsize\bfseries] at (2.75,0.7) {\faDesktop\ Aplicaci\'on Desktop (SUT)};
+					\node[font=\tiny] at (2.75,0.25) {Calculadora, ERP, etc.};
 				\end{tikzpicture}
 			\end{center}
 		\end{columns}
 	\end{frame}
-
-	\begin{frame}{\faFileText\ Anatomía de un Feature File}
-		\begin{infobox}
-			\textbf{\faFile\ Feature File:} Archivo de texto con extensión \texttt{.feature} que describe funcionalidades en \textbf{Gherkin}. En el framework está en \texttt{test/resources/features/calculadora.feature}.
-		\end{infobox>
+	
+	%% ===========================
+	%% SECCI\'ON 4.2
+	%% ===========================
+	\section{\texorpdfstring{\faFileText}{} 4.2 Capa Guiones de Prueba}
+	
+	\subsection{\texorpdfstring{\faFileText}{} 4.2.1 features/ y behave.ini}
+	
+	\begin{frame}{\faFileText\ Guiones de Prueba: \texttt{features/} --- Gherkin}
+		\vspace{-0.8em}
+		\begin{keybox}
+			\textbf{\faInfoCircle\ Responsabilidad:} El archivo \texttt{.feature} \textbf{solo describe comportamiento} en lenguaje de negocio (Gherkin). No importa clases Python, no llama al driver, \textbf{no conoce el SUT}.
+		\end{keybox}
 		\begin{columns}
 			\column{0.55\textwidth}
-			\textbf{\faCode\ Estructura Gherkin:}
+			\textbf{\faCode\ test/resources/features/calculadora.feature:}
 			\begin{keybox}
-				\texttt{\# language: es}\\[2pt]
-				\texttt{Funcionalidad: Calculadora básica}\\
-				\texttt{\ \ Como usuario de la calculadora}\\
-				\texttt{\ \ Quiero operar números}\\
-				\texttt{\ \ Para obtener resultados}\\[4pt]
-				\texttt{\ \ Escenario: Suma de dos números}\\
-				\texttt{\ \ \ \ Dado que la calculadora está abierta}\\
-				\texttt{\ \ \ \ Cuando ingreso 5 más 3}\\
-				\texttt{\ \ \ \ Entonces el resultado debe ser 8}
-			\end{keybox>
+				\small
+				\texttt{\# language: es}\\[-1pt]
+				\texttt{Funcionalidad: Calculadora b\'asica}\\[-1pt]
+				\texttt{\ \ Como QA Automation}\\[-1pt]
+				\texttt{\ \ Quiero verificar operaciones}\\[-1pt]
+				\texttt{\ \ Para validar el comportamiento}\\[3pt]
+				\texttt{\ \ Escenario: Suma de dos n\'umeros}\\[-1pt]
+				\texttt{\ \ \ \ Dado que la calculadora est\'a abierta}\\[-1pt]
+				\texttt{\ \ \ \ Cuando ingreso 5 y 3}\\[-1pt]
+				\texttt{\ \ \ \ Entonces el resultado es 8}
+			\end{keybox}
 			\column{0.45\textwidth}
 			\begin{center}
-				\begin{tikzpicture}[scale=0.9]
-					\draw[fill=primaryblue!20, rounded corners=4pt] (0,5.0) rectangle (5.5,5.8);
-					\node[font=\scriptsize\bfseries] at (2.75,5.55) {\faBuilding\ \texttt{Funcionalidad}};
-					\node[font=\tiny] at (2.75,5.15) {Describe QUÉ hace el sistema};
-
-					\draw[fill=accentgreen!20, rounded corners=3pt] (0.3,3.8) rectangle (5.2,4.8);
-					\node[font=\scriptsize\bfseries] at (2.75,4.55) {\faList\ \texttt{Escenario}};
-					\node[font=\tiny] at (2.75,4.15) {Un caso de prueba específico};
-
-					\draw[fill=warningorange!15, rounded corners=3pt] (0.6,2.2) rectangle (4.9,3.6);
-					\node[font=\scriptsize\bfseries, text=accentgreen!70!black] at (2.75,3.35) {\faCheckSquare\ \texttt{Dado que...}};
-					\node[font=\scriptsize, text=primaryblue] at (2.75,3.0) {\faCheckSquare\ \texttt{Cuando...}};
-					\node[font=\scriptsize, text=dangerred] at (2.75,2.65) {\faCheckSquare\ \texttt{Entonces...}};
-					\node[font=\tiny] at (2.75,2.35) {Precond / Acción / Verificación};
+				\begin{tikzpicture}[scale=1.2]
+					\draw[fill=primaryblue!20, rounded corners=4pt] (0,4.5) rectangle (5.0,5.3);
+					\node[font=\scriptsize\bfseries] at (2.5,5.0) {\faBuilding\ \texttt{Funcionalidad:}};
+					\node[font=\tiny] at (2.5,4.65) {Descripci\'on de la capacidad del SUT};
+					\draw[fill=accentgreen!20, rounded corners=3pt] (0.2,3.3) rectangle (4.8,4.3);
+					\node[font=\scriptsize\bfseries] at (2.5,4.05) {\faList\ \texttt{Escenario:}};
+					\node[font=\tiny] at (2.5,3.65) {Un caso de prueba concreto};
+					\draw[fill=premiumgold!20, rounded corners=3pt] (0.4,1.6) rectangle (4.6,3.1);
+					\node[font=\scriptsize\bfseries, text=accentgreen!70!black] at (2.5,2.85) {\texttt{Dado que...}};
+					\node[font=\scriptsize, text=primaryblue] at (2.5,2.5) {\texttt{Cuando...}};
+					\node[font=\scriptsize, text=dangerred] at (2.5,2.15) {\texttt{Entonces...}};
+					\node[font=\tiny] at (2.5,1.85) {Precondici\'on / Acci\'on / Verificaci\'on};
 				\end{tikzpicture}
 			\end{center}
-		\end{columns>
-	\end{frame}
-
-	\begin{frame}{\faShield\ Beneficios y Riesgos de la Automatización}
-		\begin{columns}
-			\column{0.5\textwidth}
-			\begin{advantagebox}
-				\textbf{\faThumbsUp\ Beneficios (ISTQB)}
-				\begin{itemize}[label=\textcolor{successgreen}{\faCheck}, leftmargin=*]
-					\item Reducción del tiempo de ejecución de regresión
-					\item Consistencia y repetibilidad
-					\item Mayor cobertura de pruebas
-					\item Liberación del QA para actividades analíticas
-					\item Detección temprana de regresiones
-					\item Integración con CI/CD pipelines
-				\end{itemize}
-			\end{advantagebox}
-			\column{0.5\textwidth}
-			\begin{disadvantagebox}
-				\textbf{\faThumbsDown\ Riesgos (ISTQB)}
-				\begin{itemize}[label=\textcolor{dangerred}{\faTimes}, leftmargin=*]
-					\item Costo inicial de implementación alto
-					\item Mantenimiento continuo requerido
-					\item Falsos positivos y falsos negativos
-					\item No reemplaza la creatividad del QA manual
-					\item Dependencia de la testabilidad del SSP
-					\item Requiere habilidades de programación
-				\end{itemize}
-			\end{disadvantagebox}
 		\end{columns}
-		\vspace{0.2cm}
+	\end{frame}
+	
+	\begin{frame}{\faWrench\ Guiones de Prueba: \texttt{behave.ini} y \texttt{environment.py}}
+		\vspace{-0.4em}
+		\begin{columns}[t]
+			\column{0.5\textwidth}
+			\textbf{\faGears\ behave.ini --- Configuraci\'on de Behave:}
+			\begin{keybox}
+				\small
+				\texttt{[behave]}\\[-1pt]
+				\texttt{\# D\'onde buscar .feature}\\[-1pt]
+				\texttt{paths = src/test/resources/features}\\[3pt]
+				\texttt{default\_format = pretty}\\[3pt]
+				\texttt{\# Logs visibles en consola}\\[-1pt]
+				\texttt{stdout\_capture = False}\\[-1pt]
+				\texttt{stderr\_capture = False}\\[-1pt]
+				\texttt{log\_capture\ \ \ = False}\\[3pt]
+				\texttt{show\_skipped = True}
+			\end{keybox}
+			\column{0.5\textwidth}
+			\textbf{\faCode\ environment.py --- Punto de entrada:}
+			\begin{keybox}
+				\small
+				\texttt{from main.hooks.HooksCicloVida}\\[-1pt]
+				\texttt{\ \ import HooksCicloVida}\\[3pt]
+				\texttt{def after\_scenario(}\\[-1pt]
+				\texttt{\ \ context, scenario):}\\[-1pt]
+				\texttt{\ \ HooksCicloVida.}\\[-1pt]
+				\texttt{\ \ \ despues\_de\_escenario(}\\[-1pt]
+				\texttt{\ \ \ \ context, scenario)}\\[3pt]
+				\texttt{def after\_all(context):}\\[-1pt]
+				\texttt{\ \ HooksCicloVida.}\\[-1pt]
+				\texttt{\ \ \ despues\_de\_todo(context)}
+			\end{keybox}
+			\begin{infobox}
+				\textbf{\faInfoCircle\ Separaci\'on:} \texttt{environment.py} \textbf{solo delega} a \texttt{HooksCicloVida}. La l\'ogica real est\'a en la capa de Librer\'ias Base.
+			\end{infobox}
+		\end{columns}
+	\end{frame}
+	
+	\subsection{\texorpdfstring{\faCode}{} 4.2.2 steps/ --- Step Definitions}
+	
+	\begin{frame}{\faCode\ Guiones de Prueba: \texttt{steps/} --- Responsabilidad e Imports}
+		\vspace{-1em}
+		\begin{infobox}
+			\textbf{\faInfoCircle\ Responsabilidad:} Los steps mapean cada l\'inea Gherkin a una llamada de la \textbf{capa L\'ogica de Negocio}. Un step \textbf{no contiene l\'ogica de automatizaci\'on}, solo orquesta.
+		\end{infobox}
 		\begin{keybox}
-			\textbf{\faKey\ Principio ISTQB:} La automatización tiene un \textbf{ROI (Retorno de Inversión)} que mejora con el tiempo. Al principio cuesta más, pero con cada ejecución el costo por caso se reduce.
+			\textbf{\faCode\ Imports del archivo de steps:}\\[6pt]
+			\texttt{from behave import given, when, then}\\[3pt]
+			\texttt{from main.tasks.CargarDriver import CargarDriver}\\[3pt]
+			\texttt{from main.interaction.HacerClick import HacerClick}\\[3pt]
+			\texttt{from main.question.ElementoEsVisible import ElementoEsVisible}\\[3pt]
+			\texttt{from main.page.CalculadoraPage import CalculadoraPage}
+		\end{keybox}
+		\begin{warningbox}
+			\textbf{\faExclamationTriangle\ Regla:} El archivo de steps \textbf{solo importa clases de la capa L\'ogica de Negocio}. Nunca importa \'directamente pywinauto ni drivers. La orquestaci\'on es su \'unica responsabilidad.
+		\end{warningbox}
+	\end{frame}
+	
+	\begin{frame}{\faCode\ Guiones de Prueba: \texttt{steps/} --- Los Tres Decoradores}
+		\vspace{-1em}
+		\begin{keybox}
+			\textbf{\faCheckCircle\ @given --- Precondici\'on:}\\
+			\texttt{@given('que la calculadora est\'a abierta')}\\[-1pt]
+			\texttt{def step\_abrir(context):}\\[-1pt]
+			\texttt{\ \ context.gestor = CargarDriver().Abrir('calculator')}
+		\end{keybox}
+		\begin{keybox}
+			\textbf{\faBolt\ @when --- Acci\'on:}\\
+			\texttt{@when('ingreso \{numero\_a\} y \{numero\_b\}')}\\[-1pt]
+			\texttt{def step\_ingresar(context, numero\_a, numero\_b):}\\[-1pt]
+			\texttt{\ \ HacerClick(CalculadoraPage.BOTON\_5).Ejecutar(context.gestor)}
+		\end{keybox}
+		\begin{keybox}
+			\textbf{\faSearch\ @then --- Verificaci\'on:}\\
+			\texttt{@then('el resultado es \{resultado\}')}\\[-1pt]
+			\texttt{def step\_verificar(context, resultado):}\\[-1pt]
+			\texttt{\ \ assert ElementoEsVisible(CalculadoraPage.RESULTADO).Verificar(context..)}
 		\end{keybox}
 	\end{frame}
+	
+	%% ===========================
+	%% SECCI\'ON 4.3
+	%% ===========================
+	\section{\texorpdfstring{\faWrench}{} 4.3 Capa Librer\'ias Base}
+	
+	\subsection{\texorpdfstring{\faWrench}{} 4.3.1 hooks/ y util/}
+	
+	\begin{frame}{\faWrench\ Librer\'ias Base: \texttt{hooks/HooksCicloVida.py} --- C\'odigo}
+		\vspace{-1em}
+		\begin{infobox}
+			\textbf{\faInfoCircle\ Responsabilidad:} Controla funciones \textbf{iniciales o finales} del juego de pruebas o prueba.
+		\end{infobox}
+		\begin{keybox}
+			\texttt{class HooksCicloVida:}\\[4pt]
+			\texttt{\ \ @staticmethod}\\[-1pt]
+			\texttt{\ \ def despues\_de\_escenario(context, scenario) -> None:}\\[-1pt]
+			\texttt{\ \ \ \ if hasattr(context, 'gestor'):}\\[-1pt]
+			\texttt{\ \ \ \ \ \ context.gestor.CerrarTodo()}\\[6pt]
+			\texttt{\ \ @staticmethod}\\[-1pt]
+			\texttt{\ \ def despues\_de\_todo(context) -> None:}\\[-1pt]
+			\texttt{\ \ \ \ if hasattr(context, 'gestor'):}\\[-1pt]
+			\texttt{\ \ \ \ \ \ try:}\\[-1pt]
+			\texttt{\ \ \ \ \ \ \ \ context.gestor.CerrarTodo()}\\[-1pt]
+			\texttt{\ \ \ \ \ \ except Exception:}\\[-1pt]
+			\texttt{\ \ \ \ \ \ \ \ pass}
+		\end{keybox}
+	\end{frame}
+	
+	\begin{frame}{\faWrench\ Librer\'ias Base: \texttt{hooks/HooksCicloVida.py} --- An\'alisis}
+		\begin{advantagebox}
+			\textbf{\faCheckCircle\ \textquestiondown Por qu\'e separar los hooks en su propia clase?}
+			\begin{itemize}[label=\textcolor{successgreen}{\faCheck}, leftmargin=*]
+				\item \texttt{environment.py} solo delega --- no contiene l\'ogica
+				\item La clase \texttt{HooksCicloVida} es reutilizable en cualquier proyecto
+				\item Si \texttt{after\_scenario} falla, \texttt{despues\_de\_todo} cierra la app igual
+				\item F\'acil de testear de forma unitaria e independiente
+			\end{itemize}
+		\end{advantagebox}
+		\begin{warningbox}
+			\textbf{\faExclamationTriangle\ Sin este hook:} la app quedar\'ia en memoria entre escenarios, causando falsos positivos en las siguientes ejecuciones. Behave no cierra el proceso autom\'aticamente.
+		\end{warningbox}
+		\begin{infobox}
+			\textbf{\faArrowRight\ Flujo:} Behave llama \texttt{after\_scenario} en \texttt{environment.py} $\rightarrow$ \texttt{environment.py} delega a \texttt{HooksCicloVida.despues\_de\_escenario()} $\rightarrow$ se cierra la app.
+		\end{infobox}
+	\end{frame}
+	
+	\begin{frame}{\faWrench\ Librer\'ias Base: \texttt{util/} --- Helpers (I/II)}
+		\begin{infobox}
+			\textbf{\faInfoCircle\ util/:} Utilidades transversales que \textbf{no conocen al SUT}. Son reutilizables en cualquier proyecto. Ninguna otra capa debe duplicar su l\'ogica.
+		\end{infobox}
+		\begin{columns}
+			\column{0.5\textwidth}
+			\begin{keybox}
+				\textbf{\faMap\ util/Target.py}\\[2pt]
+				Descriptor inmutable de un elemento UI:
+				\begin{itemize}[label=\textcolor{primaryblue}{\faArrowRight}, leftmargin=*]
+					\item \texttt{.alias} --- nombre legible
+					\item \texttt{.auto\_id} --- localizador UIA
+					\item \texttt{.ventana} --- nombre de ventana
+					\item \texttt{.ObtenerElemento(gestor)} --- resuelve en runtime
+				\end{itemize}
+			\end{keybox}
+			\column{0.5\textwidth}
+			\begin{advantagebox}
+				\textbf{\faCog\ util/GestionEntorno.py}\\[2pt]
+				Lee la variable de entorno \texttt{TEST\_ENV} (\texttt{dev} / \texttt{qa}) y selecciona el archivo de configuraci\'on correspondiente.
+			\end{advantagebox}
+			\begin{infobox}
+				\textbf{\faArrowRight\ Relaci\'on:} \texttt{GestionEntorno} alimenta a \texttt{LectorConfiguracion} con la clave del entorno activo antes de leer el YAML.
+			\end{infobox}
+		\end{columns}
+	\end{frame}
+	
+	\begin{frame}{\faWrench\ Librer\'ias Base: \texttt{util/} --- Helpers (II/II)}
+		\begin{columns}
+			\column{0.5\textwidth}
+			\begin{keybox}
+				\textbf{\faCog\ util/LectorConfiguracion.py}\\[2pt]
+				Lee \texttt{settings-\{entorno\}.yaml}:\\[2pt]
+				\texttt{LectorConfiguracion}\\
+				\texttt{\ .EstablecerEntorno("dev")}\\[2pt]
+				\texttt{LectorConfiguracion}\\
+				\texttt{\ .ObtenerApp("calculator")}
+			\end{keybox}
+			\begin{infobox}
+				\textbf{\faLightbulbO\ Regla de Dise\~no:}\\
+				Ning\'un archivo fuera de \texttt{util/} debe leer YAML directamente ni acceder a \texttt{os.environ}. Todo pasa por los helpers de \texttt{util/}.
+			\end{infobox}
+			\column{0.5\textwidth}
+			\begin{warningbox}
+				\textbf{\faExclamationTriangle\ Frontera estricta:}
+				\begin{itemize}[label=\textcolor{warningorange}{\faBullseye}, leftmargin=*]
+					\item Solo \texttt{util/} accede a \texttt{os.environ}
+					\item Solo \texttt{util/} lee archivos YAML
+					\item Las otras capas llaman a \texttt{util/} --- nunca al sistema directamente
+				\end{itemize}
+			\end{warningbox}
+			\begin{keybox}
+				\textbf{\faDatabase\ Flujo de configuraci\'on:}\\[2pt]
+				\texttt{TEST\_ENV} $\rightarrow$ \texttt{GestionEntorno}\\
+				$\rightarrow$ \texttt{LectorConfiguracion}\\
+				$\rightarrow$ \texttt{settings-\{env\}.yaml}
+			\end{keybox}
+		\end{columns}
+	\end{frame}
+	
+	\subsection{\texorpdfstring{\faCog}{} 4.3.2 config/ y requirements.txt}
+	
+	\begin{frame}{\faCog\ Librer\'ias Base: \texttt{config/settings-*.yaml}}
+		\textbf{\faCog\ config/settings-dev.yaml:}
+		\begin{keybox}
+			\texttt{applications:}\\[2pt]
+			\texttt{\ \ calculator:}\\[-1pt]
+			\texttt{\ \ \ \ executable: "calc.exe"}\\[-1pt]
+			\texttt{\ \ \ \ title\_regex: "Calculadora|Calculator"}\\[-1pt]
+			\texttt{\ \ \ \ backend: "uia"}\\[-1pt]
+			\texttt{\ \ \ \ launch\_timeout: 10}\\[-1pt]
+			\texttt{\ \ \ \ window\_timeout: 15}
+		\end{keybox}
+		\begin{infobox}
+			\textbf{\faInfoCircle\ settings-qa.yaml} apunta a los ejecutables en el ambiente QA (servidor, rutas distintas). El c\'odigo Python \textbf{no cambia} --- solo se modifica el archivo YAML seleccionado.
+		\end{infobox}
+	\end{frame}
+	
+	\begin{frame}{\faCog\ Librer\'ias Base: \texttt{requirements.txt} y Separaci\'on de Entornos}
+		\begin{columns}
+			\column{0.5\textwidth}
+			\textbf{\faCode\ requirements.txt:}
+			\begin{keybox}
+				\texttt{pywinauto}\\[2pt]
+				\texttt{behave}\\[2pt]
+				\texttt{allure-behave}\\[2pt]
+				\texttt{PyYAML}\\[2pt]
+				\texttt{pytest}\\[6pt]
+				\texttt{\# Instalar todo:}\\[2pt]
+				\texttt{pip install -r requirements.txt}
+			\end{keybox}
+			\column{0.5\textwidth}
+			\begin{advantagebox}
+				\textbf{\faCheckCircle\ Separaci\'on de entornos:}
+				\begin{itemize}[label=\textcolor{successgreen}{\faCheck}, leftmargin=*]
+					\item \texttt{settings-dev.yaml} $\rightarrow$ local
+					\item \texttt{settings-qa.yaml} $\rightarrow$ servidor QA
+					\item Seleccionado por \texttt{TEST\_ENV} en la Run Configuration
+				\end{itemize}
+			\end{advantagebox}
+			\begin{warningbox}
+				\textbf{\faExclamationTriangle\ Jamás} hardcodear rutas de ejecutables en el c\'odigo Python. Todo debe estar en el YAML correspondiente al entorno.
+			\end{warningbox}
+		\end{columns}
+	\end{frame}
 
+	\subsection{\texorpdfstring{\faWrench}{} 4.3.3 tasks/CargarDriver.py --- Driver de la App}
+	
+	\begin{frame}{\faWrench\ Librer\'ias Base: \texttt{tasks/CargarDriver.py}}
+		\vspace{-0.9em}
+		\begin{infobox}
+			\textbf{\faInfoCircle\ Responsabilidad:} Infraestructura que inicializa el driver de pywinauto. Lee la configuraci\'on del entorno, lanza la aplicaci\'on y retorna el \texttt{gestor} al contexto de Behave.
+		\end{infobox}
+		\vspace{-1.2em}
+		\begin{columns}
+			\column{0.6\textwidth}
+			\begin{keybox}
+				\small
+				\texttt{class CargarDriver:}\\[-1pt]
+				\texttt{\ \ def \_\_init\_\_(self):}\\[-1pt]
+				\texttt{\ \ \ \ entorno = os.getenv("TEST\_ENV")}\\[-1pt]
+				\texttt{\ \ \ \ if entorno:}\\[-1pt]
+				\texttt{\ \ \ \ \ \ LectorConfiguracion.EstablecerEntorno(entorno)}\\[-1pt]
+				\texttt{\ \ \ \ self.gestor = GestorDriverEscritorio()}\\[3pt]
+				\texttt{\ \ def Abrir(self, nombre\_app: str)}\\[-1pt]
+				\texttt{\ \ \ \ \ \ -> GestorDriverEscritorio:}\\[-1pt]
+				\texttt{\ \ \ \ self.gestor.IniciarAplicacion(}\\[-1pt]
+				\texttt{\ \ \ \ \ nombre\_app)}\\[-1pt]
+				\texttt{\ \ \ \ return self.gestor}
+			\end{keybox}
+			\column{0.38\textwidth}
+			\begin{advantagebox}
+				\textbf{\faCheckCircle\ Uso en el step:}\\[1pt]
+				\texttt{context.gestor =}\\
+				\texttt{\ CargarDriver().Abrir(}\\
+				\texttt{\ \ 'calculator')}\\[1pt]
+				El gestor se pasa a todos los tasks y questions del escenario.
+			\end{advantagebox}
+			\begin{infobox}
+				\textbf{\faKey\ Nombre de la app} (\texttt{'calculator'}) es la clave en \texttt{settings-dev.yaml}
+			\end{infobox}
+		\end{columns}
+	\end{frame}
+	%% ===========================
+
+	%% SECCI\'ON 4.4
+
+	%% ===========================
+
+	\section{\texorpdfstring{\faBuilding}{} 4.4 Capa L\'ogica de Negocio}
+
+	
+
+	\subsection{\texorpdfstring{\faBuilding}{} 4.4.1 page/ y tasks/ --- Targets y Acciones Generales}
+
+	
+
+	\begin{frame}{\faBuilding\ L\'ogica de Negocio: \texttt{page/} --- C\'odigo CalculadoraPage}
+
+		\begin{infobox}
+
+			\textbf{\faInfoCircle\ Responsabilidad:} \texttt{page/} centraliza todos los \textbf{localizadores del SUT}. Si un localizador cambia, se actualiza en un \'unico lugar.
+
+		\end{infobox}
+
+		\begin{keybox}
+
+			\texttt{class CalculadoraPage:}\\[4pt]
+
+			\texttt{\ \ BOTON\_IGUAL: Final = Target}\\[-1pt]
+
+			\texttt{\ \ \ .ConNombre("Bot\'on Igual (=)")}\\[-1pt]
+
+			\texttt{\ \ \ .EnVentana("calculator")}\\[-1pt]
+
+			\texttt{\ \ \ .ConLocalizador(auto\_id="equalButton", control\_type="Button")}\\[6pt]
+
+			\texttt{\ \ BOTON\_5: Final = Target}\\[-1pt]
+
+			\texttt{\ \ \ .ConNombre("Bot\'on 5")}\\[-1pt]
+
+			\texttt{\ \ \ .EnVentana("calculator")}\\[-1pt]
+
+			\texttt{\ \ \ .ConLocalizador(auto\_id="num5Button", control\_type="Button")}
+
+		\end{keybox}
+
+	\end{frame}
+
+	
+
+	\begin{frame}{\faBuilding\ L\'ogica de Negocio: \texttt{page/} --- Reglas e Impacto ISTQB}
+
+		\begin{warningbox}
+
+			\textbf{\faExclamationTriangle\ Reglas estrictas de \texttt{page/}:}
+
+			\begin{itemize}[label=\textcolor{warningorange}{\faBullseye}, leftmargin=*]
+
+				\item Solo contiene instancias de \texttt{Target} declaradas como \texttt{Final}
+
+				\item Sin \texttt{\_\_init\_\_}, sin driver, sin l\'ogica de automatizaci\'on
+
+				\item Un archivo \texttt{Page} por ventana o panel del SUT
+
+				\item Las Tasks reciben estos Targets como par\'ametro
+
+			\end{itemize}
+
+		\end{warningbox}
+
+		\begin{keybox}
+
+			\textbf{\faKey\ Impacto ISTQB CTAL-TAE v2.0:}\\[4pt]
+
+			Solo la capa \textbf{L\'ogica de Negocio} conoce los localizadores del SUT.\\[4pt]
+
+			Las capas de \textbf{Guiones de Prueba} y \textbf{Librer\'ias Base} son completamente independientes del SUT y reutilizables en cualquier proyecto Python Desktop.
+
+		\end{keybox}
+
+	\end{frame}
+
+	
+	\subsection{\texorpdfstring{\faCog}{} 4.4.2 tasks/ y question/ --- Acciones y Verificaciones}
+	
+	\begin{frame}{\faCog\ L\'ogica de Negocio: \texttt{tasks/HacerClick.py}}
+		\vspace{-0.9em}
+		\begin{infobox}
+			\textbf{\faInfoCircle\ Responsabilidad:} Un \textbf{Task} es una acci\'on general reutilizable del negocio. \texttt{HacerClick} verifica visibilidad y estado habilitado \textbf{antes} de hacer clic --- garantizando robustez.
+		\end{infobox}
+		\vspace{-1.2em}
+		\begin{columns}
+			\column{0.6\textwidth}
+			\begin{keybox}
+				\small
+				\texttt{class HacerClick:}\\[-1pt]
+				\texttt{\ \ def \_\_init\_\_(self, target: Target):}\\[-1pt]
+				\texttt{\ \ \ \ self.\_target = target}\\[3pt]
+				\texttt{\ \ def Ejecutar(self, gestor) -> None:}\\[-1pt]
+				\texttt{\ \ \ \ alias = self.\_target.alias}\\[-1pt]
+				\texttt{\ \ \ \ assert ElementoEsVisible(}\\[-1pt]
+				\texttt{\ \ \ \ \ self.\_target, 6, 3.0)}\\[-1pt]
+				\texttt{\ \ \ \ \ \ .Verificar(gestor), f"..."}\\[-1pt]
+				\texttt{\ \ \ \ assert ElementoEsClickable(}\\[-1pt]
+				\texttt{\ \ \ \ \ self.\_target, 4, 3.0)}\\[-1pt]
+				\texttt{\ \ \ \ \ \ .Verificar(gestor), f"..."}\\[-1pt]
+				\texttt{\ \ \ \ self.\_target.ObtenerElemento(}\\[-1pt]
+				\texttt{\ \ \ \ \ gestor).click\_input()}
+			\end{keybox}
+			\column{0.38\textwidth}
+			\begin{keybox}
+				\textbf{\faGears\ Uso en un step:}\\[2pt]
+				\texttt{HacerClick(}\\
+				\texttt{\ CalculadoraPage}\\
+				\texttt{\ \ .BOTON\_5}\\
+				\texttt{).Ejecutar(}\\
+				\texttt{\ context.gestor}\\
+				\texttt{)}
+			\end{keybox}
+		\end{columns}
+	\end{frame}
+	
+	\begin{frame}{\faSearch\ L\'ogica de Negocio: \texttt{question/ElementoEsVisible.py}}
+		\vspace{-0.9em}
+		\begin{infobox}
+			\textbf{\faInfoCircle\ Responsabilidad:} Una \textbf{Question} verifica el estado del SUT. Retorna \texttt{bool} sin hacer acciones --- solo observa. Se usa en \texttt{assert} para confirmar resultados esperados.
+		\end{infobox}
+		\vspace{-1.2em}
+		\begin{columns}
+			\column{0.6\textwidth}
+			\begin{keybox}
+				\small
+				\texttt{class ElementoEsVisible:}\\[-1pt]
+				\texttt{\ def \_\_init\_\_(self, target: Target,}\\[-1pt]
+				\texttt{\ \ reintentos\_max: int = 3,}\\[-1pt]
+				\texttt{\ \ tiempo\_reintento: float = 1.0):}\\[-1pt]
+				\texttt{\ \ self.\_target = target}\\[3pt]
+				\texttt{\ def Verificar(self, gestor) -> bool:}\\[-1pt]
+				\texttt{\ \ elemento = self.\_target.ObtenerElemento(gestor)}\\[-1pt]
+				\texttt{\ \ for intento in range(}\\[-1pt]
+				\texttt{\ \ \ 1, self.reintentos\_max + 1):}\\[-1pt]
+				\texttt{\ \ \ if elemento.exists():}\\[-1pt]
+				\texttt{\ \ \ \ return True}\\[-1pt]
+				\texttt{\ \ \ time.sleep(self.tiempo\_reintento)}\\[-1pt]
+				\texttt{\ \ return False}
+			\end{keybox}
+			\column{0.38\textwidth}
+			\begin{keybox}
+				\textbf{\faSearch\ Uso en un step:}\\[2pt]
+				\texttt{assert ElementoEsVisible(}\\
+				\texttt{\ CalculadoraPage.BOTON\_IGUAL}\\
+				\texttt{).Verificar(context.gestor)}
+			\end{keybox}
+			\begin{infobox}
+				\textbf{\faListUl\ Tambi\'en en question/:}\\
+				\texttt{ElementoEsClickable.py}\\[2pt]
+				Verifica que el elemento est\'a habilitado para interacci\'on.
+			\end{infobox}
+		\end{columns}
+	\end{frame}
+	
+	\begin{frame}{\faExchange\ Flujo Completo con las tres capas}
+		\vspace{-0.7em}
+		\begin{center}
+			\begin{tikzpicture}[scale=1.0]
+				%% === Guiones de Prueba ===
+				\draw[fill=primaryblue!15, rounded corners=5pt] (0,5.05) rectangle (14,6.3);
+				\draw[primaryblue!30, line width=0.5pt] (2.7,5.05) -- (2.7,6.3);
+				\node[font=\small\bfseries, text=primaryblue, align=center] at (1.35,5.675) {\faFileText\\Guiones};
+				\node[font=\footnotesize] at (4.2,5.9) {\texttt{.feature}};
+				\draw[->, thick, primaryblue!70] (5.2,5.675) -- (5.9,5.675);
+				\node[font=\footnotesize] at (8.0,5.9) {\texttt{steps/ given, when, then}};
+				\draw[->, thick, primaryblue!70] (10.2,5.675) -- (10.9,5.675);
+				\node[font=\footnotesize] at (12.3,5.9) {\texttt{context.gestor}};
+				\node[font=\scriptsize, text=deepgray] at (8.4,5.35) {Orquesta sin l\'ogica t\'ecnica --- sin tocar el SUT};
+				
+				\draw[->, line width=1.5pt, deepgray] (7.0,5.05) -- (7.0,4.6);
+				
+				%% === Librer\'ias Base ===
+				\draw[fill=premiumgold!20, rounded corners=5pt] (0,3.4) rectangle (14,4.6);
+				\draw[premiumgold!50, line width=0.5pt] (2.7,3.4) -- (2.7,4.6);
+				\node[font=\small\bfseries, text=premiumgold!80!black, align=center] at (1.35,4.0) {\faWrench\\Librer\'ias};
+				\node[font=\footnotesize] at (4.5,4.3) {\texttt{behave.ini}};
+				\node[font=\footnotesize] at (8.3,4.3) {\texttt{HooksCicloVida.py}};
+				\node[font=\footnotesize] at (12.0,4.3) {\texttt{LectorConfig $\rightarrow$ settings.yaml}};
+				\node[font=\scriptsize, text=deepgray] at (8.0,3.68) {Soporte transversal --- sin conocer al SUT};
+				
+				\draw[->, line width=1.5pt, deepgray] (7.0,3.4) -- (7.0,2.95);
+				
+				%% === L\'ogica de Negocio ===
+				\draw[fill=successgreen!15, rounded corners=5pt] (0,1.75) rectangle (14,2.95);
+				\draw[successgreen!35, line width=0.5pt] (2.7,1.75) -- (2.7,2.95);
+				\node[font=\small\bfseries, text=successgreen!80!black, align=center] at (1.35,2.35) {\faBuilding\\Negocio};
+				\node[font=\footnotesize] at (4.8,2.65) {\texttt{HacerClick.Ejecutar()}};
+				\draw[->, thick, successgreen!80!black] (6.85,2.35) -- (7.55,2.35);
+				\node[font=\footnotesize] at (9.2,2.65) {\texttt{CalculadoraPage}};
+				\draw[->, thick, successgreen!80!black] (10.85,2.35) -- (11.55,2.35);
+				\node[font=\footnotesize] at (12.8,2.65) {\texttt{ElementoEsVisible}};
+				\node[font=\scriptsize, text=deepgray] at (8.5,2.0) {\'Unico punto de contacto con el SUT};
+				
+				\draw[->, line width=1.5pt, deepgray] (7.0,1.75) -- (7.0,1.3);
+				
+				%% === SUT ===
+				\draw[fill=deepgray!15, rounded corners=5pt] (0,0.1) rectangle (14,1.3);
+				\draw[deepgray!35, line width=0.5pt] (2.7,0.1) -- (2.7,1.3);
+				\node[font=\small\bfseries, align=center] at (1.35,0.7) {\faDesktop\\SUT};
+				\node[font=\footnotesize] at (8.5,0.7) {pywinauto\ \texttt{click\_input()} / \texttt{exists()} $\rightarrow$ App Windows};
+			\end{tikzpicture}
+		\end{center}
+	\end{frame}
+	
 	%% ===========================
 	%% RESUMEN
 	%% ===========================
 	\section{\texorpdfstring{\faStar}{} Resumen de la Clase 4}
-
-	\begin{frame}{\faStar\ Síntesis: Lo Esencial de la Clase 4}
+	
+	\begin{frame}{\faStar\ S\'intesis: Las Tres Capas en el Framework Python Desktop}
+		\vspace{-0.5em}
 		\begin{columns}
 			\column{0.5\textwidth}
-			\begin{advantagebox}
-				\textbf{\faFlask\ Proceso y Roles}
-				\begin{itemize}[label=\textcolor{successgreen}{\faCheck}, leftmargin=*]
-					\item 5 actividades del proceso de prueba
-					\item Automatización actúa en implementar, ejecutar y reportar
-					\item Evolución del QA: manual → automation engineer
-				\end{itemize}
-			\end{advantagebox}
 			\begin{infobox}
-				\textbf{\faSitemap\ Pirámide y Niveles}
+				\textbf{\faFileText\ Guiones de Prueba}
 				\begin{itemize}[label=\textcolor{primaryblue}{\faArrowRight}, leftmargin=*]
-					\item Unitario (base) → Integración → Sistema (cima)
-					\item Nuestro curso: nivel Sistema / UI
-					\item Tipos: funcional, regresión, caja negra
+					\item \texttt{.feature}: Gherkin --- sin c\'odigo Python
+					\item \texttt{steps/}: mapea Gherkin $\rightarrow$ framework
+					\item \texttt{behave.ini} + \texttt{environment.py}: punto de entrada
 				\end{itemize}
 			\end{infobox}
-			\column{0.5\textwidth}
-			\begin{warningbox}
-				\textbf{\faBook\ ISTQB y Vocabulario}
-				\begin{itemize}[label=\textcolor{warningorange}{\faBullseye}, leftmargin=*]
-					\item Caso de prueba, defecto, fallo, oracle
-					\item BDD: comportamientos en lenguaje natural
-					\item Gherkin: Dado/Cuando/Entonces
-				\end{itemize}
-			\end{warningbox}
 			\begin{keybox}
-				\textbf{\faArrowRight\ Próxima Clase}
-				\begin{itemize}[label=\textcolor{premiumgold!80!black}{\faStar}, leftmargin=*]
-					\item \textbf{Clase 5}: Arquitectura por capas del framework
-					\item Lógica de negocio, guiones y librerías base
+				\textbf{\faWrench\ Librer\'ias Base}
+				\begin{itemize}[label=\textcolor{premiumgold!80!black}{\faArrowRight}, leftmargin=*]
+					\item \texttt{HooksCicloVida}: ciclo de vida
+					\item \texttt{util/}: Target, LectorConfiguracion
+					\item \texttt{config/settings-*.yaml}: entornos
 				\end{itemize}
 			\end{keybox}
+			\column{0.5\textwidth}
+			\begin{advantagebox}
+				\textbf{\faBuilding\ L\'ogica de Negocio}
+				\begin{itemize}[label=\textcolor{successgreen}{\faCheck}, leftmargin=*]
+					\item \texttt{page/}: Targets del SUT (\texttt{CalculadoraPage})
+					\item \texttt{tasks/}: acciones generales (\texttt{CargarDriver})
+					\item \texttt{interaction/}: acciones at\'omicas (\texttt{HacerClick})
+					\item \texttt{question/}: verificaciones (\texttt{ElementoEsVisible})
+				\end{itemize}
+			\end{advantagebox}
 		\end{columns}
 	\end{frame}
 
+	\begin{frame}{\faArrowRight\ Pr\'oxima Clase: Clase 5 --- BDD con Behave}
+		\begin{columns}
+			\column{0.5\textwidth}
+			\begin{keybox}
+				\textbf{\faBullseye\ Temas de la Clase 5:}
+				\begin{itemize}[label=\textcolor{primaryblue}{\faArrowRight}, leftmargin=*]
+					\item Scenarios avanzados y Scenario Outline
+					\item DataTables y transformaci\'on de datos
+					\item Tags: filtrado y ejecuci\'on selectiva
+					\item Hooks avanzados con contexto
+				\end{itemize}
+			\end{keybox}
+			\column{0.5\textwidth}
+			\begin{warningbox}
+				\textbf{\faExclamationTriangle\ Requisito previo:}\\[3pt]
+				Tener claro el flujo de las tres capas: Feature $\rightarrow$ Steps $\rightarrow$ Tasks/Interactions $\rightarrow$ SUT.\\[5pt]
+				\textbf{\faCheckCircle\ Al terminar Clase 5} sabrás escribir pruebas BDD profesionales con Behave usando el framework.
+			\end{warningbox}
+		\end{columns}
+	\end{frame}
+	
 	\begin{frame}{\faGraduationCap\ Puntos Clave de la Clase 4}
 		\begin{center}
-			\begin{tikzpicture}[scale=1.1]
-				\draw[fill=accentgreen!20, rounded corners=4pt] (0,3.2) rectangle (5.8,5.5);
-				\node[font=\scriptsize\bfseries, text=accentgreen!80!black] at (2.9,5.25) {\faTag\ ISTQB y Proceso};
-				\node[font=\scriptsize, align=left, text width=5.3cm] at (2.9,4.25) {
-					\textbullet\ Defecto $\neq$ Fallo (causa vs. efecto observable)\\
-					\textbullet\ Pirámide: más unitarias, pocas UI\\
-					\textbullet\ Nuestro nivel: Sistema, Funcional, Caja Negra\\
-					\textbullet\ BDD conecta negocio con pruebas ejecutables
+			\begin{tikzpicture}[scale=1.05]
+				\draw[fill=primaryblue!20, rounded corners=4pt] (0,3.2) rectangle (6.0,5.5);
+				\node[font=\scriptsize\bfseries, text=primaryblue] at (3.0,5.25)
+				{\faTag\ Separaci\'on de Responsabilidades};
+				\node[font=\scriptsize, align=left, text width=5.5cm] at (3.0,4.2) {
+					\textbullet\ \textbf{Guiones}: orquestan sin l\'ogica t\'ecnica\\
+					\textbullet\ \textbf{Librer\'ias}: soporte reutilizable cross-SUT\\
+					\textbullet\ \textbf{Negocio}: \'unico punto de contacto con el SUT\\
+					\textbullet\ Un cambio de localizador $\rightarrow$ solo \texttt{page/}
 				};
-				\draw[fill=primaryblue!20, rounded corners=4pt] (6.1,3.2) rectangle (11.9,5.5);
-				\node[font=\scriptsize\bfseries, text=primaryblue] at (9.0,5.25) {\faTag\ Gherkin y Behave};
-				\node[font=\scriptsize, align=left, text width=5.3cm] at (9.0,4.25) {
-					\textbullet\ \texttt{Funcionalidad:} describe el comportamiento\\
-					\textbullet\ \texttt{Escenario:} un caso de prueba concreto\\
-					\textbullet\ \texttt{Dado/Cuando/Entonces:} precond/acción/verificación\\
-					\textbullet\ Behave ejecuta los \texttt{.feature} con step definitions
+				\draw[fill=successgreen!20, rounded corners=4pt] (6.2,3.2) rectangle (12.2,5.5);
+				\node[font=\scriptsize\bfseries, text=successgreen!80!black] at (9.2,5.25)
+				{\faTag\ Clases Clave Vistas Hoy};
+				\node[font=\scriptsize, align=left, text width=5.5cm] at (9.2,4.2) {
+					\textbullet\ \texttt{HooksCicloVida}: cierra la app siempre\\
+					\textbullet\ \texttt{CargarDriver}: abre la app desde YAML\\
+					\textbullet\ \texttt{HacerClick}: clic con precondiciones\\
+					\textbullet\ \texttt{ElementoEsVisible}: bool con reintentos
 				};
-				\draw[fill=premiumgold!25, rounded corners=4pt] (1.5,1.2) rectangle (10.4,2.9);
-				\node[font=\scriptsize\bfseries] at (5.95,2.65) {\faLightbulbO\ La automatización potencia al QA, no lo reemplaza};
-				\node[font=\scriptsize, align=center] at (5.95,2.15) {El QA automatizador tiene más tiempo para pruebas exploratorias y análisis de riesgo};
-				\node[font=\scriptsize] at (5.95,1.65) {\faArrowRight\ Clase 5: Arquitectura por Capas del Framework};
+				\draw[fill=premiumgold!25, rounded corners=4pt] (1.5,1.2) rectangle (10.7,2.9);
+				\node[font=\scriptsize\bfseries] at (6.1,2.65)
+				{\faLightbulbO\ La arquitectura ISTQB TAE v2.0 es la misma en Java y Python};
+				\node[font=\scriptsize, align=center] at (6.1,2.15)
+				{Los nombres cambian, el principio es id\'entico: capas con responsabilidad \'unica};
+				\node[font=\scriptsize] at (6.1,1.65)
+				{\faArrowRight\ Clase 5: T\'ecnicas BDD --- Escenarios, Outline, DataTables y Tags con Behave};
 			\end{tikzpicture}
 		\end{center}
-		\vspace{0.2cm}
 		\begin{center}
-			\colorbox{primaryblue!15}{\textbf{\faGraduationCap\ Ahora hablas el lenguaje del ISTQB y BDD. ¡Construyamos el framework!}}
+			\colorbox{primaryblue!15}{\textbf{\faGraduationCap\ Ahora conoces la arquitectura completa. \textexclamdown Clase 5: llevamos Gherkin al l\'imite!}}
 		\end{center}
 	\end{frame}
-
+	
 	%% Lecciones aprendidas
 	\begin{frame}{\faBookmark\ Lecciones Aprendidas}
+		\vspace{-0.5em}
 		\begin{infobox}
 			\textbf{\faStar\ En esta clase aprendimos:}
 			\vspace{0.1cm}
 			\begin{columns}
 				\column{0.5\textwidth}
 				\begin{itemize}[label=\textcolor{primaryblue}{\faCheckCircle}, leftmargin=*]
-					\item La diferencia entre proceso de prueba \textbf{manual} y \textbf{automatizado}
-					\item Los roles en un equipo de automatización de pruebas
-					\item La \textbf{Pirámide de Automatización}: unitaria, integración, E2E
-					\item Terminología ISTQB: caso de prueba, defecto, cobertura
+					\item Las \textbf{tres capas ISTQB CTAL-TAE v2.0} y a qu\'e carpetas mapean en el framework Python Desktop
+					\item La capa \textbf{Guiones de Prueba}: \texttt{.feature}, \texttt{steps/}, \texttt{behave.ini}, \texttt{environment.py}
+					\item La capa \textbf{Librer\'ias Base}: \texttt{HooksCicloVida}, \texttt{util/}, \texttt{config/settings-*.yaml}
 				\end{itemize}
 				\column{0.5\textwidth}
 				\begin{itemize}[label=\textcolor{primaryblue}{\faCheckCircle}, leftmargin=*]
-					\item Qué es \textbf{BDD} y cómo Gherkin conecta negocio con código
-					\item Anatomía de un \texttt{.feature}: Feature, Scenario, Given/When/Then
-					\item Cuándo automatizar es \textbf{beneficioso} y cuáles son sus riesgos
+					\item La capa \textbf{L\'ogica de Negocio}: \texttt{page/} (Targets), \texttt{tasks/} (\texttt{CargarDriver}), \texttt{interaction/} (\texttt{HacerClick}), \texttt{question/} (\texttt{ElementoEsVisible})
+					\item Por qu\'e \textbf{solo L\'ogica de Negocio conoce al SUT} y las otras capas son reutilizables
+					\item Flujo: Feature $\rightarrow$ Step $\rightarrow$ Task $\rightarrow$ Interaction $\rightarrow$ Target $\rightarrow$ SUT
 				\end{itemize}
 			\end{columns}
 		\end{infobox}
 	\end{frame}
-
+	
 	\begin{frame}[plain]
 		\begin{tikzpicture}[remember picture,overlay]
 			\fill[deepgray!95!black] (current page.south west) rectangle (current page.north east);
@@ -531,21 +881,23 @@
 			\node[text=accentgreen!70, font=\fontsize{38}{38}\selectfont]
 			at ([yshift=1.6cm]current page.center) {\faCheckCircle};
 			\draw[premiumgold, line width=1.5pt]
-			([xshift=-3.5cm, yshift=0.6cm]current page.center) -- ([xshift=3.5cm, yshift=0.6cm]current page.center);
+			([xshift=-3.5cm, yshift=0.6cm]current page.center) --
+			([xshift=3.5cm, yshift=0.6cm]current page.center);
 			\node[text=white, font=\Large\bfseries, anchor=center]
 			at ([yshift=0.0cm]current page.center) {Clase 4 Completada};
 			\node[text=white!60, font=\small, anchor=center]
 			at ([yshift=-0.65cm]current page.center)
-			{Conceptos de Automatización de Pruebas e ISTQB Aplicado};
+			{Capas ISTQB CTAL-TAE v2.0 en el Framework Python Desktop};
 			\node[text=premiumgold!80, font=\footnotesize, anchor=center]
 			at ([yshift=-1.25cm]current page.center)
-			{Curso de Automatización Python Desktop};
+			{Curso de Automatizaci\'on Python Desktop};
 			\draw[premiumgold, line width=1.5pt]
-			([xshift=-3.5cm, yshift=-1.8cm]current page.center) -- ([xshift=3.5cm, yshift=-1.8cm]current page.center);
+			([xshift=-3.5cm, yshift=-1.8cm]current page.center) --
+			([xshift=3.5cm, yshift=-1.8cm]current page.center);
 			\node[text=white!45, font=\scriptsize, anchor=center]
 			at ([yshift=-2.3cm]current page.center)
-			{\faArrowRight\ Siguiente: Clase 5 — Arquitectura por Capas del Framework};
+			{\faArrowRight\ Siguiente: Clase 5 --- T\'ecnicas BDD con Behave};
 		\end{tikzpicture}
 	\end{frame}
-
+	
 \end{document}

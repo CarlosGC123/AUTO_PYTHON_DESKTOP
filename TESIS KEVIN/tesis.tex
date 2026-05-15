@@ -1063,13 +1063,13 @@
 	
 	Adicionalmente, los tickets suelen asignarse a diferentes miembros del equipo según su rol dentro del proyecto. Entre los participantes que interactúan con estos elementos se encuentran analistas funcionales, desarrolladores, especialistas en calidad y líderes técnicos, quienes colaboran para completar las actividades necesarias durante el ciclo de desarrollo.
 	
-	El flujo de trabajo dentro de Jira permite visualizar el progreso de cada ticket a lo largo de las distintas etapas del desarrollo. Aunque este flujo puede variar según la organización, generalmente incluye estados como análisis, desarrollo, pruebas y cierre.
+	El flujo de trabajo dentro de Jira permite visualizar el progreso de cada ticket a lo largo de las distintas etapas del desarrollo.
 	
 	\subsection{Gestión de trazabilidad con Xray}
 	
 	La trazabilidad entre requerimientos y pruebas es un elemento fundamental dentro de los procesos de aseguramiento de calidad del software. Esta práctica permite establecer una relación directa entre las funcionalidades definidas en el sistema y las pruebas diseñadas para validar su correcto funcionamiento.
 	
-	Para gestionar esta trazabilidad en entornos que utilizan Jira, una de las soluciones más empleadas es Xray, una herramienta de gestión de pruebas que se integra directamente con el ecosistema de desarrollo.
+	Para gestionar esta trazabilidad se utiliza Xray, una herramienta de gestión de pruebas que se integra directamente con el ecosistema de desarrollo.
 	
 	Xray proporciona una serie de artefactos que permiten organizar, ejecutar y registrar las pruebas realizadas sobre el sistema. Entre los principales elementos utilizados en esta herramienta se encuentran los siguientes:
 	
@@ -1077,15 +1077,15 @@
 		
 		\item \textbf{Test Case}
 		
-		Representa un caso de prueba que describe un escenario específico que debe ser validado dentro del sistema. Cada caso de prueba incluye pasos de ejecución, datos de entrada, resultados esperados y evidencias de validación.
+		Representa un caso de prueba que describe un escenario específico que debe ser validado dentro del sistema. Un caso de prueba debe contener pasos de ejecución, datos de entrada, resultados esperados y evidencias de validación.
 		
 		\item \textbf{Test Plan}
 		
-		Corresponde a un conjunto organizado de casos de prueba que se planifican para validar una funcionalidad, una versión del sistema o un conjunto de requerimientos específicos.
+		Corresponde a un grupo preparado de casos de prueba que se planifican para validar una funcionalidad específica, una versión del sistema o un conjunto de requerimientos específicos.
 		
 		\item \textbf{Test Execution}
 		
-		Registra la ejecución de los casos de prueba definidos en un Test Plan. Durante esta ejecución se documentan los resultados obtenidos, incluyendo pruebas exitosas, fallidas o bloqueadas.
+		Registra la ejecución de los casos de prueba definidos en un Test Plan a través de ciclos de pruebas. Durante esta ejecución se pueden visualizar en tiempo real los resultados obtenidos, incluyendo pruebas exitosas, fallidas o bloqueadas.
 		
 		\item \textbf{Test Set}
 		
@@ -1093,7 +1093,7 @@
 		
 		\item \textbf{Repositorio de Pruebas}
 		
-		Es la estructura jerárquica donde se almacenan y organizan todos los casos de prueba dentro del proyecto. Generalmente se estructura por módulos funcionales del sistema, lo que permite mantener una organización clara de los escenarios de validación.
+		Es el repositorio donde se almacenan y organizan todos los casos de prueba dentro del proyecto. Generalmente se estructura por módulos funcionales del sistema, lo que permite mantener una organización clara de los escenarios de validación.
 		
 		\item \textbf{Test Precondition}
 		
@@ -1118,7 +1118,7 @@
 	
 	\section{Estimaciones y planificación de certificaciones}
 	
-	En el contexto del aseguramiento de la calidad del software, la estimación y planificación de las actividades de certificación constituyen un proceso fundamental para garantizar que las funcionalidades desarrolladas sean validadas de manera adecuada antes de su liberación. En entornos ágiles, este proceso adquiere una dinámica iterativa, alineándose con la planificación de los sprints y la evolución continua de los requerimientos.
+	En el contexto del aseguramiento de la calidad del software, la estimación y planificación de las actividades de certificación constituyen un proceso fundamental para garantizar que las cambios implementados sean validadas de manera adecuada antes de su liberación. En entornos ágiles, este proceso adquiere una dinámica iterativa, alineándose con la planificación de los sprints y la evolución continua de los requerimientos.
 	
 	La certificación de un conjunto de funcionalidades implica la ejecución controlada de casos de prueba con el objetivo de verificar que el sistema cumple con los criterios de aceptación definidos. Para ello, es necesario estimar el esfuerzo requerido, considerando no solo la cantidad de escenarios a validar, sino también su complejidad y el nivel de riesgo asociado.
 	
@@ -1135,17 +1135,15 @@
 	
 	En la práctica, estas estimaciones suelen realizarse de manera colaborativa durante sesiones de planificación o refinamiento del backlog, donde participan tanto desarrolladores como especialistas en calidad. Esta colaboración permite obtener una visión integral del esfuerzo necesario para la implementación y validación de cada requerimiento.
 	
-	Por otro lado, la planificación de certificaciones consiste en organizar los casos de prueba que serán ejecutados para validar un conjunto de funcionalidades dentro de un periodo determinado. Esta planificación implica definir qué escenarios serán incluidos en el ciclo de certificación, el orden de ejecución, los responsables y los criterios de finalización.
+	Por otro lado, la planificación de certificaciones consiste en organizar los tiempos de ejecución de casos de prueba, la ejecución por prioridades de casos de prueba y el tiempo total de la certificación. Esta planificación implica definir qué escenarios serán incluidos en el ciclo de certificación, el orden de ejecución, los responsables y los criterios de aceptación considerados para determinar pruebas exitosas.
 	
 	En entornos donde se utilizan herramientas de gestión de pruebas, como Xray, esta planificación se materializa mediante artefactos como planes de prueba y ejecuciones de prueba, los cuales permiten estructurar y dar seguimiento al proceso de validación.
 	
-	Asimismo, cuando se incorporan prácticas de automatización, la planificación debe contemplar no solo la ejecución de pruebas, sino también la preparación de scripts, la integración con pipelines de integración continua y la gestión de resultados automatizados.
-	
-	Una adecuada estimación y planificación de certificaciones permite optimizar el uso de recursos, mejorar la cobertura de pruebas y reducir la probabilidad de defectos en producción, contribuyendo directamente a la mitigación del riesgo operacional en sistemas críticos.
+	La planificación también debe contemplar con respecto a la automatización, la preparación de scripts, la integración con pipelines de integración continua y la gestión de resultados automatizados.
 	
 	\section{Diseño y clasificación de casos de prueba}
 	
-	El diseño de casos de prueba representa una de las actividades centrales dentro del proceso de aseguramiento de la calidad del software, ya que define la forma en que se validará el comportamiento del sistema frente a distintos escenarios. Un diseño adecuado permite maximizar la cobertura de pruebas, facilitar la detección de defectos y asegurar la trazabilidad entre requerimientos y validaciones.
+	El diseño de casos de prueba es una de las actividades centrales dentro del proceso de las actividades de prueba, ya que define la forma en que se validará el comportamiento del sistema frente a distintos contextos. Un diseño adecuado permite maximizar la cobertura de pruebas y generar validaciones más eficiente y robustas.
 	
 	En entornos ágiles, los casos de prueba se derivan principalmente de las historias de usuario y sus criterios de aceptación. Esta relación directa garantiza que los escenarios definidos estén alineados con las necesidades del negocio y que cada funcionalidad implementada sea evaluada de manera consistente.
 	
@@ -1160,9 +1158,9 @@
 		\item Resultado esperado
 	\end{itemize}
 	
-	La claridad en la definición de estos componentes facilita la comprensión del escenario, su reutilización y su eventual automatización.
+	La claridad en la definición de estos componentes facilita la comprensión del caso de prueba y permite que los analistas de prueba puedan identificar con claridad los criterios de aceptación, facilitando así su reutilización y su eventual automatización.
 	
-	Desde el punto de vista de su clasificación, los casos de prueba pueden organizarse según distintos criterios, lo que permite estructurar el proceso de validación de manera más eficiente.
+	Los casos de prueba pueden organizarse según distintos criterios, lo que permite estructurar el proceso de validación de manera más eficiente.
 	
 	\subsection*{Clasificación según nivel de prueba}
 	
@@ -1192,7 +1190,7 @@
 	
 	En el contexto de automatización de pruebas, el diseño de casos adquiere una relevancia adicional. No todos los escenarios son candidatos ideales para ser automatizados, por lo que es necesario considerar factores como la estabilidad del flujo, la repetibilidad del escenario, la complejidad de los datos y el costo de mantenimiento.
 	
-	Asimismo, los casos de prueba deben diseñarse de manera desacoplada, evitando dependencias innecesarias entre ellos. Esta práctica permite ejecutar los escenarios de forma independiente, facilitando su integración en pipelines de integración continua y mejorando la confiabilidad de los resultados.
+	Se debe tener en cuenta que los casos de prueba deben diseñarse de manera desacoplada, evitando dependencias innecesarias entre ellos. Esta práctica permite ejecutar los escenarios de forma independiente, facilitando su integración en pipelines de integración continua y mejorando la confiabilidad de los resultados.
 	
 	Finalmente, la organización de los casos de prueba dentro de repositorios estructurados permite mantener un control adecuado sobre su evolución, facilitar su mantenimiento y asegurar su correcta vinculación con los requerimientos del sistema, sentando así las bases para una estrategia de automatización sostenible.
 	

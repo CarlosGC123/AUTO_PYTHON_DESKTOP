@@ -1,0 +1,1075 @@
+\documentclass[aspectratio=169]{beamer}
+\usetheme{Madrid}
+\usecolortheme{default}
+
+\definecolor{primarypurple}{RGB}{103,58,183}
+\definecolor{accentblue}{RGB}{21,101,192}
+\definecolor{warningorange}{RGB}{255,153,51}
+\definecolor{premiumgold}{RGB}{255,193,7}
+\definecolor{deepgray}{RGB}{52,58,64}
+\definecolor{lightgray}{RGB}{248,249,250}
+\definecolor{successgreen}{RGB}{40,167,69}
+\definecolor{dangerred}{RGB}{220,53,69}
+\definecolor{purplelight}{RGB}{149,117,205}
+\definecolor{cyancolor}{RGB}{0,172,193}
+
+\setbeamercolor{structure}{fg=primarypurple}
+\setbeamercolor{frametitle}{bg=primarypurple,fg=white}
+\setbeamercolor{title}{fg=primarypurple}
+\setbeamercolor{author}{fg=deepgray}
+\setbeamercolor{institute}{fg=deepgray}
+\setbeamercolor{date}{fg=deepgray}
+\setbeamercolor{item}{fg=primarypurple}
+\setbeamercolor{enumerate item}{fg=primarypurple}
+
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric,arrows,positioning,shadows,decorations.pathmorphing,backgrounds,calc}
+\usepackage{fontawesome}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{multicol}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\usepackage{colortbl}
+\usepackage{eso-pic}
+\graphicspath{{../assets/images/}}
+
+\newtcolorbox{advantagebox}{colback=successgreen!10,colframe=successgreen,boxrule=1pt,arc=3pt,left=5pt,right=5pt,top=5pt,bottom=5pt}
+\newtcolorbox{disadvantagebox}{colback=dangerred!10,colframe=dangerred,boxrule=1pt,arc=3pt,left=5pt,right=5pt,top=5pt,bottom=5pt}
+\newtcolorbox{infobox}{colback=primarypurple!10,colframe=primarypurple,boxrule=1pt,arc=3pt,left=5pt,right=5pt,top=5pt,bottom=5pt}
+\newtcolorbox{warningbox}{colback=warningorange!10,colframe=warningorange,boxrule=1pt,arc=3pt,left=5pt,right=5pt,top=5pt,bottom=5pt}
+\newtcolorbox{keybox}{colback=premiumgold!15,colframe=premiumgold!80!black,boxrule=1pt,arc=3pt,left=5pt,right=5pt,top=5pt,bottom=5pt}
+
+\title[Auto Mobile Java]{CLASE 1 --- Introducci\'on a Appium y Mobile Testing}
+\subtitle{\faMobile\ Curso de Automatizaci\'on Mobile con Appium y Java}
+\author[Carlos Gamarra]{Ingeniero de Automatizaci\'on\\{\large \textbf{Carlos Gamarra}}\inst{1}}
+
+\begin{document}
+\shorthandoff{"}
+\date{\faCalendar\ 1 de Agosto del 2026}
+
+\begin{frame}[plain]
+\begin{tikzpicture}[remember picture,overlay]
+\fill[white] (current page.south west) rectangle (current page.north east);
+\fill[primarypurple!92!black]
+(current page.north west) -- ([xshift=10cm]current page.north west) --
+([xshift=5.5cm]current page.south west) -- (current page.south west) -- cycle;
+\fill[premiumgold]
+([xshift=10cm]current page.north west) -- ([xshift=10.5cm]current page.north west) --
+([xshift=6.0cm]current page.south west) -- ([xshift=5.5cm]current page.south west) -- cycle;
+\fill[accentblue!75]
+([xshift=10.5cm]current page.north west) -- ([xshift=11.0cm]current page.north west) --
+([xshift=6.5cm]current page.south west) -- ([xshift=6.0cm]current page.south west) -- cycle;
+\fill[deepgray!12] (current page.south west) rectangle ([yshift=1.0cm]current page.south east);
+\node[text=premiumgold, font=\scriptsize\bfseries\sffamily, anchor=west]
+at ([xshift=0.55cm, yshift=1.8cm]current page.west) {C\ L\ A\ S\ E};
+\node[text=white, font=\fontsize{90}{90}\selectfont\bfseries, anchor=west]
+at ([xshift=0.4cm, yshift=0.0cm]current page.west) {1};
+\draw[premiumgold!70, line width=1.5pt]
+([xshift=0.55cm, yshift=-1.5cm]current page.west) -- ([xshift=4.8cm, yshift=-1.5cm]current page.west);
+\node[text=white!55, font=\tiny\sffamily, anchor=west]
+at ([xshift=0.55cm, yshift=-1.9cm]current page.west) {\faMobile\ AUTOMATIZACI\'ON MOBILE CON APPIUM Y JAVA};
+\node[text=deepgray!50, font=\tiny\bfseries\sffamily, anchor=west]
+at ([xshift=11.8cm, yshift=2.5cm]current page.west) {CURSO DE AUTOMATIZACI\'ON MOBILE --- APPIUM JAVA};
+\node[text=primarypurple!90!black, font=\large\bfseries, anchor=west, text width=7.5cm]
+at ([xshift=11.6cm, yshift=1.4cm]current page.west)
+{Introducci\'on a Appium\\ Mobile Testing\\ Arquitectura y Tipos de Apps};
+\draw[accentblue, line width=2pt]
+([xshift=11.6cm, yshift=0.3cm]current page.west) -- ([xshift=16.0cm, yshift=0.3cm]current page.west);
+\node[text=deepgray, font=\small, anchor=west]
+at ([xshift=11.6cm, yshift=-0.35cm]current page.west) {\faUser\ Carlos Gamarra};
+\node[text=deepgray!70, font=\scriptsize, anchor=west]
+at ([xshift=11.6cm, yshift=-0.95cm]current page.west) {Ingeniero de Automatizaci\'on};
+\node[text=deepgray!60, font=\scriptsize, anchor=west]
+at ([xshift=11.6cm, yshift=-1.5cm]current page.west) {\faCalendar\ 1 de Agosto del 2026};
+\end{tikzpicture}
+\end{frame}
+
+\begin{frame}{Contenido}
+\tableofcontents
+\end{frame}
+
+\AtBeginSection[]{
+\begin{frame}{Contenido}
+\tableofcontents[currentsection, sectionstyle=show/shaded, subsectionstyle=show/show/shaded]
+\end{frame}
+}
+\AtBeginSubsection[]{
+\begin{frame}{Contenido}
+\footnotesize\tableofcontents[currentsection, sectionstyle=show/shaded, subsectionstyle=show/shaded/hide]
+\end{frame}
+}
+
+%% ===========================
+%% SECCIÓN 1.1
+%% ===========================
+\section{\texorpdfstring{\faRocket}{} 1.1 Bienvenida y Visi\'on General del Curso}
+
+\subsection{\texorpdfstring{\faInfoCircle}{} 1.1.1 \textquestiondown Qu\'e aprender\'as en este curso?}
+
+\begin{frame}{\faRocket\ Bienvenida al Curso de Automatizaci\'on Mobile con Appium}
+\begin{infobox}
+\textbf{\faLightbulbO\ Objetivo del Curso:} Construir un \textbf{framework de automatizaci\'on mobile profesional} con Appium 2 + Java + Screenplay Pattern, aplicando principios ISTQB CTAL-TAE y buenas pr\'acticas de la industria.
+\end{infobox}
+\begin{columns}
+\column{0.5\textwidth}
+\textbf{\faUsers\ \textquestiondown A qui\'en est\'a dirigido?}
+\begin{itemize}[label=\textcolor{accentblue}{\faCheckCircle}]
+\item QA Testers \textbf{manuales} que prueban apps m\'oviles
+\item QA Web que quieren extenderse a Mobile
+\item Equipos que necesitan cobertura Android e iOS
+\end{itemize}
+\column{0.5\textwidth}
+\vspace{-1.2em}
+\begin{center}
+\begin{tikzpicture}[scale=0.85]
+\draw[fill=primarypurple!20, rounded corners=5pt] (0,4.5) rectangle (5,5.5);
+\node[font=\footnotesize\bfseries] at (2.5,5.0) {\faGraduationCap\ QA Manual Mobile};
+\draw[->, thick, primarypurple] (2.5,4.5) -- (2.5,4.0);
+\draw[fill=accentblue!20, rounded corners=5pt] (0,3.0) rectangle (5,4.0);
+\node[font=\footnotesize\bfseries] at (2.5,3.5) {\faCode\ 8 Clases de 2 horas};
+\draw[->, thick, accentblue] (2.5,3.0) -- (2.5,2.5);
+\draw[fill=premiumgold!30, rounded corners=5pt] (0,1.5) rectangle (5,2.5);
+\node[font=\footnotesize\bfseries] at (2.5,2.0) {\faMobile\ Automatizador Mobile};
+\draw[->, thick, premiumgold!80!black] (2.5,1.5) -- (2.5,1.0);
+\draw[fill=successgreen!25, rounded corners=5pt] (0,0.0) rectangle (5,1.0);
+\node[font=\footnotesize\bfseries] at (2.5,0.5) {\faTrophy\ Framework Appium Profesional};
+\end{tikzpicture}
+\end{center}
+\end{columns}
+\end{frame}
+
+\begin{frame}{\faListOl\ Estructura del Curso: 8 Clases}
+\begin{center}
+\begin{tikzpicture}[scale=1.0]
+\foreach \i/\titulo/\mycolor in {
+1/{Intro y Configuraci\'on}/primarypurple,
+2/{Localizadores y Acciones}/accentblue,
+3/{Screenplay Pattern Mobile}/warningorange,
+4/{Datos y Par\'ametros}/purplelight,
+5/{Gestures y UI Compleja}/cyancolor,
+6/{Entornos y Dispositivos}/successgreen,
+7/{CI/CD y Reportes}/dangerred,
+8/{Mejora Continua e IA}/premiumgold%
+}{
+\pgfmathsetmacro\xpos{mod(\i-1,4)*3.1}
+\pgfmathsetmacro\ypos{(1-floor((\i-1)/4))*2.1}
+\draw[fill=\mycolor!20, rounded corners=4pt] (\xpos,\ypos) rectangle (\xpos+2.9,\ypos+1.85);
+\node[font=\scriptsize\bfseries, text=\mycolor!80!black] at (\xpos+1.45,\ypos+1.5) {Clase \i};
+\node[font=\scriptsize, align=center, text width=2.7cm] at (\xpos+1.45,\ypos+0.8) {\titulo};
+}
+\end{tikzpicture}
+\end{center}
+\begin{keybox}
+\textbf{\faKey\ Metodolog\'ia:} Cada clase combina \textbf{teor\'ia} + \textbf{demostraci\'on en vivo} + \textbf{pr\'actica guiada}. El framework base ya est\'a creado; lo entenderemos y construiremos juntos.
+\end{keybox}
+\end{frame}
+
+\begin{frame}{\faUsers\ Requisitos Previos y Stack Tecnol\'ogico}
+\begin{columns}
+\column{0.5\textwidth}
+\begin{advantagebox}
+\textbf{\faCheckCircle\ \textquestiondown Qu\'e necesitas saber?}
+\begin{itemize}[label=\textcolor{successgreen}{\faCheck}, leftmargin=*]
+\item Conceptos b\'asicos de Java (variables, clases)
+\item Haber probado apps m\'oviles manualmente
+\item Nociones de Git (clonar, commit)
+\item Conocer qu\'e es un emulador Android
+\end{itemize}
+\end{advantagebox}
+\begin{warningbox}
+\textbf{\faWarning\ No se requiere:}
+\begin{itemize}[label=\textcolor{warningorange}{\faArrowRight}, leftmargin=*]
+\item Experiencia con Appium
+\item Conocer Selenium WebDriver
+\item Saber desarrollar apps Android
+\end{itemize}
+\end{warningbox}
+\column{0.5\textwidth}
+\begin{keybox}
+\textbf{\faCode\ Stack Tecnol\'ogico:}
+\begin{itemize}[label=\textcolor{primarypurple}{\faArrowRight}, leftmargin=*]
+\item \textbf{Java 17} --- lenguaje base del proyecto
+\item \textbf{Appium 2.x} --- servidor de automatizaci\'on mobile
+\item \textbf{Appium Java Client 9.x} --- cliente Java
+\item \textbf{UIAutomator2} --- driver Android
+\item \textbf{Apache Maven 3.9.x} --- gesti\'on de dependencias
+\item \textbf{IntelliJ IDEA} --- IDE recomendado
+\item \textbf{Android Studio} --- emuladores y SDK
+\end{itemize}
+\end{keybox}
+\end{columns}
+\end{frame}
+
+\subsection{\texorpdfstring{\faMobile}{} 1.1.2 \textquestiondown Qu\'e es la Automatizaci\'on Mobile?}
+
+\begin{frame}{\faMobile\ \textquestiondown Qu\'e es la Automatizaci\'on de Pruebas Mobile?}
+\vspace{-1.2em}
+\begin{infobox}
+\textbf{\faLightbulbO\ Definici\'on:} La automatizaci\'on mobile es el uso de \textbf{c\'odigo y frameworks} para controlar aplicaciones en Android e iOS \textbf{sin intervenci\'on humana}, ejecutando cientos de casos en minutos sobre emuladores o dispositivos reales.
+\end{infobox}
+\begin{columns}
+\column{0.5\textwidth}
+\textbf{\faQuestion\ \textquestiondown Qu\'e hace un QA manual hoy?}
+\begin{itemize}[label=\textcolor{dangerred}{\faTimes}]
+\item Abrir el emulador manualmente
+\item Tocar cada elemento uno por uno
+\item Verificar resultados con sus ojos
+\item Repetir en cada versi\'on de la app
+\end{itemize}
+\textbf{\faCheckCircle\ \textquestiondown Qu\'e hace la automatizaci\'on?}
+\begin{itemize}[label=\textcolor{successgreen}{\faCheck}]
+\item El \textbf{driver} lanza la app autom\'aticamente
+\item El \textbf{script} hace los toques y gestos
+\item El \textbf{framework} valida los resultados
+\item El \textbf{reporte} documenta todo con capturas
+\end{itemize}
+\vspace{-1.2em}
+\column{0.5\textwidth}
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\draw[fill=primarypurple!20, rounded corners=4pt] (0,4.0) rectangle (4.5,5.2);
+\node[font=\footnotesize\bfseries] at (2.25,4.9) {\faCode\ Script Java (Screenplay)};
+\node[font=\scriptsize] at (2.25,4.4) {(Appium Client + Serenity BDD)};
+\draw[->, thick, primarypurple] (2.25,4.0) -- (2.25,3.5);
+\draw[fill=accentblue!20, rounded corners=4pt] (0,2.5) rectangle (4.5,3.5);
+\node[font=\footnotesize\bfseries] at (2.25,3.2) {\faMobile\ App Mobile};
+\node[font=\scriptsize] at (2.25,2.75) {(Android / iOS - Emulador o Real)};
+\draw[->, thick, accentblue] (2.25,2.5) -- (2.25,2.0);
+\draw[fill=successgreen!20, rounded corners=4pt] (0,1.0) rectangle (4.5,2.0);
+\node[font=\footnotesize\bfseries] at (2.25,1.7) {\faCheckCircle\ Resultado};
+\node[font=\scriptsize] at (2.25,1.25) {Pass / Fail + Reporte Serenity + Screenshots};
+\end{tikzpicture}
+\end{center}
+\end{columns}
+\end{frame}
+
+\begin{frame}{\faBolt\ Ventajas de Automatizar Mobile vs.\ Probar Manualmente}
+\begin{columns}
+\column{0.5\textwidth}
+\begin{advantagebox}
+\textbf{\faThumbsUp\ Ventajas de la Automatizaci\'on}
+\begin{itemize}[label=\textcolor{successgreen}{\faCheck}, leftmargin=*]
+\item \textbf{Velocidad:} suites completas en minutos
+\item \textbf{Repetibilidad:} mismo resultado cada ejecuci\'on
+\item \textbf{Multi-plataforma:} Android e iOS con el mismo c\'odigo
+\item \textbf{Regresi\'on:} detecta defectos tras actualizaciones
+\item \textbf{CI/CD:} ejecuta en cada build sin intervenci\'on
+\end{itemize}
+\end{advantagebox}
+\column{0.5\textwidth}
+\begin{disadvantagebox}
+\textbf{\faThumbsDown\ Cu\'ando NO automatizar en Mobile}
+\begin{itemize}[label=\textcolor{dangerred}{\faTimes}, leftmargin=*]
+\item Apps con UI muy cambiante (alto costo mantenimiento)
+\item Pruebas de usabilidad y experiencia de usuario
+\item Funcionalidades \'unicas que no se repetir\'an
+\item Apps sin localizadores estables (sin IDs ni accessibility)
+\end{itemize}
+\end{disadvantagebox}
+\end{columns}
+\begin{keybox}
+\textbf{\faKey\ Regla de Oro:} Automatiza flujos que se \textbf{repiten frecuentemente}, son \textbf{estables} y tienen localizadores \textbf{identificables y consistentes}.
+\end{keybox}
+\end{frame}
+
+\begin{frame}{\faAndroid\ \textquestiondown Por qu\'e Appium para Automatizaci\'on Mobile?}
+\begin{infobox}
+\textbf{\faInfoCircle\ Panorama:} Hay varias herramientas para automatizar apps m\'oviles. Appium destaca por ser el \'unico framework \textbf{open source multi-plataforma} que soporta Android e iOS sin modificar la app.
+\end{infobox}
+\begin{columns}
+\column{0.55\textwidth}
+\small\begin{tabular}{l c c c c}
+\toprule
+\textbf{Tool} & \textbf{Android} & \textbf{iOS} & \textbf{Open} & \textbf{Sin SDK} \\
+\midrule
+\textbf{Appium 2} & \textcolor{successgreen}{\faCheck} & \textcolor{successgreen}{\faCheck} & \textcolor{successgreen}{\faCheck} & \textcolor{successgreen}{\faCheck} \\
+Espresso & \textcolor{successgreen}{\faCheck} & \textcolor{dangerred}{\faTimes} & \textcolor{successgreen}{\faCheck} & \textcolor{dangerred}{\faTimes} \\
+XCUITest & \textcolor{dangerred}{\faTimes} & \textcolor{successgreen}{\faCheck} & \textcolor{successgreen}{\faCheck} & \textcolor{dangerred}{\faTimes} \\
+Detox & \textcolor{successgreen}{\faCheck} & \textcolor{successgreen}{\faCheck} & \textcolor{successgreen}{\faCheck} & \textcolor{dangerred}{\faTimes} \\
+\bottomrule
+\end{tabular}
+\column{0.45\textwidth}
+\begin{advantagebox}
+\textbf{\faStar\ Appium destaca por:}
+\begin{itemize}[label=\textcolor{successgreen}{\faCheck}, leftmargin=*]
+\item Protocolo W3C est\'andar
+\item No modifica la app a probar
+\item Soporte multi-lenguaje (Java, Python, JS)
+\item Comunidad activa y documentaci\'on amplia
+\item Integra con Serenity BDD + Screenplay
+\end{itemize}
+\end{advantagebox}
+\end{columns}
+\end{frame}
+
+%% ===========================
+%% SECCIÓN 1.2
+%% ===========================
+\section{\texorpdfstring{\faGraduationCap}{} 1.2 Nociones Previas de Automatizaci\'on Mobile}
+
+\subsection{\texorpdfstring{\faLightbulbO}{} 1.2.1 Comprensi\'on de la Automatizaci\'on Mobile}
+
+\begin{frame}{\faLightbulbO\ Buenas Pr\'acticas de Automatizaci\'on Mobile}
+\begin{infobox}
+\textbf{\faInfoCircle\ Buenas Pr\'acticas:} Un framework de automatizaci\'on mobile de calidad sigue principios que lo hacen \textbf{mantenible}, \textbf{confiable} y \textbf{escalable} a lo largo del tiempo del proyecto.
+\end{infobox}
+\begin{columns}
+\column{0.5\textwidth}
+\begin{advantagebox}
+\textbf{\faCheckCircle\ Principios ISTQB para Mobile}
+\begin{itemize}[label=\textcolor{successgreen}{\faCheck}, leftmargin=*]
+\item \textbf{Trazabilidad:} cada test mapea a un requisito
+\item \textbf{Independencia:} tests no dependen entre s\'i
+\item \textbf{Legibilidad:} nombres descriptivos en BDD
+\item \textbf{Aislamiento:} estado limpio antes de cada test
+\item \textbf{Mantenibilidad:} locators centralizados en Screen Objects
+\end{itemize}
+\end{advantagebox}
+\column{0.5\textwidth}
+\begin{warningbox}
+\textbf{\faWarning\ Anti-patrones a evitar:}
+\begin{itemize}[label=\textcolor{warningorange}{\faTimes}, leftmargin=*]
+\item Hardcodear locators XPath absolutos (fragiles)
+\item Usar \texttt{Thread.sleep()} en lugar de esperas expl\'icitas
+\item Tests que dependen del orden de ejecuci\'on
+\item Reusar driver entre clases de tests
+\item APKs o datos de prueba dentro del repositorio
+\end{itemize}
+\end{warningbox}
+\end{columns}
+\end{frame}
+
+\begin{frame}{\faKey\ Reglas de Oro de la Automatizaci\'on Mobile}
+\vspace{-0.4em}
+\begin{columns}[t]
+\column{0.5\textwidth}
+\begin{keybox}
+\textbf{\faStar\ Regla 1: Screen Objects}\\[4pt]
+Los locators y acciones de cada pantalla se encapsulan en una clase dedicada (Screen Object). Cambios en la UI afectan solo esa clase.\\[6pt]
+\textbf{\faStar\ Regla 2: Esperas Inteligentes}\\[4pt]
+Usar \texttt{AppiumFluentWait} o esperas expl\'icitas. Las apps mobile pueden tardar m\'as que las web por animaciones y carga de red.\\[6pt]
+\textbf{\faStar\ Regla 3: Patr\'on Screenplay}\\[4pt]
+Actores, Tareas y Preguntas: el actor \textit{realiza} tareas y \textit{responde} preguntas sobre el estado de la app. M\'axima separaci\'on de responsabilidades.
+\end{keybox}
+\column{0.5\textwidth}
+\begin{keybox}
+\textbf{\faStar\ Regla 4: Tags de Ejecuci\'on}\\[4pt]
+\texttt{@smoke}: tests cr\'iticos, ejecutar siempre\\
+\texttt{@regression}: suite completa en CI/CD\\
+\texttt{@android}: solo en plataforma Android\\
+\texttt{@ios}: solo en plataforma iOS\\[6pt]
+\textbf{\faStar\ Regla 5: Reportes}\\[4pt]
+Serenity BDD genera reportes HTML con screenshots autom\'aticos en cada paso fallido. Evidencia lista para el equipo de desarrollo.\\[6pt]
+\textbf{\faStar\ Regla 6: Datos de Prueba}\\[4pt]
+Externalizar datos (JSON/YAML), no hardcodear valores en el c\'odigo de los features.
+\end{keybox}
+\end{columns}
+\end{frame}
+
+\begin{frame}{\faAndroid\ Tipos de Aplicaciones Mobile y su Impacto en la Automatizaci\'on}
+\vspace{-0.4em}
+\begin{infobox}
+\small\textbf{\faInfoCircle\ Tipos de apps:} El tipo de aplicaci\'on determina la estrategia de automatizaci\'on, los locators disponibles y la configuraci\'on del \texttt{AppiumOptions}. Appium soporta los tres tipos.
+\end{infobox}
+\begin{columns}
+\column{0.5\textwidth}
+\begin{keybox}
+\footnotesize
+\textbf{App Nativa:}\\[1pt]
+\textcolor{primarypurple}{\faArrowRight}\ Desarrollada con SDK nativo (Kotlin/Swift)\\[1pt]
+\textcolor{primarypurple}{\faArrowRight}\ Locators: \texttt{resource-id}, \texttt{accessibility id}\\[1pt]
+\textcolor{primarypurple}{\faArrowRight}\ Mejor rendimiento, UX nativa\\[3pt]
+\textbf{App H\'ibrida:}\\[1pt]
+\textcolor{accentblue}{\faArrowRight}\ WebView + shell nativo (Cordova, Ionic)\\[1pt]
+\textcolor{accentblue}{\faArrowRight}\ Cambio de contexto requerido:\\
+\texttt{\ driver.context("WEBVIEW\_1")}\\[1pt]
+\textcolor{accentblue}{\faArrowRight}\ Locators CSS/XPath en el WebView\\[3pt]
+\textbf{App Web Mobile:}\\[1pt]
+\textcolor{cyancolor}{\faArrowRight}\ Sitio web en Chrome/Safari mobile\\[1pt]
+\textcolor{cyancolor}{\faArrowRight}\ Locators CSS/XPath como Selenium\\[1pt]
+\textcolor{cyancolor}{\faArrowRight}\ Sin \texttt{app}, usar \texttt{browserName}
+\end{keybox}
+\column{0.5\textwidth}
+\begin{keybox}
+\footnotesize\centering
+\begin{tabular}{l c c c}
+\toprule
+\textbf{Tipo} & \textbf{Locator} & \textbf{Contexto} & \textbf{Driver} \\
+\midrule
+Nativa & id, a11y & NATIVE & UiAuto2 \\
+H\'ibrida & id/CSS & WEBVIEW & UiAuto2 \\
+Web & CSS/XPath & Chrome & UiAuto2 \\
+\bottomrule
+\end{tabular}\\[4pt]
+\end{keybox}
+\begin{advantagebox}
+\small\textbf{\faCheckCircle\ En este curso} automatizaremos apps \textbf{nativas} Android, que son el caso de uso m\'as com\'un en proyectos reales y ofrecen los locators m\'as robustos.
+\end{advantagebox}
+\begin{warningbox}
+\small\textbf{\faWarning\ XPath absoluto} (\texttt{//android.widget.Listing[1]}) es extremadamente fr\'agil: cualquier cambio en la jerarqu\'ia rompe el test.
+\end{warningbox}
+\end{columns}
+\end{frame}
+
+\begin{frame}{\faBullseye\ Estrategia de Automatizaci\'on seg\'un el Tipo de App}
+\vspace{-0.4em}
+\begin{columns}[t]
+\column{0.5\textwidth}
+\begin{keybox}
+\textbf{\faAndroid\ App Nativa --- Strategy:}\\[4pt]
+\texttt{@FindBy(accessibility = "login\_btn")}\\
+\texttt{private WebElement loginButton;}\\[4pt]
+\faCheckCircle\ Usar \texttt{accessibility id} como primera opci\'on (est\'able, sem\'antico)\\[2pt]
+\faCheckCircle\ Fallback: \texttt{resource-id} (menos fragil que XPath)\\[2pt]
+\faCheckCircle\ \'Ultimo recurso: XPath \textbf{relativo} con atributos: \texttt{//android.widget.Button[@text='Login']}\\[4pt]
+\textbf{Esperas:}\\[2pt]
+Appium 2 + \texttt{ImplicitlyWait} +\\
+\texttt{AppiumFluentWait} para elements din\'amicos
+\end{keybox}
+\column{0.5\textwidth}
+\begin{keybox}
+\textbf{\faAndroid\ App H\'ibrida --- Strategy:}\\[4pt]
+\texttt{Set<String> contexts =}\\
+\texttt{\ driver.getContextHandles();}\\
+\texttt{driver.context("WEBVIEW\_1");}\\
+\texttt{// usar locators CSS aqui}\\
+\texttt{driver.context("NATIVE\_APP");}\\[4pt]
+\faCheckCircle\ Investigar con \texttt{getContextHandles()} cu\'al WebView usar\\[2pt]
+\faCheckCircle\ Chrome DevTools para inspeccionar el WebView\\[2pt]
+\faCheckCircle\ Volver a NATIVE para interacciones fuera del WebView
+\end{keybox}
+\begin{warningbox}
+\small\textbf{\faInfoCircle\ Appium Inspector} permite explorar la jerarqu\'ia de la app, obtener locators y probar estrategias antes de escribir el c\'odigo.
+\end{warningbox}
+\end{columns}
+\end{frame}
+
+\subsection{\texorpdfstring{\faMobile}{} 1.2.2 Appium 2: Arquitectura, Capabilities y Conceptos}
+
+\begin{frame}{\faMobile\ Arquitectura Client-Server de Appium 2}
+\vspace{-0.4em}
+\begin{infobox}
+\small\textbf{\faInfoCircle\ Arquitectura:} Appium funciona como un servidor HTTP que recibe comandos WebDriver W3C del cliente Java y los traduce al driver nativo de cada plataforma.
+\end{infobox}
+\begin{columns}
+\column{0.52\textwidth}
+\begin{center}
+\begin{tikzpicture}[scale=0.95]
+\draw[fill=primarypurple!20, rounded corners=4pt] (0,5.5) rectangle (5.0,6.5);
+\node[font=\footnotesize\bfseries, text=primarypurple] at (2.5,6.0) {\faCode\ Java Client (AppiumDriver)};
+\draw[->, thick, primarypurple] (2.5,5.5) -- (2.5,5.0) node[midway, right, font=\scriptsize] {HTTP JSON};
+\draw[fill=accentblue!20, rounded corners=4pt] (0,4.0) rectangle (5.0,5.0);
+\node[font=\footnotesize\bfseries] at (2.5,4.5) {\faCloud\ Appium Server :4723};
+\draw[->, thick, accentblue] (2.5,4.0) -- (2.5,3.5) node[midway, right, font=\scriptsize] {Driver Plugin};
+\draw[fill=warningorange!20, rounded corners=4pt] (0,2.5) rectangle (5.0,3.5);
+\node[font=\footnotesize\bfseries] at (2.5,3.0) {\faAndroid\ UIAutomator2 / XCUITest};
+\draw[->, thick, warningorange] (2.5,2.5) -- (2.5,2.0);
+\draw[fill=successgreen!20, rounded corners=4pt] (0,1.0) rectangle (5.0,2.0);
+\node[font=\footnotesize\bfseries] at (2.5,1.5) {\faTablet\ Dispositivo/Emulador};
+\end{tikzpicture}
+\end{center}
+\column{0.48\textwidth}
+\begin{keybox}
+\footnotesize
+\textbf{Appium 2: Cambios clave vs.\ v1:}\\[4pt]
+\faArrowRight\ Drivers ahora son \textbf{plugins instalables}\\[2pt]
+\faArrowRight\ \texttt{appium driver install uiautomator2}\\[2pt]
+\faArrowRight\ \texttt{appium driver install xcuitest}\\[2pt]
+\faArrowRight\ Servidor sin drivers incluidos por defecto\\[4pt]
+\textbf{Iniciar servidor:}\\[2pt]
+\texttt{appium --port 4723}\\[4pt]
+\textbf{Verificar drivers:}\\[2pt]
+\texttt{appium driver list --installed}\\[4pt]
+\textbf{Verificar instalaci\'on completa:}\\[2pt]
+\texttt{appium-doctor --android}
+\end{keybox}
+\end{columns}
+\end{frame}
+
+\begin{frame}{\faCogs\ AppiumOptions: Capabilities para Android}
+\vspace{-0.4em}
+\begin{infobox}
+\small\textbf{\faInfoCircle\ AppiumOptions:} Reemplaza a \texttt{DesiredCapabilities}. Cada plataforma tiene su clase espec\'ifica con m\'etodos fuertemente tipados.
+\end{infobox}
+\begin{columns}
+\column{0.52\textwidth}
+\begin{keybox}
+\footnotesize
+\textbf{Android Nativa (UiAutomator2):}\\[2pt]
+\texttt{UiAutomator2Options opts =}\\[-1pt]
+\texttt{\ new UiAutomator2Options();}\\[-1pt]
+\texttt{opts.setPlatformName("Android");}\\[-1pt]
+\texttt{opts.setDeviceName("Pixel\_7\_API34");}\\[-1pt]
+\texttt{opts.setApp(}\\[-1pt]
+\texttt{\ System.getProperty("user.dir")}\\[-1pt]
+\texttt{\ + "/apps/app-debug.apk");}\\[-1pt]
+\texttt{opts.setAppPackage("com.app");}\\[-1pt]
+\texttt{opts.setAppActivity(".MainActivity");}\\[-1pt]
+\texttt{opts.setNoReset(true);}\\[2pt]
+\texttt{AndroidDriver driver = new}\\[-1pt]
+\texttt{AndroidDriver(}\\[-1pt]
+\texttt{\ new URL("http://localhost:4723"),}\\[-1pt]
+\texttt{\ opts);}
+\end{keybox}
+\column{0.48\textwidth}
+\begin{keybox}
+\footnotesize
+\textbf{Capabilities m\'as importantes:}\\[2pt]
+\begin{tabular}{@{}ll@{}}
+\small\texttt{noReset} & mantiene datos de la app\\
+\small\texttt{fullReset} & borra e instala la app\\
+\small\texttt{autoGrantPermissions} & acepta permisos\\
+\small\texttt{appActivity} & actividad de inicio\\
+\small\texttt{newCommandTimeout} & timeout idle\\
+\end{tabular}\\[4pt]
+\textbf{iOS (XCUITest):}\\[2pt]
+\texttt{XCUITestOptions iosOpts =}\\[-1pt]
+\texttt{\ new XCUITestOptions();}\\[-1pt]
+\texttt{iosOpts.setPlatformVersion("17.0");}\\[-1pt]
+\texttt{iosOpts.setDeviceName(}\\[-1pt]
+\texttt{\ "iPhone 15 Simulator");}\\[-1pt]
+\texttt{iosOpts.setApp("/path/app.app");}
+\end{keybox}
+\end{columns}
+\end{frame}
+
+\begin{frame}{\faTablet\ Emuladores, Dispositivos y ADB}
+\vspace{-0.4em}
+\begin{columns}[t]
+\column{0.5\textwidth}
+\begin{keybox}
+\footnotesize
+\textbf{Crear y gestionar AVD:}\\[2pt]
+\texttt{\# Listar im\'agenes disponibles}\\[-1pt]
+\texttt{sdkmanager --list | grep "system-images"}\\[2pt]
+\texttt{\# Descargar imagen Android 14:}\\[-1pt]
+\texttt{sdkmanager "system-images;}\\[-1pt]
+\texttt{\ android-34;google\_apis;x86\_64"}\\[2pt]
+\texttt{\# Crear AVD en Android Studio:}\\[-1pt]
+\texttt{Device Manager -> Create Device}\\[2pt]
+\texttt{\# Iniciar desde l\'inea de comandos:}\\[-1pt]
+\texttt{emulator -avd Pixel7API34 -no-window}
+\end{keybox}
+\column{0.5\textwidth}
+\begin{keybox}
+\footnotesize
+\textbf{Comandos ADB esenciales:}\\[2pt]
+\texttt{adb devices}\\[-1pt]
+\quad Lista dispositivos conectados\\[2pt]
+\texttt{adb install app-debug.apk}\\[-1pt]
+\quad Instala la APK en el dispositivo\\[2pt]
+\texttt{adb shell dumpsys window}\\[-1pt]
+\quad Ver actividad actual\\[2pt]
+\texttt{adb shell am start -n}\\[-1pt]
+\texttt{\ com.app/.MainActivity}\\[-1pt]
+\quad Inicia actividad espec\'ifica\\[2pt]
+\texttt{adb logcat | grep Appium}\\[-1pt]
+\quad Ver logs de Appium en el device
+\end{keybox}
+\begin{advantagebox}
+\small\textbf{\faCheckCircle\ Variables de entorno:}\\
+\texttt{ANDROID\_HOME} = ruta al SDK de Android\\
+\texttt{PATH} += \texttt{\%ANDROID\_HOME\%\textbackslash platform-tools}
+\end{advantagebox}
+\end{columns}
+\end{frame}
+
+\begin{frame}{\faSearch\ Appium Inspector: Exploraci\'on de Locators}
+\vspace{-0.4em}
+\begin{infobox}
+\small\textbf{\faInfoCircle\ Appium Inspector:} Herramienta GUI que conecta al servidor Appium para explorar la jerarqu\'ia de vistas de la app, obtener locators y probar estrategias de selecci\'on antes de escribir tests.
+\end{infobox}
+\begin{columns}
+\column{0.5\textwidth}
+\begin{keybox}
+\footnotesize
+\textbf{Configuraci\'on en Appium Inspector:}\\[2pt]
+\texttt{platformName: Android}\\[-1pt]
+\texttt{appium:automationName: UiAutomator2}\\[-1pt]
+\texttt{appium:deviceName: Pixel\_7\_API34}\\[-1pt]
+\texttt{appium:app: /ruta/app-debug.apk}\\[-1pt]
+\texttt{appium:noReset: true}\\[4pt]
+\textbf{Iniciar sesi\'on:}\\[2pt]
+\texttt{1. Appium Server corriendo (:4723)}\\[-1pt]
+\texttt{2. Emulador iniciado y verificado con adb}\\[-1pt]
+\texttt{3. Clic en "Start Session"}
+\end{keybox}
+\column{0.5\textwidth}
+\begin{advantagebox}
+\textbf{\faCheckCircle\ Con Appium Inspector puedes:}
+\begin{itemize}[label=\textcolor{successgreen}{\faCheck}, leftmargin=*]
+\item Ver jerarqu\'ia completa de la vista
+\item Obtener \texttt{resource-id}, \texttt{accessibility id} y XPath de cada elemento
+\item Probar locators antes de escribir el test
+\item Realizar acciones (tap, send keys) manualmente
+\end{itemize}
+\end{advantagebox}
+\begin{warningbox}
+\small\textbf{\faDownload\ Appium Inspector} es una app separada del servidor. Descargar desde \texttt{github.com/appium/appium-inspector/releases}
+\end{warningbox}
+\end{columns}
+\end{frame}
+
+%% ===========================
+%% SECCIÓN 1.3
+%% ===========================
+\section{\texorpdfstring{\faDownload}{} 1.3 Manual de Configuraci\'on del Entorno Mobile}
+
+\subsection{\texorpdfstring{\faCode}{} 1.3.1 Instalaci\'on de JDK 17, IntelliJ IDEA y Maven}
+
+\begin{frame}{\faCode\ Paso 1: Instalar JDK 17}
+\begin{warningbox}
+\textbf{\faExclamationTriangle\ Versi\'on Requerida:} Java \textbf{17 JDK} o superior. El Appium Java Client 9.x requiere Java 11 como m\'inimo; se recomienda Java 17 LTS o Amazon Corretto 21.
+\end{warningbox}
+\begin{columns}
+\column{0.55\textwidth}
+\textbf{\faListOl\ Pasos de Instalaci\'on:}
+\begin{enumerate}[label=\textcolor{primarypurple}{\arabic*.}]
+\item Descargar Java 17 JDK de \texttt{adoptium.net} (Temurin)
+\item \textbf{IMPORTANTE}: Marcar \textit{``Set JAVA\_HOME variable''}
+\item Configurar variables de entorno:\\
+\texttt{JAVA\_HOME = ...jdk-17}\\
+\texttt{PATH += \%JAVA\_HOME\%\textbackslash bin}
+\item Verificar en terminal: \texttt{java -version}
+\end{enumerate}
+\column{0.45\textwidth}
+\begin{center}
+\begin{tikzpicture}[scale=0.95]
+\draw[fill=warningorange!20, rounded corners=5pt] (0,4.5) rectangle (5,5.5);
+\node[font=\footnotesize\bfseries] at (2.5,5.0) {\faDownload\ JDK 17};
+\draw[->, thick] (2.5,4.5) -- (2.5,4.0);
+\draw[fill=dangerred!20, rounded corners=5pt] (0,3.0) rectangle (5,4.0);
+\node[font=\footnotesize\bfseries] at (2.5,3.6) {\faCheckSquare\ Set JAVA\_HOME};
+\node[font=\scriptsize, text=dangerred] at (2.5,3.2) {\textexclamdown Paso cr\'itico!};
+\draw[->, thick] (2.5,3.0) -- (2.5,2.5);
+\draw[fill=successgreen!20, rounded corners=5pt] (0,1.5) rectangle (5,2.5);
+\node[font=\footnotesize\bfseries] at (2.5,2.0) {\faTerminal\ Verificar en CMD};
+\draw[->, thick] (2.5,1.5) -- (2.5,1.0);
+\draw[fill=primarypurple!20, rounded corners=5pt] (0,0.0) rectangle (5,1.0);
+\node[font=\footnotesize\bfseries] at (2.5,0.5) {\faCheck\ Java 17 listo para Appium};
+\end{tikzpicture}
+\end{center}
+\end{columns}
+\end{frame}
+
+\begin{frame}{\faCode\ Paso 2: Instalar IntelliJ IDEA Community}
+\begin{infobox}
+\textbf{\faCode\ IntelliJ IDEA Community Edition:} IDE gratuito y profesional de JetBrains, optimizado para Java. Descarga desde \texttt{jetbrains.com/idea}
+\end{infobox}
+\begin{columns}
+\column{0.55\textwidth}
+\textbf{\faListOl\ Plugins Necesarios para Appium:}
+\begin{enumerate}[label=\textcolor{primarypurple}{\arabic*.}]
+\item \textbf{Java} --- soporte completo (incluido en Community)
+\item \textbf{Cucumber for Java} --- soporte .feature + resaltado
+\item \textbf{Gherkin} --- resaltado de archivos \texttt{.feature}
+\item \textbf{Maven Helper} --- an\'alisis de dependencias pom.xml
+\end{enumerate}
+\column{0.45\textwidth}
+\begin{center}
+\begin{tikzpicture}[scale=1.1]
+\draw[fill=primarypurple!25, rounded corners=6pt] (0.5,3.0) rectangle (5.0,5.0);
+\node[font=\normalsize\bfseries, text=primarypurple] at (2.75,4.6) {\faCode\ IntelliJ IDEA};
+\draw[fill=white, rounded corners=3pt] (0.7,3.2) rectangle (4.8,4.3);
+\node[font=\scriptsize] at (2.75,3.95) {Project Tree | Editor | Maven};
+\node[font=\scriptsize] at (2.75,3.6) {Feature files con resaltado};
+\node[font=\scriptsize] at (2.75,3.3) {Terminal Integrado};
+\draw[fill=accentblue!20, rounded corners=4pt] (0.5,1.5) rectangle (5.0,2.8);
+\node[font=\scriptsize\bfseries] at (2.75,2.5) {\faPuzzlePiece\ Plugins};
+\node[font=\scriptsize] at (2.75,2.1) {Cucumber for Java};
+\node[font=\scriptsize] at (2.75,1.75) {Gherkin + Maven Helper};
+\end{tikzpicture}
+\end{center}
+\end{columns}
+\end{frame}
+
+\begin{frame}{\faWrench\ Paso 3: Apache Maven e IntelliJ con Corretto 21}
+\begin{columns}[t]
+\column{0.5\textwidth}
+\begin{keybox}
+\footnotesize
+\textbf{Instalar Maven en Windows:}\\[4pt]
+1. Descargar desde \texttt{maven.apache.org}\\[2pt]
+2. Extraer en \texttt{C:\textbackslash apache-maven-3.x}\\[2pt]
+3. Variables de entorno:\\
+\quad\texttt{M2\_HOME = C:\textbackslash apache-maven-3.x}\\
+\quad\texttt{PATH += \%M2\_HOME\%\textbackslash bin}\\[2pt]
+4. Verificar: \texttt{mvn -version}\\[4pt]
+\textbf{Comandos Maven para Appium:}\\[2pt]
+\texttt{mvn clean test}\\[-1pt]
+\quad Limpia y ejecuta todos los features\\[2pt]
+\texttt{mvn test -Dplatform=android}\\[-1pt]
+\quad Ejecuta solo tests Android\\[2pt]
+\texttt{mvn test -Dtags=@smoke}\\[-1pt]
+\quad Solo features con tag @smoke
+\end{keybox}
+\column{0.5\textwidth}
+\begin{keybox}
+\footnotesize
+\textbf{Configurar SDK en IntelliJ:}\\[4pt]
+\texttt{File} $\rightarrow$ \texttt{Project Structure}\\[2pt]
+\textbf{Project} $\rightarrow$ \textbf{SDK} $\rightarrow$ \texttt{+ Add SDK}\\[2pt]
+\textbf{Download JDK...}\\
+\quad Vendor: \texttt{Amazon Corretto}\\
+\quad Version: \texttt{21}\\[2pt]
+\textbf{Language Level:} \texttt{21}\\[2pt]
+\textbf{Apply} $\rightarrow$ \textbf{OK}
+\end{keybox}
+\begin{advantagebox}
+\small\textbf{\faCheckCircle\ Amazon Corretto 21:} distribuci\'on gratuita LTS de OpenJDK por AWS. Descargar desde \texttt{aws.amazon.com/corretto}
+\end{advantagebox}
+\begin{warningbox}
+\small\textbf{\faTerminal\ Verificar:} \texttt{mvn -version} debe mostrar \texttt{Java version: 21, vendor: Amazon}.
+\end{warningbox}
+\end{columns}
+\end{frame}
+
+\begin{frame}{\faAndroid\ Paso 4: Instalar Android Studio y Configurar ANDROID\_HOME}
+\vspace{-0.4em}
+\begin{infobox}
+\small\textbf{\faInfoCircle\ Android Studio} no es solo un IDE: instala el Android SDK completo, herramientas como ADB, el gestor de AVDs y la imagen del sistema para los emuladores.
+\end{infobox}
+\begin{columns}
+\column{0.52\textwidth}
+\begin{keybox}
+\footnotesize
+\textbf{Instalaci\'on y configuraci\'on:}\\[2pt]
+1. Descargar Android Studio de\\
+\quad \texttt{developer.android.com/studio}\\[2pt]
+2. En el asistente seleccionar:\\
+\quad ``Android Virtual Device''\\[2pt]
+3. Configurar variables de entorno:\\[2pt]
+\textbf{Windows:}\\
+\texttt{ANDROID\_HOME = \%LOCALAPPDATA\%}\\
+\texttt{\ \textbackslash Android\textbackslash Sdk}\\[2pt]
+\texttt{PATH += \%ANDROID\_HOME\%\textbackslash tools}\\
+\texttt{PATH += \%ANDROID\_HOME\%\textbackslash platform-tools}\\[2pt]
+4. Verificar:\quad\texttt{adb version}
+\end{keybox}
+\column{0.48\textwidth}
+\begin{keybox}
+\footnotesize
+\textbf{Crear emulador en Android Studio:}\\[2pt]
+\texttt{Tools} $\rightarrow$ \texttt{Device Manager}\\
+$\rightarrow$ \texttt{Create Device}\\[2pt]
+Seleccionar: \textbf{Pixel 7} (sugerido)\\[2pt]
+System Image: \textbf{Android 14 (API 34)}\\
+\quad Google APIs / x86\_64\\[2pt]
+Nombre AVD: \texttt{Pixel7API34}\\[2pt]
+\faArrowRight\ Iniciar el AVD desde Device Manager
+\end{keybox}
+\begin{advantagebox}
+\small\textbf{\faCheckCircle\ Verificaci\'on final:}\\
+\texttt{adb devices} debe mostrar:\\
+\texttt{emulator-5554 device}\\
+cuando el AVD est\'a corriendo.
+\end{advantagebox}
+\end{columns}
+\end{frame}
+
+\subsection{\texorpdfstring{\faMobile}{} 1.3.2 Appium 2, Estructura del Proyecto y Primera Ejecuci\'on}
+
+\begin{frame}{\faMobile\ Instalar Appium 2 y UIAutomator2 Driver}
+\vspace{-0.4em}
+\begin{infobox}
+\small\textbf{\faInfoCircle\ Prerequisito:} Node.js instalado (\texttt{node -v}). Appium es una aplicaci\'on Node.js que se instala v\'ia npm.
+\end{infobox}
+\begin{columns}
+\column{0.52\textwidth}
+\begin{keybox}
+\footnotesize
+\textbf{Instalar Appium 2 y driver Android:}\\[2pt]
+\texttt{\# Instalar Appium globalmente}\\[-1pt]
+\texttt{npm install -g appium}\\[2pt]
+\texttt{\# Instalar driver para Android}\\[-1pt]
+\texttt{appium driver install uiautomator2}\\[2pt]
+\texttt{\# Instalar driver para iOS (opcional)}\\[-1pt]
+\texttt{appium driver install xcuitest}\\[2pt]
+\texttt{\# Verificar drivers instalados}\\[-1pt]
+\texttt{appium driver list --installed}\\[2pt]
+\texttt{\# Verificar entorno Android completo}\\[-1pt]
+\texttt{appium-doctor --android}\\[2pt]
+\texttt{\# Iniciar el servidor Appium}\\[-1pt]
+\texttt{appium --port 4723}
+\end{keybox}
+\column{0.48\textwidth}
+\begin{advantagebox}
+\small\textbf{\faCheckCircle\ Qu\'e hace \texttt{appium-doctor}:}
+\begin{itemize}[label=\textcolor{successgreen}{\faCheck}, leftmargin=*, topsep=0pt, itemsep=1pt]
+\item Verifica \texttt{JAVA\_HOME} y \texttt{java}
+\item Verifica \texttt{ANDROID\_HOME} y \texttt{adb}
+\item Verifica Node.js y npm
+\item Verifica UIAutomator2 driver
+\item Lista problemas pendientes con sugerencias
+\end{itemize}
+\end{advantagebox}
+\begin{keybox}
+\small\textbf{\faInfoCircle\ Instalar appium-doctor:}\\
+\texttt{npm install -g appium-doctor}\\[2pt]
+Si todo est\'a verde: el entorno est\'a listo para la primera sesi\'on.
+\end{keybox}
+\end{columns}
+\end{frame}
+
+\begin{frame}{\faCog\ pom.xml: Dependencias del Proyecto Appium}
+\vspace{-0.4em}
+\begin{columns}
+\column{0.52\textwidth}
+\begin{keybox}
+\footnotesize
+\textbf{Dependencias principales:}\\[2pt]
+\texttt{<dependency>}\\[-1pt]
+\texttt{\ <groupId>io.appium</groupId>}\\[-1pt]
+\texttt{\ <artifactId>java-client</artifactId>}\\[-1pt]
+\texttt{\ <version>9.0.0</version>}\\[-1pt]
+\texttt{</dependency>}\\[2pt]
+\texttt{<dependency>}\\[-1pt]
+\texttt{\ <groupId>net.serenity-bdd</groupId>}\\[-1pt]
+\texttt{\ <artifactId>serenity-core</artifactId>}\\[-1pt]
+\texttt{\ <version>4.0.14</version>}\\[-1pt]
+\texttt{</dependency>}\\[2pt]
+\texttt{<dependency>}\\[-1pt]
+\texttt{\ <groupId>net.serenity-bdd</groupId>}\\[-1pt]
+\texttt{\ <artifactId>serenity-cucumber</artifactId>}\\[-1pt]
+\texttt{\ <version>4.0.14</version>}\\[-1pt]
+\texttt{</dependency>}
+\end{keybox}
+\column{0.48\textwidth}
+\begin{advantagebox}
+\small\textbf{\faCheckCircle\ El stack incluye:}
+\begin{itemize}[label=\textcolor{successgreen}{\faCheck}, leftmargin=*, topsep=0pt, itemsep=2pt]
+\item \textbf{Appium Java Client 9.x:} AndroidDriver, UiAutomator2Options, AppiumBy
+\item \textbf{Serenity BDD:} reportes HTML, screenshots autom\'aticos
+\item \textbf{Serenity Cucumber:} integraci\'on con Gherkin .feature
+\item \textbf{Cucumber JVM:} motor de ejecuci\'on BDD
+\item \textbf{JUnit 5:} runner de los scenarios
+\end{itemize}
+\end{advantagebox}
+\begin{warningbox}
+\small\textbf{\faWarning\ Compatibilidad:} Serenity 4.x requiere Appium Java Client 9.x. No mezclar versiones.
+\end{warningbox}
+\end{columns}
+\end{frame}
+
+\begin{frame}{\faCog\ Estructura del Proyecto Appium con Screenplay}
+\vspace{-0.4em}
+\begin{infobox}
+\small\textbf{\faInfoCircle\ Estructura:} El patr\'on Screenplay divide el c\'odigo en Actores, Tareas, Preguntas y Elementos (Screen Objects). Cada capa tiene una responsabilidad clara.
+\end{infobox}
+\begin{columns}
+\column{0.52\textwidth}
+\begin{keybox}
+\footnotesize
+\textbf{Estructura recomendada:}\\[2pt]
+\texttt{src/test/}\\[-1pt]
+\texttt{\ java/}\\[-1pt]
+\texttt{\ \ tasks/\ (Screenplay Tasks)}\\[-1pt]
+\texttt{\ \ \ IniciarSesion.java}\\[-1pt]
+\texttt{\ \ questions/\ (Screenplay Questions)}\\[-1pt]
+\texttt{\ \ \ VerMensajeError.java}\\[-1pt]
+\texttt{\ \ pages/\ (Screen Objects)}\\[-1pt]
+\texttt{\ \ \ LoginScreen.java}\\[-1pt]
+\texttt{\ \ steps/\ (Cucumber StepDefs)}\\[-1pt]
+\texttt{\ \ \ LoginSteps.java}\\[-1pt]
+\texttt{\ \ runner/\ }\\[-1pt]
+\texttt{\ \ \ MobileTestRunner.java}\\[-1pt]
+\texttt{\ resources/}\\[-1pt]
+\texttt{\ \ features/login/login.feature}\\[-1pt]
+\texttt{apps/}\\[-1pt]
+\texttt{\ app-debug.apk}
+\end{keybox}
+\column{0.48\textwidth}
+\begin{keybox}
+\footnotesize
+\textbf{MobileTestRunner.java:}\\[2pt]
+\texttt{@RunWith(CucumberWithSerenity.class)}\\[-1pt]
+\texttt{@CucumberOptions(}\\[-1pt]
+\texttt{\ features="src/test/resources/features",}\\[-1pt]
+\texttt{\ glue="steps",}\\[-1pt]
+\texttt{\ plugin=\{}\\[-1pt]
+\texttt{\ \ "pretty",}\\[-1pt]
+\texttt{\ \ "json:target/cucumber.json"\})\\[-1pt]}
+\texttt{public class MobileTestRunner \{\}}
+\end{keybox}
+\begin{warningbox}
+\small\textbf{\faWarning\ APK en Git:} \textbf{No} commitear el APK al repositorio. Usar un bucket S3, un artefact manager o descargar desde el pipeline de CI/CD.
+\end{warningbox}
+\end{columns}
+\end{frame}
+
+\begin{frame}{\faRocket\ Primera Ejecuci\'on: Verificar la Conexi\'on con el Emulador}
+\vspace{-0.4em}
+\begin{infobox}
+\small\textbf{\faInfoCircle\ Objetivo:} Escribir y ejecutar el primer test Appium: lanzar la app en el emulador y verificar que la pantalla principal carga correctamente.
+\end{infobox}
+\begin{columns}
+\column{0.53\textwidth}
+\begin{keybox}
+\footnotesize
+\textbf{features/login/launch-app.feature:}\\[2pt]
+\texttt{Feature: Lanzar la aplicaci\'on}\\[2pt]
+\texttt{@smoke @android}\\[-1pt]
+\texttt{Scenario: La app se lanza correctamente}\\[-1pt]
+\texttt{\ Given el usuario inicia la aplicaci\'on}\\[-1pt]
+\texttt{\ Then la pantalla de inicio es visible}\\[2pt]
+\textbf{Checklist previo:}\\[2pt]
+\textcolor{primarypurple}{\faCheckCircle}\ Servidor Appium activo (\texttt{appium})\\[2pt]
+\textcolor{primarypurple}{\faCheckCircle}\ Emulador iniciado (\texttt{adb devices})\\[2pt]
+\textcolor{primarypurple}{\faCheckCircle}\ APK copiada en \texttt{apps/} del proyecto\\[2pt]
+\textcolor{primarypurple}{\faCheckCircle}\ \texttt{appPackage} y \texttt{appActivity} correctos
+\end{keybox}
+\column{0.47\textwidth}
+\begin{advantagebox}
+\small\textbf{\faCheckCircle\ Reporte Serenity:}\\[2pt]
+Serenity genera en \texttt{target/site/serenity/}:\\[2pt]
+\textcolor{successgreen}{\faCheck}\ Screenshot en cada paso\\[2pt]
+\textcolor{successgreen}{\faCheck}\ Tiempo de ejecuci\'on por test\\[2pt]
+\textcolor{successgreen}{\faCheck}\ Resumen de Pass/Fail/Pending\\[2pt]
+\textcolor{successgreen}{\faCheck}\ Trazabilidad a requirements
+\end{advantagebox}
+\begin{keybox}
+\small\textbf{\faBarChart\ Abrir reporte:}\\[2pt]
+\texttt{mvn clean verify}\\[2pt]
+Abrir en browser:\\
+\texttt{target/site/serenity/index.html}
+\end{keybox}
+\end{columns}
+\end{frame}
+
+%% ===========================
+%% SECCIÓN 1.4 LECCIONES
+%% ===========================
+%%  ===========================
+%% SECCIÓN 1.4
+%% ===========================
+\section{\texorpdfstring{\faStar}{} 1.4 Resumen de la Clase 1}
+
+\begin{frame}{\faStar\ S\'intesis: Lo Esencial de la Clase 1}
+\begin{columns}
+\column{0.5\textwidth}
+\begin{advantagebox}
+\textbf{\faRocket\ Conceptos Aprendidos}
+\begin{itemize}[label=\textcolor{successgreen}{\faCheck}, leftmargin=*]
+\item Appium 2 open-source W3C: soporta Android e iOS sin modificar la app
+\item Arquitectura Client-Server: Java Client \textrightarrow\ Appium Server \textrightarrow\ Driver \textrightarrow\ Dispositivo
+\item Tipos de apps: nativa, h\'ibrida y web mobile con capabilities diferentes
+\item \texttt{UiAutomator2Options} reemplaza \texttt{DesiredCapabilities} en Appium 2
+\end{itemize}
+\end{advantagebox}
+\begin{warningbox}
+\textbf{\faExclamationTriangle\ Tareas para Casa}
+\begin{itemize}[label=\textcolor{warningorange}{\faBullseye}, leftmargin=*]
+\item Instalar Appium 2 y el driver UIAutomator2 (\texttt{appium driver install})
+\item Conectar emulador Pixel 7 con ADB y verificar con \texttt{adb devices}
+\end{itemize}
+\end{warningbox}
+\column{0.5\textwidth}
+\begin{infobox}
+\textbf{\faDownload\ Elementos Clave}
+\begin{itemize}[label=\textcolor{primarypurple}{\faArrowRight}, leftmargin=*]
+\item \texttt{npm install -g appium} + \texttt{appium driver install uiautomator2}
+\item \texttt{ANDROID\_HOME} apuntando a \texttt{\$HOME/Android/Sdk}
+\item \texttt{adb devices} verifica emuladores y dispositivos conectados
+\item Appium Inspector: GUI para explorar jerarqu\'ia y obtener locators
+\end{itemize}
+\end{infobox}
+\begin{keybox}
+\textbf{\faArrowRight\ Pr\'oxima Clase}
+\begin{itemize}[label=\textcolor{premiumgold!80!black}{\faStar}, leftmargin=*]
+\item \textbf{Clase 2}: Configuraci\'on completa del entorno
+\item Android SDK, AppiumConfig con el patr\'on Screenplay
+\end{itemize}
+\end{keybox}
+\end{columns}
+\end{frame}
+
+\begin{frame}{\faGraduationCap\ Puntos Clave de la Clase 1}
+\begin{center}
+\begin{tikzpicture}[scale=1.1]
+\draw[fill=accentblue!20, rounded corners=4pt] (0,3.2) rectangle (5.8,5.5);
+\node[font=\scriptsize\bfseries, text=accentblue!80!black] at (2.9,5.25) {\faTag\ Conceptos Fundamentales};
+\node[font=\scriptsize, align=left, text width=5.3cm] at (2.9,4.25) {
+\textbullet\ Appium 2 = W3C WebDriver + driver plugins instalables\\
+\textbullet\ Arquitectura: cliente Java \textrightarrow\ servidor HTTP \textrightarrow\ driver nativo\\
+\textbullet\ App nativa: \texttt{resource-id}, \texttt{accessibility id}; no web locators\\
+\textbullet\ \texttt{noReset: true} mantiene datos; \texttt{false} borra estado
+};
+\draw[fill=primarypurple!20, rounded corners=4pt] (6.1,3.2) rectangle (11.9,5.5);
+\node[font=\scriptsize\bfseries, text=primarypurple] at (9.0,5.25) {\faTag\ Configuraci\'on Appium 2};
+\node[font=\scriptsize, align=left, text width=5.3cm] at (9.0,4.25) {
+\textbullet\ \texttt{appium driver install uiautomator2}\\
+\textbullet\ \texttt{export ANDROID\_HOME=\$HOME/Android/Sdk}\\
+\textbullet\ \texttt{adb devices} --- verificar dispositivo conectado\\
+\textbullet\ Appium Inspector: capabilities JSON + puerto 4723
+};
+\draw[fill=premiumgold!25, rounded corners=4pt] (1.5,1.2) rectangle (10.4,2.9);
+\node[font=\scriptsize\bfseries] at (5.95,2.65) {\faLightbulbO\ Appium 2 = framework \'unico para Android e iOS con Screenplay};
+\node[font=\scriptsize, align=center] at (5.95,2.15) {Driver plugins + W3C Actions + patr\'on Screenplay = automatizaci\'on mobile profesional};
+\node[font=\scriptsize] at (5.95,1.65) {\faArrowRight\ Clase 2: Android SDK, ADB, Inspector y AppiumConfig Screenplay};
+\end{tikzpicture}
+\end{center}
+\vspace{0.2cm}
+\begin{center}
+\colorbox{primarypurple!15}{\textbf{\faRocket\ \textexclamdown Fundamentos de Appium dominados! Clase 2: configuraci\'on del entorno}}
+\end{center}
+\end{frame}
+
+\begin{frame}{\faBookmark\ Lecciones Aprendidas}
+\begin{infobox}
+\textbf{\faStar\ En esta clase aprendimos:}
+\vspace{0.1cm}
+\begin{columns}
+\column{0.5\textwidth}
+\begin{itemize}[label=\textcolor{primarypurple}{\faCheckCircle}, leftmargin=*]
+\item \textbf{Appium 2:} framework open-source W3C; soporta Android e iOS
+\item \textbf{Arquitectura:} Cliente Java \textrightarrow\ Appium Server \textrightarrow\ Driver \textrightarrow\ Dispositivo
+\item \textbf{Drivers:} \texttt{uiautomator2} (Android); \texttt{xcuitest} (iOS); instalados como plugins
+\item \textbf{Tipos de apps:} nativa (id/a11y), h\'ibrida (ctx), web mobile (CSS)
+\item \textbf{AppiumOptions:} reemplaza DesiredCapabilities; \texttt{UiAutomator2Options}
+\end{itemize}
+\column{0.5\textwidth}
+\begin{itemize}[label=\textcolor{primarypurple}{\faCheckCircle}, leftmargin=*]
+\item \textbf{ANDROID\_HOME:} variable obligatoria; apunta a ra\'iz del SDK
+\item \textbf{ADB:} \texttt{adb devices} lista emuladores y dispositivos conectados
+\item \textbf{AVD:} emulador Android; iniciar con \texttt{emulator -avd nombre}
+\item \textbf{Appium Inspector:} GUI para jerarqu\'ia de elementos y locators
+\item \textbf{APK no en Git:} usar Nexus, S3 o artifacts de CI/CD
+\end{itemize}
+\end{columns}
+\end{infobox}
+\end{frame}
+
+\begin{frame}[plain]
+\begin{tikzpicture}[remember picture,overlay]
+\fill[deepgray!95!black] (current page.south west) rectangle (current page.north east);
+\fill[premiumgold] (current page.north west) rectangle ([yshift=-0.45cm]current page.north east);
+\fill[primarypurple!80] (current page.south west) rectangle ([yshift=0.45cm]current page.south east);
+\draw[white!25, line width=1pt, rounded corners=8pt]
+([xshift=1.5cm, yshift=1.2cm]current page.south west)
+rectangle ([xshift=-1.5cm, yshift=-1.2cm]current page.north east);
+\node[text=premiumgold, font=\fontsize{40}{40}\selectfont]
+at ([yshift=1.5cm]current page.center) {\faMobile};
+\draw[premiumgold, line width=1.5pt]
+([xshift=-3.5cm, yshift=0.55cm]current page.center) -- ([xshift=3.5cm, yshift=0.55cm]current page.center);
+\node[text=white, font=\Large\bfseries, anchor=center]
+at ([yshift=0.0cm]current page.center) {!`Hasta la Pr\'oxima Clase!};
+\node[text=white, font=\normalsize\bfseries, anchor=center]
+at ([yshift=-0.65cm]current page.center) {Clase 1 --- Introducci\'on a Appium y Mobile Testing};
+\node[text=white!60, font=\small, anchor=center]
+at ([yshift=-1.3cm]current page.center) {Automatizaci\'on Mobile con Appium y Java};
+\node[text=premiumgold!80, font=\footnotesize, anchor=center]
+at ([yshift=-1.9cm]current page.center) {Ingeniero de Automatizaci\'on --- Carlos Gamarra};
+\draw[premiumgold, line width=1.5pt]
+([xshift=-3.5cm, yshift=-2.35cm]current page.center) -- ([xshift=3.5cm, yshift=-2.35cm]current page.center);
+\node[text=primarypurple!60, font=\scriptsize, anchor=center]
+at ([yshift=-2.75cm]current page.center) {\faStar\ !`Nos vemos en la Clase 2! \faStar};
+\end{tikzpicture}
+\end{frame}
+
+\end{document}

@@ -1,0 +1,558 @@
+\documentclass[aspectratio=169]{beamer}
+
+\usetheme{Madrid}
+\usecolortheme{default}
+
+\definecolor{primaryblue}{RGB}{0,102,204}
+\definecolor{accentgreen}{RGB}{0,153,102}
+\definecolor{warningorange}{RGB}{255,153,51}
+\definecolor{premiumgold}{RGB}{255,193,7}
+\definecolor{deepgray}{RGB}{52,58,64}
+\definecolor{lightgray}{RGB}{248,249,250}
+\definecolor{successgreen}{RGB}{40,167,69}
+\definecolor{dangerred}{RGB}{220,53,69}
+
+\setbeamercolor{structure}{fg=primaryblue}
+\setbeamercolor{frametitle}{bg=primaryblue,fg=white}
+\setbeamercolor{title}{fg=primaryblue}
+\setbeamercolor{item}{fg=primaryblue}
+
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric,arrows,positioning,backgrounds}
+\usepackage{fontawesome}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{multicol}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins}
+
+\newtcolorbox{advantagebox}{colback=successgreen!10,colframe=successgreen,boxrule=1pt,arc=3pt,left=4pt,right=4pt,top=4pt,bottom=4pt}
+\newtcolorbox{disadvantagebox}{colback=dangerred!10,colframe=dangerred,boxrule=1pt,arc=3pt,left=4pt,right=4pt,top=4pt,bottom=4pt}
+\newtcolorbox{infobox}{colback=primaryblue!10,colframe=primaryblue,boxrule=1pt,arc=3pt,left=4pt,right=4pt,top=4pt,bottom=4pt}
+\newtcolorbox{warningbox}{colback=warningorange!10,colframe=warningorange,boxrule=1pt,arc=3pt,left=4pt,right=4pt,top=4pt,bottom=4pt}
+\newtcolorbox{goldbox}{colback=premiumgold!15,colframe=premiumgold,boxrule=1pt,arc=3pt,left=4pt,right=4pt,top=4pt,bottom=4pt}
+
+\title[ISTQB CTFL 4.0]{CLASE 4 -- Prueba Estática}
+\subtitle{\faGraduationCap\ Curso Preparatorio ISTQB\textregistered\ CTFL v4.0}
+\author[Instructor]{{\large \textbf{Curso ISTQB CTFL 4.0}}}
+\institute[ISTQB]{Probador Certificado de Nivel Básico -- ISTQB\textregistered\ v4.0}
+\date{\faCalendar\ 2026}
+
+\begin{document}
+
+\begin{frame}[plain]
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[primaryblue] (current page.south west) rectangle (current page.north east);
+  \fill[accentgreen!80] (current page.south west) rectangle ([yshift=2cm]current page.south east);
+  \fill[premiumgold!60] (current page.south west) rectangle ([yshift=1cm]current page.south east);
+  \foreach \i in {0,0.5,...,17}{
+    \draw[white,opacity=0.08,line width=1pt] (\i,0) -- (\i,10);
+  }
+  \node[anchor=center,text=white] at ([yshift=0.8cm]current page.center){
+    \begin{minipage}{0.92\textwidth}\centering
+      {\Huge\bfseries CLASE 4}\\[0.4cm]
+      {\LARGE Prueba Estática}\\[0.3cm]
+      {\large Cap. 3 -- Fundamentos, Proceso de Revisión y Tipos}\\[0.8cm]
+      {\large\faBook\ Análisis estático · Revisiones · Inspecciones · Walkthroughs}\\[0.3cm]
+      {\large\faCalendar\ 2026 \quad \faClockO\ 2 Horas}
+    \end{minipage}
+  };
+\end{tikzpicture}
+\end{frame}
+
+\begin{frame}{\faList\ Contenido de la Clase 4}
+\begin{columns}
+\column{0.5\textwidth}
+\textbf{\faBookmark\ Bloque 1 -- Fundamentos de la Prueba Estática}
+\begin{itemize}
+  \item[\faCircle] 3.1.1 Productos examinables con prueba estática
+  \item[\faCircle] 3.1.2 Valor de la prueba estática
+  \item[\faCircle] 3.1.3 Diferencias estática vs. dinámica
+\end{itemize}
+\vspace{0.3cm}
+\textbf{\faBookmark\ Bloque 2 -- El Proceso de Revisión}
+\begin{itemize}
+  \item[\faCircle] 3.2.1 Retroalimentación temprana del cliente
+  \item[\faCircle] 3.2.2 Las 5 actividades del proceso de revisión
+  \item[\faCircle] 3.2.3 Roles en la revisión
+\end{itemize}
+\column{0.5\textwidth}
+\textbf{\faBookmark\ Bloque 3 -- Tipos y Éxito}
+\begin{itemize}
+  \item[\faCircle] 3.2.4 Los 4 tipos de revisión
+  \item[\faCircle] 3.2.5 Factores de éxito de las revisiones
+\end{itemize}
+\vspace{0.5cm}
+\begin{goldbox}
+\textbf{\faStar\ OA del examen:}\\
+FL-3.1.1 (K1) · FL-3.1.2 (K2) · FL-3.1.3 (K2)\\
+FL-3.2.1 (K1) · FL-3.2.2 (K2) · FL-3.2.3 (K1)\\
+FL-3.2.4 (K2) · FL-3.2.5 (K1)
+\end{goldbox}
+\end{columns}
+\end{frame}
+
+%% ============================================================
+%% SECCIÓN 3.1: FUNDAMENTOS
+%% ============================================================
+\section{\faEye\ Cap. 3.1 -- Fundamentos de la Prueba Estática}
+
+\begin{frame}{\faEye\ 3.1.1 -- Productos Examinables con Prueba Estática (K1)}
+\begin{goldbox}
+\textbf{\faStar\ FL-3.1.1 (K1):} Recordar los productos de trabajo que pueden ser examinados con prueba estática.
+\end{goldbox}
+\vspace{0.2cm}
+\begin{columns}
+\column{0.5\textwidth}
+\textbf{\faCheck\ Se pueden examinar:}
+\begin{itemize}
+  \item[\faFileText] Requisitos de software (especificaciones)
+  \item[\faCode] Código fuente
+  \item[\faCalendar] Planes de prueba y casos de prueba
+  \item[\faList] Elementos de backlog de producto
+  \item[\faHandshake] Contratos de prueba y acuerdos
+  \item[\faFile] Documentación del proyecto
+  \item[\faProjectDiagram] Modelos (UML, BPMN, etc.)
+\end{itemize}
+\column{0.5\textwidth}
+\begin{warningbox}
+\textbf{\faBan\ NO apropiados para prueba estática:}\\[0.1cm]
+\footnotesize Código ejecutable de \textbf{terceros} (razones legales) u otro software cuya revisión de código no esté autorizada contractualmente.
+\end{warningbox}
+\vspace{0.2cm}
+\begin{infobox}
+\textbf{\faLightbulb\ Principio clave:}\\
+La prueba estática \textbf{no requiere ejecutar el software}. Se puede aplicar a \textit{cualquier producto de trabajo legible} incluyendo requisitos, diseños, planes y código.
+\end{infobox}
+\end{columns}
+\end{frame}
+
+\begin{frame}{\faBullseye\ 3.1.2 -- Valor de la Prueba Estática (K2)}
+\begin{goldbox}
+\textbf{\faStar\ FL-3.1.2 (K2):} Explicar el valor de la prueba estática.
+\end{goldbox}
+\vspace{0.2cm}
+\begin{columns}
+\column{0.5\textwidth}
+\begin{advantagebox}
+\textbf{\faThumbsUp\ Ventajas clave:}
+\begin{itemize}
+  \item Detecta defectos en \textbf{fases muy tempranas}
+  \item Identifica \textbf{código inaccesible} (código muerto)
+  \item Detecta \textbf{patrones no implementados}
+  \item Detecta \textbf{requisitos no ejecutables}
+  \item Genera \textbf{confianza} en los productos de trabajo
+  \item Facilita \textbf{comprensión compartida}
+  \item \textbf{Menor coste total} vs. no hacer revisiones
+\end{itemize}
+\end{advantagebox}
+\column{0.5\textwidth}
+\begin{warningbox}
+\textbf{\faBug\ Defectos típicos de prueba estática:}
+\begin{itemize}
+  \item Inconsistencias/ambigüedades en requisitos
+  \item Diseño de bases de datos ineficiente
+  \item Variables no declaradas o no utilizadas
+  \item Código inalcanzable o duplicado
+  \item Excesiva complejidad ciclomática
+  \item Incumplimiento de estándares
+  \item Vulnerabilidades de seguridad
+  \item Lagunas en la cobertura de la base de prueba
+\end{itemize}
+\end{warningbox}
+\end{columns}
+\end{frame}
+
+\begin{frame}{\faExchangeAlt\ 3.1.3 -- Diferencias: Estática vs. Dinámica (K2)}
+\begin{goldbox}
+\textbf{\faStar\ FL-3.1.3 (K2):} Comparar la prueba estática y la prueba dinámica.
+\end{goldbox}
+\vspace{0.2cm}
+\begin{center}
+\begin{tabular}{p{5cm}p{5.5cm}}
+\toprule
+\textbf{Prueba Estática} & \textbf{Prueba Dinámica} \\
+\midrule
+NO ejecuta el software & SÍ ejecuta el software \\
+Encuentra \textbf{defectos directamente} & Provoca \textbf{fallos} que revelan defectos \\
+Aplica a productos NO ejecutables & Solo aplica a productos ejecutables \\
+Mide características sin ejecución & Necesita ejecución para medir \\
+Revisiones manuales + análisis estático & Pruebas unitarias, integración, sistema \\
+\textbf{Más eficiente} para defectos de código & \textbf{Necesaria} para fallos en tiempo real \\
+Bajo costo por defecto encontrado & Mayor coste por defecto en fases tardías \\
+\bottomrule
+\end{tabular}
+\end{center}
+\vspace{0.2cm}
+\begin{infobox}
+\footnotesize Las pruebas \textbf{estática y dinámica son complementarias}. Juntas proporcionan mayor cobertura que cualquiera de las dos por separado.
+\end{infobox}
+\end{frame}
+
+%% ============================================================
+%% SECCIÓN 3.2: PROCESO DE REVISIÓN
+%% ============================================================
+\section{\faUsers\ Cap. 3.2 -- El Proceso de Revisión}
+
+\begin{frame}{\faComments\ 3.2.1 -- Retroalimentación Temprana del Cliente (K1)}
+\begin{goldbox}
+\textbf{\faStar\ FL-3.2.1 (K1):} Recordar los beneficios de la retroalimentación temprana del cliente.
+\end{goldbox}
+\vspace{0.3cm}
+\begin{columns}
+\column{0.5\textwidth}
+\begin{disadvantagebox}
+\textbf{\faTimes\ Sin participación temprana:}
+\begin{itemize}
+  \item El producto no cumple la \textbf{visión del cliente}
+  \item \textbf{Repetición costosa} de trabajo
+  \item Cambios tardíos = mayor coste
+  \item Malentendidos no detectados hasta el final
+\end{itemize}
+\end{disadvantagebox}
+\column{0.5\textwidth}
+\begin{advantagebox}
+\textbf{\faCheck\ Con retroalimentación frecuente:}
+\begin{itemize}
+  \item Se evitan \textbf{malentendidos} entre cliente y desarrolladores
+  \item Los cambios se entienden \textbf{antes de implementar} el software
+  \item El equipo se concentra en lo que es \textbf{más valioso}
+  \item Menor retrabajo y mayor satisfacción
+\end{itemize}
+\end{advantagebox}
+\end{columns}
+\end{frame}
+
+\begin{frame}{\faTasks\ 3.2.2 -- Las 5 Actividades del Proceso de Revisión (K2) -- Parte 1}
+\begin{goldbox}
+\textbf{\faStar\ FL-3.2.2 (K2):} Resumir las actividades del proceso de revisión. Las revisiones formales siguen estas 5 actividades.
+\end{goldbox}
+\vspace{0.2cm}
+\begin{columns}
+\column{0.5\textwidth}
+\begin{infobox}
+\textbf{\faCalendar\ 1. PLANIFICACIÓN:}
+\begin{itemize}
+  \item Definir alcance y propósito
+  \item Identificar características de calidad a revisar
+  \item Establecer criterios de entrada y salida
+  \item Estimar esfuerzo y cronograma
+\end{itemize}
+\end{infobox}
+\vspace{0.2cm}
+\begin{warningbox}
+\textbf{\faKey\ 2. INICIO DE LA REVISIÓN:}
+\begin{itemize}
+  \item Verificar criterios de entrada (preparación del producto)
+  \item Distribuir los documentos a revisar
+  \item Explicar objetivos y proceso a los revisores
+\end{itemize}
+\end{warningbox}
+\column{0.5\textwidth}
+\begin{advantagebox}
+\textbf{\faUser\ 3. REVISIÓN INDIVIDUAL:}
+\begin{itemize}
+  \item Cada revisor trabaja de forma \textbf{independiente}
+  \item Técnicas: listas de comprobación (checklists), escenarios, basadas en roles
+  \item Registrar anomalías, sugerencias y preguntas
+\end{itemize}
+\end{advantagebox}
+\end{columns}
+\end{frame}
+
+\begin{frame}{\faTasks\ 3.2.2 -- Las 5 Actividades del Proceso de Revisión (K2) -- Parte 2}
+\begin{columns}
+\column{0.5\textwidth}
+\begin{infobox}
+\textbf{\faUsers\ 4. COMUNICACIÓN Y ANÁLISIS:}
+\begin{itemize}
+  \item Reunión de revisión (si aplica)
+  \item Analizar y clasificar anomalías encontradas
+  \item Determinar el \textbf{estado de las anomalías}
+  \item Evaluar el nivel de calidad del producto
+  \item Decidir si se cumplen los criterios de salida
+\end{itemize}
+\end{infobox}
+\column{0.5\textwidth}
+\begin{advantagebox}
+\textbf{\faEdit\ 5. CORRECCIÓN Y SUMINISTRO DE INFORMACIÓN:}
+\begin{itemize}
+  \item El autor crea \textbf{informes de defectos} para las anomalías
+  \item Se realizan las correcciones necesarias
+  \item Las anomalías se actualizan al estado resuelto
+  \item Se verifica que los criterios de salida se cumplen
+\end{itemize}
+\end{advantagebox}
+\end{columns}
+\vspace{0.3cm}
+\begin{center}
+\begin{tikzpicture}[scale=0.7,node distance=0.5cm]
+  \foreach \i/\lbl in {0/Planificaci\'on, 1/Inicio, 2/Rev.\ Indiv., 3/Com.\ y An\'al., 4/Correcci\'on}{
+    \draw[fill=primaryblue!15,draw=primaryblue,thick,rounded corners=2pt] (\i*3,0) rectangle (\i*3+2.5,0.8);
+    \node[font=\small] at (\i*3+1.25,0.4) {\lbl};
+    \ifnum\i<4
+      \draw[->,thick,deepgray] (\i*3+2.5,0.4) -- (\i*3+3,0.4);
+    \fi
+  }
+\end{tikzpicture}
+\end{center}
+\end{frame}
+
+\begin{frame}{\faUserCircle\ 3.2.3 -- Roles en la Revisión (K1)}
+\begin{goldbox}
+\textbf{\faStar\ FL-3.2.3 (K1):} Recordar las responsabilidades de los roles en una revisión formal.
+\end{goldbox}
+\vspace{0.2cm}
+\begin{columns}
+\column{0.5\textwidth}
+\begin{itemize}
+  \item[\faCog] \textbf{Gestor:} decide qué revisar, asigna recursos, tiempo, prioridad y cobertura
+  \item[\faPen] \textbf{Autor:} crea el producto que se revisa; incorpora las correcciones después de la revisión
+  \item[\faMicrophone] \textbf{Moderador / Facilitador:} garantiza la eficacia de la reunión, media en conflictos, gestiona el tiempo
+  \item[\faPencil] \textbf{Escriba / Grabador:} recopila las anomalías encontradas durante la revisión
+\end{itemize}
+\column{0.5\textwidth}
+\begin{itemize}
+  \item[\faSearch] \textbf{Revisor:} realiza la revisión del producto; puede ser experto en dominio, usuario o técnico
+  \item[\faStar] \textbf{Líder de revisión:} responsabilidad general; selecciona quién participa, cuándo y dónde se realiza
+\end{itemize}
+\vspace{0.3cm}
+\begin{warningbox}
+\textbf{\faExclamationCircle\ Importante:} Una misma persona puede asumir varios roles (excepto en la inspección formal, donde el autor no puede ser escriba ni revisor principal).
+\end{warningbox}
+\end{columns}
+\end{frame}
+
+\begin{frame}{\faClipboardList\ 3.2.4 -- Tipos de Revisión (K2) -- Parte 1}
+\begin{goldbox}
+\textbf{\faStar\ FL-3.2.4 (K2):} Distinguir los cuatro tipos de revisión.
+\end{goldbox}
+\vspace{0.2cm}
+\begin{columns}
+\column{0.5\textwidth}
+\begin{infobox}
+\textbf{\faComment\ REVISIÓN INFORMAL:}
+\begin{itemize}
+  \item Sin proceso definido
+  \item Sin salida documentada formal
+  \item Objetivo: detectar anomalías rápidamente
+  \item Bajo coste, alta flexibilidad
+  \item Par review, buddy check
+\end{itemize}
+\end{infobox}
+\vspace{0.2cm}
+\begin{warningbox}
+\textbf{\faWalking\ REVISIÓN GUIADA (Walkthrough):}
+\begin{itemize}
+  \item \textbf{Dirigida por el autor}
+  \item Objetivos: detectar anomalías, educar, generar consenso, motivar
+  \item Revisión individual previa \textbf{NO es requisito}
+  \item Reunión facilitada por el autor o un moderador externo
+\end{itemize}
+\end{warningbox}
+\column{0.5\textwidth}
+\begin{advantagebox}
+\textbf{\faUserTie\ REVISIÓN TÉCNICA:}
+\begin{itemize}
+  \item Revisores \textbf{técnicamente cualificados}
+  \item Moderado (no siempre formal)
+  \item Objetivos: obtener \textbf{consenso técnico}, detectar anomalías técnicas
+  \item Puede o no incluir reunión formal
+\end{itemize}
+\end{advantagebox}
+\vspace{0.2cm}
+\begin{disadvantagebox}
+\textbf{\faMagnifyingGlass\ INSPECCIÓN:}
+\begin{itemize}
+  \item Proceso \textbf{más formal y completo}
+  \item Objetivos: máximo número de anomalías, métricas de calidad
+  \item \textbf{El autor NO puede ser revisor ni escriba}
+  \item Métricas documentadas: tiempo, densidad de defectos
+\end{itemize}
+\end{disadvantagebox}
+\end{columns}
+\end{frame}
+
+\begin{frame}{\faClipboardList\ 3.2.4 -- Comparación de Tipos de Revisión (K2) -- Parte 2}
+\small
+\begin{center}
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Característica} & \textbf{Informal} & \textbf{Walkthrough} & \textbf{Técnica} & \textbf{Inspección} \\
+\midrule
+Proceso definido & No & Parcial & Sí & Sí \\
+Dirigida por & -- & \textbf{Autor} & Moderador & Moderador \\
+Revisión individual previa & No & No & Sí & Sí \\
+Reunión formal & No & Opcional & Opcional & Sí \\
+Informe formal de salida & No & No & Sí & Sí \\
+Métricas & No & No & Parcial & Sí \\
+Autor como revisor & Sí & Sí & Sí & \textbf{No} \\
+Formalidad & \textcolor{dangerred}{Baja} & \textcolor{warningorange}{Media-baja} & \textcolor{accentgreen}{Media-alta} & \textcolor{primaryblue}{Muy alta} \\
+\bottomrule
+\end{tabular}
+\end{center}
+\vspace{0.2cm}
+\begin{goldbox}
+\footnotesize\textbf{\faStar\ Mnemónico:} \textbf{I - W - T - I}: \textit{Informal, Walkthrough, Técnica, Inspección} (de menor a mayor formalidad).
+\end{goldbox}
+\end{frame}
+
+\begin{frame}{\faCheckCircle\ 3.2.5 -- Factores de Éxito de las Revisiones (K1)}
+\begin{goldbox}
+\textbf{\faStar\ FL-3.2.5 (K1):} Recordar los factores de éxito de las revisiones.
+\end{goldbox}
+\vspace{0.2cm}
+\begin{columns}
+\column{0.5\textwidth}
+\begin{advantagebox}
+\textbf{\faBullseye\ Factores de planificación y proceso:}
+\begin{itemize}
+  \item Objetivos \textbf{claros} y criterios de salida \textbf{medibles}
+  \item Tipo de revisión \textbf{adecuado} al objetivo y al producto
+  \item Fragmentos \textbf{pequeños} (no demasiado largo)
+  \item \textbf{Tiempo suficiente} para la preparación individual
+  \item Retroalimentación a los \textbf{implicados y autores}
+\end{itemize}
+\end{advantagebox}
+\column{0.5\textwidth}
+\begin{infobox}
+\textbf{\faBuilding\ Factores organizativos y culturales:}
+\begin{itemize}
+  \item \textbf{Apoyo de la dirección}
+  \item \textbf{Cultura organizativa} que valore la calidad
+  \item \textbf{Formación} a revisores y moderadores
+  \item Facilitar las reuniones eficazmente
+\end{itemize}
+\end{infobox}
+\end{columns}
+\vspace{0.3cm}
+\begin{warningbox}
+\textbf{\faExclamationTriangle\ Trampa de examen:} Los objetivos de la revisión \textbf{NUNCA} deben ser evaluar el rendimiento de los participantes. La revisión evalúa el \textit{producto}, no a las \textit{personas}. Esto es fundamental para una cultura de calidad positiva.
+\end{warningbox}
+\end{frame}
+
+%% ============================================================
+%% TABLA DE PALABRAS CLAVE
+%% ============================================================
+\section{\faBook\ Palabras Clave del Capítulo 3}
+
+\begin{frame}{\faBook\ Palabras Clave -- Cap. 3}
+\small
+\begin{columns}
+\column{0.5\textwidth}
+\begin{tabular}{ll}
+\toprule
+\textbf{Español} & \textbf{Inglés} \\
+\midrule
+Anomalía & Anomaly \\
+Prueba dinámica & Dynamic testing \\
+Revisión formal & Formal review \\
+Revisión informal & Informal review \\
+Inspección & Inspection \\
+Revisión & Review \\
+\bottomrule
+\end{tabular}
+\column{0.5\textwidth}
+\begin{tabular}{ll}
+\toprule
+\textbf{Español} & \textbf{Inglés} \\
+\midrule
+Análisis estático & Static analysis \\
+Prueba estática & Static testing \\
+Revisión técnica & Technical review \\
+Revisión guiada & Walkthrough \\
+\bottomrule
+\end{tabular}
+\end{columns}
+\end{frame}
+
+%% ============================================================
+%% RESUMEN + PREGUNTAS
+%% ============================================================
+\section{\faCheckSquare\ Resumen y Preguntas Tipo Examen}
+
+\begin{frame}{\faCheckSquare\ Resumen de la Clase 4}
+\begin{columns}
+\column{0.5\textwidth}
+\textbf{\faCheck\ Lo que aprendimos:}
+\begin{itemize}
+  \item[\faStar] Productos examinables con prueba estática
+  \item[\faStar] Valor: defectos a bajo coste, muy temprano
+  \item[\faStar] Estática vs. dinámica: sin ejecutar vs. ejecutando
+  \item[\faStar] Retroalimentación temprana del cliente
+  \item[\faStar] 5 actividades del proceso de revisión
+  \item[\faStar] 6 roles en las revisiones formales
+  \item[\faStar] 4 tipos: Informal, Walkthrough, Técnica, Inspección
+  \item[\faStar] Factores de éxito de las revisiones
+\end{itemize}
+\column{0.5\textwidth}
+\begin{infobox}
+\textbf{Clase 5 -- Técnicas de Caja Negra:}
+\begin{itemize}
+  \item Partición de Equivalencia (PE)
+  \item Análisis del Valor Frontera (AVF 2 y 3 valores)
+  \item Tabla de Decisión
+  \item Prueba de Transición de Estado
+  \item Cálculo de cobertura para cada técnica
+\end{itemize}
+\end{infobox}
+\end{columns}
+\end{frame}
+
+\begin{frame}{\faBrain\ Preguntas Tipo Examen -- Clase 4}
+\begin{goldbox}
+\textbf{\faQuestion\ Pregunta 1 (K2):} ¿Cuál de las siguientes afirmaciones sobre la prueba estática es CORRECTA?\\[0.2cm]
+a) Solo se puede aplicar al código fuente\\
+b) Requiere ejecutar el software para encontrar defectos\\
+c) \textbf{Puede aplicarse a requisitos, diseños y código sin ejecutar el software} \faCheckCircle\\
+d) Es menos eficiente que la prueba dinámica para detectar defectos de código
+\end{goldbox}
+\vspace{0.3cm}
+\begin{infobox}
+\textbf{\faQuestion\ Pregunta 2 (K2):} ¿Qué tipo de revisión es dirigida por el propio autor del producto?\\[0.2cm]
+a) Inspección\\
+b) Revisión técnica\\
+c) \textbf{Revisión guiada (Walkthrough)} \faCheckCircle\\
+d) Revisión informal
+\end{infobox}
+\end{frame}
+
+\begin{frame}{\faBrain\ Preguntas Tipo Examen -- Clase 4 (cont.)}
+\begin{warningbox}
+\textbf{\faQuestion\ Pregunta 3 (K1):} En una Inspección formal, ¿cuál es la restricción principal sobre el rol del autor?\\[0.2cm]
+a) El autor no puede asistir a la reunión de revisión\\
+b) El autor no puede corregir los defectos encontrados\\
+c) \textbf{El autor no puede actuar como revisor ni como escriba} \faCheckCircle\\
+d) El autor debe ser el moderador de la inspección
+\end{warningbox}
+\vspace{0.3cm}
+\begin{advantagebox}
+\textbf{\faQuestion\ Pregunta 4 (K1):} ¿Cuál de los siguientes NO es un factor de éxito de las revisiones?\\[0.2cm]
+a) Objetivos claros y criterios de salida medibles\\
+b) Apoyo de la dirección y cultura organizativa positiva\\
+c) \textbf{Usar la revisión para evaluar el rendimiento de los participantes} \faCheckCircle\\
+d) Tiempo suficiente para la preparación individual
+\end{advantagebox}
+\end{frame}
+
+\begin{frame}[plain]
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[primaryblue] (current page.south west) rectangle (current page.north east);
+  \fill[accentgreen!70] (current page.south west) rectangle ([yshift=1.5cm]current page.south east);
+  \node[anchor=center,text=white] at (current page.center){
+    \begin{minipage}{0.85\textwidth}\centering
+      {\Huge\bfseries \faCheckCircle\ Clase 4 Completada}\\[0.5cm]
+      {\LARGE Prueba Estática: Revisiones y Análisis}\\[0.3cm]
+      {\large Cap. 3 -- ISTQB CTFL 4.0 Completado}\\[0.8cm]
+      {\large\faArrowRight\ Próxima clase: \textbf{Técnicas de Prueba de Caja Negra}}\\[0.3cm]
+      {\large\faBook\ Cap. 4 Parte I: PE, AVF, Tabla de Decisión, Transición de Estado}
+    \end{minipage}
+  };
+\end{tikzpicture}
+\end{frame}
+
+\end{document}

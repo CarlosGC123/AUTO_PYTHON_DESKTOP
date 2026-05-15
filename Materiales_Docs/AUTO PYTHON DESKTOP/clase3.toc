@@ -8,4 +8,4 @@
 \beamer@subsectionintoc {3}{1}{{{\FAtwo \symbol {252}}} 3.3.1 M\'etodos y best\_match}{15}{0}{3}
 \beamer@sectionintoc {4}{{{\FAone \symbol {201}}} 3.4 El Patr\'on Page Object en Desktop}{18}{0}{4}
 \beamer@subsectionintoc {4}{1}{{{\FAone \symbol {201}}} 3.4.1 Modelar Localizadores como Page Objects}{19}{0}{4}
-\beamer@sectionintoc {5}{{{\FAtwo \symbol {205}}} 3.5 Lecciones Aprendidas}{22}{0}{5}
+\beamer@sectionintoc {5}{{{\FAtwo \symbol {205}}} 3.5 Lecciones Aprendidas}{23}{0}{5}

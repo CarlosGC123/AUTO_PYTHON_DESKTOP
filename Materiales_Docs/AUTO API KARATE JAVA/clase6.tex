@@ -1,0 +1,483 @@
+\documentclass[aspectratio=169]{beamer}
+\usetheme{Madrid}
+\usecolortheme{default}
+
+\definecolor{primaryteal}{RGB}{0,150,136}
+\definecolor{accentblue}{RGB}{21,101,192}
+\definecolor{warningorange}{RGB}{255,153,51}
+\definecolor{premiumgold}{RGB}{255,193,7}
+\definecolor{deepgray}{RGB}{52,58,64}
+\definecolor{lightgray}{RGB}{248,249,250}
+\definecolor{successgreen}{RGB}{40,167,69}
+\definecolor{dangerred}{RGB}{220,53,69}
+\definecolor{purplecolor}{RGB}{153,51,255}
+\definecolor{cyancolor}{RGB}{0,172,193}
+
+\setbeamercolor{structure}{fg=primaryteal}
+\setbeamercolor{frametitle}{bg=primaryteal,fg=white}
+\setbeamercolor{title}{fg=primaryteal}
+\setbeamercolor{author}{fg=deepgray}
+\setbeamercolor{institute}{fg=deepgray}
+\setbeamercolor{date}{fg=deepgray}
+\setbeamercolor{item}{fg=primaryteal}
+\setbeamercolor{enumerate item}{fg=primaryteal}
+
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric,arrows,positioning,shadows,decorations.pathmorphing,backgrounds,calc}
+\usepackage{fontawesome}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{multicol}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\usepackage{colortbl}
+\usepackage{eso-pic}
+\graphicspath{{../assets/images/}}
+
+\newtcolorbox{advantagebox}{colback=successgreen!10,colframe=successgreen,boxrule=1pt,arc=3pt,left=5pt,right=5pt,top=5pt,bottom=5pt}
+\newtcolorbox{disadvantagebox}{colback=dangerred!10,colframe=dangerred,boxrule=1pt,arc=3pt,left=5pt,right=5pt,top=5pt,bottom=5pt}
+\newtcolorbox{infobox}{colback=primaryteal!10,colframe=primaryteal,boxrule=1pt,arc=3pt,left=5pt,right=5pt,top=5pt,bottom=5pt}
+\newtcolorbox{warningbox}{colback=warningorange!10,colframe=warningorange,boxrule=1pt,arc=3pt,left=5pt,right=5pt,top=5pt,bottom=5pt}
+\newtcolorbox{keybox}{colback=premiumgold!15,colframe=premiumgold!80!black,boxrule=1pt,arc=3pt,left=5pt,right=5pt,top=5pt,bottom=5pt}
+
+\title[Auto API Karate Java]{CLASE 6 --- Capas del Framework y Mock Server}
+\subtitle{\faGlobe\ Curso de Automatizaci\'on API con Karate y Java}
+\author[Carlos Gamarra]{Ingeniero de Automatizaci\'on\\{\large \textbf{Carlos Gamarra}}\inst{1}}
+
+\begin{document}
+\shorthandoff{"}
+\date{\faCalendar\ 11 de Julio del 2026}
+
+\begin{frame}[plain]
+\begin{tikzpicture}[remember picture,overlay]
+\fill[white] (current page.south west) rectangle (current page.north east);
+\fill[primaryteal!92!black]
+(current page.north west) -- ([xshift=10cm]current page.north west) --
+([xshift=5.5cm]current page.south west) -- (current page.south west) -- cycle;
+\fill[premiumgold]
+([xshift=10cm]current page.north west) -- ([xshift=10.5cm]current page.north west) --
+([xshift=6.0cm]current page.south west) -- ([xshift=5.5cm]current page.south west) -- cycle;
+\fill[accentblue!75]
+([xshift=10.5cm]current page.north west) -- ([xshift=11.0cm]current page.north west) --
+([xshift=6.5cm]current page.south west) -- ([xshift=6.0cm]current page.south west) -- cycle;
+\fill[deepgray!12] (current page.south west) rectangle ([yshift=1.0cm]current page.south east);
+\node[text=premiumgold, font=\scriptsize\bfseries\sffamily, anchor=west]
+at ([xshift=0.55cm, yshift=1.8cm]current page.west) {C\ L\ A\ S\ E};
+\node[text=white, font=\fontsize{90}{90}\selectfont\bfseries, anchor=west]
+at ([xshift=0.4cm, yshift=0.0cm]current page.west) {6};
+\draw[premiumgold!70, line width=1.5pt]
+([xshift=0.55cm, yshift=-1.5cm]current page.west) -- ([xshift=4.8cm, yshift=-1.5cm]current page.west);
+\node[text=white!55, font=\tiny\sffamily, anchor=west]
+at ([xshift=0.55cm, yshift=-1.9cm]current page.west) {\faGlobe\ AUTOMATIZACI\'ON API CON KARATE JAVA};
+\node[text=deepgray!50, font=\tiny\bfseries\sffamily, anchor=west]
+at ([xshift=11.8cm, yshift=2.5cm]current page.west) {CURSO DE AUTOMATIZACI\'ON API --- KARATE JAVA};
+\node[text=primaryteal!90!black, font=\large\bfseries, anchor=west, text width=7.5cm]
+at ([xshift=11.6cm, yshift=1.4cm]current page.west)
+{Capas del Framework\\ Patr\'on Screenplay\\ en API con Mock Server};
+\draw[accentblue, line width=2pt]
+([xshift=11.6cm, yshift=0.3cm]current page.west) -- ([xshift=16.0cm, yshift=0.3cm]current page.west);
+\node[text=deepgray, font=\small, anchor=west]
+at ([xshift=11.6cm, yshift=-0.35cm]current page.west) {\faUser\ Carlos Gamarra};
+\node[text=deepgray!70, font=\scriptsize, anchor=west]
+at ([xshift=11.6cm, yshift=-0.95cm]current page.west) {Ingeniero de Automatizaci\'on};
+\node[text=deepgray!60, font=\scriptsize, anchor=west]
+at ([xshift=11.6cm, yshift=-1.5cm]current page.west) {\faCalendar\ 11 de Julio del 2026};
+\end{tikzpicture}
+\end{frame}
+
+\begin{frame}{Contenido}
+\tableofcontents
+\end{frame}
+
+\AtBeginSection[]{
+\begin{frame}{Contenido}
+\tableofcontents[currentsection, sectionstyle=show/shaded, subsectionstyle=show/show/shaded]
+\end{frame}
+}
+\AtBeginSubsection[]{
+\begin{frame}{Contenido}
+\footnotesize\tableofcontents[currentsection, sectionstyle=show/shaded, subsectionstyle=show/shaded/hide]
+\end{frame}
+}
+
+%% ===========================
+%% SECCIÓN 6.1
+%% ===========================
+\section{\texorpdfstring{\faSitemap}{} 6.1 Arquitectura de Tres Capas}
+\subsection{\texorpdfstring{\faSitemap}{} 6.1.1 Capas ISTQB TAE en Karate}
+
+\begin{frame}{\faSitemap\ Estructura del Proyecto por Capas (I/II)}
+\vspace{-0.4em}
+\begin{infobox}
+\small\textbf{\faInfoCircle\ ISTQB CTAL-TAE v2.0} define tres capas: presentaci\'on (tests legibles), l\'ogica (acciones reutilizables) y datos (parametrizaci\'on). En Karate estas capas se implementan con carpetas espec\'ificas.
+\end{infobox}
+\begin{columns}
+\column{0.5\textwidth}
+\begin{keybox}
+\footnotesize
+\textbf{Estructura de carpetas completa:}\\[1pt]
+\texttt{src/test/resources/}\\[-1pt]
+\texttt{\ karate-config.js}\\[-1pt]
+\texttt{\ features/}\\[-1pt]
+\texttt{\ \ usuarios/}\\[-1pt]
+\texttt{\ \ \ crear-usuario.feature}\\[-1pt]
+\texttt{\ \ \ listar-usuarios.feature}\\[-1pt]
+\texttt{\ \ pagos/}\\[-1pt]
+\texttt{\ \ \ crear-pago.feature}\\[-1pt]
+\texttt{\ \ shared/}\\[-1pt]
+\texttt{\ \ \ auth/login.feature\ \ \ \faKey}\\[-1pt]
+\texttt{\ \ \ utils/dateUtils.js}\\[-1pt]
+\texttt{\ testdata/}\\[-1pt]
+\texttt{\ \ dev/usuarios.json}\\[-1pt]
+\texttt{\ \ qa/usuarios.json}\\[-1pt]
+\texttt{\ schemas/}\\[-1pt]
+\texttt{\ \ usuario-schema.json}
+\end{keybox}
+\column{0.5\textwidth}
+\begin{keybox}
+\footnotesize
+\textbf{Mapeo a capas ISTQB:}\\[2pt]
+\textbf{Capa Presentaci\'on:}\\[1pt]
+\textcolor{accentblue}{\faArrowRight}\ \texttt{features/usuarios/} --- tests de negocio\\[1pt]
+\textcolor{accentblue}{\faArrowRight}\ Legibles por PO y QA senior\\[2pt]
+\textbf{Capa L\'ogica:}\\[1pt]
+\textcolor{accentblue}{\faArrowRight}\ \texttt{shared/auth/} --- autenticaci\'on reutilizable\\[1pt]
+\textcolor{accentblue}{\faArrowRight}\ \texttt{shared/utils/} --- funciones JavaScript\\[2pt]
+\textbf{Capa Datos:}\\[1pt]
+\textcolor{accentblue}{\faArrowRight}\ \texttt{testdata/dev/} y \texttt{testdata/qa/}\\[1pt]
+\textcolor{accentblue}{\faArrowRight}\ \texttt{schemas/} --- contratos JSON\\[1pt]
+\textcolor{accentblue}{\faArrowRight}\ \texttt{karate-config.js} --- URLs por entorno
+\end{keybox}
+\end{columns}
+\end{frame}
+
+\subsection{\texorpdfstring{\faSitemap}{} 6.1.2 Configuraci\'on Multi-Entorno}
+
+\begin{frame}{\faSitemap\ Configuraci\'on Multi-Entorno (II/II)}
+\vspace{-0.4em}
+\begin{infobox}
+\small\textbf{\faInfoCircle\ karate-config.js:} Detecta la variable de entorno \texttt{karate.env} y selecciona la configuraci\'on correcta. Una \'unica fuente de verdad para URLs, credenciales y timeouts.
+\end{infobox}
+\begin{columns}
+\column{0.52\textwidth}
+\begin{keybox}
+\footnotesize
+\textbf{karate-config.js multi-entorno:}\\[1pt]
+\texttt{function fn() \{}\\[-1pt]
+\texttt{\ var env = karate.env || 'dev';}\\[1pt]
+\texttt{\ var cfg = \{}\\[-1pt]
+\texttt{\ \ connectTimeout: 10000,}\\[-1pt]
+\texttt{\ \ readTimeout: 20000 \};}\\[1pt]
+\texttt{\ if (env == 'dev') \{}\\[-1pt]
+\texttt{\ \ cfg.baseUrl =}\\[-1pt]
+\texttt{\ \ \ 'http://localhost:8080'; \}}\\[-1pt]
+\texttt{\ else if (env == 'qa') \{}\\[-1pt]
+\texttt{\ \ cfg.baseUrl =}\\[-1pt]
+\texttt{\ \ \ 'https://qa.api.empresa.com';}\\[-1pt]
+\texttt{\ \ cfg.ssl = true; \}}\\[-1pt]
+\texttt{\ return cfg;}\\[-1pt]
+\texttt{\}}
+\end{keybox}
+\column{0.48\textwidth}
+\begin{keybox}
+\footnotesize
+\textbf{Activar entorno en Maven:}\\[2pt]
+\texttt{mvn test -Dkarate.env=qa}\\[2pt]
+\textbf{Activar en KarateRunner.java:}\\[1pt]
+\texttt{@KarateOptions(}\\[-1pt]
+\texttt{\ tags = "@regression",}\\[-1pt]
+\texttt{\ features = "classpath:features"}\\[-1pt]
+\texttt{)}\\[-1pt]
+\texttt{public class KarateRunner}\\[-1pt]
+\texttt{\ extends AbstractTestNGRestTest \{\}}\\[2pt]
+\textbf{Leer entorno en el feature:}\\[1pt]
+\texttt{* def entorno = karate.env}\\[-1pt]
+\texttt{* print 'Ejecutando en:', entorno}\\[2pt]
+\textcolor{successgreen}{\faCheckCircle}\ El mismo feature funciona en dev y qa.
+\end{keybox}
+\end{columns}
+\end{frame}
+
+%% ===========================
+%% SECCIÓN 6.2
+%% ===========================
+\section{\texorpdfstring{\faCog}{} 6.2 Mock Server con Karate Netty}
+\subsection{\texorpdfstring{\faCog}{} 6.2.1 Simulaci\'on de Servicios Externos}
+
+\begin{frame}{\faCog\ Karate Mock Server: Concepto (I/II)}
+\vspace{-0.4em}
+\begin{infobox}
+\small\textbf{\faInfoCircle\ Karate Mock Server:} Karate incluye un servidor HTTP liviano (\texttt{karate-netty}) que permite simular APIs externas. Ideal para pruebas de componente o cuando el backend externo no est\'a disponible.
+\end{infobox}
+\begin{columns}
+\column{0.52\textwidth}
+\begin{keybox}
+\footnotesize
+\textbf{Dependencia Maven para Mock:}\\[1pt]
+\texttt{<dependency>}\\[-1pt]
+\texttt{\ <groupId>com.intuit.karate}\\[-1pt]
+\texttt{\ </groupId>}\\[-1pt]
+\texttt{\ <artifactId>}\\[-1pt]
+\texttt{\ \ karate-apache}\\[-1pt]
+\texttt{\ </artifactId>}\\[-1pt]
+\texttt{\ <version>1.4.1</version>}\\[-1pt]
+\texttt{\ <scope>test</scope>}\\[-1pt]
+\texttt{</dependency>}\\[2pt]
+\textcolor{warningorange}{\faWarning}\ El mock server est\'a incluido en\\el artefacto principal de Karate.
+\end{keybox}
+\column{0.48\textwidth}
+\begin{keybox}
+\footnotesize
+\textbf{Casos de uso del Mock Server:}\\[2pt]
+\textcolor{accentblue}{\faArrowRight}\ API de pago externa no disponible en QA\\[1pt]
+\textcolor{accentblue}{\faArrowRight}\ Simular respuestas de error 500/503\\[1pt]
+\textcolor{accentblue}{\faArrowRight}\ Probar timeouts y comportamientos l\'imite\\[1pt]
+\textcolor{accentblue}{\faArrowRight}\ Pruebas de componente sin dependencias\\[2pt]
+\textbf{Ventajas:}
+\begin{advantagebox}
+\small Aislamiento total del SUT. Determinismo en los tests. Sin costes de API externa.
+\end{advantagebox}
+\end{keybox}
+\end{columns}
+\end{frame}
+
+\subsection{\texorpdfstring{\faCog}{} 6.2.2 Implementar Mock Feature y Usarlo}
+
+\begin{frame}{\faCog\ Implementar Mock Feature y Usarlo (II/II)}
+\vspace{-0.4em}
+\begin{infobox}
+\small\textbf{\faInfoCircle\ Mock Feature:} Un feature especial con respuestas predefinidas por m\'etodo y path. Se inicia con \texttt{MockServer} en un \texttt{@BeforeClass} de JUnit/TestNG o directamente en el feature.
+\end{infobox}
+\begin{columns}
+\column{0.52\textwidth}
+\begin{keybox}
+\footnotesize
+\textbf{pagos-mock.feature:}\\[1pt]
+\texttt{Feature: Mock de API de Pagos}\\[2pt]
+\texttt{Background:}\\[-1pt]
+\texttt{\ * def nextId = 1}\\[2pt]
+\texttt{Scenario: pathMatches('/pagos')}\\[-1pt]
+\texttt{\ \ and methodIs('post')}\\[-1pt]
+\texttt{\ * def body = request}\\[-1pt]
+\texttt{\ * def response =}\\[-1pt]
+\texttt{\ \ \{ id: nextId++,}\\[-1pt]
+\texttt{\ \ \ monto: body.monto,}\\[-1pt]
+\texttt{\ \ \ estado: 'PENDIENTE' \}}\\[-1pt]
+\texttt{\ * def responseStatus = 201}\\[2pt]
+\texttt{Scenario: pathMatches('/pagos')}\\[-1pt]
+\texttt{\ \ and methodIs('get')}\\[-1pt]
+\texttt{\ * def response = [\{ id:1, estado:}\\[-1pt]
+\texttt{\ \ 'PENDIENTE' \}]}\\[-1pt]
+\texttt{\ * def responseStatus = 200}
+\end{keybox}
+\column{0.48\textwidth}
+\begin{keybox}
+\footnotesize
+\textbf{Arrancar mock desde feature de test:}\\[1pt]
+\texttt{Feature: Test de Pagos con Mock}\\[2pt]
+\texttt{Background:}\\[-1pt]
+\texttt{\ * def mock = karate.start(}\\[-1pt]
+\texttt{\ \ 'pagos-mock.feature', 8090)}\\[-1pt]
+\texttt{\ * def mockUrl =}\\[-1pt]
+\texttt{\ \ 'http://localhost:8090'}\\[2pt]
+\texttt{Scenario: Crear pago mock}\\[-1pt]
+\texttt{\ Given url mockUrl}\\[-1pt]
+\texttt{\ And path '/pagos'}\\[-1pt]
+\texttt{\ And request \{ monto: 100.00 \}}\\[-1pt]
+\texttt{\ When method POST}\\[-1pt]
+\texttt{\ Then status 201}\\[-1pt]
+\texttt{\ And match response.id == 1}\\[-1pt]
+\texttt{\ And match response.estado ==}\\[-1pt]
+\texttt{\ \ 'PENDIENTE'}\\[-1pt]
+\texttt{\ * karate.stop(mock)}
+\end{keybox}
+\end{columns}
+\end{frame}
+
+%% ===========================
+%% SECCIÓN 6.3
+%% ===========================
+\section{\texorpdfstring{\faCode}{} 6.3 JavaScript Avanzado en Karate}
+\subsection{\texorpdfstring{\faCode}{} 6.3.1 Funciones de Utilidad}
+
+\begin{frame}{\faCode\ Funciones JavaScript de Utilidad}
+\vspace{-0.4em}
+\begin{infobox}
+\small\textbf{\faInfoCircle\ JavaScript en Karate:} Karate ejecuta JavaScript directamente sin necesidad de compilar. Las funciones utilitarias se colocan en archivos \texttt{.js} en la carpeta \texttt{shared/utils/}.
+\end{infobox}
+\begin{columns}
+\column{0.5\textwidth}
+\begin{keybox}
+\footnotesize
+\textbf{shared/utils/dateUtils.js:}\\[1pt]
+\texttt{function today() \{}\\[-1pt]
+\texttt{\ var now = new java.util.Date();}\\[-1pt]
+\texttt{\ var fmt = new java.text}\\[-1pt]
+\texttt{\ \ .SimpleDateFormat(}\\[-1pt]
+\texttt{\ \ 'yyyy-MM-dd');}\\[-1pt]
+\texttt{\ return fmt.format(now);}\\[-1pt]
+\texttt{\}}\\[2pt]
+\texttt{function addDays(d, n) \{}\\[-1pt]
+\texttt{\ var cal = java.util}\\[-1pt]
+\texttt{\ \ .Calendar.getInstance();}\\[-1pt]
+\texttt{\ cal.setTime(new java.util}\\[-1pt]
+\texttt{\ \ .Date(d));}\\[-1pt]
+\texttt{\ cal.add(cal.DATE, n);}\\[-1pt]
+\texttt{\ return cal.getTime();}\\[-1pt]
+\texttt{\}}
+\end{keybox}
+\column{0.5\textwidth}
+\begin{keybox}
+\footnotesize
+\textbf{Usar utilidades en el feature:}\\[1pt]
+\texttt{* def dateUtils = read(}\\[-1pt]
+\texttt{\ 'classpath:shared/utils/}\\[-1pt]
+\texttt{\ dateUtils.js')}\\[2pt]
+\texttt{* def hoy = dateUtils.today()}\\[-1pt]
+\texttt{* def manana = dateUtils}\\[-1pt]
+\texttt{\ .addDays(hoy, 1)}\\[2pt]
+\texttt{And request \{}\\[-1pt]
+\texttt{\ "fechaInicio": hoy,}\\[-1pt]
+\texttt{\ "fechaFin": manana}\\[-1pt]
+\texttt{\}}\\[2pt]
+\textcolor{successgreen}{\faCheckCircle}\ Reutilizable en todos los features del proyecto sin duplicaci\'on.
+\end{keybox}
+\end{columns}
+\end{frame}
+
+%% ===========================
+%% SECCIÓN 6.4 LECCIONES
+%% ===========================
+%%  ===========================
+%% SECCIÓN 6.4
+%% ===========================
+\section{\texorpdfstring{\faStar}{} 6.4 Resumen de la Clase 6}
+
+\begin{frame}{\faStar\ Síntesis: Lo Esencial de la Clase 6}
+\begin{columns}
+\column{0.5\textwidth}
+\begin{advantagebox}
+\textbf{\faRocket\ Conceptos Aprendidos}
+\begin{itemize}[label=\textcolor{successgreen}{\faCheck}, leftmargin=*]
+\item Capas ISTQB 3-tier: features / shared / testdata y schemas
+\item Multi-entorno: \texttt{karate.env} selecciona URLs y credenciales por entorno
+\item Mock Server: \texttt{karate.start()} levanta servidor HTTP local para aislamiento
+\item JavaScript utils: funciones Java+JS reutilizables en \texttt{shared/utils/}
+\end{itemize}
+\end{advantagebox}
+\begin{warningbox}
+\textbf{\faExclamationTriangle\ Tareas para Casa}
+\begin{itemize}[label=\textcolor{warningorange}{\faBullseye}, leftmargin=*]
+\item Crear Mock Server para el endpoint de pagos con \texttt{pathMatches}
+\item Ejecutar features de pago en modo aislado sin backend real
+\end{itemize}
+\end{warningbox}
+\column{0.5\textwidth}
+\begin{infobox}
+\textbf{\faDownload\ Elementos Clave}
+\begin{itemize}[label=\textcolor{primaryteal}{\faArrowRight}, leftmargin=*]
+\item \texttt{-Dkarate.env=qa} activa el entorno en Maven
+\item \texttt{karate.start('mock.feature', puerto)} levanta mock
+\item \texttt{pathMatches()} + \texttt{methodIs()} definen respuestas del mock
+\item \texttt{java.util.Date} y \texttt{SimpleDateFormat} en JS utils
+\end{itemize}
+\end{infobox}
+\begin{keybox}
+\textbf{\faArrowRight\ Próxima Clase}
+\begin{itemize}[label=\textcolor{premiumgold!80!black}{\faStar}, leftmargin=*]
+\item \textbf{Clase 7}: Reporting: Karate HTML y Allure
+\item Ejecución paralela, KPIs y métricas de cobertura API
+\end{itemize}
+\end{keybox}
+\end{columns}
+\end{frame}
+
+\begin{frame}{\faGraduationCap\ Puntos Clave de la Clase 6}
+\begin{center}
+\begin{tikzpicture}[scale=1.1]
+\draw[fill=accentblue!20, rounded corners=4pt] (0,3.2) rectangle (5.8,5.5);
+\node[font=\scriptsize\bfseries, text=accentblue!80!black] at (2.9,5.25) {\faTag\ Conceptos Fundamentales};
+\node[font=\scriptsize, align=left, text width=5.3cm] at (2.9,4.25) {
+\textbullet\ Capas: features (presentación) / shared (lógica) / testdata (datos)\\
+\textbullet\ Multi-entorno: \texttt{karate.env} en \texttt{karate-config.js} por entorno\\
+\textbullet\ Mock Server: servidor HTTP local para pruebas de aislamiento\\
+\textbullet\ Secretos en variables de entorno; SSL sólo en QA/prod
+};
+\draw[fill=primaryteal!20, rounded corners=4pt] (6.1,3.2) rectangle (11.9,5.5);
+\node[font=\scriptsize\bfseries, text=primaryteal] at (9.0,5.25) {\faTag\ Sintaxis Capas y Mock};
+\node[font=\scriptsize, align=left, text width=5.3cm] at (9.0,4.25) {
+\textbullet\ \texttt{var mock = karate.start('mock.feature', 8090)}\\
+\textbullet\ \texttt{pathMatches('/api/pagos') \&\& methodIs('POST')}\\
+\textbullet\ \texttt{karate.stop(mock)} --- detener mock al final\\
+\textbullet\ \texttt{* def u = read('classpath:shared/utils/f.js')}
+};
+\draw[fill=premiumgold!25, rounded corners=4pt] (1.5,1.2) rectangle (10.4,2.9);
+\node[font=\scriptsize\bfseries] at (5.95,2.65) {\faLightbulbO\ Arquitectura limpia = tests mantenibles y entornos aislados};
+\node[font=\scriptsize, align=center] at (5.95,2.15) {Mock Server + capas ISTQB + multi-entorno = framework de nivel profesional};
+\node[font=\scriptsize] at (5.95,1.65) {\faArrowRight\ Clase 7: Reporting --- Karate HTML, ejecución paralela y Allure};
+\end{tikzpicture}
+\end{center}
+\vspace{0.2cm}
+\begin{center}
+\colorbox{primaryteal!15}{\textbf{\faRocket\ ¡Arquitectura dominada! Clase 7: reporting y métricas avanzadas}}
+\end{center}
+\end{frame}
+
+\begin{frame}{\faBookmark\ Lecciones Aprendidas}
+\begin{infobox}
+\textbf{\faStar\ En esta clase aprendimos:}
+\vspace{0.1cm}
+\begin{columns}
+\column{0.5\textwidth}
+\begin{itemize}[label=\textcolor{primaryteal}{\faCheckCircle}, leftmargin=*]
+\item \textbf{Capas ISTQB:} features / shared / testdata + schemas
+\item \textbf{Multi-entorno:} \texttt{karate.env} selecciona base URL y credenciales
+\item \textbf{Timeouts:} \texttt{connectTimeout} y \texttt{readTimeout} en \texttt{karate-config.js}
+\item \textbf{Activar entorno:} \texttt{-Dkarate.env=qa} en Maven
+\item \textbf{SSL por entorno:} \texttt{configure ssl = true} sólo en QA
+\end{itemize}
+\column{0.5\textwidth}
+\begin{itemize}[label=\textcolor{primaryteal}{\faCheckCircle}, leftmargin=*]
+\item \textbf{Mock Server:} \texttt{karate.start('mock.feature', puerto)} local
+\item \textbf{Mock Feature:} \texttt{pathMatches} + \texttt{methodIs} + respuesta JSON
+\item \textbf{Detener mock:} \texttt{karate.stop(mock)} para liberar el puerto
+\item \textbf{Java en JS:} \texttt{java.util.Date}, \texttt{SimpleDateFormat} en utils
+\item \textbf{Aislamiento:} probar sin depender del backend real
+\end{itemize}
+\end{columns}
+\end{infobox}
+\end{frame}
+
+\begin{frame}[plain]
+\begin{tikzpicture}[remember picture,overlay]
+\fill[deepgray!95!black] (current page.south west) rectangle (current page.north east);
+\fill[premiumgold] (current page.north west) rectangle ([yshift=-0.45cm]current page.north east);
+\fill[primaryteal!80] (current page.south west) rectangle ([yshift=0.45cm]current page.south east);
+\draw[white!25, line width=1pt, rounded corners=8pt]
+([xshift=1.5cm, yshift=1.2cm]current page.south west)
+rectangle ([xshift=-1.5cm, yshift=-1.2cm]current page.north east);
+\node[text=premiumgold, font=\fontsize{40}{40}\selectfont]
+at ([yshift=1.5cm]current page.center) {\faGlobe};
+\draw[premiumgold, line width=1.5pt]
+([xshift=-3.5cm, yshift=0.55cm]current page.center) -- ([xshift=3.5cm, yshift=0.55cm]current page.center);
+\node[text=white, font=\Large\bfseries, anchor=center]
+at ([yshift=0.0cm]current page.center) {!`Hasta la Pr\'oxima Clase!};
+\node[text=white, font=\normalsize\bfseries, anchor=center]
+at ([yshift=-0.65cm]current page.center) {Clase 6 --- Capas del Framework y Mock Server};
+\node[text=white!60, font=\small, anchor=center]
+at ([yshift=-1.3cm]current page.center) {Automatizaci\'on API con Karate y Java};
+\node[text=premiumgold!80, font=\footnotesize, anchor=center]
+at ([yshift=-1.9cm]current page.center) {Ingeniero de Automatizaci\'on --- Carlos Gamarra};
+\draw[premiumgold, line width=1.5pt]
+([xshift=-3.5cm, yshift=-2.35cm]current page.center) -- ([xshift=3.5cm, yshift=-2.35cm]current page.center);
+\node[text=primaryteal!60, font=\scriptsize, anchor=center]
+at ([yshift=-2.75cm]current page.center) {\faStar\ !`Nos vemos en la Clase 7! \faStar};
+\end{tikzpicture}
+\end{frame}
+
+\end{document}

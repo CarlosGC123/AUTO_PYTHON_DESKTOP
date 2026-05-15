@@ -1,0 +1,490 @@
+\documentclass[aspectratio=169]{beamer}
+\usetheme{Madrid}
+\usecolortheme{default}
+
+\definecolor{primarypurple}{RGB}{103,58,183}
+\definecolor{accentblue}{RGB}{21,101,192}
+\definecolor{warningorange}{RGB}{255,153,51}
+\definecolor{premiumgold}{RGB}{255,193,7}
+\definecolor{deepgray}{RGB}{52,58,64}
+\definecolor{lightgray}{RGB}{248,249,250}
+\definecolor{successgreen}{RGB}{40,167,69}
+\definecolor{dangerred}{RGB}{220,53,69}
+\definecolor{purplelight}{RGB}{149,117,205}
+\definecolor{cyancolor}{RGB}{0,172,193}
+
+\setbeamercolor{structure}{fg=primarypurple}
+\setbeamercolor{frametitle}{bg=primarypurple,fg=white}
+\setbeamercolor{title}{fg=primarypurple}
+\setbeamercolor{author}{fg=deepgray}
+\setbeamercolor{institute}{fg=deepgray}
+\setbeamercolor{date}{fg=deepgray}
+\setbeamercolor{item}{fg=primarypurple}
+\setbeamercolor{enumerate item}{fg=primarypurple}
+
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric,arrows,positioning,shadows,decorations.pathmorphing,backgrounds,calc}
+\usepackage{fontawesome}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{multicol}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\usepackage{colortbl}
+\usepackage{eso-pic}
+\graphicspath{{../assets/images/}}
+
+\newtcolorbox{advantagebox}{colback=successgreen!10,colframe=successgreen,boxrule=1pt,arc=3pt,left=5pt,right=5pt,top=5pt,bottom=5pt}
+\newtcolorbox{disadvantagebox}{colback=dangerred!10,colframe=dangerred,boxrule=1pt,arc=3pt,left=5pt,right=5pt,top=5pt,bottom=5pt}
+\newtcolorbox{infobox}{colback=primarypurple!10,colframe=primarypurple,boxrule=1pt,arc=3pt,left=5pt,right=5pt,top=5pt,bottom=5pt}
+\newtcolorbox{warningbox}{colback=warningorange!10,colframe=warningorange,boxrule=1pt,arc=3pt,left=5pt,right=5pt,top=5pt,bottom=5pt}
+\newtcolorbox{keybox}{colback=premiumgold!15,colframe=premiumgold!80!black,boxrule=1pt,arc=3pt,left=5pt,right=5pt,top=5pt,bottom=5pt}
+
+\title[Auto Mobile Java]{CLASE 2 --- Configuraci\'on del Entorno Mobile}
+\subtitle{\faMobile\ Curso de Automatizaci\'on Mobile con Appium y Java}
+\author[Carlos Gamarra]{Ingeniero de Automatizaci\'on\\{\large \textbf{Carlos Gamarra}}\inst{1}}
+
+\begin{document}
+\shorthandoff{"}
+\date{\faCalendar\ 8 de Agosto del 2026}
+
+\begin{frame}[plain]
+\begin{tikzpicture}[remember picture,overlay]
+\fill[white] (current page.south west) rectangle (current page.north east);
+\fill[primarypurple!92!black]
+(current page.north west) -- ([xshift=10cm]current page.north west) --
+([xshift=5.5cm]current page.south west) -- (current page.south west) -- cycle;
+\fill[premiumgold]
+([xshift=10cm]current page.north west) -- ([xshift=10.5cm]current page.north west) --
+([xshift=6.0cm]current page.south west) -- ([xshift=5.5cm]current page.south west) -- cycle;
+\fill[accentblue!75]
+([xshift=10.5cm]current page.north west) -- ([xshift=11.0cm]current page.north west) --
+([xshift=6.5cm]current page.south west) -- ([xshift=6.0cm]current page.south west) -- cycle;
+\fill[deepgray!12] (current page.south west) rectangle ([yshift=1.0cm]current page.south east);
+\node[text=premiumgold, font=\scriptsize\bfseries\sffamily, anchor=west]
+at ([xshift=0.55cm, yshift=1.8cm]current page.west) {C\ L\ A\ S\ E};
+\node[text=white, font=\fontsize{90}{90}\selectfont\bfseries, anchor=west]
+at ([xshift=0.4cm, yshift=0.0cm]current page.west) {2};
+\draw[premiumgold!70, line width=1.5pt]
+([xshift=0.55cm, yshift=-1.5cm]current page.west) -- ([xshift=4.8cm, yshift=-1.5cm]current page.west);
+\node[text=white!55, font=\tiny\sffamily, anchor=west]
+at ([xshift=0.55cm, yshift=-1.9cm]current page.west) {\faMobile\ AUTOMATIZACI\'ON MOBILE CON APPIUM Y JAVA};
+\node[text=deepgray!50, font=\tiny\bfseries\sffamily, anchor=west]
+at ([xshift=11.8cm, yshift=2.5cm]current page.west) {CURSO DE AUTOMATIZACI\'ON MOBILE --- APPIUM JAVA};
+\node[text=primarypurple!90!black, font=\large\bfseries, anchor=west, text width=7.5cm]
+at ([xshift=11.6cm, yshift=1.4cm]current page.west)
+{Configuraci\'on del Entorno\\ Android SDK, ADB\\ Appium Inspector};
+\draw[accentblue, line width=2pt]
+([xshift=11.6cm, yshift=0.3cm]current page.west) -- ([xshift=16.0cm, yshift=0.3cm]current page.west);
+\node[text=deepgray, font=\small, anchor=west]
+at ([xshift=11.6cm, yshift=-0.35cm]current page.west) {\faUser\ Carlos Gamarra};
+\node[text=deepgray!70, font=\scriptsize, anchor=west]
+at ([xshift=11.6cm, yshift=-0.95cm]current page.west) {Ingeniero de Automatizaci\'on};
+\node[text=deepgray!60, font=\scriptsize, anchor=west]
+at ([xshift=11.6cm, yshift=-1.5cm]current page.west) {\faCalendar\ 8 de Agosto del 2026};
+\end{tikzpicture}
+\end{frame}
+
+\begin{frame}{Contenido}
+\tableofcontents
+\end{frame}
+
+\AtBeginSection[]{
+\begin{frame}{Contenido}
+\tableofcontents[currentsection, sectionstyle=show/shaded, subsectionstyle=show/show/shaded]
+\end{frame}
+}
+\AtBeginSubsection[]{
+\begin{frame}{Contenido}
+\footnotesize\tableofcontents[currentsection, sectionstyle=show/shaded, subsectionstyle=show/shaded/hide]
+\end{frame}
+}
+
+%% ===========================
+%% SECCIÓN 2.1
+%% ===========================
+\section{\texorpdfstring{\faAndroid}{} 2.1 Android SDK y ADB}
+\subsection{\texorpdfstring{\faAndroid}{} 2.1.1 Herramientas del SDK}
+
+\begin{frame}{\faAndroid\ Android SDK: Herramientas Esenciales (I/II)}
+\vspace{-0.4em}
+\begin{infobox}
+\small\textbf{\faInfoCircle\ Android SDK:} Conjunto de herramientas de desarrollo de Google. Para automatizaci\'on mobile se necesitan los componentes: \texttt{platform-tools} (ADB), \texttt{cmdline-tools} y las system images del emulador.
+\end{infobox}
+\begin{columns}
+\column{0.5\textwidth}
+\begin{keybox}
+\footnotesize
+\textbf{Componentes SDK necesarios:}\\[2pt]
+\textcolor{accentblue}{\faArrowRight}\ \texttt{platform-tools} (contiene ADB)\\[1pt]
+\textcolor{accentblue}{\faArrowRight}\ \texttt{cmdline-tools} (avdmanager, sdkmanager)\\[1pt]
+\textcolor{accentblue}{\faArrowRight}\ \texttt{emulator} (motor del AVD)\\[1pt]
+\textcolor{accentblue}{\faArrowRight}\ System image: \texttt{android-34;google\_apis;x86\_64}\\[2pt]
+\textbf{Comandos ADB \'utiles:}\\[1pt]
+\texttt{adb devices}\ \ \ \ \textcolor{deepgray!60}{\# listar}\\[1pt]
+\texttt{adb install app.apk}\ \ \textcolor{deepgray!60}{\# instalar}\\[1pt]
+\texttt{adb shell pm list packages}\\[1pt]
+\texttt{adb logcat -s Appium:V}\\[1pt]
+\texttt{adb shell dumpsys activity}\\[-1pt]
+\texttt{\ top | grep Activity}
+\end{keybox}
+\column{0.5\textwidth}
+\begin{keybox}
+\footnotesize
+\textbf{Variables de entorno Windows:}\\[2pt]
+\texttt{ANDROID\_HOME=}\\[-1pt]
+\texttt{\ C:\textbackslash Users\textbackslash user\textbackslash AppData\textbackslash}\\[-1pt]
+\texttt{\ Local\textbackslash Android\textbackslash Sdk}\\[2pt]
+\texttt{PATH += \%ANDROID\_HOME\%}\\[-1pt]
+\texttt{\ \textbackslash platform-tools}\\[-1pt]
+\texttt{PATH += \%ANDROID\_HOME\%}\\[-1pt]
+\texttt{\ \textbackslash cmdline-tools\textbackslash latest\textbackslash bin}\\[2pt]
+\textbf{Verificar configuraci\'on:}\\[1pt]
+\texttt{adb version}\\[-1pt]
+\texttt{\ Android Debug Bridge v1.0.41}\\[1pt]
+\texttt{sdkmanager --list | findstr}\\[-1pt]
+\texttt{\ "Installed packages"}
+\end{keybox}
+\end{columns}
+\end{frame}
+
+\subsection{\texorpdfstring{\faAndroid}{} 2.1.2 ADB: Depuraci\'on y Dispositivos}
+
+\begin{frame}{\faAndroid\ ADB: Depuraci\'on y Dispositivos (II/II)}
+\vspace{-0.4em}
+\begin{infobox}
+\small\textbf{\faInfoCircle\ Dispositivo Real vs Emulador:} Para pruebas con dispositivo real se habilita \textbf{Depuraci\'on USB} en Opciones de Desarrollador. Para emulador se usa \texttt{emulator -avd} con las mismas capabilities.
+\end{infobox}
+\begin{columns}
+\column{0.5\textwidth}
+\begin{keybox}
+\footnotesize
+\textbf{Habilitar Depuraci\'on USB (Android):}\\[2pt]
+1. Configuraci\'on \textrightarrow\ Acerca del tel\'efono\\[1pt]
+2. Tocar \textbf{7 veces} N\'umero de compilaci\'on\\[1pt]
+3. Configuraci\'on \textrightarrow\ Opciones de desarrollador\\[1pt]
+4. Activar \textbf{Depuraci\'on USB}\\[1pt]
+5. Conectar por USB y aceptar el dialo\\[2pt]
+\textbf{Verificar:}\\[1pt]
+\texttt{adb devices}\\[-1pt]
+\texttt{\ List of devices attached}\\[-1pt]
+\texttt{\ emulator-5554\ device\ \ \faMobile}\\[-1pt]
+\texttt{\ R3CNT0P7HJQ\ \ \ device\ \ \faAndroid}
+\end{keybox}
+\column{0.5\textwidth}
+\begin{keybox}
+\footnotesize
+\textbf{Iniciar emulador desde consola:}\\[2pt]
+\texttt{\# Listar AVDs disponibles}\\[-1pt]
+\texttt{emulator -list-avds}\\[1pt]
+\texttt{\# Iniciar en background}\\[-1pt]
+\texttt{emulator -avd Pixel7 -no-window}\\[-1pt]
+\texttt{\ -no-audio \&}\\[1pt]
+\texttt{\# Esperar arranque completo}\\[-1pt]
+\texttt{adb wait-for-device shell}\\[-1pt]
+\texttt{\ 'while [[ -z \$(getprop}\\[-1pt]
+\texttt{\ sys.boot\_completed) ]];}\\[-1pt]
+\texttt{\ do sleep 1; done'}\\[2pt]
+\textcolor{warningorange}{\faWarning}\ En CI/CD usar la imagen Docker de Appium con emulador preinstalado.
+\end{keybox}
+\end{columns}
+\end{frame}
+
+%% ===========================
+%% SECCIÓN 2.2
+%% ===========================
+\section{\texorpdfstring{\faSearch}{} 2.2 Appium Inspector}
+\subsection{\texorpdfstring{\faSearch}{} 2.2.1 Inspecci\'on de Elementos}
+
+\begin{frame}{\faSearch\ Appium Inspector: Locators M\'oviles (I/II)}
+\vspace{-0.4em}
+\begin{infobox}
+\small\textbf{\faInfoCircle\ Appium Inspector:} Herramienta GUI que conecta con un servidor Appium y muestra la jerarqu\'ia de vistas de la app. Permite obtener locators, simular acciones y generar c\'odigo.
+\end{infobox}
+\begin{columns}
+\column{0.5\textwidth}
+\begin{keybox}
+\footnotesize
+\textbf{Configuraci\'on en Appium Inspector:}\\[2pt]
+\textbf{Remote Host:} \texttt{127.0.0.1}\\[1pt]
+\textbf{Remote Port:} \texttt{4723}\\[1pt]
+\textbf{Remote Path:} \texttt{/}\\[2pt]
+\textbf{Capabilities JSON:}\\[1pt]
+\texttt{\{}\\[-1pt]
+\texttt{\ "platformName": "Android",}\\[-1pt]
+\texttt{\ "appium:automationName":}\\[-1pt]
+\texttt{\ \ "UiAutomator2",}\\[-1pt]
+\texttt{\ "appium:deviceName":}\\[-1pt]
+\texttt{\ \ "emulator-5554",}\\[-1pt]
+\texttt{\ "appium:appPackage":}\\[-1pt]
+\texttt{\ \ "com.empresa.app",}\\[-1pt]
+\texttt{\ "appium:appActivity":}\\[-1pt]
+\texttt{\ \ ".MainActivity"}\\[-1pt]
+\texttt{\}}
+\end{keybox}
+\column{0.5\textwidth}
+\begin{keybox}
+\footnotesize
+\textbf{Estrategias de locator m\'oviles:}\\[2pt]
+\textbf{1. resource-id} (mejor opci\'on):\\[1pt]
+\texttt{\ com.empresa.app:id/btnLogin}\\[1pt]
+\textbf{2. accessibility id:}\\[1pt]
+\texttt{\ "Iniciar Sesi\'on"}\\[1pt]
+\textbf{3. xpath} (\'ultima opci\'on):\\[1pt]
+\texttt{\ //android.widget.Button}\\[-1pt]
+\texttt{\ [@text='LOGIN']}\\[2pt]
+\textbf{4. UiAutomator2 selector:}\\[1pt]
+\texttt{new UiSelector()}\\[-1pt]
+\texttt{.text("LOGIN")}\\[-1pt]
+\texttt{.className(}\\[-1pt]
+\texttt{\ "android.widget.Button")}\\[2pt]
+\textcolor{successgreen}{\faCheckCircle}\ Prioridad: \texttt{id} $>$ \texttt{accessibility} $>$ \texttt{UiSelector} $>$ \texttt{xpath}
+\end{keybox}
+\end{columns}
+\end{frame}
+
+\subsection{\texorpdfstring{\faSearch}{} 2.2.2 AppiumConfig con Screenplay}
+
+\begin{frame}{\faSearch\ AppiumConfig con Screenplay (II/II)}
+\vspace{-0.4em}
+\begin{infobox}
+\small\textbf{\faInfoCircle\ AppiumConfig:} Clase que inicializa el driver y lo expone como \textbf{Ability} para los actores Screenplay. Se instancia en el \texttt{@Before} del hook de Cucumber.
+\end{infobox}
+\begin{columns}
+\column{0.52\textwidth}
+\begin{keybox}
+\footnotesize
+\textbf{AppiumConfig.java:}\\[1pt]
+\texttt{public class AppiumConfig \{}\\[-1pt]
+\texttt{\ private static AppiumDriver driver;}\\[1pt]
+\texttt{\ public static AppiumDriver init() \{}\\[-1pt]
+\texttt{\ \ UiAutomator2Options opts =}\\[-1pt]
+\texttt{\ \ \ new UiAutomator2Options();}\\[-1pt]
+\texttt{\ \ opts.setDeviceName(}\\[-1pt]
+\texttt{\ \ \ System.getProperty(}\\[-1pt]
+\texttt{\ \ \ \ "device","emulator-5554"));}\\[-1pt]
+\texttt{\ \ opts.setApp(getApkPath());}\\[-1pt]
+\texttt{\ \ opts.setNoReset(true);}\\[-1pt]
+\texttt{\ \ try \{}\\[-1pt]
+\texttt{\ \ \ driver = new AndroidDriver(}\\[-1pt]
+\texttt{\ \ \ \ new URL(}\\[-1pt]
+\texttt{\ \ \ \ "http://127.0.0.1:4723"),}\\[-1pt]
+\texttt{\ \ \ \ opts);}\\[-1pt]
+\texttt{\ \ \} catch (Exception e) \{}\\[-1pt]
+\texttt{\ \ \ throw new RuntimeException(e);}\\[-1pt]
+\texttt{\ \ \} return driver; \} \}}
+\end{keybox}
+\column{0.48\textwidth}
+\begin{keybox}
+\footnotesize
+\textbf{HooksMobile.java (Cucumber):}\\[1pt]
+\texttt{@Before}\\[-1pt]
+\texttt{public void setUp(Scenario s) \{}\\[-1pt]
+\texttt{\ AppiumDriver driver =}\\[-1pt]
+\texttt{\ \ AppiumConfig.init();}\\[-1pt]
+\texttt{\ actor = Actor.named("Usuario");}\\[-1pt]
+\texttt{\ actor.can(}\\[-1pt]
+\texttt{\ \ BrowseMobileApp.with(driver));}\\[-1pt]
+\texttt{\}}\\[2pt]
+\texttt{@After}\\[-1pt]
+\texttt{public void tearDown() \{}\\[-1pt]
+\texttt{\ if (driver != null)}\\[-1pt]
+\texttt{\ \ driver.quit();}\\[-1pt]
+\texttt{\}}\\[2pt]
+\textcolor{successgreen}{\faCheckCircle}\ El actor recibe la \textbf{Ability} \texttt{BrowseMobileApp} que encapsula el driver.
+\end{keybox}
+\end{columns}
+\end{frame}
+
+%% ===========================
+%% SECCIÓN 2.3
+%% ===========================
+\section{\texorpdfstring{\faCode}{} 2.3 Dependencias Maven del Proyecto}
+\subsection{\texorpdfstring{\faCode}{} 2.3.1 pom.xml para Appium + Serenity}
+
+\begin{frame}{\faCode\ pom.xml: Dependencias Mobile}
+\vspace{-0.4em}
+\begin{infobox}
+\small\textbf{\faInfoCircle\ Stack Java:} Appium Java Client 9.x + Serenity BDD + Cucumber + TestNG. Serenity provee el patr\'on Screenplay listo para usar con Appium.
+\end{infobox}
+\begin{columns}
+\column{0.52\textwidth}
+\begin{keybox}
+\footnotesize
+\textbf{pom.xml dependencias clave:}\\[1pt]
+\texttt{<dependency>}\\[-1pt]
+\texttt{\ <groupId>io.appium</groupId>}\\[-1pt]
+\texttt{\ <artifactId>java-client}\\[-1pt]
+\texttt{\ </artifactId>}\\[-1pt]
+\texttt{\ <version>9.3.0</version>}\\[-1pt]
+\texttt{</dependency>}\\[1pt]
+\texttt{<dependency>}\\[-1pt]
+\texttt{\ <groupId>net.serenity-bdd}\\[-1pt]
+\texttt{\ </groupId>}\\[-1pt]
+\texttt{\ <artifactId>serenity-core}\\[-1pt]
+\texttt{\ </artifactId>}\\[-1pt]
+\texttt{\ <version>4.1.20</version>}\\[-1pt]
+\texttt{</dependency>}\\[1pt]
+\texttt{<dependency>}\\[-1pt]
+\texttt{\ <groupId>net.serenity-bdd}\\[-1pt]
+\texttt{\ </groupId>}\\[-1pt]
+\texttt{\ <artifactId>serenity-cucumber}\\[-1pt]
+\texttt{\ </artifactId>}\\[-1pt]
+\texttt{</dependency>}
+\end{keybox}
+\column{0.48\textwidth}
+\begin{keybox}
+\footnotesize
+\textbf{Ability de Serenity para Appium:}\\[1pt]
+\texttt{<dependency>}\\[-1pt]
+\texttt{\ <groupId>net.serenity-bdd}\\[-1pt]
+\texttt{\ </groupId>}\\[-1pt]
+\texttt{\ <artifactId>}\\[-1pt]
+\texttt{\ \ serenity-appium</artifactId>}\\[-1pt]
+\texttt{\ <version>4.1.20</version>}\\[-1pt]
+\texttt{</dependency>}\\[2pt]
+\textbf{Versi\'on Java:}\\[1pt]
+\texttt{<maven.compiler.source>}\\[-1pt]
+\texttt{\ 17}\\[-1pt]
+\texttt{</maven.compiler.source>}\\[2pt]
+\textcolor{warningorange}{\faWarning}\ Appium Java Client 9.x requiere\\Java 17 como m\'inimo. No usar\\versiones anteriores del client.
+\end{keybox}
+\end{columns}
+\end{frame}
+
+%% ===========================
+%% SECCIÓN 2.4 LECCIONES
+%% ===========================
+%%  ===========================
+%% SECCIÓN 2.4
+%% ===========================
+\section{\texorpdfstring{\faStar}{} 2.4 Resumen de la Clase 2}
+
+\begin{frame}{\faStar\ S\'intesis: Lo Esencial de la Clase 2}
+\begin{columns}
+\column{0.5\textwidth}
+\begin{advantagebox}
+\textbf{\faRocket\ Conceptos Aprendidos}
+\begin{itemize}[label=\textcolor{successgreen}{\faCheck}, leftmargin=*]
+\item Android SDK: estructura de herramientas y variables de entorno esenciales
+\item ADB: comandos para listar, depurar y esperar dispositivos/emuladores
+\item Appium Inspector: obtener locators reales de la app en el emulador
+\item \texttt{AppiumConfig}: clase Java que crea el \texttt{AndroidDriver} para Screenplay
+\end{itemize}
+\end{advantagebox}
+\begin{warningbox}
+\textbf{\faExclamationTriangle\ Tareas para Casa}
+\begin{itemize}[label=\textcolor{warningorange}{\faBullseye}, leftmargin=*]
+\item Configurar Maven con Serenity-Appium y conectar al emulador
+\item Obtener el primer locator de la app con Appium Inspector
+\end{itemize}
+\end{warningbox}
+\column{0.5\textwidth}
+\begin{infobox}
+\textbf{\faDownload\ Elementos Clave}
+\begin{itemize}[label=\textcolor{primarypurple}{\faArrowRight}, leftmargin=*]
+\item \texttt{ANDROID\_HOME}, \texttt{adb devices}, \texttt{avdmanager}
+\item Appium Inspector: capabilities JSON + puerto 4723
+\item \texttt{AppiumConfig} clase Java central; \texttt{-Ddevice} como system property
+\item \texttt{BrowseMobileApp.with(driver)} encapsula el driver para el Actor
+\end{itemize}
+\end{infobox}
+\begin{keybox}
+\textbf{\faArrowRight\ Pr\'oxima Clase}
+\begin{itemize}[label=\textcolor{premiumgold!80!black}{\faStar}, leftmargin=*]
+\item \textbf{Clase 3}: Patr\'on Screenplay en Mobile
+\item Actor, Ability, Target, Task, Question y Screen Objects
+\end{itemize}
+\end{keybox}
+\end{columns}
+\end{frame}
+
+\begin{frame}{\faGraduationCap\ Puntos Clave de la Clase 2}
+\begin{center}
+\begin{tikzpicture}[scale=1.1]
+\draw[fill=accentblue!20, rounded corners=4pt] (0,3.2) rectangle (5.8,5.5);
+\node[font=\scriptsize\bfseries, text=accentblue!80!black] at (2.9,5.25) {\faTag\ Conceptos Fundamentales};
+\node[font=\scriptsize, align=left, text width=5.3cm] at (2.9,4.25) {
+\textbullet\ ANDROID\_HOME obligatorio; PATH incluye \texttt{platform-tools}\\
+\textbullet\ \texttt{adb devices} lista emuladores (\texttt{emulator-5554}) y reales (serial)\\
+\textbullet\ Inspector: capabilities JSON \textrightarrow\ conectar \textrightarrow\ explorar jerarqu\'ia\\
+\textbullet\ Prioridad: resource-id $>$ accessibility id $>$ UiSelector $>$ xpath
+};
+\draw[fill=primarypurple!20, rounded corners=4pt] (6.1,3.2) rectangle (11.9,5.5);
+\node[font=\scriptsize\bfseries, text=primarypurple] at (9.0,5.25) {\faTag\ Locators y AppiumConfig};
+\node[font=\scriptsize, align=left, text width=5.3cm] at (9.0,4.25) {
+\textbullet\ \texttt{By.id("com.app:id/btnLogin")} --- resource-id\\
+\textbullet\ \texttt{AppiumBy.accessibilityId("Login")} --- a11y\\
+\textbullet\ \texttt{AppiumConfig} crea \texttt{AndroidDriver} con capabilities\\
+\textbullet\ \texttt{BrowseMobileApp.with(driver)} para Screenplay
+};
+\draw[fill=premiumgold!25, rounded corners=4pt] (1.5,1.2) rectangle (10.4,2.9);
+\node[font=\scriptsize\bfseries] at (5.95,2.65) {\faLightbulbO\ Entorno correcto = base s\'olida para el framework Screenplay Mobile};
+\node[font=\scriptsize, align=center] at (5.95,2.15) {\texttt{adb wait-for-device} + locators est\'aticos = primer test mobile estable};
+\node[font=\scriptsize] at (5.95,1.65) {\faArrowRight\ Clase 3: Screenplay --- Actor, Target, Task, Question y Screen Objects};
+\end{tikzpicture}
+\end{center}
+\vspace{0.2cm}
+\begin{center}
+\colorbox{primarypurple!15}{\textbf{\faRocket\ \textexclamdown Entorno configurado! Clase 3: Screenplay Pattern en Mobile}}
+\end{center}
+\end{frame}
+
+\begin{frame}{\faBookmark\ Lecciones Aprendidas}
+\begin{infobox}
+\textbf{\faStar\ En esta clase aprendimos:}
+\vspace{0.1cm}
+\begin{columns}
+\column{0.5\textwidth}
+\begin{itemize}[label=\textcolor{primarypurple}{\faCheckCircle}, leftmargin=*]
+\item \textbf{ANDROID\_HOME:} obligatorio; apunta a la carpeta ra\'iz del SDK
+\item \textbf{ADB devices:} lista emuladores (\texttt{emulator-5554}) y reales
+\item \textbf{Depuraci\'on USB:} 7 toques activa Opciones de Desarrollador
+\item \textbf{Emulador CI/CD:} imagen Docker de Appium con emulador preinstalado
+\item \textbf{adb wait-for-device:} espera que el emulador arranque completamente
+\end{itemize}
+\column{0.5\textwidth}
+\begin{itemize}[label=\textcolor{primarypurple}{\faCheckCircle}, leftmargin=*]
+\item \textbf{Inspector:} capabilities JSON + conectar + explorar jerarqu\'ia
+\item \textbf{Prioridad locators:} resource-id $>$ a11y $>$ UiSelector $>$ xpath
+\item \textbf{resource-id:} incluye el package (\texttt{com.app:id/btn})
+\item \textbf{AppiumConfig:} clase central que crea \texttt{AndroidDriver}
+\item \textbf{pom.xml:} Appium Java Client 9.x + serenity-appium; Java 17
+\end{itemize}
+\end{columns}
+\end{infobox}
+\end{frame}
+
+\begin{frame}[plain]
+\begin{tikzpicture}[remember picture,overlay]
+\fill[deepgray!95!black] (current page.south west) rectangle (current page.north east);
+\fill[premiumgold] (current page.north west) rectangle ([yshift=-0.45cm]current page.north east);
+\fill[primarypurple!80] (current page.south west) rectangle ([yshift=0.45cm]current page.south east);
+\draw[white!25, line width=1pt, rounded corners=8pt]
+([xshift=1.5cm, yshift=1.2cm]current page.south west)
+rectangle ([xshift=-1.5cm, yshift=-1.2cm]current page.north east);
+\node[text=premiumgold, font=\fontsize{40}{40}\selectfont]
+at ([yshift=1.5cm]current page.center) {\faMobile};
+\draw[premiumgold, line width=1.5pt]
+([xshift=-3.5cm, yshift=0.55cm]current page.center) -- ([xshift=3.5cm, yshift=0.55cm]current page.center);
+\node[text=white, font=\Large\bfseries, anchor=center]
+at ([yshift=0.0cm]current page.center) {!`Hasta la Pr\'oxima Clase!};
+\node[text=white, font=\normalsize\bfseries, anchor=center]
+at ([yshift=-0.65cm]current page.center) {Clase 2 --- Configuraci\'on del Entorno Mobile};
+\node[text=white!60, font=\small, anchor=center]
+at ([yshift=-1.3cm]current page.center) {Automatizaci\'on Mobile con Appium y Java};
+\node[text=premiumgold!80, font=\footnotesize, anchor=center]
+at ([yshift=-1.9cm]current page.center) {Ingeniero de Automatizaci\'on --- Carlos Gamarra};
+\draw[premiumgold, line width=1.5pt]
+([xshift=-3.5cm, yshift=-2.35cm]current page.center) -- ([xshift=3.5cm, yshift=-2.35cm]current page.center);
+\node[text=primarypurple!60, font=\scriptsize, anchor=center]
+at ([yshift=-2.75cm]current page.center) {\faStar\ !`Nos vemos en la Clase 3! \faStar};
+\end{tikzpicture}
+\end{frame}
+
+\end{document}

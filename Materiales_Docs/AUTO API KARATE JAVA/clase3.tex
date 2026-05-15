@@ -1,0 +1,500 @@
+\documentclass[aspectratio=169]{beamer}
+\usetheme{Madrid}
+\usecolortheme{default}
+
+\definecolor{primaryteal}{RGB}{0,150,136}
+\definecolor{accentblue}{RGB}{21,101,192}
+\definecolor{warningorange}{RGB}{255,153,51}
+\definecolor{premiumgold}{RGB}{255,193,7}
+\definecolor{deepgray}{RGB}{52,58,64}
+\definecolor{lightgray}{RGB}{248,249,250}
+\definecolor{successgreen}{RGB}{40,167,69}
+\definecolor{dangerred}{RGB}{220,53,69}
+\definecolor{purplecolor}{RGB}{153,51,255}
+\definecolor{cyancolor}{RGB}{0,172,193}
+
+\setbeamercolor{structure}{fg=primaryteal}
+\setbeamercolor{frametitle}{bg=primaryteal,fg=white}
+\setbeamercolor{title}{fg=primaryteal}
+\setbeamercolor{author}{fg=deepgray}
+\setbeamercolor{institute}{fg=deepgray}
+\setbeamercolor{date}{fg=deepgray}
+\setbeamercolor{item}{fg=primaryteal}
+\setbeamercolor{enumerate item}{fg=primaryteal}
+
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric,arrows,positioning,shadows,decorations.pathmorphing,backgrounds,calc}
+\usepackage{fontawesome}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{multicol}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\usepackage{colortbl}
+\usepackage{eso-pic}
+\graphicspath{{../assets/images/}}
+
+\newtcolorbox{advantagebox}{colback=successgreen!10,colframe=successgreen,boxrule=1pt,arc=3pt,left=5pt,right=5pt,top=5pt,bottom=5pt}
+\newtcolorbox{disadvantagebox}{colback=dangerred!10,colframe=dangerred,boxrule=1pt,arc=3pt,left=5pt,right=5pt,top=5pt,bottom=5pt}
+\newtcolorbox{infobox}{colback=primaryteal!10,colframe=primaryteal,boxrule=1pt,arc=3pt,left=5pt,right=5pt,top=5pt,bottom=5pt}
+\newtcolorbox{warningbox}{colback=warningorange!10,colframe=warningorange,boxrule=1pt,arc=3pt,left=5pt,right=5pt,top=5pt,bottom=5pt}
+\newtcolorbox{keybox}{colback=premiumgold!15,colframe=premiumgold!80!black,boxrule=1pt,arc=3pt,left=5pt,right=5pt,top=5pt,bottom=5pt}
+
+\title[Auto API Karate Java]{CLASE 3 --- Validaciones Avanzadas y Reutilizaci\'on}
+\subtitle{\faGlobe\ Curso de Automatizaci\'on API con Karate y Java}
+\author[Carlos Gamarra]{Ingeniero de Automatizaci\'on\\{\large \textbf{Carlos Gamarra}}\inst{1}}
+
+\begin{document}
+\shorthandoff{"}
+\date{\faCalendar\ 20 de Junio del 2026}
+
+\begin{frame}[plain]
+\begin{tikzpicture}[remember picture,overlay]
+\fill[white] (current page.south west) rectangle (current page.north east);
+\fill[primaryteal!92!black]
+(current page.north west) -- ([xshift=10cm]current page.north west) --
+([xshift=5.5cm]current page.south west) -- (current page.south west) -- cycle;
+\fill[premiumgold]
+([xshift=10cm]current page.north west) -- ([xshift=10.5cm]current page.north west) --
+([xshift=6.0cm]current page.south west) -- ([xshift=5.5cm]current page.south west) -- cycle;
+\fill[accentblue!75]
+([xshift=10.5cm]current page.north west) -- ([xshift=11.0cm]current page.north west) --
+([xshift=6.5cm]current page.south west) -- ([xshift=6.0cm]current page.south west) -- cycle;
+\fill[deepgray!12] (current page.south west) rectangle ([yshift=1.0cm]current page.south east);
+\node[text=premiumgold, font=\scriptsize\bfseries\sffamily, anchor=west]
+at ([xshift=0.55cm, yshift=1.8cm]current page.west) {C\ L\ A\ S\ E};
+\node[text=white, font=\fontsize{90}{90}\selectfont\bfseries, anchor=west]
+at ([xshift=0.4cm, yshift=0.0cm]current page.west) {3};
+\draw[premiumgold!70, line width=1.5pt]
+([xshift=0.55cm, yshift=-1.5cm]current page.west) -- ([xshift=4.8cm, yshift=-1.5cm]current page.west);
+\node[text=white!55, font=\tiny\sffamily, anchor=west]
+at ([xshift=0.55cm, yshift=-1.9cm]current page.west) {\faGlobe\ AUTOMATIZACI\'ON API CON KARATE JAVA};
+\node[text=deepgray!50, font=\tiny\bfseries\sffamily, anchor=west]
+at ([xshift=11.8cm, yshift=2.5cm]current page.west) {CURSO DE AUTOMATIZACI\'ON API --- KARATE JAVA};
+\node[text=primaryteal!90!black, font=\large\bfseries, anchor=west, text width=7.5cm]
+at ([xshift=11.6cm, yshift=1.4cm]current page.west)
+{Validaciones Avanzadas\\ y Reutilizaci\'on\\ con call y read};
+\draw[accentblue, line width=2pt]
+([xshift=11.6cm, yshift=0.3cm]current page.west) -- ([xshift=16.0cm, yshift=0.3cm]current page.west);
+\node[text=deepgray, font=\small, anchor=west]
+at ([xshift=11.6cm, yshift=-0.35cm]current page.west) {\faUser\ Carlos Gamarra};
+\node[text=deepgray!70, font=\scriptsize, anchor=west]
+at ([xshift=11.6cm, yshift=-0.95cm]current page.west) {Ingeniero de Automatizaci\'on};
+\node[text=deepgray!60, font=\scriptsize, anchor=west]
+at ([xshift=11.6cm, yshift=-1.5cm]current page.west) {\faCalendar\ 20 de Junio del 2026};
+\end{tikzpicture}
+\end{frame}
+
+\begin{frame}{Contenido}
+\tableofcontents
+\end{frame}
+
+\AtBeginSection[]{
+\begin{frame}{Contenido}
+\tableofcontents[currentsection, sectionstyle=show/shaded, subsectionstyle=show/show/shaded]
+\end{frame}
+}
+\AtBeginSubsection[]{
+\begin{frame}{Contenido}
+\footnotesize\tableofcontents[currentsection, sectionstyle=show/shaded, subsectionstyle=show/shaded/hide]
+\end{frame}
+}
+
+%% ===========================
+%% SECCIÓN 3.1
+%% ===========================
+\section{\texorpdfstring{\faSearch}{} 3.1 match Avanzado y Schema Validation}
+\subsection{\texorpdfstring{\faSearch}{} 3.1.1 Matchers, Regex y Tipos}
+
+\begin{frame}{\faSearch\ match Avanzado: Todos los Matchers (I/II)}
+\vspace{-0.4em}
+\begin{infobox}
+\small\textbf{\faInfoCircle\ match en Karate:} Aserci\'on principal. Soporta comparaci\'on exacta, fuzzy matchers, regex, JSON path y estructuras anidadas. Es la alternativa a AssertJ sin c\'odigo Java.
+\end{infobox}
+\begin{columns}
+\column{0.52\textwidth}
+\begin{keybox}
+\footnotesize
+\textbf{Fuzzy matchers de tipo:}\\[2pt]
+\texttt{\#string} --- cualquier cadena de texto\\[1pt]
+\texttt{\#number} --- entero o decimal\\[1pt]
+\texttt{\#boolean} --- true o false\\[1pt]
+\texttt{\#array} --- cualquier array JSON\\[1pt]
+\texttt{\#object} --- cualquier objeto JSON\\[1pt]
+\texttt{\#null} --- valor null\\[1pt]
+\texttt{\#notnull} --- cualquier valor no nulo\\[1pt]
+\texttt{\#present} --- campo existe (aunque sea null)\\[1pt]
+\texttt{\#ignore} --- campo ignorado en validaci\'on
+\end{keybox}
+\column{0.48\textwidth}
+\begin{keybox}
+\footnotesize
+\textbf{Regex y condiciones:}\\[2pt]
+\texttt{\#regex [A-Z]{3}-\textbackslash{}d\{4\}} --- patr\'on regex\\[1pt]
+\texttt{\#? \_ > 0} --- condici\'on JS inline\\[1pt]
+\texttt{\#[\#number]} --- array de n\'umeros\\[1pt]
+\texttt{\#[\#string]} --- array de strings\\[2pt]
+\textbf{Ejemplos pr\'acticos:}\\[1pt]
+\texttt{match response.codigo ==}\\[-1pt]
+\texttt{\ \#regex [A-Z]\{3\}-\textbackslash{}d\{4\}}\\[1pt]
+\texttt{match response.precio ==}\\[-1pt]
+\texttt{\ \#? \_ >= 0.01}\\[1pt]
+\texttt{match response.tags == \#[\#string]}
+\end{keybox}
+\end{columns}
+\end{frame}
+
+\subsection{\texorpdfstring{\faSearch}{} 3.1.2 Schema Validation con Karate}
+
+\begin{frame}{\faSearch\ Schema Validation con Karate (II/II)}
+\vspace{-0.4em}
+\begin{infobox}
+\small\textbf{\faInfoCircle\ Schema:} Karate permite definir un objeto con matchers fuzzy como \textbf{schema de validaci\'on}. Cualquier respuesta que cumpla el schema pasa la prueba.
+\end{infobox}
+\begin{columns}
+\column{0.5\textwidth}
+\begin{keybox}
+\footnotesize
+\textbf{Definir schema reutilizable:}\\[1pt]
+\texttt{* def usuarioSchema =}\\[-1pt]
+\texttt{\ \{}\\[-1pt]
+\texttt{\ \ id: '\#number',}\\[-1pt]
+\texttt{\ \ nombre: '\#string',}\\[-1pt]
+\texttt{\ \ email: '\#regex .+@.+\textbackslash{}.+',}\\[-1pt]
+\texttt{\ \ activo: '\#boolean',}\\[-1pt]
+\texttt{\ \ creado: '\#string',}\\[-1pt]
+\texttt{\ \ roles: '\#[\#string]'}\\[-1pt]
+\texttt{\ \}}\\[2pt]
+\texttt{Then match response == usuarioSchema}
+\end{keybox}
+\column{0.5\textwidth}
+\begin{keybox}
+\footnotesize
+\textbf{Schema en array de respuestas:}\\[1pt]
+\texttt{* def usuarioSchema = read(}\\[-1pt]
+\texttt{\ 'usuario-schema.json')}\\[2pt]
+\texttt{// Validar lista completa:}\\[-1pt]
+\texttt{Then match response ==}\\[-1pt]
+\texttt{\ '\#[] usuarioSchema'}\\[2pt]
+\textbf{Validaci\'on parcial:}\\[1pt]
+\texttt{// Solo algunos campos:}\\[-1pt]
+\texttt{Then match response contains only}\\[-1pt]
+\texttt{\ \{ id: \#number, nombre: \#string \}}
+\end{keybox}
+\end{columns}
+\end{frame}
+
+%% ===========================
+%% SECCIÓN 3.2
+%% ===========================
+\section{\texorpdfstring{\faBook}{} 3.2 Reutilizaci\'on: call, callonce y read}
+\subsection{\texorpdfstring{\faBook}{} 3.2.1 Features Modulares y Utilidades}
+
+\begin{frame}{\faBook\ call: Invocar Features desde otros Features (I/II)}
+\vspace{-0.4em}
+\begin{infobox}
+\small\textbf{\faInfoCircle\ call:} Permite invocar un feature file completo o una funci\'on JavaScript desde otro feature. Es la base de la \textbf{reutilizaci\'on} en Karate: el equivalente a Page Objects en UI testing.
+\end{infobox}
+\begin{columns}
+\column{0.52\textwidth}
+\begin{keybox}
+\footnotesize
+\textbf{auth.feature (utilidad):}\\[1pt]
+\texttt{@ignore}\\[-1pt]
+\texttt{Feature: Obtener token de acceso}\\[2pt]
+\texttt{Scenario:}\\[-1pt]
+\texttt{\ Given url authUrl}\\[-1pt]
+\texttt{\ And request}\\[-1pt]
+\texttt{\ \ \{ username: user,}\\[-1pt]
+\texttt{\ \ \ password: pass \}}\\[-1pt]
+\texttt{\ When method POST}\\[-1pt]
+\texttt{\ Then status 200}\\[-1pt]
+\texttt{\ * def token = response.token}
+\end{keybox}
+\column{0.48\textwidth}
+\begin{keybox}
+\footnotesize
+\textbf{usuarios.feature (consumidor):}\\[1pt]
+\texttt{* def auth = call read(}\\[-1pt]
+\texttt{\ 'classpath:features/auth.feature')}\\[-1pt]
+\texttt{\ \{ user: 'admin',}\\[-1pt]
+\texttt{\ \ pass: 'Admin1!' \}}\\[2pt]
+\texttt{Scenario: Listar usuarios}\\[-1pt]
+\texttt{\ Given url baseUrl}\\[-1pt]
+\texttt{\ And path '/api/v1/usuarios'}\\[-1pt]
+\texttt{\ And header Authorization =}\\[-1pt]
+\texttt{\ \ 'Bearer ' + auth.token}\\[-1pt]
+\texttt{\ When method GET}\\[-1pt]
+\texttt{\ Then status 200}
+\end{keybox}
+\end{columns}
+\end{frame}
+
+\subsection{\texorpdfstring{\faBook}{} 3.2.2 callonce y JavaScript Utils}
+
+\begin{frame}{\faBook\ callonce y JavaScript Utils (II/II)}
+\vspace{-0.4em}
+\begin{infobox}
+\small\textbf{\faInfoCircle\ callonce:} Ejecuta el feature llamado \textbf{una sola vez} por sesion de test, no una vez por Scenario. Ideal para login costoso en OAuth2. El resultado queda cacheado.
+\end{infobox}
+\begin{columns}
+\column{0.5\textwidth}
+\begin{keybox}
+\footnotesize
+\textbf{callonce en karate-config.js:}\\[1pt]
+\texttt{function fn() \{}\\[-1pt]
+\texttt{\ var auth = callonce read(}\\[-1pt]
+\texttt{\ \ 'classpath:auth.feature');}\\[-1pt]
+\texttt{\ return \{}\\[-1pt]
+\texttt{\ \ baseUrl: 'https://api.empresa.com',}\\[-1pt]
+\texttt{\ \ authToken: auth.token}\\[-1pt]
+\texttt{\ \};}\\[-1pt]
+\texttt{\}}\\[2pt]
+\textbf{Uso en feature:}\\[1pt]
+\texttt{And header Authorization =}\\[-1pt]
+\texttt{\ 'Bearer ' + authToken}
+\end{keybox}
+\column{0.5\textwidth}
+\begin{keybox}
+\footnotesize
+\textbf{utils.js --- funciones JS:}\\[1pt]
+\texttt{function genEmail() \{}\\[-1pt]
+\texttt{\ var ts = Date.now();}\\[-1pt]
+\texttt{\ return 'user' + ts + '@test.com';}\\[-1pt]
+\texttt{\}}\\[2pt]
+\textbf{Uso en feature:}\\[1pt]
+\texttt{* def Utils = read(}\\[-1pt]
+\texttt{\ 'classpath:utils.js')}\\[-1pt]
+\texttt{* def email = Utils.genEmail()}\\[2pt]
+\textbf{karate.properties():}\\[1pt]
+\texttt{* def env = karate.properties}\\[-1pt]
+\texttt{\ ['karate.env'] || 'local'}
+\end{keybox}
+\end{columns}
+\end{frame}
+
+%% ===========================
+%% SECCIÓN 3.3
+%% ===========================
+\section{\texorpdfstring{\faFlask}{} 3.3 Scenarios con Datos Din\'amicos}
+\subsection{\texorpdfstring{\faFlask}{} 3.3.1 Tablas de Datos y Scenario Outline}
+
+\begin{frame}{\faFlask\ Scenario Outline en Karate (I/II)}
+\vspace{-0.4em}
+\begin{infobox}
+\small\textbf{\faInfoCircle\ Scenario Outline:} Karate soporta la sintaxis est\'andar de Gherkin. Cada fila de la tabla \texttt{Examples} genera un test independiente con sus propios datos.
+\end{infobox}
+\begin{columns}
+\column{0.52\textwidth}
+\begin{keybox}
+\footnotesize
+\textbf{Scenario Outline b\'asico:}\\[1pt]
+\texttt{Scenario Outline: Login API}\\[-1pt]
+\texttt{\ Given url baseUrl}\\[-1pt]
+\texttt{\ And path '/api/auth/login'}\\[-1pt]
+\texttt{\ And request}\\[-1pt]
+\texttt{\ \ \{ "user": "<usuario>",}\\[-1pt]
+\texttt{\ \ \ "pass": "<clave>" \}}\\[-1pt]
+\texttt{\ When method POST}\\[-1pt]
+\texttt{\ Then status <codigo>}\\[2pt]
+\texttt{\ Examples:}\\[-1pt]
+\texttt{\ | usuario | clave\ \ | codigo |}\\[-1pt]
+\texttt{\ | admin\ \ | Adm1!\ | 200\ \ \ |}\\[-1pt]
+\texttt{\ | admin\ \ | mala\ \ | 401\ \ \ |}\\[-1pt]
+\texttt{\ | \ \ \ \ \ \ \ | Adm1!\ | 400\ \ \ |}
+\end{keybox}
+\column{0.48\textwidth}
+\begin{keybox}
+\footnotesize
+\textbf{Data-Driven desde archivo CSV:}\\[2pt]
+\texttt{* def testData =}\\[-1pt]
+\texttt{\ karate.readAsTable(}\\[-1pt]
+\texttt{\ 'testdata/login-data.csv')}\\[2pt]
+\texttt{* call read('login.feature')}\\[-1pt]
+\texttt{\ testData}\\[2pt]
+\textbf{login-data.csv:}\\[1pt]
+\texttt{usuario,clave,codigo}\\[-1pt]
+\texttt{admin,Adm1!,200}\\[-1pt]
+\texttt{tester,Test1!,200}\\[-1pt]
+\texttt{admin,mala,401}
+\end{keybox}
+\end{columns}
+\end{frame}
+
+\subsection{\texorpdfstring{\faFlask}{} 3.3.2 Data-Driven con JSON y call}
+
+\begin{frame}{\faFlask\ Data-Driven con JSON y call (II/II)}
+\vspace{-0.4em}
+\begin{infobox}
+\small\textbf{\faInfoCircle\ call con array:} Cuando se llama a un feature con un \textbf{array JSON}, Karate lo ejecuta una vez por cada elemento del array. M\'as flexible que Examples para estructuras complejas.
+\end{infobox}
+\begin{columns}
+\column{0.5\textwidth}
+\begin{keybox}
+\footnotesize
+\textbf{testdata/usuarios.json:}\\[1pt]
+\texttt{[}\\[-1pt]
+\texttt{\ \{ "nombre":"Ana","rol":"admin",}\\[-1pt]
+\texttt{\ \ "codigo":201 \},}\\[-1pt]
+\texttt{\ \{ "nombre":"","rol":"tester",}\\[-1pt]
+\texttt{\ \ "codigo":400 \},}\\[-1pt]
+\texttt{\ \{ "nombre":"Luis","rol":"X",}\\[-1pt]
+\texttt{\ \ "codigo":422 \}}\\[-1pt]
+\texttt{]}
+\end{keybox}
+\column{0.5\textwidth}
+\begin{keybox}
+\footnotesize
+\textbf{crear-usuario.feature:}\\[1pt]
+\texttt{@ignore}\\[-1pt]
+\texttt{Scenario:}\\[-1pt]
+\texttt{\ Given url baseUrl}\\[-1pt]
+\texttt{\ And path '/api/v1/usuarios'}\\[-1pt]
+\texttt{\ And request}\\[-1pt]
+\texttt{\ \ \{ nombre: nombre, rol: rol \}}\\[-1pt]
+\texttt{\ When method POST}\\[-1pt]
+\texttt{\ Then status codigo}\\[2pt]
+\textbf{Driver feature:}\\[1pt]
+\texttt{* def data = read('usuarios.json')}\\[-1pt]
+\texttt{* call read('crear-usuario.feature')}\\[-1pt]
+\texttt{\ data}
+\end{keybox}
+\end{columns}
+\end{frame}
+
+%% ===========================
+%% SECCIÓN 3.4 LECCIONES
+%% ===========================
+%%  ===========================
+%% SECCIÓN 3.4
+%% ===========================
+\section{\texorpdfstring{\faStar}{} 3.4 Resumen de la Clase 3}
+
+\begin{frame}{\faStar\ S\'intesis: Lo Esencial de la Clase 3}
+\begin{columns}
+\column{0.5\textwidth}
+\begin{advantagebox}
+\textbf{\faRocket\ Conceptos Aprendidos}
+\begin{itemize}[label=\textcolor{successgreen}{\faCheck}, leftmargin=*]
+\item Matchers fuzzy, regex y schema validation con \texttt{match}
+\item \texttt{call} invoca features reutilizables; \texttt{callonce} para login costoso
+\item \texttt{@ignore} marca features de utilidad que no se ejecutan solos
+\item Scenario Outline con CSV / JSON para pruebas data-driven
+\end{itemize}
+\end{advantagebox}
+\begin{warningbox}
+\textbf{\faExclamationTriangle\ Tareas para Casa}
+\begin{itemize}[label=\textcolor{warningorange}{\faBullseye}, leftmargin=*]
+\item Crear feature \texttt{@ignore} de autenticaci\'on con \texttt{callonce}
+\item Consumir dicho feature en 3 features distintos del proyecto
+\end{itemize}
+\end{warningbox}
+\column{0.5\textwidth}
+\begin{infobox}
+\textbf{\faDownload\ Elementos Clave}
+\begin{itemize}[label=\textcolor{primaryteal}{\faArrowRight}, leftmargin=*]
+\item Fuzzy matchers: \texttt{\#string}, \texttt{\#number}, \texttt{\#notnull}, \texttt{\#present}
+\item Regex: \texttt{\#regex [A-Z]\{3\}} en assertions
+\item \texttt{match each} valida array completo en una l\'inea
+\item \texttt{karate.readAsTable('data.csv')} para datos CSV
+\end{itemize}
+\end{infobox}
+\begin{keybox}
+\textbf{\faArrowRight\ Pr\'oxima Clase}
+\begin{itemize}[label=\textcolor{premiumgold!80!black}{\faStar}, leftmargin=*]
+\item \textbf{Clase 4}: Autenticaci\'on y Seguridad en APIs
+\item Basic Auth, Bearer Token, OAuth2 y capas ISTQB
+\end{itemize}
+\end{keybox}
+\end{columns}
+\end{frame}
+
+\begin{frame}{\faGraduationCap\ Puntos Clave de la Clase 3}
+\begin{center}
+\begin{tikzpicture}[scale=1.1]
+\draw[fill=accentblue!20, rounded corners=4pt] (0,3.2) rectangle (5.8,5.5);
+\node[font=\scriptsize\bfseries, text=accentblue!80!black] at (2.9,5.25) {\faTag\ Conceptos Fundamentales};
+\node[font=\scriptsize, align=left, text width=5.3cm] at (2.9,4.25) {
+\textbullet\ Schema validation: definir objeto con matchers y reutilizarlo\\
+\textbullet\ \texttt{call} pasa argumentos; el resultado queda como variable\\
+\textbullet\ \texttt{callonce} ejecuta una sola vez por sesi\'on JVM\\
+\textbullet\ \texttt{@ignore} + \texttt{call} = feature de utilidad reutilizable
+};
+\draw[fill=primaryteal!20, rounded corners=4pt] (6.1,3.2) rectangle (11.9,5.5);
+\node[font=\scriptsize\bfseries, text=primaryteal] at (9.0,5.25) {\faTag\ Sintaxis Avanzada};
+\node[font=\scriptsize, align=left, text width=5.3cm] at (9.0,4.25) {
+\textbullet\ \texttt{match response contains \{campo: valor\}} --- verificaci\'on parcial\\
+\textbullet\ \texttt{match each response == \#\{id: '\#number'\}} --- valida arrays\\
+\textbullet\ \texttt{call read('auth.feature')} --- invoca feature externo\\
+\textbullet\ \texttt{Examples:} tabla con par\'ametros \texttt{<nombre>} por fila
+};
+\draw[fill=premiumgold!25, rounded corners=4pt] (1.5,1.2) rectangle (10.4,2.9);
+\node[font=\scriptsize\bfseries] at (5.95,2.65) {\faLightbulbO\ Reutilizaci\'on = mantenimiento f\'acil y menos duplicaci\'on};
+\node[font=\scriptsize, align=center] at (5.95,2.15) {\texttt{callonce} para login + schema compartido = framework API profesional};
+\node[font=\scriptsize] at (5.95,1.65) {\faArrowRight\ Clase 4: Autenticaci\'on --- Basic Auth, Bearer, OAuth2 y API Keys};
+\end{tikzpicture}
+\end{center}
+\vspace{0.2cm}
+\begin{center}
+\colorbox{primaryteal!15}{\textbf{\faRocket\ \textexclamdown Validaciones avanzadas dominadas! Clase 4: autenticaci\'on en APIs}}
+\end{center}
+\end{frame}
+
+\begin{frame}{\faBookmark\ Lecciones Aprendidas}
+\begin{infobox}
+\textbf{\faStar\ En esta clase aprendimos:}
+\vspace{0.1cm}
+\begin{columns}
+\column{0.5\textwidth}
+\begin{itemize}[label=\textcolor{primaryteal}{\faCheckCircle}, leftmargin=*]
+\item Fuzzy matchers: \texttt{\#string}, \texttt{\#number}, \texttt{\#present}, \texttt{\#ignore}
+\item Regex en match: \texttt{\#regex [A-Z]\{3\}} para patrones de texto
+\item Schema: objeto con matchers; \texttt{match response == schema}
+\item \textbf{match each:} valida array completo con una sola l\'inea
+\item \textbf{match contains:} verifica campos m\'inimos en la respuesta
+\end{itemize}
+\column{0.5\textwidth}
+\begin{itemize}[label=\textcolor{primaryteal}{\faCheckCircle}, leftmargin=*]
+\item \textbf{call:} invoca feature; resultado queda como variable en el scope
+\item \textbf{callonce:} ejecuta una sola vez; ideal para login OAuth2
+\item \textbf{@ignore:} features de utilidad que no corren solos
+\item \textbf{Scenario Outline:} tabla \texttt{Examples} con par\'ametros \texttt{<nombre>}
+\item \textbf{call con array JSON:} un test por elemento del array
+\end{itemize}
+\end{columns}
+\end{infobox}
+\end{frame}
+
+\begin{frame}[plain]
+\begin{tikzpicture}[remember picture,overlay]
+\fill[deepgray!95!black] (current page.south west) rectangle (current page.north east);
+\fill[premiumgold] (current page.north west) rectangle ([yshift=-0.45cm]current page.north east);
+\fill[primaryteal!80] (current page.south west) rectangle ([yshift=0.45cm]current page.south east);
+\draw[white!25, line width=1pt, rounded corners=8pt]
+([xshift=1.5cm, yshift=1.2cm]current page.south west)
+rectangle ([xshift=-1.5cm, yshift=-1.2cm]current page.north east);
+\node[text=premiumgold, font=\fontsize{40}{40}\selectfont]
+at ([yshift=1.5cm]current page.center) {\faGlobe};
+\draw[premiumgold, line width=1.5pt]
+([xshift=-3.5cm, yshift=0.55cm]current page.center) -- ([xshift=3.5cm, yshift=0.55cm]current page.center);
+\node[text=white, font=\Large\bfseries, anchor=center]
+at ([yshift=0.0cm]current page.center) {!`Hasta la Pr\'oxima Clase!};
+\node[text=white, font=\normalsize\bfseries, anchor=center]
+at ([yshift=-0.65cm]current page.center) {Clase 3 --- Validaciones Avanzadas y Reutilizaci\'on};
+\node[text=white!60, font=\small, anchor=center]
+at ([yshift=-1.3cm]current page.center) {Automatizaci\'on API con Karate y Java};
+\node[text=premiumgold!80, font=\footnotesize, anchor=center]
+at ([yshift=-1.9cm]current page.center) {Ingeniero de Automatizaci\'on --- Carlos Gamarra};
+\draw[premiumgold, line width=1.5pt]
+([xshift=-3.5cm, yshift=-2.35cm]current page.center) -- ([xshift=3.5cm, yshift=-2.35cm]current page.center);
+\node[text=primaryteal!60, font=\scriptsize, anchor=center]
+at ([yshift=-2.75cm]current page.center) {\faStar\ !`Nos vemos en la Clase 4! \faStar};
+\end{tikzpicture}
+\end{frame}
+
+\end{document}

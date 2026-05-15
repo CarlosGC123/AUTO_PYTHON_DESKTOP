@@ -1,0 +1,565 @@
+\documentclass[aspectratio=169]{beamer}
+
+\usetheme{Madrid}
+\usecolortheme{default}
+
+\definecolor{primaryblue}{RGB}{0,102,204}
+\definecolor{accentgreen}{RGB}{0,153,102}
+\definecolor{warningorange}{RGB}{255,153,51}
+\definecolor{premiumgold}{RGB}{255,193,7}
+\definecolor{deepgray}{RGB}{52,58,64}
+\definecolor{lightgray}{RGB}{248,249,250}
+\definecolor{successgreen}{RGB}{40,167,69}
+\definecolor{dangerred}{RGB}{220,53,69}
+
+\setbeamercolor{structure}{fg=primaryblue}
+\setbeamercolor{frametitle}{bg=primaryblue,fg=white}
+\setbeamercolor{title}{fg=primaryblue}
+\setbeamercolor{item}{fg=primaryblue}
+
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric,arrows,positioning,backgrounds}
+\usepackage{fontawesome}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{multicol}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins}
+
+\newtcolorbox{advantagebox}{colback=successgreen!10,colframe=successgreen,boxrule=1pt,arc=3pt,left=4pt,right=4pt,top=4pt,bottom=4pt}
+\newtcolorbox{disadvantagebox}{colback=dangerred!10,colframe=dangerred,boxrule=1pt,arc=3pt,left=4pt,right=4pt,top=4pt,bottom=4pt}
+\newtcolorbox{infobox}{colback=primaryblue!10,colframe=primaryblue,boxrule=1pt,arc=3pt,left=4pt,right=4pt,top=4pt,bottom=4pt}
+\newtcolorbox{warningbox}{colback=warningorange!10,colframe=warningorange,boxrule=1pt,arc=3pt,left=4pt,right=4pt,top=4pt,bottom=4pt}
+\newtcolorbox{goldbox}{colback=premiumgold!15,colframe=premiumgold,boxrule=1pt,arc=3pt,left=4pt,right=4pt,top=4pt,bottom=4pt}
+
+\title[ISTQB CTFL 4.0]{CLASE 5 -- Técnicas de Prueba de Caja Negra}
+\subtitle{\faGraduationCap\ Curso Preparatorio ISTQB\textregistered\ CTFL v4.0}
+\author[Instructor]{{\large \textbf{Curso ISTQB CTFL 4.0}}}
+\institute[ISTQB]{Probador Certificado de Nivel Básico -- ISTQB\textregistered\ v4.0}
+\date{\faCalendar\ 2026}
+
+\begin{document}
+
+\begin{frame}[plain]
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[primaryblue] (current page.south west) rectangle (current page.north east);
+  \fill[accentgreen!80] (current page.south west) rectangle ([yshift=2cm]current page.south east);
+  \fill[premiumgold!60] (current page.south west) rectangle ([yshift=1cm]current page.south east);
+  \foreach \i in {0,0.5,...,17}{
+    \draw[white,opacity=0.08,line width=1pt] (\i,0) -- (\i,10);
+  }
+  \node[anchor=center,text=white] at ([yshift=0.8cm]current page.center){
+    \begin{minipage}{0.92\textwidth}\centering
+      {\Huge\bfseries CLASE 5}\\[0.4cm]
+      {\LARGE Técnicas de Prueba de Caja Negra}\\[0.3cm]
+      {\large Cap. 4 Parte I -- Basadas en Especificación}\\[0.8cm]
+      {\large\faBook\ PE · AVF · Tabla de Decisión · Transición de Estado}\\[0.3cm]
+      {\large\faCalendar\ 2026 \quad \faClockO\ 2 Horas}
+    \end{minipage}
+  };
+\end{tikzpicture}
+\end{frame}
+
+\begin{frame}{\faList\ Contenido de la Clase 5}
+\begin{columns}
+\column{0.5\textwidth}
+\textbf{\faBookmark\ Bloque 1 -- Introducción}
+\begin{itemize}
+  \item[\faCircle] 4.1 Las 3 categorías de técnicas de prueba
+  \item[\faCircle] Caja Negra, Blanca y Experiencia
+\end{itemize}
+\vspace{0.2cm}
+\textbf{\faBookmark\ Bloque 2 -- Técnicas Caja Negra (K3)}
+\begin{itemize}
+  \item[\faCircle] 4.2.1 Partición de Equivalencia (PE)
+  \item[\faCircle] 4.2.2 Análisis del Valor Frontera (AVF)
+  \item[\faCircle] 4.2.3 Tabla de Decisión
+  \item[\faCircle] 4.2.4 Prueba de Transición de Estado
+\end{itemize}
+\column{0.5\textwidth}
+\begin{goldbox}
+\textbf{\faStar\ OA del examen:}\\
+FL-4.1.1 (K2)\\
+FL-4.2.1 (K3) -- Partición de Equivalencia\\
+FL-4.2.2 (K3) -- Análisis Valor Frontera\\
+FL-4.2.3 (K3) -- Tabla de Decisión\\
+FL-4.2.4 (K3) -- Transición de Estado
+\end{goldbox}
+\vspace{0.3cm}
+\begin{warningbox}
+\textbf{\faExclamationCircle\ K3 = APLICAR:}\\
+\footnotesize En el examen deberás \textbf{aplicar} estas técnicas para identificar casos de prueba o calcular cobertura, no solo recordarlos.
+\end{warningbox}
+\end{columns}
+\end{frame}
+
+%% ============================================================
+%% SECCIÓN 4.1: INTRODUCCIÓN
+%% ============================================================
+\section{\faCubes\ Cap. 4.1 -- Introducción a las Técnicas}
+
+\begin{frame}{\faCubes\ 4.1 -- Las 3 Categorías de Técnicas de Prueba (K2)}
+\begin{goldbox}
+\textbf{\faStar\ FL-4.1.1 (K2):} Distinguir las técnicas de caja negra, caja blanca y basadas en la experiencia.
+\end{goldbox}
+\vspace{0.2cm}
+\begin{columns}
+\column{0.33\textwidth}
+\begin{infobox}
+\textbf{\faEyeSlash\ CAJA NEGRA:}\\
+\textit{Basada en especificación}
+\begin{itemize}
+  \item Sin conocimiento de la estructura interna
+  \item Basada en requisitos/especificaciones
+  \item \textbf{Independiente} de la implementación
+  \item Aplica a: funcionales y no funcionales
+\end{itemize}
+\end{infobox}
+\column{0.33\textwidth}
+\begin{warningbox}
+\textbf{\faCode\ CAJA BLANCA:}\\
+\textit{Basada en estructura}
+\begin{itemize}
+  \item Depende del diseño/implementación
+  \item Examina código, arquitectura, flujos
+  \item Mide \textbf{cobertura} de código
+  \item Requiere acceso al código fuente
+\end{itemize}
+\end{warningbox}
+\column{0.33\textwidth}
+\begin{advantagebox}
+\textbf{\faBrain\ EXPERIENCIA:}\\
+\textit{Basada en conocimiento}
+\begin{itemize}
+  \item Complementa las anteriores
+  \item Depende del \textbf{conocimiento y experiencia} del probador
+  \item Útil cuando hay pocas especificaciones
+  \item Predicción de errores, exploratoria
+\end{itemize}
+\end{advantagebox}
+\end{columns}
+\vspace{0.2cm}
+\begin{infobox}
+\footnotesize Referencia estándar: \textbf{ISO/IEC/IEEE 29119-4}. Las técnicas son complementarias; los mejores enfoques combinan las tres categorías.
+\end{infobox}
+\end{frame}
+
+%% ============================================================
+%% SECCIÓN 4.2.1: PARTICIÓN DE EQUIVALENCIA
+%% ============================================================
+\section{\faDivide\ 4.2.1 -- Partición de Equivalencia (PE)}
+
+\begin{frame}{\faDivide\ 4.2.1 -- Partición de Equivalencia -- Concepto (K3)}
+\begin{goldbox}
+\textbf{\faStar\ FL-4.2.1 (K3):} Aplicar la técnica de partición de equivalencia para derivar casos de prueba.
+\end{goldbox}
+\vspace{0.2cm}
+\begin{infobox}
+\textbf{Partición de Equivalencia (PE):} divide los datos de entrada en grupos (particiones) donde todos los elementos \textbf{se procesan de la misma manera}. Un único caso de prueba por partición es suficiente para representarla.
+\end{infobox}
+\vspace{0.2cm}
+\begin{columns}
+\column{0.5\textwidth}
+\textbf{Tipos de particiones:}
+\begin{itemize}
+  \item[\faCheck] \textbf{Válidas:} procesan datos que el sistema acepta
+  \item[\faTimes] \textbf{Inválidas:} procesan datos que el sistema rechaza
+  \item[\faArrowsAlt] Continuas / Discretas
+  \item[\faSort] Ordenadas / Desordenadas
+  \item[\faInfinity] Finitas / Infinitas
+\end{itemize}
+\column{0.5\textwidth}
+\begin{warningbox}
+\textbf{\faRuler\ Reglas de la PE:}
+\begin{itemize}
+  \item Las particiones \textbf{NO se solapan}
+  \item Los conjuntos son \textbf{no vacíos}
+  \item Cubre el conjunto completo de valores posibles
+\end{itemize}
+\end{warningbox}
+\vspace{0.1cm}
+\begin{advantagebox}
+\textbf{\faPercentage\ Cobertura PE:}\\
+$\text{Cobertura} = \dfrac{\text{Particiones cubiertas}}{\text{Total de particiones}} \times 100\%$
+\end{advantagebox}
+\end{columns}
+\end{frame}
+
+\begin{frame}{\faDivide\ 4.2.1 -- PE -- Ejemplo y Cobertura Cada Elección (K3)}
+\begin{columns}
+\column{0.5\textwidth}
+\begin{infobox}
+\textbf{\faExample\ Ejemplo -- Campo ``Edad'':}\\[0.1cm]
+Requisito: sistema acepta edades de 18 a 65 años\\[0.2cm]
+\begin{tabular}{lll}
+\textbf{Partición} & \textbf{Rango} & \textbf{Tipo} \\
+\midrule
+P1 & $\leq 17$ & Inválida \\
+P2 & $18 - 65$ & Válida \\
+P3 & $\geq 66$ & Inválida \\
+\end{tabular}\\[0.2cm]
+Casos de prueba mínimos: \textbf{3} (uno por partición)\\
+Ej: P1=10, P2=30, P3=80
+\end{infobox}
+\column{0.5\textwidth}
+\begin{warningbox}
+\textbf{\faCogs\ Múltiples conjuntos de entrada:}\\[0.1cm]
+Cuando hay múltiples entradas, cada una tiene sus propias particiones.\\[0.2cm]
+\textbf{Cobertura Cada Elección (CC):}\\
+Cada partición de cada entrada se cubre \textbf{al menos una vez}, pero sin combinar todas las particiones entre sí (no es combinatorio).
+\end{warningbox}
+\vspace{0.1cm}
+\begin{goldbox}
+\footnotesize\textbf{\faStar\ Clave:} La PE también se puede aplicar a valores de \textbf{salida}, no solo de entrada.
+\end{goldbox}
+\end{columns}
+\end{frame}
+
+%% ============================================================
+%% SECCIÓN 4.2.2: AVF
+%% ============================================================
+\section{\faRuler\ 4.2.2 -- Análisis del Valor Frontera (AVF)}
+
+\begin{frame}{\faRuler\ 4.2.2 -- AVF -- Concepto (K3)}
+\begin{goldbox}
+\textbf{\faStar\ FL-4.2.2 (K3):} Aplicar el análisis del valor frontera para derivar casos de prueba.
+\end{goldbox}
+\vspace{0.2cm}
+\begin{infobox}
+\textbf{AVF:} extiende la PE. Solo aplica a \textbf{particiones ordenadas}. Los valores \textit{mínimo y máximo} de una partición son los \textbf{valores frontera}.\\[0.1cm]
+La mayoría de defectos ocurren en las fronteras (errores de $\leq$ vs $<$, $\geq$ vs $>$, etc.)
+\end{infobox}
+\vspace{0.2cm}
+\begin{columns}
+\column{0.5\textwidth}
+\begin{advantagebox}
+\textbf{\faAt\ AVF de 2 valores:}\\
+Por cada valor frontera se prueba:\\
+\begin{itemize}
+  \item El \textbf{propio valor frontera}
+  \item El \textbf{vecino más cercano} de la partición adyacente
+\end{itemize}
+100\% = todos los valores frontera cubiertos.\\[0.1cm]
+\textbf{Cobertura = $\frac{\text{fronteras probadas}}{\text{total fronteras}} \times 100\%$}
+\end{advantagebox}
+\column{0.5\textwidth}
+\begin{warningbox}
+\textbf{\faAt\ AVF de 3 valores:}\\
+Por cada valor frontera se prueba:\\
+\begin{itemize}
+  \item El \textbf{propio valor frontera}
+  \item El vecino \textbf{inmediatamente inferior}
+  \item El vecino \textbf{inmediatamente superior}
+\end{itemize}
+Más riguroso. Detecta defectos donde AVF 2 valores falla.\\[0.1cm]
+\textbf{Cobertura = $\frac{\text{fronteras + vecinos probados}}{\text{total esperados}} \times 100\%$}
+\end{warningbox}
+\end{columns}
+\end{frame}
+
+\begin{frame}{\faRuler\ 4.2.2 -- AVF -- Ejemplo Comparativo (K3)}
+\begin{infobox}
+\textbf{Ejemplo:} Campo de entrada. El sistema DEBERÍA aceptar $x \geq 10$, pero la implementación tiene $x > 10$ (fallo en la frontera)
+\end{infobox}
+\vspace{0.2cm}
+\begin{columns}
+\column{0.5\textwidth}
+\begin{warningbox}
+\textbf{AVF de 2 valores:}\\
+Partición válida: $[10, \infty)$\\
+Valor frontera: 10\\
+Vecino adyacente: 11\\[0.2cm]
+Casos de prueba: $\{10, 11\}$\\[0.1cm]
+\textcolor{dangerred}{\faTimes} \textbf{NO detecta el defecto:}\\
+Con $x=10$ y la implementación $x>10$, el caso FALLA pero el error de frontera está en el límite exactamente.
+\end{warningbox}
+\column{0.5\textwidth}
+\begin{advantagebox}
+\textbf{AVF de 3 valores:}\\
+Valor frontera: 10\\
+Vecino inferior: 9\\
+Vecino superior: 11\\[0.2cm]
+Casos de prueba: $\{9, 10, 11\}$\\[0.1cm]
+\textcolor{successgreen}{\faCheck} \textbf{SÍ detecta el defecto:}\\
+Con $x=9$: el sistema rechaza (correcto). Con $x=10$: el sistema debería aceptar pero rechaza (fallo detectado).
+\end{advantagebox}
+\end{columns}
+\end{frame}
+
+%% ============================================================
+%% SECCIÓN 4.2.3: TABLA DE DECISIÓN
+%% ============================================================
+\section{\faTable\ 4.2.3 -- Tabla de Decisión}
+
+\begin{frame}{\faTable\ 4.2.3 -- Tabla de Decisión -- Concepto (K3)}
+\begin{goldbox}
+\textbf{\faStar\ FL-4.2.3 (K3):} Aplicar la técnica de tabla de decisión para derivar casos de prueba.
+\end{goldbox}
+\vspace{0.1cm}
+\begin{infobox}
+\textbf{Tabla de Decisión:} para reglas de negocio complejas con \textbf{combinaciones de condiciones} que producen diferentes resultados. Cada columna = una \textbf{regla de decisión} (combinación única de condiciones).
+\end{infobox}
+\vspace{0.1cm}
+\begin{columns}
+\column{0.5\textwidth}
+\textbf{Estructura de la tabla:}
+\begin{itemize}
+  \item \textbf{Filas de condiciones:} factores de entrada
+  \item \textbf{Filas de acciones:} resultados o efectos
+  \item \textbf{Columnas:} reglas de decisión
+\end{itemize}
+\textbf{Notación:}
+\begin{itemize}
+  \item Condiciones: \textbf{V}=verdadero, \textbf{F}=falso, \textbf{--}=irrelevante, \textbf{N/A}=inviable
+  \item Acciones: \textbf{X}=ocurre, en blanco=no ocurre
+\end{itemize}
+\column{0.5\textwidth}
+\begin{advantagebox}
+\textbf{Tipos de tabla:}
+\begin{itemize}
+  \item \textbf{Entrada limitada:} solo V/F
+  \item \textbf{Entrada ampliada:} valores múltiples
+  \item \textbf{Completa:} todas las combinaciones ($2^n$)
+  \item \textbf{Simplificada:} elimina inviables
+  \item \textbf{Minimizada:} fusiona columnas con ``--''
+\end{itemize}
+\end{advantagebox}
+\end{columns}
+\end{frame}
+
+\begin{frame}{\faTable\ 4.2.3 -- Tabla de Decisión -- Ejemplo (K3)}
+\begin{infobox}
+\textbf{Ejemplo -- Descuento en tienda:}\\
+Condición 1 (C1): ¿Es cliente registrado? (V/F)\\
+Condición 2 (C2): ¿Compra $>$ \$100? (V/F)\\
+Acción: ¿Aplica descuento del 10\%?
+\end{infobox}
+\vspace{0.2cm}
+\begin{center}
+\begin{tabular}{lcccc}
+\toprule
+ & \textbf{R1} & \textbf{R2} & \textbf{R3} & \textbf{R4} \\
+\midrule
+C1: Cliente registrado & V & V & F & F \\
+C2: Compra $>$ \$100 & V & F & V & F \\
+\midrule
+Descuento 10\% & X & -- & -- & -- \\
+Sin descuento & -- & X & X & X \\
+\bottomrule
+\end{tabular}
+\end{center}
+\vspace{0.2cm}
+\begin{columns}
+\column{0.5\textwidth}
+\begin{goldbox}
+\textbf{\faPercentage\ Cobertura TD:}\\
+$\text{Cobertura} = \dfrac{\text{Reglas practicadas}}{\text{Reglas factibles}} \times 100\%$\\[0.1cm]
+\footnotesize Con 4 reglas posibles, para 100\% hay que probar las 4.
+\end{goldbox}
+\column{0.5\textwidth}
+\begin{warningbox}
+\footnotesize\textbf{\faExclamationTriangle\ Desafío:} El número de reglas crece \textbf{exponencialmente}: 3 condiciones = 8 reglas, 4 condiciones = 16, n condiciones = $2^n$ reglas.
+\end{warningbox}
+\end{columns}
+\end{frame}
+
+%% ============================================================
+%% SECCIÓN 4.2.4: TRANSICIÓN DE ESTADO
+%% ============================================================
+\section{\faProjectDiagram\ 4.2.4 -- Transición de Estado}
+
+\begin{frame}{\faProjectDiagram\ 4.2.4 -- Prueba de Transición de Estado -- Concepto (K3)}
+\begin{goldbox}
+\textbf{\faStar\ FL-4.2.4 (K3):} Aplicar la técnica de transición de estado para derivar casos de prueba.
+\end{goldbox}
+\vspace{0.2cm}
+\begin{infobox}
+\textbf{Transición de Estado:} modela el comportamiento del sistema con \textbf{estados, eventos, condiciones y acciones}. Un caso de prueba = secuencia de eventos que provoca una secuencia de cambios de estado.
+\end{infobox}
+\vspace{0.2cm}
+\begin{columns}
+\column{0.5\textwidth}
+\textbf{Elementos del diagrama:}
+\begin{itemize}
+  \item[\faCircle] \textbf{Estado:} situación observable del sistema
+  \item[\faArrowRight] \textbf{Transición:} cambio de estado
+  \item[\faFlash] \textbf{Evento:} dispara la transición
+  \item[\faFilter] \textbf{Condición de guardia:} [condición]
+  \item[\faCog] \textbf{Acción:} / acción ejecutada
+\end{itemize}
+\column{0.5\textwidth}
+\begin{tikzpicture}[scale=0.8,node distance=2cm]
+  \draw[fill=primaryblue!15,draw=primaryblue,thick,rounded corners=4pt] (0,3.5) rectangle (2.5,4.2);
+  \node[font=\small] at (1.25,3.85) {\textbf{Estado A}};
+  \draw[fill=accentgreen!15,draw=accentgreen,thick,rounded corners=4pt] (4,3.5) rectangle (6.5,4.2);
+  \node[font=\small] at (5.25,3.85) {\textbf{Estado B}};
+  \draw[->,thick,deepgray] (2.5,3.85) -- (4,3.85) node[midway,above,font=\tiny] {Evento [cond]};
+  \draw[fill=warningorange!15,draw=warningorange,thick,rounded corners=4pt] (2,1.5) rectangle (4.5,2.2);
+  \node[font=\small] at (3.25,1.85) {\textbf{Estado C}};
+  \draw[->,thick,deepgray] (5.25,3.5) -- (3.25,2.2) node[midway,right,font=\tiny] {Evento / acción};
+  \draw[->,thick,deepgray] (3.25,1.5) -- (1.25,3.5) node[midway,left,font=\tiny] {Evento};
+\end{tikzpicture}
+\end{columns}
+\end{frame}
+
+\begin{frame}{\faProjectDiagram\ 4.2.4 -- Criterios de Cobertura (K3)}
+\begin{goldbox}
+\textbf{\faStar\ Los 3 criterios de cobertura de transición de estado (ordenados por rigor):}
+\end{goldbox}
+\vspace{0.2cm}
+\begin{columns}
+\column{0.33\textwidth}
+\begin{infobox}
+\textbf{\faCircle\ 1. Todos los estados:}\\[0.1cm]
+Visitar todos los estados al menos una vez.\\[0.1cm]
+$\text{Cob.} = \dfrac{\text{estados visitados}}{\text{total estados}}$\\[0.2cm]
+Nivel mínimo de cobertura.
+\end{infobox}
+\column{0.33\textwidth}
+\begin{warningbox}
+\textbf{\faArrowRight\ 2. Transiciones válidas (Conmutador 0):}\\[0.1cm]
+Practicar todas las transiciones válidas.\\[0.1cm]
+$\text{Cob.} = \dfrac{\text{trans. válidas practicadas}}{\text{total trans. válidas}}$\\[0.2cm]
+\textbf{El más utilizado.} Garantiza cobertura de todos los estados.
+\end{warningbox}
+\column{0.33\textwidth}
+\begin{disadvantagebox}
+\textbf{\faBan\ 3. Todas las transiciones (válidas + inválidas):}\\[0.1cm]
+Incluye intentar \textbf{transiciones inválidas}.\\[0.1cm]
+Probar una inválida por caso (evita enmascaramiento).\\[0.2cm]
+\textbf{Requerido} para software de misión/seguridad crítica.
+\end{disadvantagebox}
+\end{columns}
+\vspace{0.2cm}
+\begin{goldbox}
+\footnotesize\textbf{\faStar\ Tabla de estados:} muestra explícitamente transiciones \textbf{inválidas} como celdas vacías. Permite identificar y probar el manejo de transiciones no válidas.
+\end{goldbox}
+\end{frame}
+
+%% ============================================================
+%% TABLA DE PALABRAS CLAVE
+%% ============================================================
+\section{\faBook\ Palabras Clave del Capítulo 4 (Parte I)}
+
+\begin{frame}{\faBook\ Palabras Clave -- Cap. 4 Parte I}
+\small
+\begin{columns}
+\column{0.5\textwidth}
+\begin{tabular}{ll}
+\toprule
+\textbf{Español} & \textbf{Inglés} \\
+\midrule
+Criterios de aceptación & Acceptance criteria \\
+Técnica de caja negra & Black-box test technique \\
+Análisis del valor frontera & Boundary value analysis \\
+Cobertura de rama & Branch coverage \\
+Cobertura & Coverage \\
+Elemento de cobertura & Coverage item \\
+\bottomrule
+\end{tabular}
+\column{0.5\textwidth}
+\begin{tabular}{ll}
+\toprule
+\textbf{Español} & \textbf{Inglés} \\
+\midrule
+Tabla de decisión & Decision table testing \\
+Partición de equivalencia & Equivalence partitioning \\
+Técnica de prueba & Test technique \\
+Transición de estado & State transition testing \\
+\bottomrule
+\end{tabular}
+\end{columns}
+\end{frame}
+
+%% ============================================================
+%% RESUMEN + PREGUNTAS
+%% ============================================================
+\section{\faCheckSquare\ Resumen y Preguntas Tipo Examen}
+
+\begin{frame}{\faCheckSquare\ Resumen de la Clase 5}
+\begin{columns}
+\column{0.5\textwidth}
+\textbf{\faCheck\ Lo que aprendimos:}
+\begin{itemize}
+  \item[\faStar] 3 categorías de técnicas: caja negra, blanca, experiencia
+  \item[\faStar] PE: un caso por partición, cobertura CC
+  \item[\faStar] AVF 2 valores vs AVF 3 valores
+  \item[\faStar] AVF 3 valores más riguroso, detecta más defectos
+  \item[\faStar] Tabla de decisión: $2^n$ reglas, sistemático
+  \item[\faStar] Transición de estado: 3 criterios de cobertura
+  \item[\faStar] Conmutador 0 = el más utilizado
+  \item[\faStar] Software crítico requiere todas las transiciones
+\end{itemize}
+\column{0.5\textwidth}
+\begin{infobox}
+\textbf{Clase 6 -- Cap. 4 Parte II:}
+\begin{itemize}
+  \item Técnicas de caja blanca
+  \item Cobertura de sentencia y rama
+  \item Predicción de errores
+  \item Prueba exploratoria
+  \item Lista de comprobación
+  \item Historias de usuario y ATDD
+  \item Criterios de aceptación (Given/When/Then)
+\end{itemize}
+\end{infobox}
+\end{columns}
+\end{frame}
+
+\begin{frame}{\faBrain\ Preguntas Tipo Examen -- Clase 5}
+\begin{goldbox}
+\textbf{\faQuestion\ Pregunta 1 (K3):} Un campo acepta valores de 1 a 100. Usando AVF de 3 valores, ¿cuántos casos de prueba se generan para las fronteras?\\[0.2cm]
+a) 2 casos (1 y 100)\\
+b) 4 casos (1, 2, 99, 100)\\
+c) \textbf{6 casos: (0, 1, 2) para frontera inferior + (99, 100, 101) para frontera superior} \faCheckCircle\\
+d) 3 casos (1, 50, 100)
+\end{goldbox}
+\vspace{0.3cm}
+\begin{infobox}
+\textbf{\faQuestion\ Pregunta 2 (K3):} Una tabla de decisión tiene 4 condiciones booleanas. ¿Cuántas reglas de decisión contiene una tabla completa?\\[0.2cm]
+a) 4\\
+b) 8\\
+c) \textbf{16 ($2^4$)} \faCheckCircle\\
+d) 12
+\end{infobox}
+\end{frame}
+
+\begin{frame}{\faBrain\ Preguntas Tipo Examen -- Clase 5 (cont.)}
+\begin{warningbox}
+\textbf{\faQuestion\ Pregunta 3 (K2):} ¿Cuál de los criterios de cobertura de transición de estado es OBLIGATORIO para software de misión crítica o de seguridad crítica?\\[0.2cm]
+a) Cobertura de todos los estados\\
+b) Cobertura de transiciones válidas (conmutador 0)\\
+c) \textbf{Cobertura de todas las transiciones, incluyendo las inválidas} \faCheckCircle\\
+d) Cobertura de caminos (paths)
+\end{warningbox}
+\vspace{0.3cm}
+\begin{advantagebox}
+\textbf{\faQuestion\ Pregunta 4 (K3):} ¿Cuál afirmación sobre Partición de Equivalencia es CORRECTA?\\[0.2cm]
+a) Las particiones pueden solaparse para mayor cobertura\\
+b) Solo se aplica a datos de entrada numéricos\\
+c) \textbf{Un solo caso de prueba es suficiente para representar una partición} \faCheckCircle\\
+d) La cobertura Cada Elección combina todas las particiones entre sí
+\end{advantagebox}
+\end{frame}
+
+\begin{frame}[plain]
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[primaryblue] (current page.south west) rectangle (current page.north east);
+  \fill[accentgreen!70] (current page.south west) rectangle ([yshift=1.5cm]current page.south east);
+  \node[anchor=center,text=white] at (current page.center){
+    \begin{minipage}{0.85\textwidth}\centering
+      {\Huge\bfseries \faCheckCircle\ Clase 5 Completada}\\[0.5cm]
+      {\LARGE Técnicas de Caja Negra}\\[0.3cm]
+      {\large Cap. 4 Parte I -- ISTQB CTFL 4.0}\\[0.8cm]
+      {\large\faArrowRight\ Próxima clase: \textbf{Caja Blanca, Experiencia y Colaboración}}\\[0.3cm]
+      {\large\faBook\ Cap. 4 Parte II: Sentencia, Rama, Exploratoria, ATDD}
+    \end{minipage}
+  };
+\end{tikzpicture}
+\end{frame}
+
+\end{document}

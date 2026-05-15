@@ -1,0 +1,507 @@
+\documentclass[aspectratio=169]{beamer}
+\usetheme{Madrid}
+\usecolortheme{default}
+
+\definecolor{primaryteal}{RGB}{0,150,136}
+\definecolor{accentblue}{RGB}{21,101,192}
+\definecolor{warningorange}{RGB}{255,153,51}
+\definecolor{premiumgold}{RGB}{255,193,7}
+\definecolor{deepgray}{RGB}{52,58,64}
+\definecolor{lightgray}{RGB}{248,249,250}
+\definecolor{successgreen}{RGB}{40,167,69}
+\definecolor{dangerred}{RGB}{220,53,69}
+\definecolor{purplecolor}{RGB}{153,51,255}
+\definecolor{cyancolor}{RGB}{0,172,193}
+
+\setbeamercolor{structure}{fg=primaryteal}
+\setbeamercolor{frametitle}{bg=primaryteal,fg=white}
+\setbeamercolor{title}{fg=primaryteal}
+\setbeamercolor{author}{fg=deepgray}
+\setbeamercolor{institute}{fg=deepgray}
+\setbeamercolor{date}{fg=deepgray}
+\setbeamercolor{item}{fg=primaryteal}
+\setbeamercolor{enumerate item}{fg=primaryteal}
+
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric,arrows,positioning,shadows,decorations.pathmorphing,backgrounds,calc}
+\usepackage{fontawesome}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{multicol}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\usepackage{colortbl}
+\usepackage{eso-pic}
+\graphicspath{{../assets/images/}}
+
+\newtcolorbox{advantagebox}{colback=successgreen!10,colframe=successgreen,boxrule=1pt,arc=3pt,left=5pt,right=5pt,top=5pt,bottom=5pt}
+\newtcolorbox{disadvantagebox}{colback=dangerred!10,colframe=dangerred,boxrule=1pt,arc=3pt,left=5pt,right=5pt,top=5pt,bottom=5pt}
+\newtcolorbox{infobox}{colback=primaryteal!10,colframe=primaryteal,boxrule=1pt,arc=3pt,left=5pt,right=5pt,top=5pt,bottom=5pt}
+\newtcolorbox{warningbox}{colback=warningorange!10,colframe=warningorange,boxrule=1pt,arc=3pt,left=5pt,right=5pt,top=5pt,bottom=5pt}
+\newtcolorbox{keybox}{colback=premiumgold!15,colframe=premiumgold!80!black,boxrule=1pt,arc=3pt,left=5pt,right=5pt,top=5pt,bottom=5pt}
+
+\title[Auto API Karate Java]{CLASE 2 --- Sintaxis Karate DSL: GET, POST y Variables}
+\subtitle{\faGlobe\ Curso de Automatizaci\'on API con Karate y Java}
+\author[Carlos Gamarra]{Ingeniero de Automatizaci\'on\\{\large \textbf{Carlos Gamarra}}\inst{1}}
+
+\begin{document}
+\shorthandoff{"}
+\date{\faCalendar\ 13 de Junio del 2026}
+
+\begin{frame}[plain]
+\begin{tikzpicture}[remember picture,overlay]
+\fill[white] (current page.south west) rectangle (current page.north east);
+\fill[primaryteal!92!black]
+(current page.north west) -- ([xshift=10cm]current page.north west) --
+([xshift=5.5cm]current page.south west) -- (current page.south west) -- cycle;
+\fill[premiumgold]
+([xshift=10cm]current page.north west) -- ([xshift=10.5cm]current page.north west) --
+([xshift=6.0cm]current page.south west) -- ([xshift=5.5cm]current page.south west) -- cycle;
+\fill[accentblue!75]
+([xshift=10.5cm]current page.north west) -- ([xshift=11.0cm]current page.north west) --
+([xshift=6.5cm]current page.south west) -- ([xshift=6.0cm]current page.south west) -- cycle;
+\fill[deepgray!12] (current page.south west) rectangle ([yshift=1.0cm]current page.south east);
+\node[text=premiumgold, font=\scriptsize\bfseries\sffamily, anchor=west]
+at ([xshift=0.55cm, yshift=1.8cm]current page.west) {C\ L\ A\ S\ E};
+\node[text=white, font=\fontsize{90}{90}\selectfont\bfseries, anchor=west]
+at ([xshift=0.4cm, yshift=0.0cm]current page.west) {2};
+\draw[premiumgold!70, line width=1.5pt]
+([xshift=0.55cm, yshift=-1.5cm]current page.west) -- ([xshift=4.8cm, yshift=-1.5cm]current page.west);
+\node[text=white!55, font=\tiny\sffamily, anchor=west]
+at ([xshift=0.55cm, yshift=-1.9cm]current page.west) {\faGlobe\ AUTOMATIZACI\'ON API CON KARATE JAVA};
+\node[text=deepgray!50, font=\tiny\bfseries\sffamily, anchor=west]
+at ([xshift=11.8cm, yshift=2.5cm]current page.west) {CURSO DE AUTOMATIZACI\'ON API --- KARATE JAVA};
+\node[text=primaryteal!90!black, font=\large\bfseries, anchor=west, text width=7.5cm]
+at ([xshift=11.6cm, yshift=1.4cm]current page.west)
+{Sintaxis Karate DSL:\\GET, POST\\ y Variables};
+\draw[accentblue, line width=2pt]
+([xshift=11.6cm, yshift=0.3cm]current page.west) -- ([xshift=16.0cm, yshift=0.3cm]current page.west);
+\node[text=deepgray, font=\small, anchor=west]
+at ([xshift=11.6cm, yshift=-0.35cm]current page.west) {\faUser\ Carlos Gamarra};
+\node[text=deepgray!70, font=\scriptsize, anchor=west]
+at ([xshift=11.6cm, yshift=-0.95cm]current page.west) {Ingeniero de Automatizaci\'on};
+\node[text=deepgray!60, font=\scriptsize, anchor=west]
+at ([xshift=11.6cm, yshift=-1.5cm]current page.west) {\faCalendar\ 13 de Junio del 2026};
+\end{tikzpicture}
+\end{frame}
+
+\begin{frame}{Contenido}
+\tableofcontents
+\end{frame}
+
+\AtBeginSection[]{
+\begin{frame}{Contenido}
+\tableofcontents[currentsection, sectionstyle=show/shaded, subsectionstyle=show/show/shaded]
+\end{frame}
+}
+\AtBeginSubsection[]{
+\begin{frame}{Contenido}
+\footnotesize\tableofcontents[currentsection, sectionstyle=show/shaded, subsectionstyle=show/shaded/hide]
+\end{frame}
+}
+
+%% ===========================
+%% SECCIÓN 2.1
+%% ===========================
+\section{\texorpdfstring{\faCode}{} 2.1 Estructura de un Feature Karate}
+\subsection{\texorpdfstring{\faCode}{} 2.1.1 Feature, Background y Scenario}
+
+\begin{frame}{\faCode\ Anatomia de un Feature Karate (I/II)}
+\vspace{-0.4em}
+\begin{infobox}
+\small\textbf{\faInfoCircle\ Feature File:} Unidad b\'asica de test en Karate. Contiene \texttt{Feature}, \texttt{Background} (pasos comunes) y uno o m\'as \texttt{Scenario}. No requiere clase Java complementaria.
+\end{infobox}
+\begin{columns}
+\column{0.52\textwidth}
+\begin{keybox}
+\footnotesize
+\textbf{Estructura completa:}\\[1pt]
+\texttt{@regression}\\[-1pt]
+\texttt{Feature: Gesti\'on de Usuarios}\\[2pt]
+\texttt{\ Background:}\\[-1pt]
+\texttt{\ \ Given url baseUrl}\\[-1pt]
+\texttt{\ \ And headers \{}\\[-1pt]
+\texttt{\ \ \ Content-Type: 'application/json',}\\[-1pt]
+\texttt{\ \ \ Accept: 'application/json'}\\[-1pt]
+\texttt{\ \ \}}\\[2pt]
+\texttt{\ Scenario: Obtener usuario por id}\\[-1pt]
+\texttt{\ \ And path '/api/v1/usuarios/1'}\\[-1pt]
+\texttt{\ \ When method GET}\\[-1pt]
+\texttt{\ \ Then status 200}\\[-1pt]
+\texttt{\ \ And match response.id == 1}
+\end{keybox}
+\column{0.48\textwidth}
+\begin{keybox}
+\footnotesize
+\textbf{Palabras clave Karate:}\\[2pt]
+\texttt{url} \textrightarrow\ URL base del servicio\\[1pt]
+\texttt{path} \textrightarrow\ ruta del endpoint\\[1pt]
+\texttt{headers} \textrightarrow\ mapa de headers HTTP\\[1pt]
+\texttt{params} \textrightarrow\ query parameters\\[1pt]
+\texttt{request} \textrightarrow\ body del request\\[1pt]
+\texttt{method} \textrightarrow\ verbo HTTP a ejecutar\\[1pt]
+\texttt{status} \textrightarrow\ assert del c\'odigo HTTP\\[1pt]
+\texttt{response} \textrightarrow\ body de la respuesta\\[1pt]
+\texttt{match} \textrightarrow\ assertion sobre JSON/XML
+\end{keybox}
+\end{columns}
+\end{frame}
+
+\subsection{\texorpdfstring{\faCode}{} 2.1.2 Background y Reutilizaci\'on}
+
+\begin{frame}{\faCode\ Background y Reutilizaci\'on (II/II)}
+\vspace{-0.4em}
+\begin{infobox}
+\small\textbf{\faInfoCircle\ Background:} Se ejecuta antes de \textbf{cada Scenario} del feature. Ideal para configurar URL, headers comunes y datos de precondici\'on.
+\end{infobox}
+\begin{columns}
+\column{0.5\textwidth}
+\begin{keybox}
+\footnotesize
+\textbf{Variables en Karate:}\\[2pt]
+\texttt{* def userId = 1}\\[-1pt]
+\texttt{* def baseToken = 'Bearer abc123'}\\[2pt]
+\texttt{* def payload =}\\[-1pt]
+\texttt{\ \{}\\[-1pt]
+\texttt{\ \ "nombre": "Carlos",}\\[-1pt]
+\texttt{\ \ "rol": "tester"}\\[-1pt]
+\texttt{\ \}}\\[2pt]
+\textbf{Usar variables:}\\[1pt]
+\texttt{And path '/api/v1/usuarios/' + userId}\\[-1pt]
+\texttt{And header Authorization = baseToken}\\[-1pt]
+\texttt{And request payload}
+\end{keybox}
+\column{0.5\textwidth}
+\begin{keybox}
+\footnotesize
+\textbf{JSON Path para extraer datos:}\\[2pt]
+\texttt{* def id = response.id}\\[-1pt]
+\texttt{* def token = response.token}\\[-1pt]
+\texttt{* def primer = response[0].nombre}\\[2pt]
+\textbf{Imprimir y depurar:}\\[1pt]
+\texttt{* print 'ID recibido: ' + id}\\[-1pt]
+\texttt{* karate.log('token:', token)}\\[2pt]
+\textbf{Reutilizar en siguiente Scenario:}\\[1pt]
+\texttt{Given path '/api/v1/pagos/' + id}\\[-1pt]
+\texttt{When method POST}\\[-1pt]
+\texttt{Then status 201}
+\end{keybox}
+\end{columns}
+\end{frame}
+
+%% ===========================
+%% SECCIÓN 2.2
+%% ===========================
+\section{\texorpdfstring{\faDatabase}{} 2.2 M\'etodo GET: Par\'ametros y Headers}
+\subsection{\texorpdfstring{\faDatabase}{} 2.2.1 GET con Query Params y Headers}
+
+\begin{frame}{\faDatabase\ GET: Consulta con Par\'ametros (I/II)}
+\vspace{-0.4em}
+\begin{columns}
+\column{0.52\textwidth}
+\begin{infobox}
+\small\textbf{\faInfoCircle\ GET con params:} Los query parameters se agregan con \texttt{param} o \texttt{params}. Karate los codifica autom\'aticamente en la URL.
+\end{infobox}
+\begin{keybox}
+\footnotesize
+\textbf{Un par\'ametro a la vez:}\\[1pt]
+\texttt{Given url baseUrl}\\[-1pt]
+\texttt{And path '/api/v1/usuarios'}\\[-1pt]
+\texttt{And param rol = 'tester'}\\[-1pt]
+\texttt{And param activo = true}\\[-1pt]
+\texttt{When method GET}\\[-1pt]
+\texttt{Then status 200}\\[2pt]
+\textbf{M\'ultiples con mapa:}\\[1pt]
+\texttt{* def filtros = \{ rol:'tester',}\\[-1pt]
+\texttt{\ \ activo:true, pagina:1 \}}\\[-1pt]
+\texttt{And params filtros}
+\end{keybox}
+\column{0.48\textwidth}
+\begin{keybox}
+\footnotesize
+\textbf{Headers en GET:}\\[2pt]
+\texttt{And header Authorization =}\\[-1pt]
+\texttt{\ 'Bearer ' + authToken}\\[-1pt]
+\texttt{And header Accept-Language = 'es-PE'}\\[2pt]
+\textbf{Validar headers de respuesta:}\\[2pt]
+\texttt{Then status 200}\\[-1pt]
+\texttt{And match responseHeaders}\\[-1pt]
+\texttt{\ ['Content-Type'][0]}\\[-1pt]
+\texttt{\ contains 'application/json'}\\[2pt]
+\textbf{Validar lista de resultados:}\\[1pt]
+\texttt{And match response == \#array}\\[-1pt]
+\texttt{And match response[0].rol == 'tester'}
+\end{keybox}
+\end{columns}
+\end{frame}
+
+\subsection{\texorpdfstring{\faDatabase}{} 2.2.2 Validaciones sobre la Respuesta}
+
+\begin{frame}{\faDatabase\ GET: Validaciones sobre la Respuesta (II/II)}
+\vspace{-0.4em}
+\begin{infobox}
+\small\textbf{\faInfoCircle\ match en GET:} Karate permite validar el cuerpo completo, campos espec\'ificos, o usar \textbf{fuzzy matchers} como \texttt{\#string}, \texttt{\#number}, \texttt{\#notnull}.
+\end{infobox}
+\begin{columns}
+\column{0.5\textwidth}
+\begin{keybox}
+\footnotesize
+\textbf{Matchers b\'asicos:}\\[2pt]
+\texttt{match response.id == \#number}\\[-1pt]
+\texttt{match response.nombre == \#string}\\[-1pt]
+\texttt{match response.activo == \#boolean}\\[-1pt]
+\texttt{match response.foto == \#null}\\[-1pt]
+\texttt{match response.token == \#notnull}\\[2pt]
+\textbf{Validar estructura completa:}\\[1pt]
+\texttt{match response ==}\\[-1pt]
+\texttt{\ \{ id: \#number, nombre: \#string,}\\[-1pt]
+\texttt{\ \ email: \#string, activo: \#boolean \}}
+\end{keybox}
+\column{0.5\textwidth}
+\begin{keybox}
+\footnotesize
+\textbf{Validar arrays:}\\[2pt]
+\texttt{match response == \#[]number}\\[-1pt]
+\texttt{match response[*].rol contains 'tester'}\\[2pt]
+\textbf{match contains:}\\[1pt]
+\texttt{match response contains}\\[-1pt]
+\texttt{\ \{ id: \#number \}}\\[2pt]
+\textbf{Tama\~no del array:}\\[1pt]
+\texttt{* def count = response.length}\\[-1pt]
+\texttt{* assert count > 0}\\[2pt]
+\textbf{match each (todos los elementos):}\\[1pt]
+\texttt{match each response ==}\\[-1pt]
+\texttt{\ \{ id: \#number, activo: true \}}
+\end{keybox}
+\end{columns}
+\end{frame}
+
+%% ===========================
+%% SECCIÓN 2.3
+%% ===========================
+\section{\texorpdfstring{\faExchange}{} 2.3 M\'etodo POST: Body y Respuesta}
+\subsection{\texorpdfstring{\faExchange}{} 2.3.1 POST con JSON Body}
+
+\begin{frame}{\faExchange\ POST: Crear Recursos con Body JSON (I/II)}
+\vspace{-0.4em}
+\begin{infobox}
+\small\textbf{\faInfoCircle\ POST:} Crea un nuevo recurso en el servidor. El body del request se define con \texttt{request} seguido de un objeto JSON literal o una variable.
+\end{infobox}
+\begin{columns}
+\column{0.52\textwidth}
+\begin{keybox}
+\footnotesize
+\textbf{POST simple con body literal:}\\[1pt]
+\texttt{Scenario: Crear usuario nuevo}\\[-1pt]
+\texttt{\ Given url baseUrl}\\[-1pt]
+\texttt{\ And path '/api/v1/usuarios'}\\[-1pt]
+\texttt{\ And request}\\[-1pt]
+\texttt{\ \ \{}\\[-1pt]
+\texttt{\ \ \ "nombre": "Ana Torres",}\\[-1pt]
+\texttt{\ \ \ "email": "a.torres@test.com",}\\[-1pt]
+\texttt{\ \ \ "rol": "admin"}\\[-1pt]
+\texttt{\ \ \}}\\[-1pt]
+\texttt{\ When method POST}\\[-1pt]
+\texttt{\ Then status 201}\\[-1pt]
+\texttt{\ And match response.id == \#number}\\[-1pt]
+\texttt{\ * def nuevoId = response.id}
+\end{keybox}
+\column{0.48\textwidth}
+\begin{keybox}
+\footnotesize
+\textbf{POST con datos desde archivo:}\\[2pt]
+\texttt{* def payload =}\\[-1pt]
+\texttt{\ read('../testdata/usuario.json')}\\[2pt]
+\texttt{Given url baseUrl}\\[-1pt]
+\texttt{And path '/api/v1/usuarios'}\\[-1pt]
+\texttt{And request payload}\\[-1pt]
+\texttt{When method POST}\\[-1pt]
+\texttt{Then status 201}\\[2pt]
+\textbf{usuario.json:}\\[1pt]
+\texttt{\{}\\[-1pt]
+\texttt{\ "nombre": "Luis Vega",}\\[-1pt]
+\texttt{\ "email": "lvega@test.com",}\\[-1pt]
+\texttt{\ "rol": "tester"}\\[-1pt]
+\texttt{\}}
+\end{keybox}
+\end{columns}
+\end{frame}
+
+\subsection{\texorpdfstring{\faExchange}{} 2.3.2 PUT y DELETE: Actualizar y Eliminar}
+
+\begin{frame}{\faExchange\ PUT y DELETE: Actualizar y Eliminar (II/II)}
+\vspace{-0.4em}
+\begin{infobox}
+\small\textbf{\faInfoCircle\ PUT/DELETE:} \texttt{PUT} reemplaza el recurso completo; \texttt{DELETE} lo elimina. Karate permite encadenar escenarios pasando el ID obtenido en el POST.
+\end{infobox}
+\begin{columns}
+\column{0.5\textwidth}
+\begin{keybox}
+\footnotesize
+\textbf{PUT: actualizar usuario:}\\[1pt]
+\texttt{Scenario: Actualizar usuario}\\[-1pt]
+\texttt{\ Given url baseUrl}\\[-1pt]
+\texttt{\ And path '/api/v1/usuarios/' + id}\\[-1pt]
+\texttt{\ And request}\\[-1pt]
+\texttt{\ \ \{ "nombre": "Ana Vega",}\\[-1pt]
+\texttt{\ \ \ "email": "avega@test.com",}\\[-1pt]
+\texttt{\ \ \ "rol": "admin" \}}\\[-1pt]
+\texttt{\ When method PUT}\\[-1pt]
+\texttt{\ Then status 200}\\[-1pt]
+\texttt{\ And match response.nombre}\\[-1pt]
+\texttt{\ \ == 'Ana Vega'}
+\end{keybox}
+\column{0.5\textwidth}
+\begin{keybox}
+\footnotesize
+\textbf{DELETE: eliminar usuario:}\\[1pt]
+\texttt{Scenario: Eliminar usuario}\\[-1pt]
+\texttt{\ Given url baseUrl}\\[-1pt]
+\texttt{\ And path '/api/v1/usuarios/' + id}\\[-1pt]
+\texttt{\ When method DELETE}\\[-1pt]
+\texttt{\ Then status 204}\\[2pt]
+\textbf{Verificar eliminaci\'on con GET:}\\[1pt]
+\texttt{\ Given url baseUrl}\\[-1pt]
+\texttt{\ And path '/api/v1/usuarios/' + id}\\[-1pt]
+\texttt{\ When method GET}\\[-1pt]
+\texttt{\ Then status 404}
+\end{keybox}
+\end{columns}
+\end{frame}
+
+%% ===========================
+%% SECCIÓN 2.4 LECCIONES
+%% ===========================
+%%  ===========================
+%% SECCIÓN 2.4
+%% ===========================
+\section{\texorpdfstring{\faStar}{} 2.4 Resumen de la Clase 2}
+
+\begin{frame}{\faStar\ S\'intesis: Lo Esencial de la Clase 2}
+\begin{columns}
+\column{0.5\textwidth}
+\begin{advantagebox}
+\textbf{\faRocket\ Conceptos Aprendidos}
+\begin{itemize}[label=\textcolor{successgreen}{\faCheck}, leftmargin=*]
+\item Anatomia de un Feature: \texttt{Background}, \texttt{Scenario} y palabras clave
+\item Variables \texttt{* def} y acceso a JSON con expresiones de ruta
+\item GET con \texttt{params} y validaciones con \texttt{match} y \texttt{match each}
+\item CRUD completo: POST (201), PUT (200), DELETE (204), PATCH
+\end{itemize}
+\end{advantagebox}
+\begin{warningbox}
+\textbf{\faExclamationTriangle\ Tareas para Casa}
+\begin{itemize}[label=\textcolor{warningorange}{\faBullseye}, leftmargin=*]
+\item Implementar CRUD completo sobre la API de usuarios
+\item Encadenar scenarios: guardar \texttt{response.id} y reusar en PUT/DELETE
+\end{itemize}
+\end{warningbox}
+\column{0.5\textwidth}
+\begin{infobox}
+\textbf{\faDownload\ Elementos Clave}
+\begin{itemize}[label=\textcolor{primaryteal}{\faArrowRight}, leftmargin=*]
+\item \texttt{Background} centraliza pasos comunes
+\item \texttt{* def} para definir variables reutilizables
+\item \texttt{match fuzzy}: \texttt{\#number}, \texttt{\#notnull}, \texttt{\#string}
+\item \texttt{read('../testdata/x.json')} desacopla datos
+\end{itemize}
+\end{infobox}
+\begin{keybox}
+\textbf{\faArrowRight\ Pr\'oxima Clase}
+\begin{itemize}[label=\textcolor{premiumgold!80!black}{\faStar}, leftmargin=*]
+\item \textbf{Clase 3}: Validaciones Avanzadas y Reutilizaci\'on
+\item \texttt{match contains}, schema validation, \texttt{call} y \texttt{callonce}
+\end{itemize}
+\end{keybox}
+\end{columns}
+\end{frame}
+
+\begin{frame}{\faGraduationCap\ Puntos Clave de la Clase 2}
+\begin{center}
+\begin{tikzpicture}[scale=1.1]
+\draw[fill=accentblue!20, rounded corners=4pt] (0,3.2) rectangle (5.8,5.5);
+\node[font=\scriptsize\bfseries, text=accentblue!80!black] at (2.9,5.25) {\faTag\ Conceptos Fundamentales};
+\node[font=\scriptsize, align=left, text width=5.3cm] at (2.9,4.25) {
+\textbullet\ Feature = unidad de test; Background = pasos comunes\\
+\textbullet\ \texttt{* def var = valor} crea variable; \texttt{response.campo} accede a JSON\\
+\textbullet\ Match fuzzy: \texttt{\#notnull}, \texttt{\#number}, \texttt{\#string}, \texttt{\#boolean}\\
+\textbullet\ Encadenar scenarios: guardar \texttt{response.id} y reusar en CRUD
+};
+\draw[fill=primaryteal!20, rounded corners=4pt] (6.1,3.2) rectangle (11.9,5.5);
+\node[font=\scriptsize\bfseries, text=primaryteal] at (9.0,5.25) {\faTag\ Verbos HTTP en Karate};
+\node[font=\scriptsize, align=left, text width=5.3cm] at (9.0,4.25) {
+\textbullet\ \texttt{method GET} + \texttt{param k = v} --- consulta con filtros\\
+\textbullet\ \texttt{request \{\}} + \texttt{method POST} --- crea recurso (201)\\
+\textbullet\ \texttt{method PUT} --- reemplaza recurso (200)\\
+\textbullet\ \texttt{method DELETE} --- elimina recurso (204)
+};
+\draw[fill=premiumgold!25, rounded corners=4pt] (1.5,1.2) rectangle (10.4,2.9);
+\node[font=\scriptsize\bfseries] at (5.95,2.65) {\faLightbulbO\ Un feature Karate = CRUD completo en menos de 50 l\'ineas};
+\node[font=\scriptsize, align=center] at (5.95,2.15) {Background + def variables + match fuzzy = framework de validaci\'on API sin Java};
+\node[font=\scriptsize] at (5.95,1.65) {\faArrowRight\ Clase 3: Validaciones avanzadas --- schema, call y Scenario Outline};
+\end{tikzpicture}
+\end{center}
+\vspace{0.2cm}
+\begin{center}
+\colorbox{primaryteal!15}{\textbf{\faRocket\ \textexclamdown CRUD REST completo! En la Clase 3 validamos schemas y reutilizamos features}}
+\end{center}
+\end{frame}
+
+\begin{frame}{\faBookmark\ Lecciones Aprendidas}
+\begin{infobox}
+\textbf{\faStar\ En esta clase aprendimos:}
+\vspace{0.1cm}
+\begin{columns}
+\column{0.5\textwidth}
+\begin{itemize}[label=\textcolor{primaryteal}{\faCheckCircle}, leftmargin=*]
+\item \textbf{Feature:} \texttt{Background} centraliza pasos comunes a todos los scenarios
+\item \textbf{Variables:} \texttt{* def nombre = valor}; acceso con JSON path
+\item \textbf{match fuzzy:} \texttt{\#number}, \texttt{\#string}, \texttt{\#notnull}, \texttt{\#null}
+\item \textbf{match each:} valida todos los elementos de un array en una l\'inea
+\item \textbf{Query params:} \texttt{param clave = valor} o \texttt{params} con mapa
+\end{itemize}
+\column{0.5\textwidth}
+\begin{itemize}[label=\textcolor{primaryteal}{\faCheckCircle}, leftmargin=*]
+\item \textbf{POST:} \texttt{request \{\}} define el body JSON; respuesta 201 Created
+\item \textbf{Datos desde archivo:} \texttt{read('../testdata/x.json')} separa datos del test
+\item \textbf{Encadenar:} guardar \texttt{response.id} para reusar en PUT y DELETE
+\item \textbf{PUT:} reemplaza recurso completo (200 OK)
+\item \textbf{DELETE:} elimina (204); verificar con GET \textrightarrow\ 404
+\end{itemize}
+\end{columns}
+\end{infobox}
+\end{frame}
+
+\begin{frame}[plain]
+\begin{tikzpicture}[remember picture,overlay]
+\fill[deepgray!95!black] (current page.south west) rectangle (current page.north east);
+\fill[premiumgold] (current page.north west) rectangle ([yshift=-0.45cm]current page.north east);
+\fill[primaryteal!80] (current page.south west) rectangle ([yshift=0.45cm]current page.south east);
+\draw[white!25, line width=1pt, rounded corners=8pt]
+([xshift=1.5cm, yshift=1.2cm]current page.south west)
+rectangle ([xshift=-1.5cm, yshift=-1.2cm]current page.north east);
+\node[text=premiumgold, font=\fontsize{40}{40}\selectfont]
+at ([yshift=1.5cm]current page.center) {\faGlobe};
+\draw[premiumgold, line width=1.5pt]
+([xshift=-3.5cm, yshift=0.55cm]current page.center) -- ([xshift=3.5cm, yshift=0.55cm]current page.center);
+\node[text=white, font=\Large\bfseries, anchor=center]
+at ([yshift=0.0cm]current page.center) {!`Hasta la Pr\'oxima Clase!};
+\node[text=white, font=\normalsize\bfseries, anchor=center]
+at ([yshift=-0.65cm]current page.center) {Clase 2 --- Sintaxis Karate DSL: GET, POST y Variables};
+\node[text=white!60, font=\small, anchor=center]
+at ([yshift=-1.3cm]current page.center) {Automatizaci\'on API con Karate y Java};
+\node[text=premiumgold!80, font=\footnotesize, anchor=center]
+at ([yshift=-1.9cm]current page.center) {Ingeniero de Automatizaci\'on --- Carlos Gamarra};
+\draw[premiumgold, line width=1.5pt]
+([xshift=-3.5cm, yshift=-2.35cm]current page.center) -- ([xshift=3.5cm, yshift=-2.35cm]current page.center);
+\node[text=primaryteal!60, font=\scriptsize, anchor=center]
+at ([yshift=-2.75cm]current page.center) {\faStar\ !`Nos vemos en la Clase 3! \faStar};
+\end{tikzpicture}
+\end{frame}
+
+\end{document}

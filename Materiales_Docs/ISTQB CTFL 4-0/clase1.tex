@@ -1,0 +1,683 @@
+\documentclass[aspectratio=169]{beamer}
+
+\usetheme{Madrid}
+\usecolortheme{default}
+
+\definecolor{primaryblue}{RGB}{0,102,204}
+\definecolor{accentgreen}{RGB}{0,153,102}
+\definecolor{warningorange}{RGB}{255,153,51}
+\definecolor{premiumgold}{RGB}{255,193,7}
+\definecolor{deepgray}{RGB}{52,58,64}
+\definecolor{lightgray}{RGB}{248,249,250}
+\definecolor{successgreen}{RGB}{40,167,69}
+\definecolor{dangerred}{RGB}{220,53,69}
+
+\setbeamercolor{structure}{fg=primaryblue}
+\setbeamercolor{frametitle}{bg=primaryblue,fg=white}
+\setbeamercolor{title}{fg=primaryblue}
+\setbeamercolor{author}{fg=deepgray}
+\setbeamercolor{institute}{fg=deepgray}
+\setbeamercolor{date}{fg=deepgray}
+\setbeamercolor{item}{fg=primaryblue}
+\setbeamercolor{enumerate item}{fg=primaryblue}
+
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric,arrows,positioning,shadows,backgrounds}
+\usepackage{fontawesome}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{multicol}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable}
+
+\newtcolorbox{advantagebox}{colback=successgreen!10,colframe=successgreen,boxrule=1pt,arc=3pt,left=4pt,right=4pt,top=4pt,bottom=4pt}
+\newtcolorbox{disadvantagebox}{colback=dangerred!10,colframe=dangerred,boxrule=1pt,arc=3pt,left=4pt,right=4pt,top=4pt,bottom=4pt}
+\newtcolorbox{infobox}{colback=primaryblue!10,colframe=primaryblue,boxrule=1pt,arc=3pt,left=4pt,right=4pt,top=4pt,bottom=4pt}
+\newtcolorbox{warningbox}{colback=warningorange!10,colframe=warningorange,boxrule=1pt,arc=3pt,left=4pt,right=4pt,top=4pt,bottom=4pt}
+\newtcolorbox{goldbox}{colback=premiumgold!15,colframe=premiumgold,boxrule=1pt,arc=3pt,left=4pt,right=4pt,top=4pt,bottom=4pt}
+
+\title[ISTQB CTFL 4.0]{CLASE 1 -- Introducción al ISTQB CTFL 4.0 \& Fundamentos de la Prueba (Parte I)}
+\subtitle{\faGraduationCap\ Curso Preparatorio ISTQB\textregistered\ Certified Tester Foundation Level v4.0}
+\author[Instructor]{{\large \textbf{Curso ISTQB CTFL 4.0}}}
+\institute[ISTQB]{Probador Certificado de Nivel Básico -- ISTQB\textregistered\ v4.0}
+\date{\faCalendar\ 2026}
+
+\begin{document}
+
+%% ============================================================
+%% PORTADA
+%% ============================================================
+\begin{frame}[plain]
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[primaryblue] (current page.south west) rectangle (current page.north east);
+  \fill[accentgreen!80] (current page.south west) rectangle ([yshift=2cm]current page.south east);
+  \fill[premiumgold!60] (current page.south west) rectangle ([yshift=1cm]current page.south east);
+  \foreach \i in {0,0.5,...,17}{
+    \draw[white,opacity=0.08,line width=1pt] (\i,0) -- (\i,10);
+  }
+  \node[anchor=center,text=white] at ([yshift=0.8cm]current page.center){
+    \begin{minipage}{0.92\textwidth}\centering
+      {\Huge\bfseries CLASE 1}\\[0.4cm]
+      {\LARGE Introducción al ISTQB CTFL 4.0}\\[0.2cm]
+      {\large\bfseries Fundamentos del Proceso de Prueba -- Parte I}\\[0.8cm]
+      {\large\faGraduationCap\ Certificación: Probador Certificado Nivel Básico}\\[0.3cm]
+      {\large\faBook\ ISTQB\textregistered\ Foundation Level v4.0}\\[0.3cm]
+      {\large\faCalendar\ 2026 \quad \faClockO\ 2 Horas}
+    \end{minipage}
+  };
+\end{tikzpicture}
+\end{frame}
+
+%% ============================================================
+%% AGENDA
+%% ============================================================
+\begin{frame}{\faList\ Contenido de la Clase 1}
+\begin{columns}
+\column{0.5\textwidth}
+\textbf{\faBookmark\ Bloque 1 -- Introducción}
+\begin{itemize}
+  \item[\faCircle] ¿Qué es el ISTQB CTFL 4.0?
+  \item[\faCircle] Estructura del programa de estudio
+  \item[\faCircle] Resultados de negocio (14 BO)
+  \item[\faCircle] Niveles cognitivos K1, K2, K3
+  \item[\faCircle] El examen de certificación
+\end{itemize}
+\vspace{0.3cm}
+\textbf{\faBookmark\ Bloque 2 -- Cap. 1 Parte I}
+\begin{itemize}
+  \item[\faCircle] 1.1 ¿Qué es probar?
+  \item[\faCircle] 1.1.1 Objetivos de prueba
+  \item[\faCircle] 1.1.2 Probar vs. Depurar
+\end{itemize}
+\column{0.5\textwidth}
+\textbf{\faBookmark\ Bloque 3 -- Cap. 1 Parte II}
+\begin{itemize}
+  \item[\faCircle] 1.2.1 Contribuciones al éxito
+  \item[\faCircle] 1.2.2 Prueba y Aseguramiento de la Calidad
+  \item[\faCircle] 1.2.3 Errores, Defectos, Fallos y Causas Raíz
+\end{itemize}
+\vspace{0.3cm}
+\begin{goldbox}
+\textbf{\faStar\ Palabras clave del examen:}\\
+error, defecto, fallo, causa raíz,\\prueba, depurar, calidad, cobertura
+\end{goldbox}
+\end{columns}
+\end{frame}
+
+%% ============================================================
+%% SECCIÓN 0: INTRODUCCIÓN AL ISTQB
+%% ============================================================
+\section{\faGlobe\ Introducción al ISTQB CTFL 4.0}
+
+\begin{frame}{\faGlobe\ ¿Qué es el ISTQB?}
+\begin{infobox}
+\textbf{ISTQB\textregistered} -- \textit{International Software Testing Qualifications Board}: organismo internacional que estandariza la certificación de profesionales en pruebas de software.
+\end{infobox}
+\vspace{0.3cm}
+\begin{columns}
+\column{0.55\textwidth}
+\textbf{\faCheckSquare\ CTFL v4.0 -- Nivel Básico:}
+\begin{itemize}
+  \item Publicado: \textbf{21 de abril de 2023}
+  \item Duración mínima del curso: \textbf{1135 min (18h 55min)}
+  \item \textbf{6 capítulos} evaluables en el examen
+  \item Examen: \textbf{40 preguntas} de opción múltiple
+  \item Tiempo: \textbf{60 minutos} (75 min no nativos)
+  \item Nota aprobatoria: \textbf{65\%} (26/40 correctas)
+\end{itemize}
+\column{0.45\textwidth}
+\begin{tikzpicture}[scale=0.85]
+  \draw[fill=primaryblue!15,draw=primaryblue,thick,rounded corners=4pt] (0,0) rectangle (5,4.5);
+  \node[text=primaryblue,font=\bfseries] at (2.5,4.1) {Esquema ISTQB};
+  \draw[fill=warningorange!20,draw=warningorange,thick] (0.3,3.3) rectangle (4.7,3.8);
+  \node[font=\small] at (2.5,3.55) {Experto};
+  \draw[fill=accentgreen!20,draw=accentgreen,thick] (0.3,2.5) rectangle (4.7,3.0);
+  \node[font=\small] at (2.5,2.75) {Avanzado (CTAL)};
+  \draw[fill=successgreen!20,draw=successgreen,thick] (0.3,1.7) rectangle (4.7,2.2);
+  \node[font=\small] at (2.5,1.95) {Ágil / Especialista};
+  \draw[fill=premiumgold!30,draw=premiumgold,thick] (0.3,0.8) rectangle (4.7,1.4);
+  \node[font=\small\bfseries] at (2.5,1.1) {\faArrowRight\ CTFL v4.0 (Básico)};
+\end{tikzpicture}
+\end{columns}
+\end{frame}
+
+\begin{frame}{\faUsers\ ¿A quién va dirigido el CTFL?}
+\begin{columns}
+\column{0.5\textwidth}
+\textbf{\faUser\ Perfiles primarios:}
+\begin{itemize}
+  \item[\faCheckCircle] Probadores / Testers
+  \item[\faCheckCircle] Analistas de prueba
+  \item[\faCheckCircle] Ingenieros de prueba
+  \item[\faCheckCircle] Consultores de prueba
+  \item[\faCheckCircle] Jefes de prueba
+  \item[\faCheckCircle] Probadores de aceptación
+  \item[\faCheckCircle] Desarrolladores de software
+\end{itemize}
+\column{0.5\textwidth}
+\textbf{\faUserPlus\ Perfiles secundarios:}
+\begin{itemize}
+  \item[\faArrowRight] Jefes de proyecto
+  \item[\faArrowRight] Responsables de calidad
+  \item[\faArrowRight] Propietarios de producto
+  \item[\faArrowRight] Analistas de negocio
+  \item[\faArrowRight] Directores de TI
+  \item[\faArrowRight] Consultores de gestión
+\end{itemize}
+\end{columns}
+\vspace{0.4cm}
+\begin{advantagebox}
+\textbf{\faLightbulbO\ Cualquier persona} que desee una comprensión básica de la prueba de software puede obtener esta certificación.
+\end{advantagebox}
+\end{frame}
+
+\begin{frame}{\faBarChart\ Estructura del Programa de Estudio -- 6 Capítulos}
+\begin{center}
+\begin{tikzpicture}[scale=0.88]
+  \draw[fill=primaryblue!20,draw=primaryblue,thick,rounded corners=2pt] (0,5.2) rectangle (13.5,5.9);
+  \node[font=\small\bfseries] at (6.75,5.55) {Cap. 1 -- Fundamentos del Proceso de Prueba (180 min)};
+  \draw[fill=accentgreen!20,draw=accentgreen,thick,rounded corners=2pt] (0,4.3) rectangle (13.5,5.0);
+  \node[font=\small\bfseries] at (6.75,4.65) {Cap. 2 -- Prueba en el Ciclo de Vida de Desarrollo (130 min)};
+  \draw[fill=warningorange!20,draw=warningorange,thick,rounded corners=2pt] (0,3.4) rectangle (13.5,4.1);
+  \node[font=\small\bfseries] at (6.75,3.75) {Cap. 3 -- Prueba Estática (80 min)};
+  \draw[fill=successgreen!20,draw=successgreen,thick,rounded corners=2pt] (0,2.5) rectangle (13.5,3.2);
+  \node[font=\small\bfseries] at (6.75,2.85) {Cap. 4 -- Análisis y Diseño de la Prueba (390 min)};
+  \draw[fill=premiumgold!20,draw=premiumgold,thick,rounded corners=2pt] (0,1.6) rectangle (13.5,2.3);
+  \node[font=\small\bfseries] at (6.75,1.95) {Cap. 5 -- Gestión de las Actividades de Prueba (335 min)};
+  \draw[fill=dangerred!15,draw=dangerred,thick,rounded corners=2pt] (0,0.7) rectangle (13.5,1.4);
+  \node[font=\small\bfseries] at (6.75,1.05) {Cap. 6 -- Herramientas de Prueba (20 min)};
+  \node[font=\small\bfseries,text=deepgray] at (6.75,0.3) {Total: 1135 minutos (18h 55min) de formación mínima acreditada};
+\end{tikzpicture}
+\end{center}
+\end{frame}
+
+%% ============================================================
+%% NIVELES COGNITIVOS K1, K2, K3
+%% ============================================================
+\section{\faBrain\ Niveles Cognitivos K1, K2, K3}
+
+\begin{frame}{\faBrain\ Niveles de Conocimiento Evaluables}
+\begin{infobox}
+Los objetivos de aprendizaje se clasifican según el nivel cognitivo requerido. El examen evalúa hasta \textbf{K3}.
+\end{infobox}
+\vspace{0.3cm}
+\begin{columns}
+\column{0.33\textwidth}
+\begin{advantagebox}
+\centering
+\textbf{\faStar\ K1 -- RECORDAR}\\[0.2cm]
+\footnotesize Reconocer o recordar un término o concepto.\\[0.2cm]
+\textit{Ejemplo:} Identificar objetivos de prueba característicos.
+\end{advantagebox}
+\column{0.33\textwidth}
+\begin{infobox}
+\centering
+\textbf{\faSearch\ K2 -- ENTENDER}\\[0.2cm]
+\footnotesize Explicar, comparar, diferenciar, resumir conceptos.\\[0.2cm]
+\textit{Ejemplo:} Diferenciar probar y depurar.
+\end{infobox}
+\column{0.33\textwidth}
+\begin{warningbox}
+\centering
+\textbf{\faWrench\ K3 -- APLICAR}\\[0.2cm]
+\footnotesize Utilizar una técnica o proceso en una situación concreta.\\[0.2cm]
+\textit{Ejemplo:} Usar PE para obtener casos de prueba.
+\end{warningbox}
+\end{columns}
+\vspace{0.3cm}
+\begin{goldbox}
+\textbf{\faExclamationCircle\ Importante:} \textit{Todos} los conceptos de los caps. 1--6 son evaluables a \textbf{K1} como mínimo. Las \textbf{palabras clave} de cada capítulo deben memorizarse.
+\end{goldbox}
+\end{frame}
+
+%% ============================================================
+%% 14 RESULTADOS DE NEGOCIO
+%% ============================================================
+\section{\faFlagCheckered\ 14 Resultados de Negocio (Business Outcomes)}
+
+\begin{frame}{\faFlagCheckered\ Resultados de Negocio -- FL-BO (1 de 2)}
+\begin{infobox}
+Un \textbf{Probador Certificado de Nivel Básico} puede demostrar los siguientes resultados de negocio:
+\end{infobox}
+\vspace{0.2cm}
+\begin{columns}
+\column{0.5\textwidth}
+\begin{itemize}
+  \item[\textbf{BO-01}] Comprender qué es probar y por qué es beneficioso
+  \item[\textbf{BO-02}] Comprender los conceptos fundamentales de la prueba de software
+  \item[\textbf{BO-03}] Identificar el enfoque de prueba y actividades según el contexto
+  \item[\textbf{BO-04}] Evaluar y mejorar la calidad de la documentación
+  \item[\textbf{BO-05}] Aumentar la efectividad y eficiencia de la prueba
+  \item[\textbf{BO-06}] Alinear el proceso de prueba con el CVDS
+  \item[\textbf{BO-07}] Comprender los principios de gestión de la prueba
+\end{itemize}
+\column{0.5\textwidth}
+\begin{itemize}
+  \item[\textbf{BO-08}] Redactar y comunicar informes de defectos claros
+  \item[\textbf{BO-09}] Comprender los factores que influyen en prioridades y esfuerzos
+  \item[\textbf{BO-10}] Trabajar como parte de un equipo interfuncional
+  \item[\textbf{BO-11}] Conocer riesgos y beneficios de la automatización
+  \item[\textbf{BO-12}] Identificar competencias esenciales para probar
+  \item[\textbf{BO-13}] Comprender el impacto del riesgo en las pruebas
+  \item[\textbf{BO-14}] Informar eficazmente sobre avance y calidad
+\end{itemize}
+\end{columns}
+\end{frame}
+
+%% ============================================================
+%% SECCIÓN 1: ¿QUÉ ES PROBAR?
+%% ============================================================
+\section{\faQuestion\ Cap. 1.1 -- ¿Qué es Probar?}
+
+\begin{frame}{\faQuestion\ 1.1 -- ¿Qué es la Prueba de Software?}
+\begin{infobox}
+\textbf{Definición (ISTQB):} La prueba de software es un \textbf{conjunto de actividades} para descubrir defectos y \textbf{evaluar la calidad} de los artefactos de software (objetos de prueba).
+\end{infobox}
+\vspace{0.3cm}
+\begin{columns}
+\column{0.55\textwidth}
+\textbf{\faExclamationTriangle\ Conceptos erróneos comunes:}
+\begin{disadvantagebox}
+\begin{itemize}
+  \item La prueba \textbf{no} consiste solo en ejecutar pruebas
+  \item La prueba \textbf{no} se concentra solo en verificación
+  \item La prueba \textbf{no} es solo una actividad técnica
+\end{itemize}
+\end{disadvantagebox}
+\vspace{0.2cm}
+\textbf{\faCheckCircle\ La prueba incluye:}
+\begin{itemize}
+  \item Prueba \textbf{dinámica} (ejecuta software)
+  \item Prueba \textbf{estática} (no ejecuta: revisiones, análisis)
+  \item \textbf{Planificación}, gestión, estimación, monitorización
+  \item \textbf{Verificación} (¿cumple requisitos?) y \textbf{Validación} (¿satisface al usuario?)
+\end{itemize}
+\column{0.45\textwidth}
+\begin{tikzpicture}[scale=0.85]
+  \draw[fill=primaryblue!15,draw=primaryblue,thick,rounded corners=3pt] (0,0) rectangle (5.5,5);
+  \node[font=\small\bfseries,text=primaryblue] at (2.75,4.7) {Prueba de Software};
+  \draw[fill=accentgreen!20,draw=accentgreen,thick] (0.2,3.7) rectangle (5.3,4.3);
+  \node[font=\small] at (2.75,4.0) {\faPlay\ Dinámica (ejecución)};
+  \draw[fill=warningorange!20,draw=warningorange,thick] (0.2,2.9) rectangle (5.3,3.5);
+  \node[font=\small] at (2.75,3.2) {\faEye\ Estática (sin ejecución)};
+  \draw[fill=successgreen!20,draw=successgreen,thick] (0.2,2.1) rectangle (5.3,2.7);
+  \node[font=\small] at (2.75,2.4) {\faClipboard\ Planificación y Gestión};
+  \draw[fill=primaryblue!20,draw=primaryblue,thick] (0.2,1.3) rectangle (5.3,1.9);
+  \node[font=\small] at (2.75,1.6) {\faCheckSquare\ Verificación};
+  \draw[fill=premiumgold!25,draw=premiumgold,thick] (0.2,0.5) rectangle (5.3,1.1);
+  \node[font=\small] at (2.75,0.8) {\faUsers\ Validación};
+\end{tikzpicture}
+\end{columns}
+\end{frame}
+
+\begin{frame}{\faTarget\ 1.1.1 -- Objetivos de Prueba (K1)}
+\begin{goldbox}
+\textbf{\faStar\ Objetivo de Aprendizaje FL-1.1.1 (K1):} Identificar objetivos de prueba característicos.
+\end{goldbox}
+\vspace{0.3cm}
+\begin{columns}
+\column{0.5\textwidth}
+\begin{itemize}
+  \item[\faSearch] \textbf{Evaluar} productos de trabajo (requisitos, historias, diseños, código)
+  \item[\faBug] \textbf{Provocar fallos} y encontrar defectos
+  \item[\faThermometer] \textbf{Asegurar la cobertura} necesaria del objeto de prueba
+  \item[\faShield] \textbf{Reducir el riesgo} asociado a la calidad inadecuada
+  \item[\faCheckSquare] \textbf{Verificar} si se cumplieron requisitos especificados
+\end{itemize}
+\column{0.5\textwidth}
+\begin{itemize}
+  \item[\faBalanceScale] \textbf{Verificar} cumplimiento contractual, legal y normativo
+  \item[\faInfoCircle] \textbf{Proporcionar información} para decisiones informadas
+  \item[\faThumbsUp] \textbf{Generar confianza} en la calidad del objeto de prueba
+  \item[\faHandshakeO] \textbf{Validar} que el objeto de prueba funciona como esperan los implicados
+\end{itemize}
+\end{columns}
+\vspace{0.2cm}
+\begin{warningbox}
+\textbf{\faExclamationCircle\ Nota:} Los objetivos de prueba \textbf{varían según el contexto}: nivel de prueba, riesgos, CVDS, factores del negocio.
+\end{warningbox}
+\end{frame}
+
+\begin{frame}{\faBug\ 1.1.2 -- Probar vs. Depurar (K2)}
+\begin{goldbox}
+\textbf{\faStar\ Objetivo FL-1.1.2 (K2):} Diferenciar entre probar y depurar.
+\end{goldbox}
+\vspace{0.3cm}
+\begin{columns}
+\column{0.5\textwidth}
+\begin{advantagebox}
+\textbf{\faPlay\ PROBAR (Testing):}
+\begin{itemize}
+  \item Actividad de \textbf{detección}
+  \item Puede \textbf{desencadenar fallos} (dinámica)
+  \item Puede \textbf{encontrar defectos} directamente (estática)
+  \item Realizada por: probadores
+\end{itemize}
+\end{advantagebox}
+\column{0.5\textwidth}
+\begin{infobox}
+\textbf{\faWrench\ DEPURAR (Debugging):}
+\begin{itemize}
+  \item Actividad de \textbf{corrección}
+  \item 1. Reproducción del fallo
+  \item 2. Diagnóstico (causa raíz)
+  \item 3. Corrección de la causa
+  \item Realizada por: desarrolladores
+\end{itemize}
+\end{infobox}
+\end{columns}
+\vspace{0.3cm}
+\begin{tikzpicture}[scale=0.9]
+  \draw[fill=accentgreen!20,draw=accentgreen,thick,rounded corners=2pt] (0,0) rectangle (3.5,0.7);
+  \node[font=\small] at (1.75,0.35) {\faPlay\ Prueba detecta fallo};
+  \draw[->,thick,primaryblue] (3.5,0.35) -- (4.5,0.35);
+  \draw[fill=warningorange!20,draw=warningorange,thick,rounded corners=2pt] (4.5,0) rectangle (8,0.7);
+  \node[font=\small] at (6.25,0.35) {\faWrench\ Depuración corrige defecto};
+  \draw[->,thick,primaryblue] (8,0.35) -- (9,0.35);
+  \draw[fill=successgreen!20,draw=successgreen,thick,rounded corners=2pt] (9,0) rectangle (13,0.7);
+  \node[font=\small] at (11,0.35) {\faCheckCircle\ Prueba de Confirmación + Regresión};
+\end{tikzpicture}
+\end{frame}
+
+%% ============================================================
+%% SECCIÓN 2: ¿POR QUÉ ES NECESARIO PROBAR?
+%% ============================================================
+\section{\faQuestionCircle\ Cap. 1.2 -- ¿Por qué es Necesario Probar?}
+
+\begin{frame}{\faQuestionCircle\ 1.2 -- ¿Por qué es Necesario Probar?}
+\begin{infobox}
+Los sistemas de software son parte \textbf{integrante de nuestra vida cotidiana}. Un software que no funciona correctamente puede acarrear: \textbf{pérdidas económicas}, \textbf{tiempo}, \textbf{reputación empresarial} y, en casos extremos, \textbf{lesiones o muerte}.
+\end{infobox}
+\vspace{0.3cm}
+\begin{columns}
+\column{0.5\textwidth}
+\textbf{\faThumbsUp\ La prueba contribuye a:}
+\begin{itemize}
+  \item Detectar defectos \textbf{de forma rentable}
+  \item Evaluar la calidad en \textbf{múltiples etapas} del CVDS
+  \item Representar las \textbf{necesidades del usuario}
+  \item Cumplir \textbf{requisitos legales y contractuales}
+\end{itemize}
+\column{0.5\textwidth}
+\textbf{\faStar\ Objetivos de aprendizaje:}
+\begin{goldbox}
+\begin{itemize}
+  \item FL-1.2.1 (K2): Aportar ejemplos de por qué es necesario probar
+  \item FL-1.2.2 (K1): Recordar relación Prueba y AC
+  \item FL-1.2.3 (K2): Distinguir causa raíz, error, defecto, fallo
+\end{itemize}
+\end{goldbox}
+\end{columns}
+\end{frame}
+
+\begin{frame}{\faCheckCircle\ 1.2.1 -- Contribuciones de la Prueba al Éxito (K2)}
+\begin{columns}
+\column{0.5\textwidth}
+\begin{advantagebox}
+\textbf{\faRocket\ 1. Detección rentable de defectos}\\[0.15cm]
+\footnotesize Los defectos detectados temprano tienen menor costo de corrección. La prueba contribuye a lograr objetos de prueba de mayor calidad.
+\end{advantagebox}
+\vspace{0.2cm}
+\begin{infobox}
+\textbf{\faBarChart\ 2. Evaluación de calidad en el CVDS}\\[0.15cm]
+\footnotesize Las métricas de prueba informan decisiones de gestión de proyectos (avanzar al siguiente nivel, decisión de entrega).
+\end{infobox}
+\column{0.5\textwidth}
+\begin{warningbox}
+\textbf{\faUsers\ 3. Representación del usuario}\\[0.15cm]
+\footnotesize Los probadores aseguran que las necesidades de los usuarios se consideran durante todo el CVDS, siendo la alternativa práctica a involucrar usuarios reales.
+\end{warningbox}
+\vspace{0.2cm}
+\begin{advantagebox}
+\textbf{\faBalanceScale\ 4. Cumplimiento legal y contractual}\\[0.15cm]
+\footnotesize Las pruebas pueden ser necesarias para cumplir requisitos legales, contractuales o ajustarse a estándares reglamentarios.
+\end{advantagebox}
+\end{columns}
+\end{frame}
+
+\begin{frame}{\faShield\ 1.2.2 -- Prueba y Aseguramiento de la Calidad (K1)}
+\begin{goldbox}
+\textbf{\faStar\ FL-1.2.2 (K1):} Recordar la relación entre prueba y aseguramiento de la calidad. La prueba \textbf{NO es lo mismo} que AC.
+\end{goldbox}
+\vspace{0.3cm}
+\begin{columns}
+\column{0.48\textwidth}
+\begin{infobox}
+\textbf{\faWrench\ Control de la Calidad (CC):}
+\begin{itemize}
+  \item Enfoque \textbf{correctivo}
+  \item Orientado al \textbf{producto}
+  \item Se concentra en actividades que alcanzan niveles de calidad adecuados
+  \item \textbf{La prueba} es la principal forma de CC
+  \item También: métodos formales, simulación, prototipos
+\end{itemize}
+\end{infobox}
+\column{0.48\textwidth}
+\begin{advantagebox}
+\textbf{\faShield\ Aseguramiento de la Calidad (AC):}
+\begin{itemize}
+  \item Enfoque \textbf{preventivo}
+  \item Orientado al \textbf{proceso}
+  \item Se concentra en la implementación y mejora de procesos
+  \item Un buen proceso genera un buen producto
+  \item Es responsabilidad de \textbf{todos} en el proyecto
+\end{itemize}
+\end{advantagebox}
+\end{columns}
+\vspace{0.3cm}
+\begin{warningbox}
+\textbf{Los resultados de prueba} son usados tanto por el CC (corregir defectos) como por el AC (retroalimentación sobre el rendimiento de procesos).
+\end{warningbox}
+\end{frame}
+
+\begin{frame}{\faBug\ 1.2.3 -- Errores, Defectos, Fallos y Causas Raíz (K2) -- Parte 1}
+\begin{goldbox}
+\textbf{\faStar\ FL-1.2.3 (K2):} Distinguir entre causa raíz, error, defecto y fallo.
+\end{goldbox}
+\vspace{0.3cm}
+\begin{center}
+\begin{tikzpicture}[scale=0.9,node distance=1.8cm]
+  \node[draw=dangerred,fill=dangerred!15,rounded corners,thick,minimum width=2.8cm,minimum height=0.8cm,font=\small\bfseries] (error) at (0,0) {ERROR (Equivocación)};
+  \node[draw=warningorange,fill=warningorange!15,rounded corners,thick,minimum width=2.8cm,minimum height=0.8cm,font=\small\bfseries] (defecto) at (4.5,0) {DEFECTO (Bug)};
+  \node[draw=primaryblue,fill=primaryblue!15,rounded corners,thick,minimum width=2.8cm,minimum height=0.8cm,font=\small\bfseries] (fallo) at (9,0) {FALLO (Failure)};
+  \draw[->,thick,dangerred] (error) -- (defecto) node[midway,above,font=\tiny] {produce};
+  \draw[->,thick,warningorange] (defecto) -- (fallo) node[midway,above,font=\tiny] {puede dar lugar a};
+  \node[draw=accentgreen,fill=accentgreen!15,rounded corners,thick,minimum width=3cm,minimum height=0.7cm,font=\small] (causa) at (4.5,-2) {CAUSA RAÍZ (Root Cause)};
+  \draw[->,thick,accentgreen,dashed] (causa) -- (error) node[midway,left,font=\tiny] {origina};
+\end{tikzpicture}
+\end{center}
+\vspace{0.2cm}
+\begin{columns}
+\column{0.5\textwidth}
+\textbf{Causas de los errores humanos:}
+\begin{itemize}
+  \item[\faClockO] Presión de tiempo
+  \item[\faExclamationTriangle] Complejidad del producto/proceso
+  \item[\faMeh] Cansancio, falta de formación
+\end{itemize}
+\column{0.5\textwidth}
+\textbf{Causas de fallos (no solo defectos):}
+\begin{itemize}
+  \item[\faWifi] Condiciones ambientales (radiación, campos EM)
+  \item[\faExclamationCircle] Solo algunos defectos siempre causan fallo
+\end{itemize}
+\end{columns}
+\end{frame}
+
+\begin{frame}{\faBug\ 1.2.3 -- Errores, Defectos, Fallos y Causas Raíz (K2) -- Parte 2}
+\begin{columns}
+\column{0.5\textwidth}
+\begin{infobox}
+\textbf{\faBug\ DEFECTO (Defect / Bug):}
+\begin{itemize}
+  \item Imperfección en un producto de trabajo
+  \item Puede encontrarse en: documentación, código fuente, artefactos de apoyo
+  \item Los defectos tempranos no detectados generan \textbf{defectos en cadena}
+  \item Algunos defectos no siempre causan fallo
+\end{itemize}
+\end{infobox}
+\column{0.5\textwidth}
+\begin{warningbox}
+\textbf{\faExclamationTriangle\ FALLO (Failure):}
+\begin{itemize}
+  \item El sistema no hace lo que debería
+  \item O hace algo que no debería
+  \item Puede deberse a defectos \textbf{o} condiciones ambientales
+\end{itemize}
+\end{warningbox}
+\end{columns}
+\vspace{0.3cm}
+\begin{advantagebox}
+\textbf{\faSearch\ CAUSA RAÍZ (Root Cause):}\\
+Razón fundamental por la que se produce un problema. Se identifica mediante \textbf{Análisis de Causa Raíz (ACR)}. Tratarla previene futuros defectos o fallos similares.
+\end{advantagebox}
+\vspace{0.2cm}
+\begin{goldbox}
+\textbf{\faStar\ Mnemónico del examen:} Humano comete \textbf{ERROR} $\to$ produce \textbf{DEFECTO} $\to$ puede causar \textbf{FALLO}. La \textbf{CAUSA RAÍZ} es la razón por el error.
+\end{goldbox}
+\end{frame}
+
+%% ============================================================
+%% PALABRAS CLAVE
+%% ============================================================
+\section{\faKey\ Palabras Clave del Capítulo 1 (Parte I)}
+
+\begin{frame}{\faKey\ Palabras Clave -- Capítulo 1 (Español / Inglés)}
+\begin{columns}
+\column{0.5\textwidth}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Español} & \textbf{Inglés} \\
+\midrule
+cobertura & coverage \\
+depurar & debugging \\
+defecto & defect \\
+error & error \\
+fallo & failure \\
+calidad & quality \\
+aseguramiento de la calidad & quality assurance \\
+causa raíz & root cause \\
+análisis de prueba & test analysis \\
+base de prueba & test basis \\
+caso de prueba & test case \\
+compleción de la prueba & test completion \\
+\bottomrule
+\end{tabular}
+\column{0.5\textwidth}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Español} & \textbf{Inglés} \\
+\midrule
+condición de prueba & test condition \\
+control de la prueba & test control \\
+datos de prueba & test data \\
+diseño de la prueba & test design \\
+ejecución de prueba & test execution \\
+implementación de prueba & test implementation \\
+monitorización de la prueba & test monitoring \\
+objeto de prueba & test object \\
+objetivo de prueba & test objective \\
+planificación de prueba & test planning \\
+prueba & testing \\
+producto de prueba & testware \\
+validación & validation \\
+verificación & verification \\
+\bottomrule
+\end{tabular}
+\end{columns}
+\end{frame}
+
+%% ============================================================
+%% RESUMEN Y PREGUNTAS TIPO EXAMEN
+%% ============================================================
+\section{\faCheckSquare\ Resumen y Preguntas Tipo Examen}
+
+\begin{frame}{\faCheckSquare\ Resumen de la Clase 1}
+\begin{columns}
+\column{0.5\textwidth}
+\textbf{\faCheck\ Lo que aprendimos hoy:}
+\begin{itemize}
+  \item[\faStar] ISTQB CTFL v4.0: estructura, examen, certificación
+  \item[\faStar] Niveles cognitivos K1, K2, K3
+  \item[\faStar] 14 Resultados de Negocio (BO)
+  \item[\faStar] ¿Qué es la prueba de software?
+  \item[\faStar] Objetivos de prueba
+  \item[\faStar] Probar vs. Depurar
+  \item[\faStar] Contribuciones de la prueba al éxito
+  \item[\faStar] Prueba, CC y AC
+  \item[\faStar] Error, Defecto, Fallo, Causa Raíz
+\end{itemize}
+\column{0.5\textwidth}
+\textbf{\faBook\ Próxima clase:}
+\begin{infobox}
+\textbf{Clase 2 -- Fundamentos (Parte II):}
+\begin{itemize}
+  \item 7 Principios de la Prueba
+  \item Actividades, Productos y Roles
+  \item Trazabilidad
+  \item Competencias Esenciales
+  \item Equipo completo e Independencia
+\end{itemize}
+\end{infobox}
+\end{columns}
+\end{frame}
+
+\begin{frame}{\faBrain\ Preguntas Tipo Examen -- Clase 1}
+\begin{goldbox}
+\textbf{\faQuestion\ Pregunta 1 (K1):} ¿Cuál de los siguientes es un objetivo de prueba \textbf{característico}?\\[0.2cm]
+a) Demostrar que el software no tiene defectos\\
+b) \textbf{Provocar fallos y encontrar defectos} \faCheckCircle\\
+c) Garantizar que el software es 100\% correcto\\
+d) Reemplazar el proceso de depuración
+\end{goldbox}
+\vspace{0.3cm}
+\begin{infobox}
+\textbf{\faQuestion\ Pregunta 2 (K2):} Un desarrollador escribe código con un error de lógica que hace que el sistema calcule mal un descuento. El cliente reporta que el precio es incorrecto. ¿Cómo se llama correctamente cada elemento?\\[0.2cm]
+a) Error = incorrecto, Defecto = incorrecto, Fallo = incorrecto\\
+b) \textbf{Error = equivocación del dev, Defecto = bug en el código, Fallo = precio incorrecto} \faCheckCircle\\
+c) Error = precio incorrecto, Defecto = equivocación, Fallo = bug\\
+d) Defecto = error del usuario, Fallo = bug del código
+\end{infobox}
+\end{frame}
+
+\begin{frame}{\faBrain\ Preguntas Tipo Examen -- Clase 1 (cont.)}
+\begin{warningbox}
+\textbf{\faQuestion\ Pregunta 3 (K2):} ¿Cuál es la \textbf{diferencia principal} entre Prueba y Aseguramiento de la Calidad?\\[0.2cm]
+a) La prueba es preventiva y el AC es correctivo\\
+b) La prueba y el AC son actividades equivalentes\\
+c) \textbf{La prueba es una forma de CC (correctivo, orientado al producto); el AC es preventivo, orientado al proceso} \faCheckCircle\\
+d) El AC reemplaza a la prueba en organizaciones maduras
+\end{warningbox}
+\vspace{0.3cm}
+\begin{advantagebox}
+\textbf{\faQuestion\ Pregunta 4 (K1):} ¿Cuál de los siguientes NO es evaluable en el examen CTFL?\\[0.2cm]
+a) Capítulo 1 -- Fundamentos del proceso de prueba\\
+b) Capítulo 4 -- Análisis y diseño de la prueba\\
+c) \textbf{Capítulo 7 -- Referencias (estándares y libros)} \faCheckCircle\\
+d) Capítulo 6 -- Herramientas de prueba
+\end{advantagebox}
+\end{frame}
+
+\begin{frame}[plain]
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[primaryblue] (current page.south west) rectangle (current page.north east);
+  \fill[accentgreen!70] (current page.south west) rectangle ([yshift=1.5cm]current page.south east);
+  \node[anchor=center,text=white] at (current page.center){
+    \begin{minipage}{0.85\textwidth}\centering
+      {\Huge\bfseries \faCheckCircle\ Clase 1 Completada}\\[0.5cm]
+      {\LARGE Introducción al ISTQB CTFL 4.0}\\[0.3cm]
+      {\large Fundamentos del Proceso de Prueba -- Parte I}\\[0.8cm]
+      {\large\faArrowRight\ Próxima clase: \textbf{7 Principios, Actividades, Roles y Competencias}}\\[0.3cm]
+      {\large\faBook\ Cap. 1: secciones 1.3, 1.4 y 1.5}
+    \end{minipage}
+  };
+\end{tikzpicture}
+\end{frame}
+
+\end{document}

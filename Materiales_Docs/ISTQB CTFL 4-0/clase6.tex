@@ -1,0 +1,563 @@
+\documentclass[aspectratio=169]{beamer}
+
+\usetheme{Madrid}
+\usecolortheme{default}
+
+\definecolor{primaryblue}{RGB}{0,102,204}
+\definecolor{accentgreen}{RGB}{0,153,102}
+\definecolor{warningorange}{RGB}{255,153,51}
+\definecolor{premiumgold}{RGB}{255,193,7}
+\definecolor{deepgray}{RGB}{52,58,64}
+\definecolor{lightgray}{RGB}{248,249,250}
+\definecolor{successgreen}{RGB}{40,167,69}
+\definecolor{dangerred}{RGB}{220,53,69}
+
+\setbeamercolor{structure}{fg=primaryblue}
+\setbeamercolor{frametitle}{bg=primaryblue,fg=white}
+\setbeamercolor{title}{fg=primaryblue}
+\setbeamercolor{item}{fg=primaryblue}
+
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric,arrows,positioning,backgrounds}
+\usepackage{fontawesome}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{multicol}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins}
+
+\newtcolorbox{advantagebox}{colback=successgreen!10,colframe=successgreen,boxrule=1pt,arc=3pt,left=4pt,right=4pt,top=4pt,bottom=4pt}
+\newtcolorbox{disadvantagebox}{colback=dangerred!10,colframe=dangerred,boxrule=1pt,arc=3pt,left=4pt,right=4pt,top=4pt,bottom=4pt}
+\newtcolorbox{infobox}{colback=primaryblue!10,colframe=primaryblue,boxrule=1pt,arc=3pt,left=4pt,right=4pt,top=4pt,bottom=4pt}
+\newtcolorbox{warningbox}{colback=warningorange!10,colframe=warningorange,boxrule=1pt,arc=3pt,left=4pt,right=4pt,top=4pt,bottom=4pt}
+\newtcolorbox{goldbox}{colback=premiumgold!15,colframe=premiumgold,boxrule=1pt,arc=3pt,left=4pt,right=4pt,top=4pt,bottom=4pt}
+
+\title[ISTQB CTFL 4.0]{CLASE 6 -- Caja Blanca, Experiencia y Colaboración}
+\subtitle{\faGraduationCap\ Curso Preparatorio ISTQB\textregistered\ CTFL v4.0}
+\author[Instructor]{{\large \textbf{Curso ISTQB CTFL 4.0}}}
+\institute[ISTQB]{Probador Certificado de Nivel Básico -- ISTQB\textregistered\ v4.0}
+\date{\faCalendar\ 2026}
+
+\begin{document}
+
+\begin{frame}[plain]
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[primaryblue] (current page.south west) rectangle (current page.north east);
+  \fill[accentgreen!80] (current page.south west) rectangle ([yshift=2cm]current page.south east);
+  \fill[premiumgold!60] (current page.south west) rectangle ([yshift=1cm]current page.south east);
+  \foreach \i in {0,0.5,...,17}{
+    \draw[white,opacity=0.08,line width=1pt] (\i,0) -- (\i,10);
+  }
+  \node[anchor=center,text=white] at ([yshift=0.8cm]current page.center){
+    \begin{minipage}{0.92\textwidth}\centering
+      {\Huge\bfseries CLASE 6}\\[0.4cm]
+      {\LARGE Caja Blanca, Experiencia y Colaboración}\\[0.3cm]
+      {\large Cap. 4 Parte II -- Técnicas Basadas en Estructura, Experiencia y Equipo}\\[0.8cm]
+      {\large\faBook\ Sentencia · Rama · Predicción · Exploratoria · Checklist · ATDD}\\[0.3cm]
+      {\large\faCalendar\ 2026 \quad \faClockO\ 2 Horas}
+    \end{minipage}
+  };
+\end{tikzpicture}
+\end{frame}
+
+\begin{frame}{\faList\ Contenido de la Clase 6}
+\begin{columns}
+\column{0.5\textwidth}
+\textbf{\faBookmark\ Bloque 1 -- Técnicas de Caja Blanca}
+\begin{itemize}
+  \item[\faCircle] 4.3.1 Prueba de Sentencia
+  \item[\faCircle] 4.3.2 Prueba de Rama
+  \item[\faCircle] 4.3.3 Valor de la caja blanca
+\end{itemize}
+\vspace{0.2cm}
+\textbf{\faBookmark\ Bloque 2 -- Técnicas Basadas en Experiencia}
+\begin{itemize}
+  \item[\faCircle] 4.4.1 Predicción de Errores
+  \item[\faCircle] 4.4.2 Prueba Exploratoria
+  \item[\faCircle] 4.4.3 Prueba por Lista de Comprobación
+\end{itemize}
+\column{0.5\textwidth}
+\textbf{\faBookmark\ Bloque 3 -- Enfoques Colaborativos}
+\begin{itemize}
+  \item[\faCircle] 4.5.1 Historias de Usuario
+  \item[\faCircle] 4.5.2 Criterios de Aceptación
+  \item[\faCircle] 4.5.3 DGPA / ATDD
+\end{itemize}
+\vspace{0.3cm}
+\begin{goldbox}
+\textbf{\faStar\ OA del examen:}\\
+FL-4.3.1 a FL-4.3.3 (K2)\\
+FL-4.4.1 a FL-4.4.3 (K2)\\
+FL-4.5.1 a FL-4.5.2 (K2) · FL-4.5.3 (K3)
+\end{goldbox}
+\end{columns}
+\end{frame}
+
+%% ============================================================
+%% SECCIÓN 4.3: CAJA BLANCA
+%% ============================================================
+\section{\faCode\ Cap. 4.3 -- Técnicas de Caja Blanca}
+
+\begin{frame}{\faCode\ 4.3.1 -- Prueba de Sentencia (K2)}
+\begin{goldbox}
+\textbf{\faStar\ FL-4.3.1 (K2):} Explicar la prueba de sentencia y su cobertura.
+\end{goldbox}
+\vspace{0.2cm}
+\begin{infobox}
+\textbf{Prueba de Sentencia:} los elementos de cobertura son \textbf{sentencias ejecutables} del código. El objetivo es ejecutar cada sentencia al menos una vez. 100\% = todas las sentencias ejecutadas.
+\end{infobox}
+\vspace{0.2cm}
+\begin{columns}
+\column{0.5\textwidth}
+\begin{advantagebox}
+\textbf{\faCheck\ Características:}
+\begin{itemize}
+  \item Simple de entender y aplicar
+  \item 100\% de cobertura garantiza que no hay \textbf{código muerto}
+  \item Detecta sentencias nunca ejecutadas
+  \item Útil como medida de completitud básica
+\end{itemize}
+\end{advantagebox}
+\column{0.5\textwidth}
+\begin{warningbox}
+\textbf{\faExclamationTriangle\ Limitaciones:}
+\begin{itemize}
+  \item No detecta defectos \textbf{dependientes de datos} (ej. división por cero con datos específicos)
+  \item \textbf{No garantiza} probar todas las ramas
+  \item Una rama puede tener código en solo una dirección y la sentencia quedará cubierta sin probar el camino alternativo
+\end{itemize}
+\end{warningbox}
+\end{columns}
+\end{frame}
+
+\begin{frame}{\faCodeFork\ 4.3.2 -- Prueba de Rama (K2)}
+\begin{goldbox}
+\textbf{\faStar\ FL-4.3.2 (K2):} Explicar la prueba de rama y su cobertura.
+\end{goldbox}
+\vspace{0.2cm}
+\begin{infobox}
+\textbf{Prueba de Rama:} los elementos de cobertura son las \textbf{ramas} del código (transferencias de control entre nodos). Una rama es la conexión entre dos nodos en el grafo de flujo de control.
+\end{infobox}
+\vspace{0.2cm}
+\begin{columns}
+\column{0.5\textwidth}
+\textbf{Tipos de ramas:}
+\begin{itemize}
+  \item[\faArrowRight] \textbf{Incondicional:} flujo directo sin decisión
+  \item[\faCodeBranch] \textbf{Condicional verdadera:} rama ``entonces'' de un if
+  \item[\faTimes] \textbf{Condicional falsa:} rama ``si no'' de un if
+  \item[\faList] \textbf{Casos switch:} cada caso de un switch/case
+  \item[\faRedo] \textbf{Bucles:} entrada/salida del bucle
+\end{itemize}
+\column{0.5\textwidth}
+\begin{advantagebox}
+\textbf{\faStar\ Subsunción de sentencia:}\\[0.1cm]
+La cobertura de rama \textbf{SUBSUME} a la cobertura de sentencia:\\[0.1cm]
+\textbf{100\% ramas $\Rightarrow$ 100\% sentencias}\\[0.1cm]
+Pero NO viceversa: 100\% sentencias \textbf{no implica} 100\% ramas.
+\end{advantagebox}
+\end{columns}
+\vspace{0.2cm}
+\begin{warningbox}
+\footnotesize\textbf{Limitación:} La prueba de rama no detecta defectos que requieren un \textbf{camino específico} de condiciones múltiples. Para eso se necesitan técnicas de nivel superior (MC/DC, etc.).
+\end{warningbox}
+\end{frame}
+
+\begin{frame}{\faBalanceScale\ 4.3.3 -- Valor de la Prueba de Caja Blanca (K2)}
+\begin{goldbox}
+\textbf{\faStar\ FL-4.3.3 (K2):} Explicar el valor de la prueba de caja blanca.
+\end{goldbox}
+\vspace{0.2cm}
+\begin{columns}
+\column{0.5\textwidth}
+\begin{advantagebox}
+\textbf{\faThumbsUp\ Fortalezas:}
+\begin{itemize}
+  \item Tiene en cuenta \textbf{toda la implementación}
+  \item Útil cuando las especificaciones son \textbf{vagas u obsoletas}
+  \item Proporciona \textbf{medida objetiva} de cobertura
+  \item Complementa a la caja negra
+  \item También útil en \textbf{prueba estática} (simulacros de código, pseudocódigo)
+\end{itemize}
+\end{advantagebox}
+\column{0.5\textwidth}
+\begin{disadvantagebox}
+\textbf{\faTimes\ Debilidad principal:}\\[0.1cm]
+Puede \textbf{NO detectar defectos de omisión}: si una funcionalidad requerida \textit{no está implementada}, la caja blanca no puede encontrarla porque no hay código que ejecutar.
+\end{disadvantagebox}
+\end{columns}
+\vspace{0.3cm}
+\begin{goldbox}
+\textbf{\faStar\ Estrategia recomendada:} Usar \textbf{caja negra + caja blanca} juntas. La caja negra valida el comportamiento externo, la caja blanca verifica la completitud interna.
+\end{goldbox}
+\end{frame}
+
+%% ============================================================
+%% SECCIÓN 4.4: EXPERIENCIA
+%% ============================================================
+\section{\faBrain\ Cap. 4.4 -- Técnicas Basadas en Experiencia}
+
+\begin{frame}{\faBug\ 4.4.1 -- Predicción de Errores (K2)}
+\begin{goldbox}
+\textbf{\faStar\ FL-4.4.1 (K2):} Explicar la técnica de predicción de errores.
+\end{goldbox}
+\vspace{0.2cm}
+\begin{infobox}
+\textbf{Predicción de Errores:} técnica basada en el \textbf{conocimiento y experiencia} del probador. Usa el historial de la aplicación, tipos de errores comunes de los desarrolladores y fallos de aplicaciones similares.
+\end{infobox}
+\vspace{0.2cm}
+\begin{columns}
+\column{0.5\textwidth}
+\textbf{Áreas típicas de predicción:}
+\begin{itemize}
+  \item[\faSignIn] \textbf{Entrada:} valores especiales (0, nulo, negativo, muy largo)
+  \item[\faSignOut] \textbf{Salida:} resultados inesperados o vacíos
+  \item[\faCodeBranch] \textbf{Lógica:} condiciones límite mal codificadas
+  \item[\faCalculator] \textbf{Cálculo:} overflow, división por cero
+  \item[\faPlug] \textbf{Interfaces:} tipos de datos incompatibles
+  \item[\faDatabase] \textbf{Datos:} datos corruptos o faltantes
+\end{itemize}
+\column{0.5\textwidth}
+\begin{warningbox}
+\textbf{\faListUl\ Ataques de defecto:}\\[0.1cm]
+Enfoque sistemático de predicción de errores:\\
+\begin{enumerate}
+  \item Crear lista de posibles \textbf{errores, defectos y fallos}
+  \item Diseñar pruebas específicas para \textbf{detectarlos}
+  \item Fuentes: experiencia personal, datos históricos, conocimiento común de errores típicos
+\end{enumerate}
+\end{warningbox}
+\end{columns}
+\end{frame}
+
+\begin{frame}{\faSearch\ 4.4.2 -- Prueba Exploratoria (K2)}
+\begin{goldbox}
+\textbf{\faStar\ FL-4.4.2 (K2):} Explicar la prueba exploratoria.
+\end{goldbox}
+\vspace{0.2cm}
+\begin{infobox}
+\textbf{Prueba Exploratoria:} el diseño, ejecución y evaluación de pruebas se realizan \textbf{simultáneamente} mientras el probador \textit{aprende} el sistema. A diferencia de las pruebas planificadas, el probador adapta su enfoque en tiempo real.
+\end{infobox}
+\vspace{0.2cm}
+\begin{columns}
+\column{0.5\textwidth}
+\begin{advantagebox}
+\textbf{\faCalendar\ Prueba Basada en Sesión:}\\
+\footnotesize Marco temporal definido (\textit{timebox}).\\
+\textbf{Contrato de prueba:} objetivos y alcance de la sesión.\\
+\textbf{Recapitulación:} revisión al finalizar la sesión (qué se encontró, qué queda por hacer).
+\end{advantagebox}
+\vspace{0.2cm}
+\begin{warningbox}
+\footnotesize\textbf{Cuándo usar:}
+\begin{itemize}
+  \item Especificaciones escasas o inexistentes
+  \item Presión de tiempo
+  \item Complementar técnicas formales
+  \item Nueva versión sin documentación
+\end{itemize}
+\end{warningbox}
+\column{0.5\textwidth}
+\begin{infobox}
+\textbf{\faUser\ Competencias requeridas:}
+\begin{itemize}
+  \item Experiencia previa en pruebas
+  \item Conocimiento del dominio
+  \item Capacidad de análisis
+  \item Curiosidad y creatividad
+\end{itemize}
+\end{infobox}
+\vspace{0.2cm}
+\begin{goldbox}
+\footnotesize\textbf{\faStar\ Versatilidad:} La prueba exploratoria puede \textbf{incorporar otras técnicas} (PE, AVF, etc.) durante la sesión. No es opuesta a las técnicas formales; las complementa.
+\end{goldbox}
+\end{columns}
+\end{frame}
+
+\begin{frame}{\faClipboard\ 4.4.3 -- Prueba por Lista de Comprobación (K2)}
+\begin{goldbox}
+\textbf{\faStar\ FL-4.4.3 (K2):} Explicar la técnica de prueba basada en lista de comprobación (checklist).
+\end{goldbox}
+\vspace{0.2cm}
+\begin{infobox}
+\textbf{Lista de Comprobación:} conjunto de elementos en forma de \textbf{pregunta comprobable individualmente}. El probador verifica cada elemento durante la prueba.
+\end{infobox}
+\vspace{0.2cm}
+\begin{columns}
+\column{0.5\textwidth}
+\textbf{\faCheck\ Una buena checklist puede cubrir:}
+\begin{itemize}
+  \item Requisitos funcionales
+  \item Elementos de la interfaz gráfica (GUI)
+  \item Características de calidad (ISO 25010)
+  \item Patrones de fallo comunes
+\end{itemize}
+\column{0.5\textwidth}
+\begin{warningbox}
+\textbf{\faTimes\ Una checklist NO debe incluir:}
+\begin{itemize}
+  \item Elementos que pueden \textbf{automatizarse} fácilmente
+  \item Criterios de \textbf{entrada/salida}
+  \item Elementos \textbf{demasiado generales} o vagos
+  \item Listas \textbf{demasiado largas} (se vuelven inmanejables)
+\end{itemize}
+\end{warningbox}
+\end{columns}
+\vspace{0.2cm}
+\begin{advantagebox}
+\footnotesize\textbf{Mantenimiento:} las listas deben \textbf{actualizarse periódicamente}. Sin actualización, su efectividad decrece (similar a la paradoja del pesticida). Proporcionan directrices y consistencia entre probadores.
+\end{advantagebox}
+\end{frame}
+
+%% ============================================================
+%% SECCIÓN 4.5: COLABORACIÓN
+%% ============================================================
+\section{\faUsers\ Cap. 4.5 -- Enfoques de Prueba Basados en la Colaboración}
+
+\begin{frame}{\faSticky\ 4.5.1 -- Historias de Usuario (K2)}
+\begin{goldbox}
+\textbf{\faStar\ FL-4.5.1 (K2):} Explicar cómo escribir historias de usuario con colaboración.
+\end{goldbox}
+\vspace{0.1cm}
+\begin{infobox}
+\textbf{Historia de Usuario:} representación de un requisito desde la \textbf{perspectiva del usuario}. Se crea colaborativamente (negocio + desarrollo + prueba).
+\end{infobox}
+\vspace{0.1cm}
+\begin{columns}
+\column{0.5\textwidth}
+\begin{advantagebox}
+\textbf{\faCard\ Las 3C:}
+\begin{itemize}
+  \item \textbf{Cuartilla (Card):} texto breve de la historia
+  \item \textbf{Conversación:} discusión entre implicados
+  \item \textbf{Confirmación:} criterios de aceptación
+\end{itemize}
+\end{advantagebox}
+\vspace{0.2cm}
+\begin{infobox}
+\textbf{Formato estándar:}\\[0.1cm]
+\textit{``Como [rol], quiero [objetivo], de modo que [valor de negocio]''}
+\end{infobox}
+\column{0.5\textwidth}
+\begin{warningbox}
+\textbf{\faFilter\ Criterios INVEST:}
+\begin{itemize}
+  \item \textbf{I}ndependiente
+  \item \textbf{N}egociable
+  \item \textbf{V}aliosa
+  \item \textbf{E}stimable
+  \item \textbf{S}mall (pequeña)
+  \item \textbf{T}estable (comprobable)
+\end{itemize}
+\end{warningbox}
+\vspace{0.2cm}
+\begin{goldbox}
+\footnotesize\textbf{\faStar\ 3 perspectivas:}\\
+\textbf{Negocio:} qué necesita el cliente\\
+\textbf{Desarrollo:} cómo se construye\\
+\textbf{Prueba:} cómo se verifica
+\end{goldbox}
+\end{columns}
+\end{frame}
+
+\begin{frame}{\faCheckSquare\ 4.5.2 -- Criterios de Aceptación (K2)}
+\begin{goldbox}
+\textbf{\faStar\ FL-4.5.2 (K2):} Interpretar los criterios de aceptación de una historia de usuario.
+\end{goldbox}
+\vspace{0.2cm}
+\begin{infobox}
+\textbf{Criterios de Aceptación:} condiciones que la implementación debe cumplir para ser \textbf{aceptada por los implicados}. Definen el alcance detallado de la historia de usuario.
+\end{infobox}
+\vspace{0.2cm}
+\begin{columns}
+\column{0.5\textwidth}
+\textbf{\faCheck\ Usos de los criterios de aceptación:}
+\begin{itemize}
+  \item Definir el \textbf{alcance} de la historia
+  \item Lograr \textbf{consenso} entre implicados
+  \item Describir escenarios \textbf{positivos y negativos}
+  \item Ser la base para la PAU
+  \item Apoyar la planificación y estimación
+\end{itemize}
+\column{0.5\textwidth}
+\textbf{Formatos:}
+\begin{itemize}
+  \item[\faAlignLeft] \textbf{Orientado al escenario (DGC/BDD):}\\
+  \textit{Given [contexto]\\
+  When [evento]\\
+  Then [resultado]}
+  \item[\faList] \textbf{Orientado a reglas:}\\
+  Lista de verificación o tabla entrada-salida
+\end{itemize}
+\end{columns}
+\end{frame}
+
+\begin{frame}{\faFlask\ 4.5.3 -- DGPA / ATDD (K3)}
+\begin{goldbox}
+\textbf{\faStar\ FL-4.5.3 (K3):} Aplicar el desarrollo guiado por prueba de aceptación (DGPA) para derivar casos de prueba.
+\end{goldbox}
+\vspace{0.1cm}
+\begin{infobox}
+\textbf{DGPA (ATDD):} los casos de prueba se crean \textbf{antes del código}, a partir de los criterios de aceptación. El proceso involucra a todo el equipo.
+\end{infobox}
+\vspace{0.1cm}
+\begin{columns}
+\column{0.5\textwidth}
+\textbf{Proceso ATDD:}
+\begin{tikzpicture}[scale=0.75,node distance=0.5cm]
+  \draw[fill=primaryblue!15,draw=primaryblue,thick,rounded corners=3pt] (0,4.5) rectangle (5,5.2);
+  \node[font=\small] at (2.5,4.85) {1. Taller de Especificaci\'on};
+  \draw[->,thick] (2.5,4.5) -- (2.5,4);
+  \draw[fill=warningorange!15,draw=warningorange,thick,rounded corners=3pt] (0,3.3) rectangle (5,4);
+  \node[font=\small] at (2.5,3.65) {2. Casos de Prueba (antes del c\'odigo)};
+  \draw[->,thick] (2.5,3.3) -- (2.5,2.8);
+  \draw[fill=accentgreen!15,draw=accentgreen,thick,rounded corners=3pt] (0,2.1) rectangle (5,2.8);
+  \node[font=\small] at (2.5,2.45) {3. Implementaci\'on del c\'odigo};
+  \draw[->,thick] (2.5,2.1) -- (2.5,1.6);
+  \draw[fill=successgreen!15,draw=successgreen,thick,rounded corners=3pt] (0,0.9) rectangle (5,1.6);
+  \node[font=\small] at (2.5,1.25) {4. Automatizaci\'on de pruebas};
+\end{tikzpicture}
+\column{0.5\textwidth}
+\begin{advantagebox}
+\textbf{\faCheck\ Reglas para los casos ATDD:}
+\begin{itemize}
+  \item \textbf{Positivos primero}, luego negativos, luego no funcionales
+  \item Escritos en \textbf{lenguaje natural} (entendible por implicados)
+  \item Cada caso cubre \textbf{características únicas} de la historia
+  \item \textbf{Sin duplicados} entre casos de prueba
+\end{itemize}
+\end{advantagebox}
+\vspace{0.2cm}
+\begin{goldbox}
+\footnotesize\textbf{\faStar\ Compatibilidad:} Los casos ATDD son compatibles con frameworks de automatización. Se convierten en \textbf{requisitos ejecutables} que documentan el sistema de forma viva.
+\end{goldbox}
+\end{columns}
+\end{frame}
+
+%% ============================================================
+%% TABLA DE PALABRAS CLAVE
+%% ============================================================
+\section{\faBook\ Palabras Clave del Capítulo 4 (Parte II)}
+
+\begin{frame}{\faBook\ Palabras Clave -- Cap. 4 Parte II}
+\small
+\begin{columns}
+\column{0.5\textwidth}
+\begin{tabular}{ll}
+\toprule
+\textbf{Español} & \textbf{Inglés} \\
+\midrule
+Desarrollo guiado por PAU & ATDD \\
+Prueba por lista de comprobación & Checklist-based testing \\
+Enfoque colaborativo & Collaboration-based approach \\
+Predicción de errores & Error guessing \\
+Prueba basada en experiencia & Experience-based testing \\
+\bottomrule
+\end{tabular}
+\column{0.5\textwidth}
+\begin{tabular}{ll}
+\toprule
+\textbf{Español} & \textbf{Inglés} \\
+\midrule
+Prueba exploratoria & Exploratory testing \\
+Cobertura de sentencia & Statement coverage \\
+Técnica de caja blanca & White-box test technique \\
+\bottomrule
+\end{tabular}
+\end{columns}
+\end{frame}
+
+%% ============================================================
+%% RESUMEN + PREGUNTAS
+%% ============================================================
+\section{\faCheckSquare\ Resumen y Preguntas Tipo Examen}
+
+\begin{frame}{\faCheckSquare\ Resumen de la Clase 6}
+\begin{columns}
+\column{0.5\textwidth}
+\textbf{\faCheck\ Lo que aprendimos:}
+\begin{itemize}
+  \item[\faStar] Caja blanca: sentencia y rama
+  \item[\faStar] Rama subsume sentencia (100\% ramas $\Rightarrow$ 100\% sent.)
+  \item[\faStar] Caja blanca no detecta defectos de omisión
+  \item[\faStar] Predicción: ataques de defecto
+  \item[\faStar] Exploratoria: diseño+ejecución+evaluación simultáneos
+  \item[\faStar] Prueba por sesión con contrato de prueba
+  \item[\faStar] Checklist: actualizar periódicamente
+  \item[\faStar] Historia de usuario: 3C + INVEST
+  \item[\faStar] Criterios aceptación: Given/When/Then
+  \item[\faStar] ATDD: prueba antes del código
+\end{itemize}
+\column{0.5\textwidth}
+\begin{infobox}
+\textbf{Clase 7 -- Gestión del Riesgo y Planificación:}
+\begin{itemize}
+  \item Plan de prueba: estructura y contenido
+  \item Técnicas de estimación (3 puntos, Delphi)
+  \item Priorización de pruebas
+  \item Pirámide de prueba (Cohn)
+  \item Cuadrantes de Marick
+  \item Riesgos de producto vs proyecto
+  \item Análisis y control del riesgo
+\end{itemize}
+\end{infobox}
+\end{columns}
+\end{frame}
+
+\begin{frame}{\faBrain\ Preguntas Tipo Examen -- Clase 6}
+\begin{goldbox}
+\textbf{\faQuestion\ Pregunta 1 (K2):} ¿Cuál de las siguientes afirmaciones sobre cobertura de rama es CORRECTA?\\[0.2cm]
+a) 100\% de cobertura de rama no garantiza 100\% de cobertura de sentencia\\
+b) La cobertura de sentencia subsume a la cobertura de rama\\
+c) \textbf{100\% de cobertura de rama garantiza 100\% de cobertura de sentencia} \faCheckCircle\\
+d) La cobertura de rama solo aplica a estructuras if/else
+\end{goldbox}
+\vspace{0.3cm}
+\begin{infobox}
+\textbf{\faQuestion\ Pregunta 2 (K2):} ¿Cuál es la principal diferencia entre la prueba exploratoria y la prueba con lista de comprobación?\\[0.2cm]
+a) La exploratoria no puede usar técnicas de caja negra\\
+b) La lista de comprobación es más efectiva para software crítico\\
+c) \textbf{La exploratoria combina diseño, ejecución y evaluación simultáneamente; la lista de comprobación es un conjunto predefinido de ítems a verificar} \faCheckCircle\\
+d) La lista de comprobación no puede incluir criterios de GUI
+\end{infobox}
+\end{frame}
+
+\begin{frame}{\faBrain\ Preguntas Tipo Examen -- Clase 6 (cont.)}
+\begin{warningbox}
+\textbf{\faQuestion\ Pregunta 3 (K2):} ¿Cuál es la principal DEBILIDAD de la prueba de caja blanca?\\[0.2cm]
+a) No puede medir la cobertura de código\\
+b) Requiere acceso al código fuente\\
+c) \textbf{No detecta defectos de omisión (funcionalidades requeridas no implementadas)} \faCheckCircle\\
+d) No puede aplicarse a código Java ni Python
+\end{warningbox}
+\vspace{0.3cm}
+\begin{advantagebox}
+\textbf{\faQuestion\ Pregunta 4 (K3):} En ATDD, ¿en qué orden se deben crear los casos de prueba?\\[0.2cm]
+a) No funcionales $\rightarrow$ positivos $\rightarrow$ negativos\\
+b) Negativos $\rightarrow$ positivos $\rightarrow$ no funcionales\\
+c) Positivos $\rightarrow$ negativos $\rightarrow$ no funcionales $\rightarrow$ automatización\\
+d) \textbf{Positivos primero, luego negativos, luego no funcionales} \faCheckCircle
+\end{advantagebox}
+\end{frame}
+
+\begin{frame}[plain]
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[primaryblue] (current page.south west) rectangle (current page.north east);
+  \fill[accentgreen!70] (current page.south west) rectangle ([yshift=1.5cm]current page.south east);
+  \node[anchor=center,text=white] at (current page.center){
+    \begin{minipage}{0.85\textwidth}\centering
+      {\Huge\bfseries \faCheckCircle\ Clase 6 Completada}\\[0.5cm]
+      {\LARGE Caja Blanca, Experiencia y Colaboración}\\[0.3cm]
+      {\large Cap. 4 -- ISTQB CTFL 4.0 Completado}\\[0.8cm]
+      {\large\faArrowRight\ Próxima clase: \textbf{Gestión de la Prueba y del Riesgo}}\\[0.3cm]
+      {\large\faBook\ Cap. 5 Parte I: Planificación, Estimación, Riesgo}
+    \end{minipage}
+  };
+\end{tikzpicture}
+\end{frame}
+
+\end{document}

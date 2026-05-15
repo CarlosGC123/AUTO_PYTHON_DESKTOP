@@ -1,0 +1,550 @@
+\documentclass[aspectratio=169]{beamer}
+
+\usetheme{Madrid}
+\usecolortheme{default}
+
+\definecolor{primaryblue}{RGB}{0,102,204}
+\definecolor{accentgreen}{RGB}{0,153,102}
+\definecolor{warningorange}{RGB}{255,153,51}
+\definecolor{premiumgold}{RGB}{255,193,7}
+\definecolor{deepgray}{RGB}{52,58,64}
+\definecolor{lightgray}{RGB}{248,249,250}
+\definecolor{successgreen}{RGB}{40,167,69}
+\definecolor{dangerred}{RGB}{220,53,69}
+\definecolor{purplecolor}{RGB}{153,51,255}
+\definecolor{cyancolor}{RGB}{0,172,193}
+
+\setbeamercolor{structure}{fg=primaryblue}
+\setbeamercolor{frametitle}{bg=primaryblue,fg=white}
+\setbeamercolor{title}{fg=primaryblue}
+\setbeamercolor{author}{fg=deepgray}
+\setbeamercolor{institute}{fg=deepgray}
+\setbeamercolor{date}{fg=deepgray}
+\setbeamercolor{item}{fg=primaryblue}
+\setbeamercolor{enumerate item}{fg=primaryblue}
+
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric,arrows,positioning,shadows,decorations.pathmorphing,backgrounds,calc}
+\usepackage{fontawesome}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{multicol}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\usepackage{colortbl}
+
+\usepackage{eso-pic}
+\graphicspath{{../assets/images/}}
+
+\newtcolorbox{advantagebox}{colback=successgreen!10,colframe=successgreen,boxrule=1pt,arc=3pt,left=5pt,right=5pt,top=5pt,bottom=5pt}
+\newtcolorbox{disadvantagebox}{colback=dangerred!10,colframe=dangerred,boxrule=1pt,arc=3pt,left=5pt,right=5pt,top=5pt,bottom=5pt}
+\newtcolorbox{infobox}{colback=primaryblue!10,colframe=primaryblue,boxrule=1pt,arc=3pt,left=5pt,right=5pt,top=5pt,bottom=5pt}
+\newtcolorbox{warningbox}{colback=warningorange!10,colframe=warningorange,boxrule=1pt,arc=3pt,left=5pt,right=5pt,top=5pt,bottom=5pt}
+\newtcolorbox{keybox}{colback=premiumgold!15,colframe=premiumgold!80!black,boxrule=1pt,arc=3pt,left=5pt,right=5pt,top=5pt,bottom=5pt}
+
+\title[Automatización Python Desktop]{CLASE 4 - Conceptos de Automatización e ISTQB}
+\subtitle{\faGraduationCap\ Curso de Automatización Python para Aplicaciones Desktop}
+\author[Carlos Gamarra]{Ingeniero de Automatización\\{\large \textbf{Carlos Gamarra}}\inst{1}}
+
+\begin{document}
+	\date{\faCalendar\ 28 de Enero del 2026}
+
+	\begin{frame}[plain]
+		\begin{tikzpicture}[remember picture,overlay]
+		\fill[white] (current page.south west) rectangle (current page.north east);
+		\fill[primaryblue!92!black]
+		(current page.north west) -- ([xshift=10cm]current page.north west) --
+		([xshift=5.5cm]current page.south west) -- (current page.south west) -- cycle;
+		\fill[premiumgold]
+		([xshift=10cm]current page.north west) -- ([xshift=10.5cm]current page.north west) --
+		([xshift=6.0cm]current page.south west) -- ([xshift=5.5cm]current page.south west) -- cycle;
+		\fill[accentgreen!85]
+		([xshift=10.5cm]current page.north west) -- ([xshift=11.0cm]current page.north west) --
+		([xshift=6.5cm]current page.south west) -- ([xshift=6.0cm]current page.south west) -- cycle;
+		\fill[deepgray!12]
+		(current page.south west) rectangle ([yshift=1.0cm]current page.south east);
+		\node[text=premiumgold, font=\scriptsize\bfseries\sffamily, anchor=west]
+		at ([xshift=0.55cm, yshift=1.8cm]current page.west) {C\ L\ A\ S\ E};
+		\node[text=white, font=\fontsize{90}{90}\selectfont\bfseries, anchor=west]
+		at ([xshift=0.4cm, yshift=0.0cm]current page.west) {4};
+		\draw[premiumgold!70, line width=1.5pt]
+		([xshift=0.55cm, yshift=-1.5cm]current page.west) -- ([xshift=4.8cm, yshift=-1.5cm]current page.west);
+		\node[text=white!55, font=\tiny\sffamily, anchor=west]
+		at ([xshift=0.55cm, yshift=-1.9cm]current page.west) {\faGraduationCap\ AUTOMATIZACIÓN PYTHON PARA APLICACIONES DESKTOP};
+		\node[text=deepgray!50, font=\tiny\bfseries\sffamily, anchor=west]
+		at ([xshift=11.8cm, yshift=2.5cm]current page.west) {CURSO DE AUTOMATIZACIÓN DESKTOP};
+		\node[text=primaryblue!90!black, font=\large\bfseries, anchor=west, text width=7.5cm]
+		at ([xshift=11.6cm, yshift=1.4cm]current page.west)
+		{Conceptos de\\ Automatización de Pruebas\\ e ISTQB Aplicado};
+		\draw[accentgreen, line width=2pt]
+		([xshift=11.6cm, yshift=0.3cm]current page.west) -- ([xshift=16.0cm, yshift=0.3cm]current page.west);
+		\node[text=deepgray, font=\small, anchor=west]
+		at ([xshift=11.6cm, yshift=-0.35cm]current page.west) {\faUser\ Carlos Gamarra};
+		\node[text=deepgray!70, font=\scriptsize, anchor=west]
+		at ([xshift=11.6cm, yshift=-0.95cm]current page.west) {Ingeniero de Automatización};
+		\node[text=deepgray!60, font=\scriptsize, anchor=west]
+		at ([xshift=11.6cm, yshift=-1.5cm]current page.west) {\faCalendar\ 28 de Enero del 2026};
+		\end{tikzpicture}
+	\end{frame}
+
+	\begin{frame}{Contenido}
+		\tableofcontents
+	\end{frame}
+	\AtBeginSection[]{
+	\begin{frame}{Contenido}
+		\tableofcontents[currentsection, sectionstyle=show/shaded, subsectionstyle=show/show/shaded]
+	\end{frame}
+	}
+	\AtBeginSubsection[]{
+	\begin{frame}{Contenido}
+		\tableofcontents[currentsection, sectionstyle=show/shaded, subsectionstyle=show/shaded/hide]
+	\end{frame}
+	}
+
+	%% ===========================
+	%% SECCIÓN 4.1
+	%% ===========================
+	\section{\texorpdfstring{\faFlask}{} 4.1 Fundamentos de la Automatización de Pruebas}
+
+	\subsection{\texorpdfstring{\faBullseye}{} 4.1.1 Proceso de Prueba y Roles}
+
+	\begin{frame}{\faFlask\ El Proceso de Prueba Manual vs. Automatizado}
+		\begin{infobox}
+			\textbf{\faInfo\ Contexto:} La automatización \textbf{no reemplaza} el proceso de prueba; lo \textbf{acelera y hace repetible}. Entender el proceso de prueba manual es la base para saber qué automatizar.
+		\end{infobox}
+		\begin{center}
+			\begin{tikzpicture}[scale=1.05]
+			\draw[fill=primaryblue!20, rounded corners=4pt] (0,2.5) rectangle (2.2,4.0);
+			\node[font=\scriptsize\bfseries] at (1.1,3.7) {\faEdit\ Planificar};
+			\node[font=\tiny, align=center] at (1.1,3.1) {Definir alcance\\y estrategia};
+
+			\draw[fill=accentgreen!20, rounded corners=4pt] (2.5,2.5) rectangle (4.7,4.0);
+			\node[font=\scriptsize\bfseries] at (3.6,3.7) {\faPencil\ Diseñar};
+			\node[font=\tiny, align=center] at (3.6,3.1) {Casos de prueba\\y datos};
+
+			\draw[fill=warningorange!20, rounded corners=4pt] (5.0,2.5) rectangle (7.2,4.0);
+			\node[font=\scriptsize\bfseries] at (6.1,3.7) {\faCode\ Implementar};
+			\node[font=\tiny, align=center] at (6.1,3.1) {Scripts y\\configuración};
+
+			\draw[fill=purplecolor!15, rounded corners=4pt] (7.5,2.5) rectangle (9.7,4.0);
+			\node[font=\scriptsize\bfseries] at (8.6,3.7) {\faPlay\ Ejecutar};
+			\node[font=\tiny, align=center] at (8.6,3.1) {Correr las\\pruebas};
+
+			\draw[fill=successgreen!20, rounded corners=4pt] (10.0,2.5) rectangle (12.2,4.0);
+			\node[font=\scriptsize\bfseries] at (11.1,3.7) {\faBarChart\ Reportar};
+			\node[font=\tiny, align=center] at (11.1,3.1) {Analizar\\resultados};
+
+			\draw[->, thick] (2.2,3.25) -- (2.5,3.25);
+			\draw[->, thick] (4.7,3.25) -- (5.0,3.25);
+			\draw[->, thick] (7.2,3.25) -- (7.5,3.25);
+			\draw[->, thick] (9.7,3.25) -- (10.0,3.25);
+
+			\draw[fill=premiumgold!25, rounded corners=3pt] (4,0.5) rectangle (8.5,1.8);
+			\node[font=\scriptsize\bfseries] at (6.25,1.5) {\faGears\ Automatización actúa principalmente aquí};
+			\node[font=\tiny, align=center] at (6.25,1.0) {Implementar (scripts) + Ejecutar (runner) + Reportar (Allure)};
+
+			\draw[->, dashed, thick, premiumgold!80!black] (6.1,2.5) -- (6.1,1.8);
+			\draw[->, dashed, thick, premiumgold!80!black] (8.6,2.5) -- (7.8,1.8);
+			\draw[->, dashed, thick, premiumgold!80!black] (11.1,2.5) -- (8.5,1.3);
+			\end{tikzpicture}
+		\end{center}
+	\end{frame}
+
+	\begin{frame}{\faUsers\ Roles en la Automatización de Pruebas}
+		\begin{warningbox}
+			\textbf{\faUsers\ En equipos reales:} La automatización involucra varios roles con responsabilidades distintas. Como QA Tester, tu rol evoluciona al aprender automatización.
+		\end{warningbox}
+		\begin{columns}
+			\column{0.5\textwidth}
+			\begin{center}
+				\begin{tikzpicture}[scale=0.9]
+				\draw[fill=primaryblue!25, rounded corners=5pt] (0,4.0) rectangle (5.5,5.3);
+				\node[font=\scriptsize\bfseries] at (2.75,5.0) {\faUser\ Automatizador (IAP)};
+				\node[font=\tiny, align=center] at (2.75,4.4) {Construye y mantiene el framework.\\Implementa casos de prueba en código.};
+
+				\draw[fill=accentgreen!20, rounded corners=5pt] (0,2.6) rectangle (5.5,3.8);
+				\node[font=\scriptsize\bfseries] at (2.75,3.55) {\faUserMd\ QA Manual + Automation};
+				\node[font=\tiny, align=center] at (2.75,2.95) {Diseña los escenarios en Gherkin.\\Entiende el framework y lo usa.};
+
+				\draw[fill=warningorange!20, rounded corners=5pt] (0,1.2) rectangle (5.5,2.4);
+				\node[font=\scriptsize\bfseries] at (2.75,2.15) {\faBriefcase\ Product Owner / BA};
+				\node[font=\tiny, align=center] at (2.75,1.55) {Valida los criterios de aceptación.\\Lee y aprueba los feature files.};
+				\end{tikzpicture}
+			\end{center}
+			\column{0.5\textwidth}
+			\begin{advantagebox}
+				\textbf{\faStar\ Tu evolución como QA:}
+				\begin{enumerate}[label=\textcolor{successgreen}{\arabic*.}]
+					\item QA Manual: ejecutas pruebas manualmente
+					\item QA Semi-auto: escribes feature files (Gherkin)
+					\item QA Automation: implementas step definitions
+					\item Automation Engineer: construyes el framework
+				\end{enumerate}
+			\end{advantagebox}
+		\end{columns}
+	\end{frame}
+
+	\subsection{\texorpdfstring{\faPlusSquare}{} 4.1.2 Pirámide de Pruebas y Niveles}
+	\begin{frame}{\faSitemap\ La Pirámide de Automatización de Pruebas}
+		\begin{infobox}
+			\textbf{\faLightbulbO\ La Pirámide:} Un modelo que guía \textbf{cuántas pruebas} hacer en cada nivel. La base es más ancha porque las pruebas unitarias son más rápidas, baratas y estables.
+		\end{infobox}
+		\begin{columns}
+			\column{0.5\textwidth}
+			\begin{center}
+				\begin{tikzpicture}[scale=0.9]
+				% UI (top)
+				\fill[dangerred!40] (2.5,4.5) -- (0.5,5.5) -- (4.5,5.5) -- cycle;
+				\node[font=\tiny\bfseries] at (2.5,5.1) {UI / E2E};
+				\node[font=\tiny] at (2.5,4.8) {Pocas, lentas};
+
+				% Integration
+				\fill[warningorange!40] (1.5,3.0) -- (0.0,4.3) -- (5.0,4.3) -- (3.5,3.0) -- cycle;
+				\node[font=\tiny\bfseries] at (2.5,3.95) {Integración};
+				\node[font=\tiny] at (2.5,3.6) {Medianas};
+
+				% Unit (base)
+				\fill[successgreen!40] (0,1.0) -- (0,2.8) -- (5.0,2.8) -- (5.0,1.0) -- cycle;
+				\node[font=\footnotesize\bfseries] at (2.5,2.2) {Pruebas Unitarias};
+				\node[font=\tiny] at (2.5,1.6) {Muchas, rápidas, baratas};
+
+				% Eje derecho
+				\draw[->, thick, deepgray] (5.3,1.0) -- (5.3,5.7);
+				\node[font=\tiny, text=deepgray, rotate=90] at (5.7,3.5) {Costo / Velocidad};
+				\draw[fill=dangerred!20] (5.15,5.0) rectangle (5.45,5.5);
+				\draw[fill=warningorange!20] (5.15,3.5) rectangle (5.45,5.0);
+				\draw[fill=successgreen!20] (5.15,1.0) rectangle (5.45,3.5);
+				\end{tikzpicture}
+			\end{center}
+			\column{0.5\textwidth}
+			\begin{keybox}
+				\textbf{\faDesktop\ Nuestro Curso: Nivel UI}\\
+				En este curso automatizamos a nivel de \textbf{Interfaz de Usuario (UI)} de aplicaciones Desktop. Esto está en la cima de la pirámide — es el nivel de \textbf{pruebas End-to-End}.
+			\end{keybox}
+			\vspace{0.2cm}
+			\begin{warningbox}
+				\textbf{\faExclamationTriangle\ Implicaciones:}
+				\begin{itemize}[label=\textcolor{warningorange}{\faArrowRight}, leftmargin=*]
+					\item Más lentas que pruebas unitarias
+					\item Más frágiles ante cambios de UI
+					\item Mayor valor de negocio
+					\item Requieren la app funcionando
+				\end{itemize}
+			\end{warningbox}
+		\end{columns}
+	\end{frame}
+
+	%% ===========================
+	%% SECCIÓN 4.2
+	%% ===========================
+	\section{\texorpdfstring{\faBook}{} 4.2 Conceptos ISTQB Aplicados}
+
+	\subsection{\texorpdfstring{\faFileText}{} 4.2.1 Términos Esenciales del ISTQB}
+
+	\begin{frame}{\faBook\ Vocabulario ISTQB Esencial para el QA}
+		\begin{infobox}
+			\textbf{\faBook\ ISTQB:} El \textit{International Software Testing Qualifications Board} define el vocabulario estándar de pruebas de software. Conocerlo te da un lenguaje común con cualquier equipo.
+		\end{infobox}
+		\begin{center}
+			\begin{tikzpicture}[scale=1.0]
+			\foreach \i/\term/\descr/\mycolor in {
+			1/{Caso de Prueba}/{Conjunto de entradas, precondiciones, pasos y resultado esperado}/primaryblue,
+			2/{Defecto}/{Imperfección en un producto de trabajo que causa fallo}/dangerred,
+			3/{Fallo}/{Manifestación observable de un defecto en ejecución}/warningorange,
+			4/{Suite de Pruebas}/{Conjunto de casos de prueba organizados}/accentgreen,
+			5/{Oracle}/{Mecanismo para determinar si el resultado es correcto}/purplecolor,
+			6/{Testabilidad}/{Grado en que un sistema permite ser probado eficazmente}/cyancolor%
+			}{
+			\pgfmathsetmacro\y{5.5-\i*0.85}
+			\draw[fill=\mycolor!15, rounded corners=3pt] (0,\y) rectangle (13,\y+0.75);
+			\node[font=\scriptsize\bfseries, text=\mycolor!80!black, anchor=west] at (0.2,\y+0.37) {\term};
+			\node[font=\tiny, anchor=east, text width=9cm, align=right] at (12.8,\y+0.37) {\descr};
+			}
+			\end{tikzpicture}
+		\end{center}
+	\end{frame}
+
+	\begin{frame}{\faArrows\ Niveles y Tipos de Prueba (ISTQB)}
+		\begin{columns}
+			\column{0.5\textwidth}
+			\textbf{\faArrows\ Niveles de Prueba:}
+			\begin{center}
+				\begin{tikzpicture}[scale=0.85]
+				\foreach \i/\nivel/\mycolor in {
+				1/{Prueba de Sistema (nuestro curso)}/primaryblue,
+				2/{Prueba de Integración}/accentgreen,
+				3/{Prueba de Componente}/warningorange%
+				}{
+				\pgfmathsetmacro\y{3.5-\i*1.1}
+				\draw[fill=\mycolor!20, rounded corners=4pt] (0,\y) rectangle (5.8,\y+0.9);
+				\node[font=\scriptsize, align=center, text width=5.5cm] at (2.9,\y+0.45) {\nivel};
+				}
+				\end{tikzpicture}
+			\end{center}
+			\column{0.5\textwidth}
+			\textbf{\faListUl\ Tipos de Prueba:}
+			\begin{itemize}[label=\textcolor{primaryblue}{\faArrowRight}]
+				\item \textbf{Funcional}: ¿Funciona correctamente?
+				\item \textbf{No Funcional}: ¿Rinde bien?
+				\item \textbf{Caja Negra}: Sin ver el código
+				\item \textbf{Caja Blanca}: Con acceso al código
+				\item \textbf{Regresión}: Cambios no rompieron nada
+				\item \textbf{Humo (Smoke)}: Sanity básico del sistema
+			\end{itemize}
+			\begin{keybox}
+				\textbf{\faKey\ En el Framework:} Nuestras pruebas son \textbf{Funcionales + Caja Negra + Regresión} a nivel de Sistema.
+			\end{keybox}
+		\end{columns}
+	\end{frame}
+
+	\subsection{\texorpdfstring{\faGears}{} 4.2.2 BDD y Gherkin: Conectando Negocio y Técnica}
+
+	\begin{frame}{\faComments\ BDD: Desarrollo Guiado por Comportamiento}
+		\begin{infobox}
+			\textbf{\faBullseye\ BDD - Behaviour Driven Development:} Técnica donde los tests se escriben como \textbf{comportamientos del sistema en lenguaje natural}, legibles tanto por el equipo técnico como por el negocio.
+		\end{infobox}
+		\begin{columns}
+			\column{0.5\textwidth}
+			\textbf{\faQuestion\ ¿Por qué BDD?}
+			\begin{itemize}[label=\textcolor{accentgreen}{\faCheckCircle}]
+				\item \textbf{Lenguaje común}: negocio y técnica se entienden
+				\item \textbf{Criterios de aceptación} como pruebas ejecutables
+				\item \textbf{Documentación viva}: el test ES la documentación
+				\item \textbf{Gherkin}: el lenguaje que usa Behave (nuestro framework)
+			\end{itemize}
+			\vspace{0.2cm}
+			\begin{warningbox}
+				\textbf{\faCogs\ Herramienta:} \textbf{Behave} es el framework BDD de Python. Lee archivos \texttt{.feature} (Gherkin) y ejecuta los step definitions correspondientes.
+			\end{warningbox}
+			\column{0.5\textwidth}
+			\begin{center}
+				\begin{tikzpicture}[scale=0.9]
+				\draw[fill=primaryblue!20, rounded corners=4pt] (0,4.5) rectangle (5.5,5.5);
+				\node[font=\scriptsize\bfseries] at (2.75,5.25) {\faBriefcase\ Product Owner / QA};
+				\node[font=\scriptsize] at (2.75,4.75) {Escribe el Feature en Gherkin};
+
+				\draw[->, thick] (2.75,4.5) -- (2.75,4.0);
+
+				\draw[fill=accentgreen!20, rounded corners=4pt] (0,3.0) rectangle (5.5,4.0);
+				\node[font=\scriptsize\bfseries] at (2.75,3.7) {\faFile\ Feature File (.feature)};
+				\node[font=\scriptsize] at (2.75,3.25) {Given / When / Then};
+
+				\draw[->, thick] (2.75,3.0) -- (2.75,2.5);
+
+				\draw[fill=warningorange!20, rounded corners=4pt] (0,1.5) rectangle (5.5,2.5);
+				\node[font=\scriptsize\bfseries] at (2.75,2.25) {\faCode\ Step Definitions (.py)};
+				\node[font=\scriptsize] at (2.75,1.75) {Código Python que ejecuta los pasos};
+
+				\draw[->, thick] (2.75,1.5) -- (2.75,1.0);
+
+				\draw[fill=successgreen!20, rounded corners=4pt] (0,0.0) rectangle (5.5,1.0);
+				\node[font=\scriptsize\bfseries] at (2.75,0.7) {\faBarChart\ Reporte Allure};
+				\node[font=\scriptsize] at (2.75,0.25) {Resultados visuales};
+				\end{tikzpicture}
+			\end{center}
+		\end{columns}
+	\end{frame}
+
+	\begin{frame}{\faFileText\ Anatomía de un Feature File}
+		\begin{infobox}
+			\textbf{\faFile\ Feature File:} Archivo de texto con extensión \texttt{.feature} que describe funcionalidades en \textbf{Gherkin}. En el framework está en \texttt{test/resources/features/calculadora.feature}.
+		\end{infobox}
+		\begin{columns}
+			\column{0.55\textwidth}
+			\textbf{\faCode\ Estructura Gherkin:}
+			\begin{keybox}
+				\texttt{\# language: es}\\[2pt]
+				\texttt{Funcionalidad: Calculadora básica}\\
+				\texttt{\ \ Como usuario de la calculadora}\\
+				\texttt{\ \ Quiero operar números}\\
+				\texttt{\ \ Para obtener resultados}\\[4pt]
+				\texttt{\ \ Escenario: Suma de dos números}\\
+				\texttt{\ \ \ \ Dado que la calculadora está abierta}\\
+				\texttt{\ \ \ \ Cuando ingreso 5 más 3}\\
+				\texttt{\ \ \ \ Entonces el resultado debe ser 8}
+			\end{keybox}
+			\column{0.45\textwidth}
+			\begin{center}
+				\begin{tikzpicture}[scale=0.9]
+				\draw[fill=primaryblue!20, rounded corners=4pt] (0,5.0) rectangle (5.5,5.8);
+				\node[font=\scriptsize\bfseries] at (2.75,5.55) {\faBuilding\ \texttt{Funcionalidad}};
+				\node[font=\tiny] at (2.75,5.15) {Describe QUÉ hace el sistema};
+
+				\draw[fill=accentgreen!20, rounded corners=3pt] (0.3,3.8) rectangle (5.2,4.8);
+				\node[font=\scriptsize\bfseries] at (2.75,4.55) {\faList\ \texttt{Escenario}};
+				\node[font=\tiny] at (2.75,4.15) {Un caso de prueba específico};
+
+				\draw[fill=warningorange!15, rounded corners=3pt] (0.6,2.2) rectangle (4.9,3.6);
+				\node[font=\scriptsize\bfseries, text=accentgreen!70!black] at (2.75,3.35) {\faCheckSquare\ \texttt{Dado que...}};
+				\node[font=\scriptsize, text=primaryblue] at (2.75,3.0) {\faCheckSquare\ \texttt{Cuando...}};
+				\node[font=\scriptsize, text=dangerred] at (2.75,2.65) {\faCheckSquare\ \texttt{Entonces...}};
+				\node[font=\tiny] at (2.75,2.35) {Precond / Acción / Verificación};
+				\end{tikzpicture}
+			\end{center}
+		\end{columns}
+	\end{frame}
+
+	\begin{frame}{\faShield\ Beneficios y Riesgos de la Automatización}
+		\begin{columns}
+			\column{0.5\textwidth}
+			\begin{advantagebox}
+				\textbf{\faThumbsUp\ Beneficios (ISTQB)}
+				\begin{itemize}[label=\textcolor{successgreen}{\faCheck}, leftmargin=*]
+					\item Reducción del tiempo de ejecución de regresión
+					\item Consistencia y repetibilidad
+					\item Mayor cobertura de pruebas
+					\item Liberación del QA para actividades analíticas
+					\item Detección temprana de regresiones
+					\item Integración con CI/CD pipelines
+				\end{itemize}
+			\end{advantagebox}
+			\column{0.5\textwidth}
+			\begin{disadvantagebox}
+				\textbf{\faThumbsDown\ Riesgos (ISTQB)}
+				\begin{itemize}[label=\textcolor{dangerred}{\faTimes}, leftmargin=*]
+					\item Costo inicial de implementación alto
+					\item Mantenimiento continuo requerido
+					\item Falsos positivos y falsos negativos
+					\item No reemplaza la creatividad del QA manual
+					\item Dependencia de la testabilidad del SSP
+					\item Requiere habilidades de programación
+				\end{itemize}
+			\end{disadvantagebox}
+		\end{columns}
+		\vspace{0.2cm}
+		\begin{keybox}
+			\textbf{\faKey\ Principio ISTQB:} La automatización tiene un \textbf{ROI (Retorno de Inversión)} que mejora con el tiempo. Al principio cuesta más, pero con cada ejecución el costo por caso se reduce.
+		\end{keybox}
+	\end{frame}
+
+	%% ===========================
+	%% RESUMEN
+	%% ===========================
+	\section{\texorpdfstring{\faStar}{} Resumen de la Clase 4}
+
+	\begin{frame}{\faStar\ Síntesis: Lo Esencial de la Clase 4}
+		\begin{columns}
+			\column{0.5\textwidth}
+			\begin{advantagebox}
+				\textbf{\faFlask\ Proceso y Roles}
+				\begin{itemize}[label=\textcolor{successgreen}{\faCheck}, leftmargin=*]
+					\item 5 actividades del proceso de prueba
+					\item Automatización actúa en implementar, ejecutar y reportar
+					\item Evolución del QA: manual → automation engineer
+				\end{itemize}
+			\end{advantagebox}
+			\begin{infobox}
+				\textbf{\faSitemap\ Pirámide y Niveles}
+				\begin{itemize}[label=\textcolor{primaryblue}{\faArrowRight}, leftmargin=*]
+					\item Unitario (base) → Integración → Sistema (cima)
+					\item Nuestro curso: nivel Sistema / UI
+					\item Tipos: funcional, regresión, caja negra
+				\end{itemize}
+			\end{infobox}
+			\column{0.5\textwidth}
+			\begin{warningbox}
+				\textbf{\faBook\ ISTQB y Vocabulario}
+				\begin{itemize}[label=\textcolor{warningorange}{\faBullseye}, leftmargin=*]
+					\item Caso de prueba, defecto, fallo, oracle
+					\item BDD: comportamientos en lenguaje natural
+					\item Gherkin: Dado/Cuando/Entonces
+				\end{itemize}
+			\end{warningbox}
+			\begin{keybox}
+				\textbf{\faArrowRight\ Próxima Clase}
+				\begin{itemize}[label=\textcolor{premiumgold!80!black}{\faStar}, leftmargin=*]
+					\item \textbf{Clase 5}: Arquitectura por capas del framework
+					\item Lógica de negocio, guiones y librerías base
+				\end{itemize}
+			\end{keybox}
+		\end{columns}
+	\end{frame}
+
+	\begin{frame}{\faGraduationCap\ Puntos Clave de la Clase 4}
+		\begin{center}
+			\begin{tikzpicture}[scale=1.1]
+			\draw[fill=accentgreen!20, rounded corners=4pt] (0,3.2) rectangle (5.8,5.5);
+			\node[font=\scriptsize\bfseries, text=accentgreen!80!black] at (2.9,5.25) {\faTag\ ISTQB y Proceso};
+			\node[font=\scriptsize, align=left, text width=5.3cm] at (2.9,4.25) {
+			\textbullet\ Defecto $\neq$ Fallo (causa vs. efecto observable)\\
+			\textbullet\ Pirámide: más unitarias, pocas UI\\
+			\textbullet\ Nuestro nivel: Sistema, Funcional, Caja Negra\\
+			\textbullet\ BDD conecta negocio con pruebas ejecutables
+			};
+			\draw[fill=primaryblue!20, rounded corners=4pt] (6.1,3.2) rectangle (11.9,5.5);
+			\node[font=\scriptsize\bfseries, text=primaryblue] at (9.0,5.25) {\faTag\ Gherkin y Behave};
+			\node[font=\scriptsize, align=left, text width=5.3cm] at (9.0,4.25) {
+			\textbullet\ \texttt{Funcionalidad:} describe el comportamiento\\
+			\textbullet\ \texttt{Escenario:} un caso de prueba concreto\\
+			\textbullet\ \texttt{Dado/Cuando/Entonces:} precond/acción/verificación\\
+			\textbullet\ Behave ejecuta los \texttt{.feature} con step definitions
+			};
+			\draw[fill=premiumgold!25, rounded corners=4pt] (1.5,1.2) rectangle (10.4,2.9);
+			\node[font=\scriptsize\bfseries] at (5.95,2.65) {\faLightbulbO\ La automatización potencia al QA, no lo reemplaza};
+			\node[font=\scriptsize, align=center] at (5.95,2.15) {El QA automatizador tiene más tiempo para pruebas exploratorias y análisis de riesgo};
+			\node[font=\scriptsize] at (5.95,1.65) {\faArrowRight\ Clase 5: Arquitectura por Capas del Framework};
+			\end{tikzpicture}
+		\end{center}
+		\vspace{0.2cm}
+		\begin{center}
+			\colorbox{primaryblue!15}{\textbf{\faGraduationCap\ Ahora hablas el lenguaje del ISTQB y BDD. ¡Construyamos el framework!}}
+		\end{center}
+	\end{frame}
+
+	%% Lecciones aprendidas
+	\begin{frame}{\faBookmark\ Lecciones Aprendidas}
+		\begin{infobox}
+			\textbf{\faStar\ En esta clase aprendimos:}
+			\vspace{0.1cm}
+			\begin{columns}
+				\column{0.5\textwidth}
+				\begin{itemize}[label=\textcolor{primaryblue}{\faCheckCircle}, leftmargin=*]
+					\item La diferencia entre proceso de prueba \textbf{manual} y \textbf{automatizado}
+					\item Los roles en un equipo de automatización de pruebas
+					\item La \textbf{Pirámide de Automatización}: unitaria, integración, E2E
+					\item Terminología ISTQB: caso de prueba, defecto, cobertura
+				\end{itemize}
+				\column{0.5\textwidth}
+				\begin{itemize}[label=\textcolor{primaryblue}{\faCheckCircle}, leftmargin=*]
+					\item Qué es \textbf{BDD} y cómo Gherkin conecta negocio con código
+					\item Anatomía de un \texttt{.feature}: Feature, Scenario, Given/When/Then
+					\item Cuándo automatizar es \textbf{beneficioso} y cuáles son sus riesgos
+				\end{itemize}
+			\end{columns}
+		\end{infobox}
+	\end{frame}
+
+	\begin{frame}[plain]
+		\begin{tikzpicture}[remember picture,overlay]
+		\fill[deepgray!95!black] (current page.south west) rectangle (current page.north east);
+		\fill[premiumgold] (current page.north west) rectangle ([yshift=-0.45cm]current page.north east);
+		\fill[accentgreen!80] (current page.south west) rectangle ([yshift=0.45cm]current page.south east);
+		\draw[white!25, line width=1pt, rounded corners=8pt]
+		([xshift=1.5cm, yshift=1.2cm]current page.south west)
+		rectangle ([xshift=-1.5cm, yshift=-1.2cm]current page.north east);
+		\node[text=accentgreen!70, font=\fontsize{38}{38}\selectfont]
+		at ([yshift=1.6cm]current page.center) {\faCheckCircle};
+		\draw[premiumgold, line width=1.5pt]
+		([xshift=-3.5cm, yshift=0.6cm]current page.center) -- ([xshift=3.5cm, yshift=0.6cm]current page.center);
+		\node[text=white, font=\Large\bfseries, anchor=center]
+		at ([yshift=0.0cm]current page.center) {Clase 4 Completada};
+		\node[text=white!60, font=\small, anchor=center]
+		at ([yshift=-0.65cm]current page.center)
+		{Conceptos de Automatización de Pruebas e ISTQB Aplicado};
+		\node[text=premiumgold!80, font=\footnotesize, anchor=center]
+		at ([yshift=-1.25cm]current page.center)
+		{Curso de Automatización Python Desktop};
+		\draw[premiumgold, line width=1.5pt]
+		([xshift=-3.5cm, yshift=-1.8cm]current page.center) -- ([xshift=3.5cm, yshift=-1.8cm]current page.center);
+		\node[text=white!45, font=\scriptsize, anchor=center]
+		at ([yshift=-2.3cm]current page.center)
+		{\faArrowRight\ Siguiente: Clase 5 — Arquitectura por Capas del Framework};
+		\end{tikzpicture}
+	\end{frame}
+
+\end{document}

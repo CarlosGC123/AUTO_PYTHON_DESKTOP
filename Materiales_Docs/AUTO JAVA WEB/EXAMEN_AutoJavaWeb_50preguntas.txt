@@ -1,0 +1,753 @@
+================================================================================
+  EXAMEN FINAL — AUTOMATIZACIÓN WEB CON JAVA Y PATRÓN SCREENPLAY
+  Estilo ISTQB CTAL-TAE v2.0 | 50 preguntas | Múltiple opción (A–D)
+================================================================================
+  PUNTUACIÓN:  K2 = 1 punto   |   K3 = 2 puntos   |   K4 = 3 puntos
+  NOTA:        Corrección inmediata disponible al final del examen.
+================================================================================
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  CLASE 1 — Configuración del Entorno (Preguntas 1–13)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+PREGUNTA 1  [K2 — 1 pt]
+¿Cuál es el propósito principal de configurar la variable de entorno JAVA_HOME
+durante la instalación del JDK?
+
+  A) Permite que Maven descargue automáticamente las dependencias del pom.xml.
+  B) Permite que herramientas como Maven e IntelliJ localicen la instalación de
+     Java en el sistema operativo.
+  C) Habilita la ejecución de tests en modo headless dentro de serenity.conf.
+  D) Define la versión de ChromeDriver que Selenium utilizará en los tests.
+
+──────────────────────────────────────────────────────────────────────────────
+
+PREGUNTA 2  [K2 — 1 pt]
+¿En qué carpeta del proyecto debe colocarse el ChromeDriver descargado
+manualmente para que el framework lo encuentre?
+
+  A) src/main/resources/drivers/
+  B) src/test/java/drivers/
+  C) src/test/resources/drivers/
+  D) target/drivers/
+
+──────────────────────────────────────────────────────────────────────────────
+
+PREGUNTA 3  [K3 — 2 pts]
+Un equipo de QA debe automatizar 500 casos de prueba de regresión de una
+aplicación bancaria estable que se ejecuta en cada sprint. ¿Cuál es la
+justificación MÁS sólida según los criterios ISTQB para automatizar?
+
+  A) La aplicación tiene una interfaz gráfica moderna y atractiva.
+  B) Los tests son repetitivos, el sistema es estable y el volumen de ejecuciones
+     justifica claramente la inversión en automatización.
+  C) El equipo de desarrollo ya conoce Java, por lo que la curva de aprendizaje
+     es mínima.
+  D) El tiempo de ejecución manual no es un factor relevante para la decisión.
+
+──────────────────────────────────────────────────────────────────────────────
+
+PREGUNTA 4  [K2 — 1 pt]
+¿Qué distribución de Java recomienda el curso para configurar como SDK del
+proyecto en IntelliJ IDEA?
+
+  A) Oracle JDK 8
+  B) OpenJDK 11
+  C) Amazon Corretto 21
+  D) GraalVM 17
+
+──────────────────────────────────────────────────────────────────────────────
+
+PREGUNTA 5  [K2 — 1 pt]
+¿Qué comando Maven ejecuta los tests de integración Y genera el reporte HTML
+de Serenity en target/site/serenity/index.html?
+
+  A) mvn test
+  B) mvn install
+  C) mvn clean
+  D) mvn verify
+
+──────────────────────────────────────────────────────────────────────────────
+
+PREGUNTA 6  [K3 — 2 pts]
+Un tester ejecuta mvn verify y los tests fallan porque Maven no puede resolver
+las dependencias. ¿Cuál es el comando APROPIADO para forzar la descarga y
+verificación de todas las dependencias declaradas en el pom.xml?
+
+  A) mvn clean
+  B) mvn dependency:resolve
+  C) mvn install
+  D) mvn package
+
+──────────────────────────────────────────────────────────────────────────────
+
+PREGUNTA 7  [K2 — 1 pt]
+¿En qué archivo de configuración del proyecto se declara la propiedad
+"webdriver { driver = chrome }" para indicarle a Serenity qué navegador usar?
+
+  A) pom.xml
+  B) settings-dev.yaml
+  C) serenity.conf
+  D) CucumberTestSuite.java
+
+──────────────────────────────────────────────────────────────────────────────
+
+PREGUNTA 8  [K4 — 3 pts]
+Un equipo automatizó pruebas de usabilidad (facilidad de navegación, claridad
+visual, satisfacción del usuario) usando Selenium y el framework. Los tests
+fallan frecuentemente tras cualquier cambio menor de diseño. ¿Cuál es el ERROR
+DE CRITERIO principal en la decisión de automatizar?
+
+  A) El equipo usó Java en lugar de Python para implementar los tests.
+  B) No configuraron la variable de entorno JAVA_HOME correctamente.
+  C) Las pruebas de usabilidad evalúan experiencia subjetiva y cambian con
+     frecuencia; no son aptas para automatización porque su valor reside en la
+     percepción humana, no en la verificación de comportamiento determinístico.
+  D) El ChromeDriver no fue descargado manualmente desde el sitio oficial.
+
+──────────────────────────────────────────────────────────────────────────────
+
+PREGUNTA 9  [K2 — 1 pt]
+¿Cuál de los siguientes plugins de IntelliJ IDEA es necesario para que el
+editor reconozca y resalte la sintaxis Gherkin en los archivos .feature?
+
+  A) Lombok
+  B) Maven Helper
+  C) Gherkin
+  D) TestNG
+
+──────────────────────────────────────────────────────────────────────────────
+
+PREGUNTA 10  [K3 — 2 pts]
+El equipo agrega la dependencia "serenity-screenplay-webdriver" al pom.xml.
+¿Qué capacidad PRINCIPAL aporta esta dependencia al framework?
+
+  A) Permite ejecutar tests de Cucumber en paralelo sin configuración adicional.
+  B) Habilita la integración entre el Patrón Screenplay y el control del
+     navegador mediante WebDriver, dando al Actor la habilidad "BrowseTheWeb".
+  C) Genera automáticamente el reporte HTML en target/site/serenity/index.html.
+  D) Configura las variables de entorno JAVA_HOME y M2_HOME en tiempo de build.
+
+──────────────────────────────────────────────────────────────────────────────
+
+PREGUNTA 11  [K2 — 1 pt]
+¿Cuál es la ruta CORRECTA donde Serenity BDD genera el reporte HTML después de
+ejecutar mvn verify?
+
+  A) target/surefire-reports/index.html
+  B) target/site/serenity/index.html
+  C) reports/allure-results/index.html
+  D) src/test/resources/reports/index.html
+
+──────────────────────────────────────────────────────────────────────────────
+
+PREGUNTA 12  [K4 — 3 pts]
+Un equipo evalúa automatizar una SPA (Single Page Application) construida con
+React, en la que los atributos id y class de los elementos se regeneran
+dinámicamente en cada despliegue. ¿Qué criterio ISTQB justifica técnicamente
+NO automatizar la aplicación en su estado actual?
+
+  A) No tiene suficientes casos de prueba para justificar la inversión.
+  B) Sin localizadores estables, los tests se romperán en cada despliegue;
+     el costo de mantenimiento superará los beneficios de la automatización.
+  C) La tecnología React no es compatible de forma nativa con Selenium.
+  D) mvn verify no puede ejecutar tests de integración sobre SPAs modernas.
+
+──────────────────────────────────────────────────────────────────────────────
+
+PREGUNTA 13  [K3 — 2 pts]
+Un tester configura serenity.conf con la propiedad "headless.mode = false".
+¿Cuál es el efecto DIRECTO de esta configuración durante la ejecución?
+
+  A) Los tests se compilan y ejecutan más rápido al omitir el renderizado visual.
+  B) El navegador se abre visualmente en pantalla durante la ejecución de tests.
+  C) Se deshabilita la generación automática de capturas en el reporte Serenity.
+  D) Maven omite la fase de compilación y va directamente a integration-test.
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  CLASE 2 — Arquitectura, BDD, Gherkin y Patrón Screenplay (Preguntas 14–26)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+PREGUNTA 14  [K2 — 1 pt]
+Según la arquitectura del framework, ¿cuál es la responsabilidad de la carpeta
+interactions/?
+
+  A) Definir los localizadores XPath centralizados de la interfaz de usuario.
+  B) Contener acciones específicas y reutilizables que orquestan múltiples Tasks
+     con Targets del sistema bajo prueba para modelar flujos de negocio.
+  C) Lanzar la ejecución de Cucumber con Serenity como punto de entrada.
+  D) Mapear cada paso Gherkin (Given/When/Then) a un método Java.
+
+──────────────────────────────────────────────────────────────────────────────
+
+PREGUNTA 15  [K2 — 1 pt]
+¿Cuál de las siguientes opciones describe CORRECTAMENTE las diferencias entre
+BDD, Gherkin y Cucumber?
+
+  A) BDD es la herramienta de ejecución, Gherkin es la metodología y Cucumber
+     es el lenguaje estructurado.
+  B) BDD es la metodología de colaboración negocio–QA–dev; Gherkin es el
+     lenguaje estructurado (Given/When/Then); Cucumber es la herramienta que
+     lee archivos Gherkin y ejecuta el código Java como tests.
+  C) BDD, Gherkin y Cucumber son sinónimos que describen el mismo enfoque.
+  D) Gherkin y Cucumber son metodologías y BDD es el framework de ejecución.
+
+──────────────────────────────────────────────────────────────────────────────
+
+PREGUNTA 16  [K3 — 2 pts]
+Un tester escribe el step definition: @When("el usuario hace clic en Ingresar")
+El archivo .feature contiene: When el usuario hace clic en ingresar
+Al ejecutar mvn verify, Cucumber reporta "Undefined step". ¿Cuál es la causa?
+
+  A) Falta instalar el plugin Gherkin en IntelliJ IDEA.
+  B) La diferencia de mayúsculas/minúsculas ("Ingresar" vs "ingresar") impide
+     que el texto del .feature coincida con el regex del step definition.
+  C) El método del step definition no está ubicado en la carpeta interactions/.
+  D) La variable de entorno M2_HOME no está configurada correctamente.
+
+──────────────────────────────────────────────────────────────────────────────
+
+PREGUNTA 17  [K2 — 1 pt]
+En el Patrón Screenplay de Serenity, ¿qué método utiliza el Actor para ejecutar
+una Task o Interaction?
+
+  A) actor.should()
+  B) actor.askFor()
+  C) actor.attemptsTo()
+  D) actor.performAs()
+
+──────────────────────────────────────────────────────────────────────────────
+
+PREGUNTA 18  [K2 — 1 pt]
+¿Cuál es la anotación CORRECTA para indicarle a JUnit que use el runner de
+Serenity con Cucumber en la clase CucumberTestSuite?
+
+  A) @RunWith(CucumberRunner.class)
+  B) @RunWith(SpringJUnit4ClassRunner.class)
+  C) @RunWith(JUnitRunner.class)
+  D) @RunWith(CucumberWithSerenity.class)
+
+──────────────────────────────────────────────────────────────────────────────
+
+PREGUNTA 19  [K3 — 2 pts]
+Diez Scenarios distintos de un mismo .feature comparten el mismo paso inicial:
+"Given el usuario está en la página de login". ¿Cuál es la construcción Gherkin
+MÁS apropiada para eliminar la duplicación?
+
+  A) Crear un Scenario Outline con una tabla Examples que itere sobre los logins.
+  B) Declarar el paso común en un bloque Background, que Cucumber ejecuta
+     automáticamente antes de cada Scenario.
+  C) Copiar el paso Given manualmente al inicio de cada Scenario.
+  D) Configurar el paso repetido dentro de la anotación @Before del Runner.
+
+──────────────────────────────────────────────────────────────────────────────
+
+PREGUNTA 20  [K4 — 3 pts]
+Un tester coloca el siguiente código directamente dentro de un Step Definition:
+  driver.findElement(By.id("username")).sendKeys(user);
+  driver.findElement(By.id("password")).sendKeys(pass);
+  driver.findElement(By.id("btnLogin")).click();
+¿Qué consecuencia ARQUITECTÓNICA tiene esta práctica en el framework?
+
+  A) No tiene consecuencias; es una práctica válida en proyectos pequeños.
+  B) Viola la separación de capas ISTQB: incorpora lógica de automatización
+     (Lógica de Negocio) dentro de los Guiones de Prueba, haciendo el código
+     frágil, difícil de mantener y sin posibilidad de reutilización.
+  C) Solo afecta el rendimiento de los tests en máquinas con poca memoria.
+  D) Obliga a migrar de serenity-cucumber7 a una versión anterior del plugin.
+
+──────────────────────────────────────────────────────────────────────────────
+
+PREGUNTA 21  [K2 — 1 pt]
+¿Cuál es el propósito de la propiedad "glue" dentro de la anotación
+@CucumberOptions en el Runner?
+
+  A) Define el nombre del navegador que Serenity usará durante los tests.
+  B) Especifica el package donde Cucumber buscará las clases Step Definition.
+  C) Configura el timeout global de espera de Serenity en milisegundos.
+  D) Indica la ruta absoluta al archivo serenity.conf del proyecto.
+
+──────────────────────────────────────────────────────────────────────────────
+
+PREGUNTA 22  [K3 — 2 pts]
+Un equipo quiere ejecutar únicamente los Scenarios marcados con @smoke usando
+Maven desde la línea de comandos. ¿Cuál es el comando CORRECTO?
+
+  A) mvn verify --tag=@smoke
+  B) mvn verify -Dcucumber.filter.tags="@smoke"
+  C) mvn test -Dsmoke=true
+  D) mvn clean -Dserenity.tags="@smoke"
+
+──────────────────────────────────────────────────────────────────────────────
+
+PREGUNTA 23  [K2 — 1 pt]
+Una clase en el proyecto tiene el método @Override public Boolean answeredBy
+(Actor actor) {...}. ¿Qué interfaz de Serenity está implementando esta clase?
+
+  A) Task
+  B) Performable
+  C) Question<Boolean>
+  D) Interaction
+
+──────────────────────────────────────────────────────────────────────────────
+
+PREGUNTA 24  [K4 — 3 pts]
+El método factory estático "ElementoEsVisible.EnElPage(target, 3, 2L)" retorna
+internamente "new ElementoEsVisible(target, 3, 2L)". ¿Cuál es el BENEFICIO
+PRINCIPAL de exponer un factory estático en lugar de llamar al constructor
+directamente desde el Step Definition?
+
+  A) El modificador static permite usar la clase sin importarla en el archivo.
+  B) Oculta los detalles de construcción del objeto, mejora la legibilidad del
+     Step Definition y permite un nombre descriptivo (en lenguaje de negocio)
+     que hace el código legible como frase funcional: "ElementoEsVisible en el
+     page".
+  C) Evita que Cucumber procese el step y lo marque como pendiente.
+  D) Garantiza que los atributos target, reintentosMax y tiempoEspera sean final.
+
+──────────────────────────────────────────────────────────────────────────────
+
+PREGUNTA 25  [K3 — 2 pts]
+Un Scenario Outline tiene una tabla Examples con 8 filas de datos. Al revisar
+la salida de consola de mvn verify, ¿cuántos tests reporta Serenity?
+
+  A) 1 — el Scenario Outline completo cuenta como un único test.
+  B) 2 — el escenario base más la tabla Examples.
+  C) 8 — cada fila de la tabla Examples se ejecuta como un test independiente.
+  D) Depende del número de pasos Given/When/Then del Scenario.
+
+──────────────────────────────────────────────────────────────────────────────
+
+PREGUNTA 26  [K2 — 1 pt]
+¿En qué carpeta del proyecto deben colocarse los archivos .feature para que
+Cucumber los encuentre con la configuración por defecto del curso?
+
+  A) src/main/java/features/
+  B) src/test/resources/features/
+  C) src/test/java/stepdefinition/
+  D) src/main/resources/features/
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  CLASE 3 — DOM, Localizadores, Target y Sincronización (Preguntas 27–38)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+PREGUNTA 27  [K2 — 1 pt]
+Según la regla de prioridad enseñada en el curso, ¿cuál es el orden CORRECTO
+de preferencia para elegir localizadores de Selenium?
+
+  A) XPath > CSS Selector > Name > ID
+  B) ID > Name > CSS Selector > XPath
+  C) CSS Selector > ID > XPath > Name
+  D) Name > ID > CSS Selector > XPath
+
+──────────────────────────────────────────────────────────────────────────────
+
+PREGUNTA 28  [K3 — 2 pts]
+El DOM de la página contiene el siguiente fragmento:
+  <div class="field">
+    <label>Email</label>
+    <input type="email" />
+  </div>
+El input no tiene atributo id ni name. ¿Cuál XPath relativo es MÁS robusto y
+mantenible?
+
+  A) /html/body/div[3]/div/input
+  B) //label[text()='Email']/following-sibling::input
+  C) //input[@type='email'][1]
+  D) By.tagName("input")
+
+──────────────────────────────────────────────────────────────────────────────
+
+PREGUNTA 29  [K2 — 1 pt]
+¿Cuál es la diferencia CORRECTA entre isPresent() e isVisible() en Serenity?
+
+  A) Son métodos sinónimos que retornan el mismo resultado.
+  B) isPresent() verifica que el elemento existe en el DOM aunque esté oculto
+     (display:none); isVisible() verifica que esté en el DOM Y sea visible para
+     el usuario.
+  C) isPresent() solo puede usarse con objetos Target; isVisible() con
+     WebElement nativo de Selenium.
+  D) isVisible() lanza excepción si el elemento no existe; isPresent() retorna
+     false sin lanzar excepción.
+
+──────────────────────────────────────────────────────────────────────────────
+
+PREGUNTA 30  [K3 — 2 pts]
+Una tabla HTML dinámica tiene filas con la estructura:
+  <tr><td>TRX-001</td><td>Aprobada</td><td><button>Ver</button></td></tr>
+Un tester quiere localizar el botón "Ver" de la fila cuya primera celda tiene
+el texto "TRX-001". ¿Cuál XPath es CORRECTO?
+
+  A) By.xpath("//button[text()='Ver']")
+  B) By.xpath("//td[@class='TRX-001']//button")
+  C) By.xpath("//td[text()='TRX-001']/following-sibling::td[2]//button")
+  D) By.xpath("/html/body/table/tr[1]/td[3]/button")
+
+──────────────────────────────────────────────────────────────────────────────
+
+PREGUNTA 31  [K2 — 1 pt]
+¿Para qué se utiliza la sintaxis:
+  Target.the("{0}").locatedBy("//td[text()='{0}']").of(valorVariable)
+en Serenity Screenplay?
+
+  A) Para definir un Target estático con un localizador fijo e invariable.
+  B) Para crear un Target dinámico cuyo localizador contiene un valor variable
+     que se resuelve en tiempo de ejecución.
+  C) Para ejecutar una assertion sobre el valor de texto del elemento.
+  D) Para configurar el timeout implícito del WebDriver en un Target específico.
+
+──────────────────────────────────────────────────────────────────────────────
+
+PREGUNTA 32  [K4 — 3 pts]
+Un tester configura implicitlyWait(10, SECONDS) en el @Before hook y también
+usa WebDriverWait con ExpectedConditions en ciertos pasos. ¿Qué problema
+CONCRETO puede surgir de combinar ambos tipos de wait?
+
+  A) No surge ningún problema; los dos tipos de wait operan en espacios
+     independientes sin interferencia.
+  B) La combinación puede causar tiempos de espera impredecibles y mayores a
+     los configurados: el Implicit Wait se activa dentro del poll interval del
+     Explicit Wait, resultando en esperas acumuladas que superan cualquiera de
+     los dos valores individuales.
+  C) El Implicit Wait solo es compatible con Selenium 3; Selenium 4 lo ignorará
+     silenciosamente.
+  D) WebDriverWait requiere por contrato de API que implicitlyWait esté en 0;
+     de lo contrario, lanza IllegalStateException al iniciarse.
+
+──────────────────────────────────────────────────────────────────────────────
+
+PREGUNTA 33  [K2 — 1 pt]
+¿Qué retorna el método resolveFor(actor) al invocarlo sobre un Target?
+
+  A) Ejecuta directamente la Task configurada en el Actor sobre ese Target.
+  B) Retorna un WebElementFacade que representa el elemento físico en el DOM
+     para el Actor dado, permitiendo consultar su estado (isVisible, etc.).
+  C) Registra el Target en el reporte HTML de Serenity como paso de navegación.
+  D) Verifica en tiempo de compilación que el localizador del Target sea válido.
+
+──────────────────────────────────────────────────────────────────────────────
+
+PREGUNTA 34  [K3 — 2 pts]
+Un elemento HTML tiene el atributo: class="btn primary active"
+Un tester intenta localizarlo con By.className("btn primary active").
+¿Por qué FALLA este localizador?
+
+  A) Porque Selenium 4 ha deprecado el uso de By.className() completamente.
+  B) Porque By.className() solo acepta una única clase simple; para múltiples
+     clases se debe usar By.cssSelector(".btn.primary.active").
+  C) Porque los nombres de clase contienen palabras reservadas de HTML5.
+  D) Porque el elemento no tiene un atributo id que respalde la clase.
+
+──────────────────────────────────────────────────────────────────────────────
+
+PREGUNTA 35  [K4 — 3 pts]
+Al inspeccionar el DOM con DevTools, un tester copia el XPath absoluto:
+  /html/body/div[2]/div[3]/form/input[1]
+¿Cuál es el RIESGO PRINCIPAL de usar este localizador en el proyecto?
+
+  A) Es más lento que By.id() pero produce los mismos resultados funcionales.
+  B) El XPath absoluto se rompe ante cualquier cambio estructural del HTML
+     (agregar un div, reordenar secciones, modificar niveles de anidamiento),
+     haciendo el test extremadamente frágil y de altísimo costo de mantenimiento.
+  C) DevTools de Chrome genera XPaths con errores de sintaxis en aplicaciones
+     que usan frameworks JavaScript modernos.
+  D) Selenium 4 deprecó el soporte para XPaths absolutos en su API de By.xpath.
+
+──────────────────────────────────────────────────────────────────────────────
+
+PREGUNTA 36  [K2 — 1 pt]
+¿Qué beneficio aporta declarar "extends PageObject" en una clase que centraliza
+localizadores Target en Serenity Screenplay?
+
+  A) Permite que la clase implemente la interfaz Question<T> de Serenity.
+  B) Integra la clase con el WebDriver de Serenity y habilita la gestión
+     automática de waits y capturas de pantalla en el ciclo de vida.
+  C) Habilita la inyección de dependencias con el framework Spring.
+  D) Convierte la clase en una Task ejecutable directamente por el Actor.
+
+──────────────────────────────────────────────────────────────────────────────
+
+PREGUNTA 37  [K3 — 2 pts]
+¿Cuál es la declaración CORRECTA de un Target estático en Serenity que use un
+localizador CSS Selector?
+
+  A) Target CAMPO = new Target("campo usuario", By.cssSelector("input.form-control"));
+  B) public static final Target CAMPO_USUARIO =
+         Target.the("campo usuario").located(By.cssSelector("input.form-control"));
+  C) public Target CAMPO_USUARIO =
+         Target.the("campo usuario").locatedBy("input.form-control");
+  D) @Target(css="input.form-control") private Target campoUsuario;
+
+──────────────────────────────────────────────────────────────────────────────
+
+PREGUNTA 38  [K2 — 1 pt]
+¿Cuál es la forma ESTÁNDAR de abrir DevTools en Chrome para inspeccionar el
+DOM y copiar localizadores?
+
+  A) Ctrl+D
+  B) Clic derecho en la página → "Ver código fuente"
+  C) F12 (o clic derecho en el elemento → Inspect → pestaña Elements)
+  D) Ctrl+Shift+E
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  CLASE 4 — Capas ISTQB CTAL-TAE v2.0 (Preguntas 39–50)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+PREGUNTA 39  [K2 — 1 pt]
+Según el estándar ISTQB CTAL-TAE v2.0, ¿cuáles componentes pertenecen a la
+capa "Librerías Base"?
+
+  A) tasks/, interactions/, question/, userinterface/
+  B) features/, stepdefinition/
+  C) hooks/, util/, runner/, drivers/, pom.xml, serenity.conf
+  D) La totalidad de src/main/java/
+
+──────────────────────────────────────────────────────────────────────────────
+
+PREGUNTA 40  [K2 — 1 pt]
+¿Cuál es la regla práctica que el curso propone para determinar si un
+componente pertenece a la capa "Lógica de Negocio"?
+
+  A) Si el archivo tiene más de 100 líneas de código Java.
+  B) Si el componente usa anotaciones de Cucumber (@Given, @When, @Then).
+  C) Si el código cambiaría al cambiar el sistema bajo prueba (SUT).
+  D) Si el componente importa clases del paquete net.serenitybdd.
+
+──────────────────────────────────────────────────────────────────────────────
+
+PREGUNTA 41  [K3 — 2 pts]
+El proyecto tiene dos clases en la capa Lógica de Negocio:
+  • DarClick.java: su método performAs() solo llama actor.attemptsTo(Click.on(target))
+  • BuscarTransaccion.java: su método performAs() llama a:
+    DarClick.enElElemento(BuscadorPage.CAMPO_BUSQUEDA),
+    Enter.theValue(tx).into(BuscadorPage.CAMPO_BUSQUEDA) y
+    DarClick.enElElemento(BuscadorPage.BTN_BUSCAR)
+¿A qué subcapa pertenece correctamente cada clase?
+
+  A) DarClick = Question; BuscarTransaccion = Task
+  B) DarClick = Task (acción atómica sobre un Target); BuscarTransaccion =
+     Interaction (orquesta varias Tasks con Targets del SUT)
+  C) DarClick = Interaction; BuscarTransaccion = Task
+  D) Ambas pertenecen a userinterface/ porque referencian BuscadorPage
+
+──────────────────────────────────────────────────────────────────────────────
+
+PREGUNTA 42  [K4 — 3 pts]
+Un equipo coloca la clase "IniciarSesion" — que escribe las credenciales y hace
+clic en el botón de login de la aplicación bajo prueba — dentro de la carpeta
+hooks/. ¿Qué violación ARQUITECTÓNICA comete?
+
+  A) No es una violación; hooks/ puede contener cualquier tipo de lógica.
+  B) IniciarSesion pertenece a interactions/ (Lógica de Negocio, porque
+     orquesta acciones específicas del SUT). Colocarla en hooks/ (Librerías
+     Base) introduce lógica específica del sistema en una capa genérica,
+     impidiendo reutilizar el framework con otro SUT sin modificar hooks/.
+  C) Solo es un problema de nomenclatura que no afecta la ejecución.
+  D) Debería estar en question/ porque verifica el estado después del login.
+
+──────────────────────────────────────────────────────────────────────────────
+
+PREGUNTA 43  [K2 — 1 pt]
+¿Cuál es la responsabilidad de la subcapa userinterface/ dentro de la capa
+"Lógica de Negocio"?
+
+  A) Ejecutar y mapear los pasos Gherkin del .feature.
+  B) Inicializar el Actor y configurar el WebDriver antes de cada Scenario.
+  C) Centralizar los localizadores (Target) de cada página del SUT en clases
+     PageObject, en un único lugar para facilitar el mantenimiento.
+  D) Generar y publicar los reportes HTML de Serenity después de cada ejecución.
+
+──────────────────────────────────────────────────────────────────────────────
+
+PREGUNTA 44  [K3 — 2 pts]
+Un tester necesita verificar si un elemento "resultado" es visible después de
+una acción. Usando el Patrón Screenplay correctamente, ¿cuál código en el Step
+Definition es CORRECTO?
+
+  A) assert driver.findElement(By.id("result")).isDisplayed();
+  B) theActorInTheSpotLight.should(
+         seeThat(ElementoEsVisible.enElPage(ResultadoPage.RESULTADO, 3, 500)));
+  C) new ElementoEsVisible(target, 3, 500).answeredBy(actor);
+  D) theActorInTheSpotLight.attemptsTo(
+         ElementoEsVisible.enElPage(ResultadoPage.RESULTADO, 3, 500));
+
+──────────────────────────────────────────────────────────────────────────────
+
+PREGUNTA 45  [K4 — 3 pts]
+Analiza el siguiente Step Definition:
+  @When("el usuario busca la transaccion {string}")
+  public void buscaTransaccion(String tx) {
+      driver.findElement(By.id("search")).sendKeys(tx);
+      driver.findElement(By.id("btnSearch")).click();
+  }
+¿Cuántas violaciones de la arquitectura ISTQB CTAL-TAE identifica?
+
+  A) Ninguna — es código válido y sigue el estándar del proyecto.
+  B) Una — usa driver.findElement() en lugar de actor.attemptsTo().
+  C) Dos — (1) usa driver.findElement() dentro del Step, mezclando la capa
+     Guiones de Prueba con Lógica de Negocio, y (2) los localizadores deben
+     estar centralizados en userinterface/, no hardcodeados en el Step.
+  D) Tres — además de las dos anteriores, falta anotar el Scenario con @smoke.
+
+──────────────────────────────────────────────────────────────────────────────
+
+PREGUNTA 46  [K2 — 1 pt]
+¿En qué capa ISTQB CTAL-TAE se ubica el archivo CucumberTestSuite.java (el
+Runner del proyecto)?
+
+  A) Lógica de Negocio
+  B) Guiones de Prueba
+  C) Librerías Base
+  D) userinterface/
+
+──────────────────────────────────────────────────────────────────────────────
+
+PREGUNTA 47  [K3 — 2 pts]
+La clase ElementoEsVisible implementa Question<Boolean> y recibe los parámetros
+"reintentosMax" y "tiempoEspera" en su constructor. ¿Cuál es el propósito
+PRINCIPAL de estos parámetros de control?
+
+  A) Configurar el tiempo que Serenity esperará antes de generar el reporte HTML.
+  B) Permitir que la Question reintente la verificación durante un tiempo antes
+     de retornar false, tolerando elementos asincrónicos sin lanzar una
+     excepción inmediata que haría fallar el test prematuramente.
+  C) Definir cuántas capturas de pantalla tomará Serenity durante la verificación.
+  D) Controlar el número máximo de Scenarios que se ejecutarán en paralelo.
+
+──────────────────────────────────────────────────────────────────────────────
+
+PREGUNTA 48  [K4 — 3 pts]
+El proyecto tiene las clases DarClick.java (solo llama Click.on(target)) y
+EscribirTexto.java (solo llama Enter.theValue(valor).into(target)). Un analista
+propone unificarlas en AccionesUI.java. ¿Qué argumento técnico ISTQB justifica
+RECHAZAR esta propuesta?
+
+  A) DarClick y EscribirTexto tienen nombres en español; AccionesUI mezcla
+     idiomas y violaría la convención de nomenclatura del proyecto.
+  B) Las Tasks atómicas siguen el principio de responsabilidad única: cada una
+     encapsula una acción clara e independiente. Unificarlas en AccionesUI
+     crearía una clase con múltiples responsabilidades, reduciría la
+     reutilizabilidad individual y violaría el diseño de la capa de Tasks donde
+     cada unidad debe ser atómica y componible.
+  C) IntelliJ IDEA no puede compilar clases con más de dos métodos públicos
+     cuando se integran con Serenity.
+  D) mvn verify no puede procesar archivos Java cuyo nombre contenga "UI"
+     como sufijo en combinación con serenity-cucumber7.
+
+──────────────────────────────────────────────────────────────────────────────
+
+PREGUNTA 49  [K3 — 2 pts]
+La clase hooks/HooksConfiguration.java inicializa el Actor con @Before y lo
+cierra con @After. ¿Por qué esta clase NO debe contener referencias a páginas
+como LoginPage ni a localizadores específicos del SUT?
+
+  A) Porque Cucumber 7 no permite importar clases dentro de los @Before/@After.
+  B) Porque hooks/ pertenece a Librerías Base (genérica, reutilizable en
+     cualquier proyecto Serenity); los elementos del SUT pertenecen a Lógica
+     de Negocio y mezclarlos en hooks/ impediría reutilizar el framework con
+     un sistema diferente sin modificar la infraestructura.
+  C) Por una limitación técnica de Serenity BDD con el Patrón Screenplay que
+     impide acceder al WebDriver dentro de los hooks.
+  D) Porque la configuración del Actor solo puede realizarse en el Runner
+     (CucumberTestSuite.java) y no en clases separadas.
+
+──────────────────────────────────────────────────────────────────────────────
+
+PREGUNTA 50  [K4 — 3 pts]
+Un equipo migra del sistema A (aplicación bancaria) al sistema B (aplicación
+e-commerce). Ambos usan el mismo framework Java + Serenity + Screenplay.
+¿Qué componentes deben REESCRIBIRSE para adaptarse al nuevo sistema?
+
+  A) pom.xml, serenity.conf, runner/, hooks/ y util/ (toda la infraestructura).
+  B) Solo el archivo serenity.conf con la URL del nuevo sistema.
+  C) userinterface/ (nuevos Targets del e-commerce), interactions/ (nuevos
+     flujos de negocio), tasks/ en caso de acciones nuevas y question/ (nuevas
+     verificaciones del SUT); la Lógica de Negocio debe reescribirse porque
+     es específica del sistema bajo prueba.
+  D) Todos los componentes del framework deben reescribirse desde cero porque
+     los dos sistemas tienen tecnologías incompatibles.
+
+
+================================================================================
+  TABLA DE RESPUESTAS CORRECTAS Y CORRECCIÓN
+================================================================================
+
+  Nro  | Resp | Nivel | Pts | Tema clave
+  -----|------|-------|-----|----------------------------------------------------
+   1   |  B   |  K2   |  1  | JAVA_HOME — permite a Maven/IntelliJ localizar Java
+   2   |  C   |  K2   |  1  | ChromeDriver manual → src/test/resources/drivers/
+   3   |  B   |  K3   |  2  | Cuándo automatizar: repetitivo + estable + volumen
+   4   |  C   |  K2   |  1  | Amazon Corretto 21 como SDK recomendado
+   5   |  D   |  K2   |  1  | mvn verify genera el reporte Serenity
+   6   |  B   |  K3   |  2  | mvn dependency:resolve para resolver dependencias
+   7   |  C   |  K2   |  1  | webdriver.driver = chrome → serenity.conf
+   8   |  C   |  K4   |  3  | Usabilidad = subjetiva, no apta para automatización
+   9   |  C   |  K2   |  1  | Plugin Gherkin para sintaxis en .feature
+  10   |  B   |  K3   |  2  | serenity-screenplay-webdriver → BrowseTheWeb
+  11   |  B   |  K2   |  1  | Reporte: target/site/serenity/index.html
+  12   |  B   |  K4   |  3  | Sin localizadores estables → mantenimiento imposible
+  13   |  B   |  K3   |  2  | headless.mode=false → navegador visible
+  -----|------|-------|-----|----------------------------------------------------
+  14   |  B   |  K2   |  1  | interactions/ = acciones específicas reutilizables
+  15   |  B   |  K2   |  1  | BDD=metodología, Gherkin=lenguaje, Cucumber=herramienta
+  16   |  B   |  K3   |  2  | Undefined step por diferencia de mayúsculas/minúsculas
+  17   |  C   |  K2   |  1  | actor.attemptsTo() para ejecutar Tasks
+  18   |  D   |  K2   |  1  | @RunWith(CucumberWithSerenity.class)
+  19   |  B   |  K3   |  2  | Background para pasos comunes a todos los Scenarios
+  20   |  B   |  K4   |  3  | driver.findElement en Step → mezcla de capas ISTQB
+  21   |  B   |  K2   |  1  | glue → package del Step Definition
+  22   |  B   |  K3   |  2  | -Dcucumber.filter.tags="@smoke" desde Maven
+  23   |  C   |  K2   |  1  | implements Question<Boolean> → answeredBy(Actor)
+  24   |  B   |  K4   |  3  | Factory estático → legibilidad + lenguaje de negocio
+  25   |  C   |  K3   |  2  | Scenario Outline: cada fila = 1 test independiente
+  26   |  B   |  K2   |  1  | .feature → src/test/resources/features/
+  -----|------|-------|-----|----------------------------------------------------
+  27   |  B   |  K2   |  1  | Prioridad: ID > Name > CSS Selector > XPath
+  28   |  B   |  K3   |  2  | XPath relativo ancla en label + following-sibling
+  29   |  B   |  K2   |  1  | isPresent vs isVisible: DOM oculto vs DOM visible
+  30   |  C   |  K3   |  2  | following-sibling para navegar en tabla dinámica
+  31   |  B   |  K2   |  1  | locatedBy("{0}").of() = Target dinámico
+  32   |  B   |  K4   |  3  | Combinar Implicit + Explicit Wait = tiempos impredecibles
+  33   |  B   |  K2   |  1  | resolveFor(actor) → WebElementFacade del elemento
+  34   |  B   |  K3   |  2  | By.className solo acepta una clase; usar cssSelector
+  35   |  B   |  K4   |  3  | XPath absoluto se rompe ante cambios estructurales
+  36   |  B   |  K2   |  1  | extends PageObject → WebDriver + waits automáticos
+  37   |  B   |  K3   |  2  | Declaración correcta: public static final Target...
+  38   |  C   |  K2   |  1  | F12 o clic derecho → Inspect para abrir DevTools
+  -----|------|-------|-----|----------------------------------------------------
+  39   |  C   |  K2   |  1  | Librerías Base: hooks/, util/, runner/, drivers/...
+  40   |  C   |  K2   |  1  | Lógica de Negocio: cambia si cambia el SUT
+  41   |  B   |  K3   |  2  | DarClick=Task atómica; BuscarTransaccion=Interaction
+  42   |  B   |  K4   |  3  | IniciarSesion en hooks/ → mezcla Base con Negocio
+  43   |  C   |  K2   |  1  | userinterface/ centraliza Target locators del SUT
+  44   |  B   |  K3   |  2  | actor.should(seeThat(Question)) para verificaciones
+  45   |  C   |  K4   |  3  | Dos violaciones: driver en Step + locators hardcodeados
+  46   |  C   |  K2   |  1  | CucumberTestSuite.java → Librerías Base
+  47   |  B   |  K3   |  2  | reintentosMax/tiempoEspera → tolerancia a asincronía
+  48   |  B   |  K4   |  3  | Tasks atómicas → responsabilidad única, composición
+  49   |  B   |  K3   |  2  | hooks/ genérico; SUT-specific → Lógica de Negocio
+  50   |  C   |  K4   |  3  | Solo Lógica de Negocio cambia al cambiar el SUT
+  -----|------|-------|-----|----------------------------------------------------
+
+================================================================================
+  RESUMEN DE PUNTUACIÓN MÁXIMA
+================================================================================
+
+  Nivel K2 (1 pt c/u):  24 preguntas × 1 pt = 24 puntos
+  Nivel K3 (2 pts c/u): 16 preguntas × 2 pt = 32 puntos
+  Nivel K4 (3 pts c/u): 10 preguntas × 3 pt = 30 puntos
+  ─────────────────────────────────────────────────
+  TOTAL POSIBLE:         50 preguntas           = 86 puntos
+
+  DISTRIBUCIÓN POR CLASE:
+    Clase 1 (Setup/Entorno):          preguntas  1–13  (13 Qs)
+    Clase 2 (Arquitectura/BDD):       preguntas 14–26  (13 Qs)
+    Clase 3 (DOM/Localizadores):      preguntas 27–38  (12 Qs)
+    Clase 4 (Capas ISTQB):            preguntas 39–50  (12 Qs)
+
+================================================================================
+  Automatización Web con Java — Carlos Gamarra — Curso ISTQB CTAL-TAE v2.0
+================================================================================

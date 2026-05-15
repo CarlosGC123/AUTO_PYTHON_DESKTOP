@@ -1,0 +1,633 @@
+\documentclass[aspectratio=169]{beamer}
+
+\usetheme{Madrid}
+\usecolortheme{default}
+
+\definecolor{primaryblue}{RGB}{0,102,204}
+\definecolor{accentgreen}{RGB}{0,153,102}
+\definecolor{warningorange}{RGB}{255,153,51}
+\definecolor{premiumgold}{RGB}{255,193,7}
+\definecolor{deepgray}{RGB}{52,58,64}
+\definecolor{lightgray}{RGB}{248,249,250}
+\definecolor{successgreen}{RGB}{40,167,69}
+\definecolor{dangerred}{RGB}{220,53,69}
+
+\setbeamercolor{structure}{fg=primaryblue}
+\setbeamercolor{frametitle}{bg=primaryblue,fg=white}
+\setbeamercolor{title}{fg=primaryblue}
+\setbeamercolor{item}{fg=primaryblue}
+
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric,arrows,positioning,backgrounds}
+\usepackage{fontawesome}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{multicol}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins}
+
+\newtcolorbox{advantagebox}{colback=successgreen!10,colframe=successgreen,boxrule=1pt,arc=3pt,left=4pt,right=4pt,top=4pt,bottom=4pt}
+\newtcolorbox{disadvantagebox}{colback=dangerred!10,colframe=dangerred,boxrule=1pt,arc=3pt,left=4pt,right=4pt,top=4pt,bottom=4pt}
+\newtcolorbox{infobox}{colback=primaryblue!10,colframe=primaryblue,boxrule=1pt,arc=3pt,left=4pt,right=4pt,top=4pt,bottom=4pt}
+\newtcolorbox{warningbox}{colback=warningorange!10,colframe=warningorange,boxrule=1pt,arc=3pt,left=4pt,right=4pt,top=4pt,bottom=4pt}
+\newtcolorbox{goldbox}{colback=premiumgold!15,colframe=premiumgold,boxrule=1pt,arc=3pt,left=4pt,right=4pt,top=4pt,bottom=4pt}
+
+\title[ISTQB CTFL 4.0]{CLASE 2 -- Fundamentos del Proceso de Prueba (Parte II)}
+\subtitle{\faGraduationCap\ Curso Preparatorio ISTQB\textregistered\ CTFL v4.0}
+\author[Instructor]{{\large \textbf{Curso ISTQB CTFL 4.0}}}
+\institute[ISTQB]{Probador Certificado de Nivel Básico -- ISTQB\textregistered\ v4.0}
+\date{\faCalendar\ 2026}
+
+\begin{document}
+
+\begin{frame}[plain]
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[primaryblue] (current page.south west) rectangle (current page.north east);
+  \fill[accentgreen!80] (current page.south west) rectangle ([yshift=2cm]current page.south east);
+  \fill[premiumgold!60] (current page.south west) rectangle ([yshift=1cm]current page.south east);
+  \foreach \i in {0,0.5,...,17}{
+    \draw[white,opacity=0.08,line width=1pt] (\i,0) -- (\i,10);
+  }
+  \node[anchor=center,text=white] at ([yshift=0.8cm]current page.center){
+    \begin{minipage}{0.92\textwidth}\centering
+      {\Huge\bfseries CLASE 2}\\[0.4cm]
+      {\LARGE Fundamentos del Proceso de Prueba}\\[0.2cm]
+      {\large\bfseries Parte II: Principios, Actividades, Roles y Competencias}\\[0.8cm]
+      {\large\faBook\ Cap. 1: secciones 1.3, 1.4 y 1.5}\\[0.3cm]
+      {\large\faCalendar\ 2026 \quad \faClockO\ 2 Horas}
+    \end{minipage}
+  };
+\end{tikzpicture}
+\end{frame}
+
+\begin{frame}{\faList\ Contenido de la Clase 2}
+\begin{columns}
+\column{0.5\textwidth}
+\textbf{\faBookmark\ Bloque 1 -- Principios de la Prueba}
+\begin{itemize}
+  \item[\faCircle] 7 Principios de la Prueba (1.3)
+  \item[\faCircle] Conceptos clave por principio
+\end{itemize}
+\vspace{0.3cm}
+\textbf{\faBookmark\ Bloque 2 -- Actividades y Productos}
+\begin{itemize}
+  \item[\faCircle] 1.4.1 Actividades y tareas de prueba
+  \item[\faCircle] 1.4.2 Proceso de prueba en contexto
+  \item[\faCircle] 1.4.3 Productos de prueba (testware)
+  \item[\faCircle] 1.4.4 Trazabilidad
+  \item[\faCircle] 1.4.5 Roles en la prueba
+\end{itemize}
+\column{0.5\textwidth}
+\textbf{\faBookmark\ Bloque 3 -- Competencias}
+\begin{itemize}
+  \item[\faCircle] 1.5.1 Competencias genéricas para probar
+  \item[\faCircle] 1.5.2 Enfoque de equipo completo
+  \item[\faCircle] 1.5.3 Independencia de la prueba
+\end{itemize}
+\vspace{0.3cm}
+\begin{goldbox}
+\textbf{\faStar\ OA del examen:}\\
+FL-1.3.1 (K2) · FL-1.4.1 a FL-1.4.5 (K2)\\
+FL-1.5.1 (K2) · FL-1.5.2 (K1) · FL-1.5.3 (K2)
+\end{goldbox}
+\end{columns}
+\end{frame}
+
+%% ============================================================
+%% SECCIÓN 1.3: 7 PRINCIPIOS
+%% ============================================================
+\section{\faList\ Cap. 1.3 -- 7 Principios de la Prueba}
+
+\begin{frame}{\faList\ 1.3 -- Los 7 Principios de la Prueba (K2) -- Parte 1}
+\begin{goldbox}
+\textbf{\faStar\ FL-1.3.1 (K2):} Explicar los siete principios de la prueba. ¡Todos son evaluables!
+\end{goldbox}
+\vspace{0.3cm}
+\begin{columns}
+\column{0.5\textwidth}
+\begin{infobox}
+\textbf{\faCircle\ Principio 1:}\\
+\textbf{La prueba muestra la presencia de defectos, no su ausencia}\\[0.1cm]
+\footnotesize La prueba \textit{reduce} la probabilidad de defectos no descubiertos, pero no puede \textit{demostrar} que no los hay. (Buxton 1970)
+\end{infobox}
+\vspace{0.2cm}
+\begin{warningbox}
+\textbf{\faCircle\ Principio 2:}\\
+\textbf{La prueba exhaustiva es imposible}\\[0.1cm]
+\footnotesize Probar todo no es factible excepto en casos triviales. En su lugar: técnicas de prueba, priorización y pruebas basadas en el riesgo. (Manna 1978)
+\end{warningbox}
+\column{0.5\textwidth}
+\begin{advantagebox}
+\textbf{\faCircle\ Principio 3:}\\
+\textbf{La prueba temprana ahorra tiempo y dinero}\\[0.1cm]
+\footnotesize Los defectos eliminados al principio no generan defectos posteriores. El costo de la calidad se reduce. Las pruebas estáticas y dinámicas deben iniciarse \textit{lo antes posible}. (Boehm 1981)
+\end{advantagebox}
+\vspace{0.2cm}
+\begin{disadvantagebox}
+\textbf{\faCircle\ Principio 4:}\\
+\textbf{Los defectos se agrupan}\\[0.1cm]
+\footnotesize Unos pocos componentes contienen la mayoría de los defectos (\textbf{Principio de Pareto / 80-20}). Las agrupaciones de defectos son clave para pruebas basadas en riesgo. (Enders 1975)
+\end{disadvantagebox}
+\end{columns}
+\end{frame}
+
+\begin{frame}{\faList\ 1.3 -- Los 7 Principios de la Prueba (K2) -- Parte 2}
+\begin{columns}
+\column{0.5\textwidth}
+\begin{warningbox}
+\textbf{\faCircle\ Principio 5:}\\
+\textbf{Las pruebas se desgastan (Paradoja del pesticida)}\\[0.1cm]
+\footnotesize Si las mismas pruebas se repiten muchas veces, pierden efectividad para detectar nuevos defectos. Solución: modificar pruebas y datos, escribir nuevas pruebas. Excepción: pruebas de regresión automatizadas. (Beizer 1990)
+\end{warningbox}
+\vspace{0.2cm}
+\begin{infobox}
+\textbf{\faCircle\ Principio 6:}\\
+\textbf{La prueba depende del contexto}\\[0.1cm]
+\footnotesize No existe un único enfoque universal. La prueba se realiza de forma diferente en distintos contextos (software médico $\neq$ e-commerce). (Kaner 2011)
+\end{infobox}
+\column{0.5\textwidth}
+\begin{disadvantagebox}
+\textbf{\faCircle\ Principio 7:}\\
+\textbf{Falacia de la ausencia de defectos}\\[0.1cm]
+\footnotesize Probar todos los requisitos y arreglar todos los defectos \textit{no garantiza} el éxito del sistema. El sistema debe satisfacer las necesidades del usuario y los objetivos de negocio. Verificación $\neq$ Validación. (Boehm 1981)
+\end{disadvantagebox}
+\vspace{0.3cm}
+\begin{goldbox}
+\footnotesize\textbf{\faStar\ Mnemónico:} \textbf{P-E-T-D-D-C-F}\\
+\textit{Presencia, Exhaustiva, Temprana,\\Defectos-agrupan, Desgastan, Contexto, Falacia}
+\end{goldbox}
+\end{columns}
+\end{frame}
+
+%% ============================================================
+%% SECCIÓN 1.4: ACTIVIDADES, PRODUCTOS Y ROLES
+%% ============================================================
+\section{\faGears\ Cap. 1.4 -- Actividades, Productos y Roles}
+
+\begin{frame}{\faGears\ 1.4.1 -- Actividades y Tareas de Prueba (K2) -- Parte 1}
+\begin{infobox}
+\textbf{El proceso de prueba} es un conjunto de actividades adaptable. Aunque parecen secuenciales, frecuentemente se implementan de forma \textbf{iterativa o en paralelo}.
+\end{infobox}
+\vspace{0.2cm}
+\begin{columns}
+\column{0.5\textwidth}
+\begin{advantagebox}
+\textbf{\faCalendar\ 1. PLANIFICACIÓN DE LA PRUEBA}\\[0.1cm]
+\footnotesize Definir objetivos y seleccionar el enfoque que mejor alcance los objetivos dentro de las restricciones del contexto.
+\end{advantagebox}
+\vspace{0.2cm}
+\begin{infobox}
+\textbf{\faEye\ 2. MONITORIZACIÓN Y CONTROL}\\[0.1cm]
+\footnotesize \textbf{Monitorización:} verificar continuamente el avance real vs. el plan. \textbf{Control:} adoptar medidas correctivas para cumplir los objetivos.
+\end{infobox}
+\column{0.5\textwidth}
+\begin{warningbox}
+\textbf{\faSearch\ 3. ANÁLISIS DE LA PRUEBA}\\[0.1cm]
+\footnotesize Analizar la base de prueba para identificar prestaciones que pueden probarse y definir/priorizar condiciones de prueba. Responde: \textit{``¿Qué hay que probar?''}
+\end{warningbox}
+\vspace{0.2cm}
+\begin{advantagebox}
+\textbf{\faPencil\ 4. DISEÑO DE LA PRUEBA}\\[0.1cm]
+\footnotesize Elaborar condiciones en casos de prueba, identificar elementos de cobertura, definir requisitos de datos y entorno. Responde: \textit{``¿Cómo llevar a cabo la prueba?''}
+\end{advantagebox}
+\end{columns}
+\end{frame}
+
+\begin{frame}{\faGears\ 1.4.1 -- Actividades y Tareas de Prueba (K2) -- Parte 2}
+\begin{columns}
+\column{0.5\textwidth}
+\begin{infobox}
+\textbf{\faCode\ 5. IMPLEMENTACIÓN DE LA PRUEBA}\\[0.1cm]
+\footnotesize Crear o adquirir los productos de prueba necesarios: datos, procedimientos, guiones manuales/automatizados, conjuntos de prueba. Construir y verificar el entorno de prueba.
+\end{infobox}
+\vspace{0.2cm}
+\begin{advantagebox}
+\textbf{\faPlay\ 6. EJECUCIÓN DE LA PRUEBA}\\[0.1cm]
+\footnotesize Realizar las pruebas según el calendario. Manual o automatizada. Comparar resultados reales vs. esperados. Registrar resultados. Analizar anomalías.
+\end{advantagebox}
+\column{0.5\textwidth}
+\begin{warningbox}
+\textbf{\faFlagCheckered\ 7. COMPLECIÓN DE LA PRUEBA}\\[0.1cm]
+\footnotesize Ocurre en hitos del proyecto (entrega, fin de iteración). Archivar productos de prueba útiles. Desactivar entorno. Analizar lecciones aprendidas. Crear informe de compleción.
+\end{warningbox}
+\vspace{0.2cm}
+\begin{tikzpicture}[scale=0.75,node distance=0.6cm]
+  \foreach \i/\lbl/\col in {0/Plan/primaryblue, 1/Monitor/accentgreen, 2/An\'{a}lisis/warningorange, 3/Dise\~{n}o/successgreen, 4/Impl./primaryblue, 5/Ejecuc./accentgreen, 6/Compl./premiumgold}{
+    \draw[fill=\col!20,draw=\col,thick,rounded corners=2pt] (\i*1.85,0) rectangle (\i*1.85+1.6,0.7);
+    \node[font=\tiny] at (\i*1.85+0.8,0.35) {\lbl};
+  }
+  \draw[->,thick,deepgray] (0,0.35) -- (0,-0.4) -- (12.9,-0.4) -- (12.9,0.35);
+  \node[font=\tiny,text=deepgray] at (6.5,-0.6) {Iterativo / Paralelo};
+\end{tikzpicture}
+\end{columns}
+\end{frame}
+
+\begin{frame}{\faGlobe\ 1.4.2 -- El Proceso de Prueba en Contexto (K2)}
+\begin{goldbox}
+\textbf{\faStar\ FL-1.4.2 (K2):} Explicar el impacto del contexto en el proceso de prueba.
+\end{goldbox}
+\vspace{0.2cm}
+\textbf{Factores contextuales que influyen en el proceso de prueba:}
+\vspace{0.1cm}
+\begin{columns}
+\column{0.5\textwidth}
+\begin{itemize}
+  \item[\faUsers] \textbf{Implicados:} necesidades, expectativas, cooperación
+  \item[\faUserSecret] \textbf{Miembros del equipo:} competencias, experiencia, disponibilidad
+  \item[\faBriefcase] \textbf{Dominio del negocio:} criticidad, riesgos, mercado, normativa
+  \item[\faCode] \textbf{Factores técnicos:} tipo de software, arquitectura, tecnología
+\end{itemize}
+\column{0.5\textwidth}
+\begin{itemize}
+  \item[\faClipboard] \textbf{Restricciones del proyecto:} alcance, tiempo, presupuesto
+  \item[\faBuilding] \textbf{Factores organizativos:} estructura, políticas, prácticas
+  \item[\faRefresh] \textbf{Ciclo de vida (CVDS):} métodos de desarrollo
+  \item[\faWrench] \textbf{Herramientas:} disponibilidad, usabilidad, cumplimiento
+\end{itemize}
+\end{columns}
+\vspace{0.2cm}
+\begin{warningbox}
+Estos factores influyen en: estrategia, técnicas, automatización, cobertura, documentación e informes de prueba.
+\end{warningbox}
+\end{frame}
+
+\begin{frame}{\faFiles\ 1.4.3 -- Productos de Prueba (Testware) (K2) -- Parte 1}
+\begin{goldbox}
+\textbf{\faStar\ FL-1.4.3 (K2):} Diferenciar el producto de prueba que soporta las actividades de prueba.
+\end{goldbox}
+\vspace{0.2cm}
+\begin{columns}
+\column{0.5\textwidth}
+\begin{infobox}
+\textbf{\faCalendar\ Planificación:}
+\begin{itemize}
+  \item Plan de prueba
+  \item Calendario de prueba
+  \item Registro de riesgos
+  \item Criterios de entrada y salida
+\end{itemize}
+\end{infobox}
+\vspace{0.15cm}
+\begin{advantagebox}
+\textbf{\faEye\ Monitorización y Control:}
+\begin{itemize}
+  \item Informes de avance de prueba
+  \item Documentación de directivas de control
+  \item Información sobre riesgos
+\end{itemize}
+\end{advantagebox}
+\column{0.5\textwidth}
+\begin{warningbox}
+\textbf{\faSearch\ Análisis:}
+\begin{itemize}
+  \item Condiciones de prueba (priorizadas)
+  \item Informes de defectos en la base de prueba
+\end{itemize}
+\end{warningbox}
+\vspace{0.15cm}
+\begin{infobox}
+\textbf{\faPencil\ Diseño:}
+\begin{itemize}
+  \item Casos de prueba (priorizados)
+  \item Contratos de prueba
+  \item Elementos de cobertura
+  \item Requisitos de datos de prueba
+  \item Requisitos del entorno de prueba
+\end{itemize}
+\end{infobox}
+\end{columns}
+\end{frame}
+
+\begin{frame}{\faFiles\ 1.4.3 -- Productos de Prueba (Testware) (K2) -- Parte 2}
+\begin{columns}
+\column{0.5\textwidth}
+\begin{advantagebox}
+\textbf{\faCode\ Implementación:}
+\begin{itemize}
+  \item Procedimientos de prueba
+  \item Guiones de prueba automatizados
+  \item Conjuntos de prueba (suites)
+  \item Datos de prueba
+  \item Calendario de ejecución
+  \item Elementos del entorno: \textit{stubs, drivers, simuladores, virtualizaciones}
+\end{itemize}
+\end{advantagebox}
+\column{0.5\textwidth}
+\begin{warningbox}
+\textbf{\faPlay\ Ejecución:}
+\begin{itemize}
+  \item Registros en bitácora (logs)
+  \item Informes de defectos
+\end{itemize}
+\end{warningbox}
+\vspace{0.2cm}
+\begin{infobox}
+\textbf{\faFlagCheckered\ Compleción:}
+\begin{itemize}
+  \item Informe de compleción de prueba
+  \item Elementos de acción para mejora
+  \item Lecciones aprendidas documentadas
+  \item Solicitudes de cambio
+\end{itemize}
+\end{infobox}
+\end{columns}
+\end{frame}
+
+\begin{frame}{\faLink\ 1.4.4 -- Trazabilidad Base -- Productos de Prueba (K2)}
+\begin{goldbox}
+\textbf{\faStar\ FL-1.4.4 (K2):} Explicar el valor de mantener la trazabilidad.
+\end{goldbox}
+\vspace{0.2cm}
+\begin{infobox}
+La \textbf{trazabilidad} vincula elementos de la \textbf{base de prueba} con los \textbf{productos de prueba} (condiciones, riesgos, casos de prueba), resultados y defectos detectados.
+\end{infobox}
+\vspace{0.2cm}
+\begin{columns}
+\column{0.5\textwidth}
+\textbf{\faCheck\ Beneficios de la trazabilidad:}
+\begin{itemize}
+  \item[\faArrowRight] Verificar que \textbf{todos los requisitos} están cubiertos por casos de prueba
+  \item[\faArrowRight] Evaluar el \textbf{nivel de riesgo residual}
+  \item[\faArrowRight] Determinar el \textbf{impacto de los cambios}
+  \item[\faArrowRight] Facilitar \textbf{auditorías de prueba}
+  \item[\faArrowRight] Ayudar a cumplir \textbf{criterios de gobernanza de TI}
+\end{itemize}
+\column{0.5\textwidth}
+\begin{tikzpicture}[scale=0.85]
+  \draw[fill=primaryblue!20,draw=primaryblue,thick,rounded corners=3pt] (0,3.5) rectangle (5,4.2);
+  \node[font=\small] at (2.5,3.85) {\faBook\ Base de Prueba (Requisitos)};
+  \draw[fill=accentgreen!20,draw=accentgreen,thick,rounded corners=3pt] (0,2.5) rectangle (5,3.2);
+  \node[font=\small] at (2.5,2.85) {\faList\ Condiciones de Prueba};
+  \draw[fill=warningorange!20,draw=warningorange,thick,rounded corners=3pt] (0,1.5) rectangle (5,2.2);
+  \node[font=\small] at (2.5,1.85) {\faFile\ Casos de Prueba};
+  \draw[fill=successgreen!20,draw=successgreen,thick,rounded corners=3pt] (0,0.5) rectangle (5,1.2);
+  \node[font=\small] at (2.5,0.85) {\faBarChart\ Resultados y Defectos};
+  \draw[<->,thick,deepgray] (5.1,0.85) -- (5.5,0.85) -- (5.5,3.85) -- (5.1,3.85);
+  \node[font=\tiny,rotate=90] at (5.7,2.35) {Trazabilidad};
+\end{tikzpicture}
+\end{columns}
+\end{frame}
+
+\begin{frame}{\faUserCircle\ 1.4.5 -- Roles en la Prueba (K2)}
+\begin{goldbox}
+\textbf{\faStar\ FL-1.4.5 (K2):} Comparar los diferentes roles en la prueba. El programa de estudio describe \textbf{dos roles principales}.
+\end{goldbox}
+\vspace{0.3cm}
+\begin{columns}
+\column{0.5\textwidth}
+\begin{advantagebox}
+\textbf{\faCog\ ROL DE GESTIÓN DE PRUEBA:}
+\begin{itemize}
+  \item Responsabilidad general del proceso y equipo
+  \item Se concentra en: Planificación, Monitorización, Control y Compleción
+  \item En Ágil: algunas tareas las asume el equipo ágil
+  \item En proyectos grandes: jefes de prueba externos
+  \item Desempeñado por: jefe de equipo, jefe de prueba, jefe de desarrollo, etc.
+\end{itemize}
+\end{advantagebox}
+\column{0.5\textwidth}
+\begin{infobox}
+\textbf{\faCode\ ROL DE PRUEBA (Tester):}
+\begin{itemize}
+  \item Responsabilidad del aspecto técnico/ingeniería de prueba
+  \item Se concentra en: Análisis, Diseño, Implementación y Ejecución
+  \item Desempeñado por probadores, analistas, ingenieros de prueba
+\end{itemize}
+\end{infobox}
+\end{columns}
+\vspace{0.3cm}
+\begin{warningbox}
+\textbf{\faExclamationCircle\ Importante:} Una misma persona puede asumir ambos roles simultáneamente. Los roles pueden cambiar a lo largo del proyecto.
+\end{warningbox}
+\end{frame}
+
+%% ============================================================
+%% SECCIÓN 1.5: COMPETENCIAS
+%% ============================================================
+\section{\faGraduationCap\ Cap. 1.5 -- Competencias Esenciales}
+
+\begin{frame}{\faGraduationCap\ 1.5.1 -- Competencias Genéricas para Probar (K2)}
+\begin{goldbox}
+\textbf{\faStar\ FL-1.5.1 (K2):} Dar ejemplos de las competencias genéricas necesarias para probar.
+\end{goldbox}
+\vspace{0.2cm}
+\begin{columns}
+\column{0.5\textwidth}
+\begin{infobox}
+\textbf{\faBook\ Conocimiento de prueba:}\\
+\footnotesize Para aumentar la efectividad mediante técnicas de prueba.
+\end{infobox}
+\vspace{0.15cm}
+\begin{advantagebox}
+\textbf{\faSearch\ Minuciosidad y curiosidad:}\\
+\footnotesize Atención a los detalles, ser metódico para identificar defectos difíciles.
+\end{advantagebox}
+\vspace{0.15cm}
+\begin{warningbox}
+\textbf{\faComments\ Comunicación (¡crucial!):}\\
+\footnotesize Escucha activa, trabajo en equipo. Los probadores son portadores de malas noticias. La comunicación constructiva es clave.
+\end{warningbox}
+\column{0.5\textwidth}
+\begin{infobox}
+\textbf{\faBrain\ Pensamiento analítico y crítico:}\\
+\footnotesize Creatividad para aumentar la efectividad.
+\end{infobox}
+\vspace{0.15cm}
+\begin{advantagebox}
+\textbf{\faWrench\ Conocimientos técnicos:}\\
+\footnotesize Para usar herramientas de prueba adecuadas.
+\end{advantagebox}
+\vspace{0.15cm}
+\begin{infobox}
+\textbf{\faBriefcase\ Conocimientos del dominio:}\\
+\footnotesize Para comprender y comunicarse con usuarios finales / representantes de negocio.
+\end{infobox}
+\end{columns}
+\vspace{0.15cm}
+\begin{goldbox}
+\footnotesize El \textbf{sesgo de confirmación} dificulta aceptar información que discrepa de creencias actuales. La información sobre defectos debe comunicarse de forma \textbf{constructiva}.
+\end{goldbox}
+\end{frame}
+
+\begin{frame}{\faUsers\ 1.5.2 -- Enfoque de Equipo Completo (K1)}
+\begin{goldbox}
+\textbf{\faStar\ FL-1.5.2 (K1):} Recordar las ventajas del enfoque de equipo completo.
+\end{goldbox}
+\vspace{0.2cm}
+\begin{infobox}
+\textbf{Enfoque de Equipo Completo} (Whole Team Approach): práctica de la \textbf{Programación Extrema (XP)}. Cualquier miembro con conocimientos y competencias puede realizar cualquier tarea. Todos son responsables de la calidad.
+\end{infobox}
+\vspace{0.2cm}
+\begin{columns}
+\column{0.5\textwidth}
+\textbf{\faCheck\ Ventajas del equipo completo:}
+\begin{itemize}
+  \item[\faStar] Mejora la \textbf{dinámica de equipo}
+  \item[\faStar] Potencia la \textbf{comunicación y colaboración}
+  \item[\faStar] Crea \textbf{sinergia} de competencias diversas
+  \item[\faStar] Espacio de trabajo \textbf{compartido}
+  \item[\faStar] Probadores colaboran con desarrolladores en estrategia y automatización
+  \item[\faStar] Transferencia de conocimiento de prueba
+\end{itemize}
+\column{0.5\textwidth}
+\begin{warningbox}
+\textbf{\faExclamationTriangle\ Limitación:}\\[0.1cm]
+En situaciones de seguridad crítica puede necesitarse un \textbf{alto nivel de independencia} en la prueba, donde el enfoque de equipo completo puede no ser apropiado.
+\end{warningbox}
+\end{columns}
+\end{frame}
+
+\begin{frame}{\faShield\ 1.5.3 -- Independencia de la Prueba (K2) -- Parte 1}
+\begin{goldbox}
+\textbf{\faStar\ FL-1.5.3 (K2):} Distinguir las ventajas e inconvenientes de la independencia de la prueba.
+\end{goldbox}
+\vspace{0.2cm}
+\begin{infobox}
+La independencia hace al probador más eficaz por las \textbf{diferencias en los sesgos cognitivos} entre autor y probador. Pero \textbf{no sustituye la familiaridad}: los desarrolladores también pueden encontrar defectos en su propio código.
+\end{infobox}
+\vspace{0.2cm}
+\textbf{Niveles de independencia (de menor a mayor):}
+\begin{center}
+\begin{tikzpicture}[scale=0.85]
+  \draw[fill=dangerred!15,draw=dangerred,rounded corners=2pt,thick] (0,0) rectangle (2.8,0.7);
+  \node[font=\small] at (1.4,0.35) {Sin independencia};
+  \node[font=\tiny] at (1.4,-0.2) {El propio autor};
+  \draw[fill=warningorange!20,draw=warningorange,rounded corners=2pt,thick] (3.2,0) rectangle (6,0.7);
+  \node[font=\small] at (4.6,0.35) {Cierta independencia};
+  \node[font=\tiny] at (4.6,-0.2) {Compañeros del equipo};
+  \draw[fill=accentgreen!20,draw=accentgreen,rounded corners=2pt,thick] (6.4,0) rectangle (9.2,0.7);
+  \node[font=\small] at (7.8,0.35) {Alta independencia};
+  \node[font=\tiny] at (7.8,-0.2) {Probadores externos al equipo};
+  \draw[fill=primaryblue!20,draw=primaryblue,rounded corners=2pt,thick] (9.6,0) rectangle (13,0.7);
+  \node[font=\small] at (11.3,0.35) {Independencia muy alta};
+  \node[font=\tiny] at (11.3,-0.2) {Probadores ext. a la organización};
+  \draw[->,thick,deepgray] (0,-0.8) -- (13,-0.8);
+  \node[font=\tiny,text=deepgray] at (6.5,-1.1) {Mayor independencia};
+\end{tikzpicture}
+\end{center}
+\end{frame}
+
+\begin{frame}{\faShield\ 1.5.3 -- Independencia de la Prueba (K2) -- Parte 2}
+\begin{columns}
+\column{0.5\textwidth}
+\begin{advantagebox}
+\textbf{\faThumbsUp\ VENTAJAS de la independencia:}
+\begin{itemize}
+  \item Reconocen \textbf{distintos tipos de defectos} vs. desarrolladores (antecedentes, perspectivas, sesgos diferentes)
+  \item Pueden \textbf{verificar, cuestionar o refutar} supuestos de los implicados
+  \item Mayor \textbf{objetividad}
+\end{itemize}
+\end{advantagebox}
+\column{0.5\textwidth}
+\begin{disadvantagebox}
+\textbf{\faTimes\ INCONVENIENTES de la independencia:}
+\begin{itemize}
+  \item Aislamiento del equipo de desarrollo
+  \item Falta de colaboración, problemas de comunicación
+  \item Relaciones de \textbf{confrontación}
+  \item Desarrolladores pierden sentido de \textbf{responsabilidad} de calidad
+  \item Probadores vistos como \textbf{cuello de botella}
+\end{itemize}
+\end{disadvantagebox}
+\end{columns}
+\vspace{0.3cm}
+\begin{goldbox}
+\textbf{\faStar\ Recomendación ISTQB:} Lo mejor es \textbf{múltiples niveles de independencia}. Ej.: Desarrolladores hacen integración de componentes, equipo de prueba hace sistema, representantes de negocio hacen aceptación.
+\end{goldbox}
+\end{frame}
+
+%% ============================================================
+%% RESUMEN + PREGUNTAS
+%% ============================================================
+\section{\faCheckSquare\ Resumen y Preguntas Tipo Examen}
+
+\begin{frame}{\faCheckSquare\ Resumen de la Clase 2}
+\begin{columns}
+\column{0.5\textwidth}
+\textbf{\faCheck\ Lo que aprendimos:}
+\begin{itemize}
+  \item[\faStar] 7 Principios de la prueba (todos K2)
+  \item[\faStar] Principio de Pareto en defectos
+  \item[\faStar] Paradoja del pesticida
+  \item[\faStar] 7 actividades del proceso de prueba
+  \item[\faStar] Productos de prueba por actividad
+  \item[\faStar] Trazabilidad y sus beneficios
+  \item[\faStar] Dos roles: Gestión y Prueba
+  \item[\faStar] 6 competencias genéricas del probador
+  \item[\faStar] Equipo completo (XP)
+  \item[\faStar] 4 niveles + ventajas/desventajas de independencia
+\end{itemize}
+\column{0.5\textwidth}
+\textbf{\faBook\ Próxima clase:}
+\begin{infobox}
+\textbf{Clase 3 -- Prueba en el CVDS:}
+\begin{itemize}
+  \item Modelos CVDS y su impacto en la prueba
+  \item DGP, DGPA, DGC (Test-First)
+  \item DevOps y la prueba
+  \item Shift-Left (Desplazamiento a la izquierda)
+  \item Retrospectivas
+  \item 5 Niveles y 4 Tipos de prueba
+  \item Confirmación, Regresión y Mantenimiento
+\end{itemize}
+\end{infobox}
+\end{columns}
+\end{frame}
+
+\begin{frame}{\faBrain\ Preguntas Tipo Examen -- Clase 2}
+\begin{goldbox}
+\textbf{\faQuestion\ Pregunta 1 (K2):} ¿Qué principio de prueba establece que un pequeño número de componentes suele contener la mayoría de los defectos?\\[0.2cm]
+a) Principio 2: La prueba exhaustiva es imposible\\
+b) Principio 5: Las pruebas se desgastan\\
+c) \textbf{Principio 4: Los defectos se agrupan (Pareto)} \faCheckCircle\\
+d) Principio 7: Falacia de la ausencia de defectos
+\end{goldbox}
+\vspace{0.3cm}
+\begin{infobox}
+\textbf{\faQuestion\ Pregunta 2 (K2):} ¿En qué actividad del proceso de prueba se responde a la pregunta ``¿Cómo llevar a cabo la prueba?''\\[0.2cm]
+a) Análisis de la prueba\\
+b) Implementación de la prueba\\
+c) \textbf{Diseño de la prueba} \faCheckCircle\\
+d) Ejecución de la prueba
+\end{infobox}
+\end{frame}
+
+\begin{frame}{\faBrain\ Preguntas Tipo Examen -- Clase 2 (cont.)}
+\begin{warningbox}
+\textbf{\faQuestion\ Pregunta 3 (K2):} ¿Cuál es la PRINCIPAL DESVENTAJA de un alto nivel de independencia en la prueba?\\[0.2cm]
+a) Los probadores independientes no pueden encontrar defectos funcionales\\
+b) Los probadores independientes son siempre más caros\\
+c) \textbf{Puede provocar aislamiento, falta de colaboración y relaciones de confrontación con el equipo de desarrollo} \faCheckCircle\\
+d) Los probadores independientes no tienen acceso al código fuente
+\end{warningbox}
+\vspace{0.3cm}
+\begin{advantagebox}
+\textbf{\faQuestion\ Pregunta 4 (K1):} El enfoque de equipo completo se originó en:\\[0.2cm]
+a) ISTQB\\
+b) Scrum\\
+c) \textbf{Programación Extrema (XP)} \faCheckCircle\\
+d) DevOps
+\end{advantagebox}
+\end{frame}
+
+\begin{frame}[plain]
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[primaryblue] (current page.south west) rectangle (current page.north east);
+  \fill[accentgreen!70] (current page.south west) rectangle ([yshift=1.5cm]current page.south east);
+  \node[anchor=center,text=white] at (current page.center){
+    \begin{minipage}{0.85\textwidth}\centering
+      {\Huge\bfseries \faCheckCircle\ Clase 2 Completada}\\[0.5cm]
+      {\LARGE 7 Principios, Actividades, Roles y Competencias}\\[0.3cm]
+      {\large Cap. 1 -- ISTQB CTFL 4.0 Completado}\\[0.8cm]
+      {\large\faArrowRight\ Próxima clase: \textbf{Prueba en el Ciclo de Vida de Desarrollo de Software}}\\[0.3cm]
+      {\large\faBook\ Cap. 2: CVDS, DevOps, Shift-Left, Niveles y Tipos de Prueba}
+    \end{minipage}
+  };
+\end{tikzpicture}
+\end{frame}
+
+\end{document}

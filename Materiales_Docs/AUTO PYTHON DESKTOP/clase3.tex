@@ -53,7 +53,7 @@
 
 \begin{document}
 	\shorthandoff{"}
-	\date{\faCalendar\ 26 de Abril del 2026}
+	\date{\faCalendar\ 9 de Mayo del 2026}
 	
 	%% PORTADA
 	\begin{frame}[plain]
@@ -81,7 +81,7 @@
 			at ([xshift=11.8cm, yshift=2.5cm]current page.west) {CURSO DE AUTOMATIZACI\'ON DESKTOP --- PYTHON};
 			\node[text=primaryblue!90!black, font=\large\bfseries, anchor=west, text width=7.5cm]
 			at ([xshift=11.6cm, yshift=1.4cm]current page.west)
-			{pywinauto,\\ Accessibility Insights\\ y Localizadores};
+			{Accessibility Insights, \\ pywinauto,\\  y Localizadores};
 			\draw[accentgreen, line width=2pt]
 			([xshift=11.6cm, yshift=0.3cm]current page.west) -- ([xshift=16.0cm, yshift=0.3cm]current page.west);
 			\node[text=deepgray, font=\small, anchor=west]
@@ -89,7 +89,7 @@
 			\node[text=deepgray!70, font=\scriptsize, anchor=west]
 			at ([xshift=11.6cm, yshift=-0.95cm]current page.west) {Ingeniero de Automatizaci\'on};
 			\node[text=deepgray!60, font=\scriptsize, anchor=west]
-			at ([xshift=11.6cm, yshift=-1.5cm]current page.west) {\faCalendar\ 26 de Abril del 2026};
+			at ([xshift=11.6cm, yshift=-1.5cm]current page.west) {\faCalendar\ 9 de Mayo del 2026};
 		\end{tikzpicture}
 	\end{frame}
 	
@@ -336,34 +336,32 @@
 	
 	\begin{frame}{\faMap\ Page Objects: El Principio}
 		\begin{infobox}
-			\textbf{\faInfoCircle\ Principio:} Un Page Object agrupa \textbf{todos los localizadores de una ventana}. Los steps no conocen \texttt{auto\_id}s --- solo llaman m\'etodos del Page Object.
+			\textbf{\faInfoCircle\ Principio:} Un Page Object es un \textbf{cat\'alogo de Targets} --- descriptores puros sin driver. Los Targets son datos inmutables que se resuelven contra el gestor en tiempo de ejecuci\'on.
 		\end{infobox}
-		\vspace{-0.4em}
+		\vspace{-0.3em}
+		\textbf{\faCode\ main/page/CalculadoraPage.py:}
+		\begin{keybox}
+			\scriptsize
+			\texttt{from typing import Final}\\
+			\texttt{from util.Target import Target}\\[4pt]
+			\texttt{class CalculadoraPage:}\\
+			\texttt{\ """Cat\'alogo de Targets."""}\\[2pt]
+			\texttt{\ BOTON\_5: Final = (
+			Target.ConNombre("Bot\'on 5")
+			.EnVentana("calculator").ConLocalizador(\\auto\_id="num5Button",control\_type="Button"))}\\[2pt]
+			\texttt{\ RESULTADO: Final = ( Target.ConNombre("Display").EnVentana("calculator").ConLocalizador(\\auto\_id="CalculatorResults",control\_type="Text"))}
+		\end{keybox}
+	\end{frame}
+	
+	\begin{frame}{\faMap\ Page Objects: El Principio --- Ventajas}
 		\begin{columns}[t]
-			\column{0.55\textwidth}
-			\textbf{\faCode\ main/page/CalculadoraPage.py:}
-			\begin{keybox}
-				\scriptsize
-				\texttt{class CalculadoraPage:}\\
-				\texttt{\ def \_\_init\_\_(self, ventana):}\\
-				\texttt{\ \ self.\_win = ventana}\\[2pt]
-				\texttt{\ @property}\\
-				\texttt{\ def boton\_5(self):}\\
-				\texttt{\ \ return self.\_win.child\_window(}\\
-				\texttt{\ \ \ auto\_id="num5Button",}\\
-				\texttt{\ \ \ control\_type="Button")}\\[2pt]
-				\texttt{\ @property}\\
-				\texttt{\ def resultado(self):}\\
-				\texttt{\ \ return self.\_win.child\_window(}\\
-				\texttt{\ \ \ auto\_id="CalculatorResults",}\\
-				\texttt{\ \ \ control\_type="Text")}
-			\end{keybox}
-			\column{0.42\textwidth}
+			\column{0.5\textwidth}
 			\begin{advantagebox}
-				\small\textbf{\faCheckCircle\ @property} --- expone el localizador como atributo. Se llama igual que un atributo pero siempre devuelve un elemento fresco de la UI.
+				\textbf{\faCheckCircle\ Target.ConNombre()} --- fluent builder: alias legible + ventana + localizador pywinauto. El objeto resultante es \textbf{inmutable} (\texttt{Final}).
 			\end{advantagebox}
+			\column{0.5\textwidth}
 			\begin{infobox}
-				\small\textbf{\faInfoCircle\ self.\_win} --- la ventana pywinauto se guarda en el constructor y se reutiliza en cada property, evitando reconexiones repetidas.
+				\textbf{\faInfoCircle\ Sin driver} --- el Page Object no recibe ni guarda ning\'un gestor. Solo describe \textit{d\'onde} est\'a el elemento; las Interactions usan \texttt{target.ObtenerElemento(gestor)} para acceder.
 			\end{infobox}
 		\end{columns}
 	\end{frame}
@@ -372,19 +370,20 @@
 		\begin{columns}[t]
 			\column{0.55\textwidth}
 			\begin{advantagebox}
-				\textbf{\faCheckCircle\ Un solo punto de cambio:} Si el \texttt{auto\_id} cambia, solo se edita \texttt{CalculadoraPage.py}. Los steps y tasks no cambian.
+				\textbf{\faCheckCircle\ Un solo punto de cambio:} Si el \texttt{auto\_id} cambia, solo se edita \texttt{CalculadoraPage.py}. Los steps, interactions e questions no cambian.
 			\end{advantagebox}
 			\begin{advantagebox}
-				\textbf{\faCheckCircle\ Legibilidad:} \texttt{page.boton\_5.click\_input()} es claro.\\
-				{\scriptsize\texttt{win.child\_window(auto\_id="num5Button")}}\\
-				{\scriptsize\texttt{.click\_input()}} en el step es ilegible.
+				\textbf{\faCheckCircle\ Legibilidad:}\\
+				\texttt{HacerClick(CalculadoraPage.BOTON\_5)}\\
+				\texttt{\ \ .Ejecutar(gestor)}\\
+				es claro. Embeber el localizador en cada step es ilegible y fr\'agil.
 			\end{advantagebox}
 			\column{0.42\textwidth}
 			\begin{keybox}
 				\textbf{\faArrowRight\ En Clase 4} las capas \texttt{interaction/}, \texttt{tasks/} y \texttt{question/} encapsulan estas llamadas al Page Object dentro del modelo ISTQB TAE.
 			\end{keybox}
 			\begin{infobox}
-				\small\textbf{\faInfoCircle\ Separaci\'on:} El Page Object conoce \textit{c\'omo} localizar. Las tasks conocen \textit{qu\'e} hacer. Los steps conocen \textit{cu\'ando} hacerlo.
+				\small\textbf{\faInfoCircle\ Separaci\'on:} El Page Object conoce \textit{qu\'e} localizar. Las Interactions conocen \textit{c\'omo} interactuar. Los steps conocen \textit{cu\'ando} hacerlo.
 			\end{infobox}
 		\end{columns}
 	\end{frame}

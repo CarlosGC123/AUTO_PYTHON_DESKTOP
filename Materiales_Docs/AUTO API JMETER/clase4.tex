@@ -45,406 +45,497 @@
 \newtcolorbox{warningbox}{colback=warningorange!10,colframe=warningorange,boxrule=1pt,arc=3pt,left=5pt,right=5pt,top=5pt,bottom=5pt}
 \newtcolorbox{keybox}{colback=premiumgold!15,colframe=premiumgold!80!black,boxrule=1pt,arc=3pt,left=5pt,right=5pt,top=5pt,bottom=5pt}
 
-\title[Auto API JMeter]{CLASE 4 --- Parametrizaci\'on, Funciones y Correlaci\'on Avanzada}
+\title[Automatización de APIs con JMeter]{CLASE 4 --- Parametrizaci\'on, Funciones y Correlaci\'on Avanzada}
 \subtitle{\faLineChart\ Curso de Automatizaci\'on de APIs con Apache JMeter}
 \author[Carlos Gamarra]{Ingeniero de Automatizaci\'on\\{\large \textbf{Carlos Gamarra}}\inst{1}}
 
 \begin{document}
-\date{\faCalendar\ 15 de Junio del 2026}
-
-\begin{frame}[plain]
-	\begin{tikzpicture}[remember picture,overlay]
-		\fill[white] (current page.south west) rectangle (current page.north east);
-		\fill[primaryred!92!black]
-		(current page.north west) -- ([xshift=10cm]current page.north west) --
-		([xshift=5.5cm]current page.south west) -- (current page.south west) -- cycle;
-		\fill[premiumgold]
-		([xshift=10cm]current page.north west) -- ([xshift=10.5cm]current page.north west) --
-		([xshift=6.0cm]current page.south west) -- ([xshift=5.5cm]current page.south west) -- cycle;
-		\fill[accentgold!85]
-		([xshift=10.5cm]current page.north west) -- ([xshift=11.0cm]current page.north west) --
-		([xshift=6.5cm]current page.south west) -- ([xshift=6.0cm]current page.south west) -- cycle;
-		\fill[deepgray!12] (current page.south west) rectangle ([yshift=1.0cm]current page.south east);
-		\node[text=premiumgold, font=\scriptsize\bfseries\sffamily, anchor=west]
-		at ([xshift=0.55cm, yshift=1.8cm]current page.west) {C\ L\ A\ S\ E};
-		\node[text=white, font=\fontsize{90}{90}\selectfont\bfseries, anchor=west]
-		at ([xshift=0.4cm, yshift=0.0cm]current page.west) {4};
-		\draw[premiumgold!70, line width=1.5pt]
-		([xshift=0.55cm, yshift=-1.5cm]current page.west) -- ([xshift=4.8cm, yshift=-1.5cm]current page.west);
-		\node[text=white!55, font=\tiny\sffamily, anchor=west]
-		at ([xshift=0.55cm, yshift=-1.9cm]current page.west) {\faLineChart\ AUTOMATIZACI\'ON DE APIs CON APACHE JMETER};
-		\node[text=deepgray!50, font=\tiny\bfseries\sffamily, anchor=west]
-		at ([xshift=11.8cm, yshift=2.5cm]current page.west) {CURSO DE AUTOMATIZACI\'ON API --- JMETER};
-		\node[text=primaryred!90!black, font=\large\bfseries, anchor=west, text width=7.5cm]
-		at ([xshift=11.6cm, yshift=1.4cm]current page.west)
-		{Parametrizaci\'on, Funciones\\ JMeter y Correlaci\'on\\ Avanzada con Groovy};
-		\draw[accentgold, line width=2pt]
-		([xshift=11.6cm, yshift=0.3cm]current page.west) -- ([xshift=16.0cm, yshift=0.3cm]current page.west);
-		\node[text=deepgray, font=\small, anchor=west]
-		at ([xshift=11.6cm, yshift=-0.35cm]current page.west) {\faUser\ Carlos Gamarra};
-		\node[text=deepgray!70, font=\scriptsize, anchor=west]
-		at ([xshift=11.6cm, yshift=-0.95cm]current page.west) {Ingeniero de Automatizaci\'on};
-		\node[text=deepgray!60, font=\scriptsize, anchor=west]
-		at ([xshift=11.6cm, yshift=-1.5cm]current page.west) {\faCalendar\ 15 de Junio del 2026};
-	\end{tikzpicture}
-\end{frame}
-
-\begin{frame}{Contenido}
-	\tableofcontents
-\end{frame}
-
-\AtBeginSection[]{
-	\begin{frame}{Contenido}
-		\tableofcontents[currentsection, sectionstyle=show/shaded, subsectionstyle=show/show/shaded]
-	\end{frame}
-}
-\AtBeginSubsection[]{
-	\begin{frame}{Contenido}
-		\tableofcontents[currentsection, sectionstyle=show/shaded, subsectionstyle=show/shaded/hide]
-	\end{frame}
-}
-
-%% ===========================
-%% SECCIÓN 1: CSV DATA SET
-%% ===========================
-\section{\texorpdfstring{\faTable}{} 4.1 CSV Data Set Config --- Datos de Prueba Masivos}
-\subsection{\texorpdfstring{\faTable}{} 4.1.1 Parametrizaci\'on con CSV}
-
-\begin{frame}{\faTable\ CSV Data Set Config: Simulando M\'ultiples Usuarios Reales}
-	\begin{infobox}
-		\textbf{\faInfoCircle\ Definici\'on:} El \textbf{CSV Data Set Config} permite que cada hilo (usuario virtual) consuma una fila diferente de un archivo CSV, generando datos \'unicos por petici\'on. Es la base de la \textbf{parametrizaci\'on masiva}.
-	\end{infobox}
-	\begin{columns}
-		\column{0.5\textwidth}
-		\textbf{\faCogs\ Campos de configuraci\'on:}
-		\begin{itemize}[label=\textcolor{primaryred}{\faCircle}]
-			\item \textbf{Filename:} Ruta absoluta o relativa al CSV
-			\item \textbf{File Encoding:} UTF-8 (recomendado)
-			\item \textbf{Variable Names:} \texttt{user,pass,name,email}
-			\item \textbf{Ignore First Line:} Saltar cabecera del CSV
-			\item \textbf{Delimiter:} coma, punto y coma, tab
-			\item \textbf{Allow Quoted Data:} Para valores con comas internas
-			\item \textbf{Recycle on EOF:} Reutilizar desde el inicio
-			\item \textbf{Sharing Mode:} C\'omo se comparten los datos entre hilos
-		\end{itemize}
-		\column{0.5\textwidth}
-		\begin{keybox}
-			\textbf{Ejemplo de CSV (usuarios.csv):}\\[4pt]
-			\texttt{user,pass,nombre}\\
-			\texttt{admin@test.com,Admin123,Admin}\\
-			\texttt{user1@test.com,Pass456,Usuario1}\\
-			\texttt{user2@test.com,Pass789,Usuario2}\\[6pt]
-			\textbf{Uso en Body POST Login:}\\[4pt]
-			\texttt{\{}\\
-			\texttt{\ "email": "\$\{user\}",}\\
-			\texttt{\ "password": "\$\{pass\}"}\\
-			\texttt{\}}
-		\end{keybox}
-	\end{columns}
-\end{frame}
-
-\begin{frame}{\faTable\ Sharing Mode del CSV Data Set Config}
-	\begin{infobox}
-		El \textbf{Sharing Mode} define c\'omo los hilos (usuarios virtuales) comparten el puntero del archivo CSV.
-	\end{infobox}
-	\begin{columns}
-		\column{0.5\textwidth}
-		\begin{itemize}[label=\textcolor{primaryred}{\faCircle}]
-			\item \textbf{All Threads} (por defecto): Todos los hilos comparten el mismo puntero. Cada hilo obtiene la siguiente fila disponible. \'Util cuando deseas que cada fila sea consumida una sola vez en toda la prueba.
-			\item \textbf{Current Thread Group:} Cada Thread Group tiene su propio puntero. Permite que dos Thread Groups usen datos independientes del mismo CSV.
-			\item \textbf{Current Thread:} Cada hilo tiene su propia copia del CSV desde el inicio. Cada usuario repite el mismo conjunto de datos.
-		\end{itemize}
-		\column{0.5\textwidth}
-		\begin{keybox}
-			\textbf{Recomendaci\'on por escenario:}
-			\begin{itemize}
-				\item \textbf{Prueba con usuarios \'unicos:} All Threads + Recycle OFF + Stop Thread on EOF ON
-				\item \textbf{Prueba de carga continua:} All Threads + Recycle ON
-				\item \textbf{Datos sensibles por grupo:} Current Thread Group
-			\end{itemize}
-		\end{keybox}
-		\begin{warningbox}
-			\textbf{\faExclamationTriangle} Si el CSV tiene menos filas que hilos y \textbf{Recycle} est\'a en OFF y \textbf{Stop Thread on EOF} en OFF, los hilos sin datos usar\'an \texttt{<EOF>} como valor.
-		\end{warningbox}
-	\end{columns}
-\end{frame}
-
-%% ===========================
-%% SECCIÓN 2: FUNCIONES JMETER
-%% ===========================
-\section{\texorpdfstring{\faFunctionIcon}{} 4.2 Funciones Integradas de JMeter}
-\subsection{\texorpdfstring{\faCode}{} 4.2.1 Funciones de Generaci\'on de Datos}
-
-\begin{frame}{\faCode\ Funciones Integradas de JMeter --- Datos Din\'amicos}
-	\begin{infobox}
-		\textbf{\faInfoCircle\ Funciones JMeter:} Son expresiones especiales en la sintaxis \texttt{\$\{\_\_nombreFuncion(arg1,arg2,...)\}} que generan valores din\'amicos en tiempo de ejecuci\'on. Se pueden usar en cualquier campo de JMeter.
-	\end{infobox}
-	\begin{columns}
-		\column{0.5\textwidth}
-		\begin{keybox}
-			\textbf{\faRandom\ Generaci\'on de datos:}\\[4pt]
-			\texttt{\$\{\_\_Random(1,100,myVar)\}}\\
-			Genera entero aleatorio entre 1 y 100\\[4pt]
-			\texttt{\$\{\_\_RandomString(8,abcABC123)\}}\\
-			Cadena aleatoria de 8 caracteres\\[4pt]
-			\texttt{\$\{\_\_UUID()\}}\\
-			UUID v4 \'unico (Ej: a1b2-c3d4...)\\[4pt]
-			\texttt{\$\{\_\_RandomDate(,,,)\}}\\
-			Fecha aleatoria en rango definido
-		\end{keybox}
-		\column{0.5\textwidth}
-		\begin{keybox}
-			\textbf{\faClock\ Tiempo y fecha:}\\[4pt]
-			\texttt{\$\{\_\_time(yyyy-MM-dd,)\}}\\
-			Fecha actual formateada\\[4pt]
-			\texttt{\$\{\_\_time(HH:mm:ss,)\}}\\
-			Hora actual\\[4pt]
-			\texttt{\$\{\_\_time(,)\}}\\
-			Timestamp epoch en milisegundos\\[4pt]
-			\textbf{\faKey\ Criptograf\'ia:}\\[4pt]
-			\texttt{\$\{\_\_digest(MD5,texto,,)\}}\\
-			Hash MD5 del texto especificado
-		\end{keybox}
-	\end{columns}
-\end{frame}
-
-\begin{frame}{\faCode\ Funciones JMeter --- Manejo de Cadenas y Variables}
-	\begin{columns}
-		\column{0.5\textwidth}
-		\begin{keybox}
-			\textbf{\faEdit\ Manipulaci\'on de cadenas:}\\[4pt]
-			\texttt{\$\{\_\_substring(cadena,0,5,)\}}\\
-			Subcadena del car\'acter 0 al 5\\[4pt]
-			\texttt{\$\{\_\_strLen(texto,)\}}\\
-			Longitud de la cadena\\[4pt]
-			\texttt{\$\{\_\_regexFunction(...)\ \}}\\
-			Extraer con regex de cualquier cadena\\[4pt]
-			\texttt{\$\{\_\_escapeHtml(texto,)\}}\\
-			Escapar HTML para formularios
-		\end{keybox}
-		\column{0.5\textwidth}
-		\begin{keybox}
-			\textbf{\faDatabase\ Variables y propiedades:}\\[4pt]
-			\texttt{\$\{\_\_V(nombre\_variable)\}}\\
-			Evaluar variable cuyo nombre es din\'amico\\[4pt]
-			\texttt{\$\{\_\_P(propiedad,default)\}}\\
-			Leer propiedad de JMeter (CLI/Jenkins)\\[4pt]
-			\texttt{\$\{\_\_setProperty(nombre,valor,)\}}\\
-			Definir propiedad global\\[4pt]
-			\texttt{\$\{\_\_threadNum\}}\\
-			N\'umero del hilo actual (1, 2, 3...)
-		\end{keybox}
-	\end{columns}
-	\begin{infobox}
-		\textbf{\faLightbulbO\ Truco:} Usa \textbf{Tools} $\rightarrow$ \textbf{Function Helper Dialog} en JMeter para construir funciones con ayuda visual y probar su resultado antes de usarlas en el script.
-	\end{infobox}
-\end{frame}
-
-%% ===========================
-%% SECCIÓN 3: CORRELACIÓN AVANZADA
-%% ===========================
-\section{\texorpdfstring{\faLink}{} 4.3 Correlaci\'on Avanzada}
-\subsection{\texorpdfstring{\faLink}{} 4.3.1 JSON y Regex Extractors}
-
-\begin{frame}{\faLink\ JSON Extractor: Correlaci\'on con JSONPath}
-	\begin{infobox}
-		\textbf{\faInfoCircle\ JSONPath:} Es un lenguaje de consulta para JSON, similar a XPath para XML. El \textbf{JSON Extractor} usa JSONPath para navegar y extraer valores de la respuesta JSON.
-	\end{infobox}
-	\begin{columns}
-		\column{0.5\textwidth}
-		\textbf{\faCode\ Sintaxis JSONPath:}
-		\begin{keybox}
-			\texttt{\$} --- Ra\'iz del documento\\
-			\texttt{\$.campo} --- Campo directo\\
-			\texttt{\$.objeto.campo} --- Anidado\\
-			\texttt{\$.array[0]} --- Primer elemento\\
-			\texttt{\$.array[*].id} --- Todos los IDs\\
-			\texttt{\$.array[?(@.activo==true)]} --- Filtro\\
-			\texttt{\$..campo} --- B\'usqueda recursiva
-		\end{keybox}
-		\column{0.5\textwidth}
-		\textbf{\faSearch\ Ejemplos pr\'acticos:}
-		\begin{keybox}
-			\textbf{Respuesta:}\\
-			\texttt{\{"data":\{"token":"abc","id":5\}\}}\\[4pt]
-			\textbf{Extraer token:}\\
-			JSONPath: \texttt{\$.data.token}\\
-			Variable: \texttt{jwtToken}\\[4pt]
-			\textbf{Extraer ID:}\\
-			JSONPath: \texttt{\$.data.id}\\
-			Variable: \texttt{userId}\\[4pt]
-			\textbf{Extraer primer elemento de array:}\\
-			JSONPath: \texttt{\$.results[0].name}\\
-			Variable: \texttt{firstName}
-		\end{keybox}
-	\end{columns}
-\end{frame}
-
-\begin{frame}{\faLink\ Regex Extractor y JSR223 PostProcessor}
-	\begin{columns}
-		\column{0.5\textwidth}
-		\textbf{\faSearch\ Regex Extractor:}
-		\begin{infobox}
-			Extrae cualquier patr\'on de texto. Ideal cuando la respuesta no es JSON estructurado o cuando se necesita extraer de cabeceras, URLs o texto libre.
-		\end{infobox}
-		\begin{keybox}
-			\textbf{Ejemplo:} Extraer Set-Cookie\\
-			\textbf{Apply to:} Response Headers\\
-			\textbf{Regular Expression:}\\
-			\texttt{JSESSIONID=(.+?);}\\
-			\textbf{Template:} \texttt{\$1\$}\\
-			\textbf{Variable:} \texttt{sessionId}
-		\end{keybox}
-		\column{0.5\textwidth}
-		\textbf{\faCode\ JSR223 PostProcessor (Groovy):}
-		\begin{keybox}
-			\texttt{import groovy.json.JsonSlurper}\\[4pt]
-			\texttt{def resp = prev.getResponseDataAsString()}\\
-			\texttt{def json = new JsonSlurper().parseText(resp)}\\[4pt]
-			\texttt{// Extraer y transformar}\\
-			\texttt{def token = json.data.token?.toUpperCase()}\\
-			\texttt{vars.put("TOKEN\_UPPER", token)}\\[4pt]
-			\texttt{// Combinar valores}\\
-			\texttt{def fullName = json.firstName + " " + json.lastName}\\
-			\texttt{vars.put("fullName", fullName)}
-		\end{keybox}
-	\end{columns}
-\end{frame}
-
-%% ===========================
-%% SECCIÓN 4: SCOPE DE VARIABLES
-%% ===========================
-\section{\texorpdfstring{\faDatabase}{} 4.4 Alcance de Variables y Datos Compartidos}
-\subsection{\texorpdfstring{\faDatabase}{} 4.4.1 Variables Thread-scope vs. Global}
-
-\begin{frame}{\faDatabase\ Scope de Variables: Thread vs. Global vs. Properties}
-	\begin{columns}
-		\column{0.5\textwidth}
-		\begin{keybox}
-			\textbf{\faUser\ Variables de Hilo (Thread-scope):}
-			\begin{itemize}
-				\item Creadas con \texttt{vars.put()} o Extractores
-				\item Visibles \textbf{solo dentro del mismo hilo}
-				\item Cada usuario tiene su propia copia
-				\item Uso: tokens de sesi\'on, IDs \'unicos por usuario
-			\end{itemize}
-		\end{keybox}
-		\begin{advantagebox}
-			\textbf{\faUsers\ Propiedades (Global):}
-			\begin{itemize}
-				\item Creadas con \texttt{props.put()} o \texttt{\_\_setProperty}
-				\item Visibles para \textbf{todos los hilos} del Test Plan
-				\item Uso: token global de aplicaci\'on, datos de setup compartidos
-			\end{itemize}
-		\end{advantagebox}
-		\column{0.5\textwidth}
-		\begin{center}
-			\begin{tikzpicture}[scale=0.75]
-				\draw[fill=primaryred!10, rounded corners=5pt] (0,5.5) rectangle (5,7.5);
-				\node[font=\footnotesize\bfseries] at (2.5,7.1) {setUp Thread Group};
-				\node[font=\tiny] at (2.5,6.7) {props.put("globalToken", token)};
-				\node[font=\tiny] at (2.5,6.4) {Accesible por TODOS los hilos};
-				\draw[fill=accentgold!15, rounded corners=5pt] (0,2.5) rectangle (2.3,5.2);
-				\node[font=\tiny\bfseries] at (1.15,5.0) {Hilo 1};
-				\node[font=\tiny] at (1.15,4.6) {vars: user=A};
-				\node[font=\tiny] at (1.15,4.3) {vars: token=xyz};
-				\draw[fill=accentgold!15, rounded corners=5pt] (2.7,2.5) rectangle (5,5.2);
-				\node[font=\tiny\bfseries] at (3.85,5.0) {Hilo 2};
-				\node[font=\tiny] at (3.85,4.6) {vars: user=B};
-				\node[font=\tiny] at (3.85,4.3) {vars: token=abc};
-				\node[font=\tiny, text=deepgray] at (2.5,2.2) {Variables por hilo son INDEPENDIENTES};
-			\end{tikzpicture}
-		\end{center}
-	\end{columns}
-\end{frame}
-
-%% ===========================
-%% SECCIÓN 5: CORRELACIÓN ENCADENADA
-%% ===========================
-\section{\texorpdfstring{\faChain}{} 4.5 Flujo de Correlaci\'on Encadenada}
-\subsection{\texorpdfstring{\faChain}{} 4.5.1 Encadenamiento de Peticiones}
-
-\begin{frame}{\faChain\ Correlaci\'on Encadenada: Flujo Completo con Datos Din\'amicos}
-	\begin{infobox}
-		\textbf{\faLightbulbO\ Correlaci\'on encadenada:} Cada respuesta alimenta la siguiente petici\'on con datos extra\'idos din\'amicamente. Es el patr\'on central en APIs con sesi\'on.
-	\end{infobox}
-	\begin{center}
-		\begin{tikzpicture}[scale=0.78, node distance=0.1cm]
-			\node[draw, fill=primaryred!15, rounded corners=4pt, minimum width=2.8cm, font=\tiny\bfseries] (p1) {POST /login};
-			\node[draw, fill=accentgold!20, rounded corners=4pt, minimum width=3.2cm, font=\tiny\bfseries, right=1.2cm of p1] (e1) {JSON Extractor\\token, userId};
-			\node[draw, fill=successgreen!15, rounded corners=4pt, minimum width=2.8cm, font=\tiny\bfseries, right=1.2cm of e1] (p2) {POST /products\\Bearer \$\{token\}};
-			\node[draw, fill=cyancolor!20, rounded corners=4pt, minimum width=3.2cm, font=\tiny\bfseries, right=1.2cm of p2] (e2) {JSON Extractor\\productId};
-			\node[draw, fill=purplecolor!20, rounded corners=4pt, minimum width=2.8cm, font=\tiny\bfseries, below=0.8cm of e2] (p3) {POST /orders\\\$\{productId\}, \$\{userId\}};
-			\node[draw, fill=premiumgold!30, rounded corners=4pt, minimum width=3.2cm, font=\tiny\bfseries, left=1.2cm of p3] (e3) {JSON Extractor\\orderId};
-			\node[draw, fill=dangerred!20, rounded corners=4pt, minimum width=2.8cm, font=\tiny\bfseries, left=1.2cm of e3] (p4) {GET /orders/\$\{orderId\}\\Verificar estado};
-			\draw[->, thick, primaryred] (p1) -- (e1);
-			\draw[->, thick, accentgold] (e1) -- (p2);
-			\draw[->, thick, successgreen] (p2) -- (e2);
-			\draw[->, thick, cyancolor] (e2) -- (p3);
-			\draw[->, thick, purplecolor] (p3) -- (e3);
-			\draw[->, thick, premiumgold!70!black] (e3) -- (p4);
+	\date{\faCalendar\ 17 de Mayo del 2026}
+	
+	\begin{frame}[plain]
+		\begin{tikzpicture}[remember picture,overlay]
+			\fill[white] (current page.south west) rectangle (current page.north east);
+			\fill[primaryred!92!black]
+			(current page.north west) -- ([xshift=10cm]current page.north west) --
+			([xshift=5.5cm]current page.south west) -- (current page.south west) -- cycle;
+			\fill[premiumgold]
+			([xshift=10cm]current page.north west) -- ([xshift=10.5cm]current page.north west) --
+			([xshift=6.0cm]current page.south west) -- ([xshift=5.5cm]current page.south west) -- cycle;
+			\fill[accentgold!85]
+			([xshift=10.5cm]current page.north west) -- ([xshift=11.0cm]current page.north west) --
+			([xshift=6.5cm]current page.south west) -- ([xshift=6.0cm]current page.south west) -- cycle;
+			\fill[deepgray!12] (current page.south west) rectangle ([yshift=1.0cm]current page.south east);
+			\node[text=premiumgold, font=\scriptsize\bfseries\sffamily, anchor=west]
+			at ([xshift=0.55cm, yshift=1.8cm]current page.west) {C\ L\ A\ S\ E};
+			\node[text=white, font=\fontsize{90}{90}\selectfont\bfseries, anchor=west]
+			at ([xshift=0.4cm, yshift=0.0cm]current page.west) {4};
+			\draw[premiumgold!70, line width=1.5pt]
+			([xshift=0.55cm, yshift=-1.5cm]current page.west) -- ([xshift=4.8cm, yshift=-1.5cm]current page.west);
+			\node[text=white!55, font=\tiny\sffamily, anchor=west]
+			at ([xshift=0.55cm, yshift=-1.9cm]current page.west) {\faLineChart\ AUTOMATIZACI\'ON DE APIs CON APACHE JMETER};
+			\node[text=deepgray!50, font=\tiny\bfseries\sffamily, anchor=west]
+			at ([xshift=11.8cm, yshift=2.5cm]current page.west) {CURSO DE AUTOMATIZACI\'ON API --- JMETER};
+			\node[text=primaryred!90!black, font=\large\bfseries, anchor=west, text width=7.5cm]
+			at ([xshift=11.6cm, yshift=1.4cm]current page.west)
+			{Parametrizaci\'on, \\ Funciones JMeter y \\ Correlaci\'on con Groovy};
+			\draw[accentgold, line width=2pt]
+			([xshift=11.6cm, yshift=0.3cm]current page.west) -- ([xshift=16.0cm, yshift=0.3cm]current page.west);
+			\node[text=deepgray, font=\small, anchor=west]
+			at ([xshift=11.6cm, yshift=-0.35cm]current page.west) {\faUser\ Carlos Gamarra};
+			\node[text=deepgray!70, font=\scriptsize, anchor=west]
+			at ([xshift=11.6cm, yshift=-0.95cm]current page.west) {Ingeniero de Automatizaci\'on};
+			\node[text=deepgray!60, font=\scriptsize, anchor=west]
+			at ([xshift=11.6cm, yshift=-1.5cm]current page.west) {\faCalendar\ 17 de Mayo del 2026};
 		\end{tikzpicture}
-	\end{center}
-	\begin{keybox}
-		\textbf{\faLightbulbO\ Principio:} Cada Extractor captura un valor de la respuesta y lo almacena en una variable que las peticiones posteriores consumen mediante \texttt{\$\{variable\}}.
-	\end{keybox}
-\end{frame}
-
-%% ===========================
-%% LECCIONES APRENDIDAS
-%% ===========================
-\section{\texorpdfstring{\faCheckCircle}{} 4.6 Lecciones Aprendidas}
-
-\begin{frame}{\faCheckCircle\ Lecciones Aprendidas --- Clase 4}
-	\begin{infobox}
-		\textbf{\faGraduationCap\ En esta clase aprendimos:}
+	\end{frame}
+	
+	\begin{frame}{Contenido}
+		\tableofcontents
+	\end{frame}
+	
+	\AtBeginSection[]{
+		\begin{frame}{Contenido}
+			\tableofcontents[currentsection, sectionstyle=show/shaded, subsectionstyle=show/show/shaded]
+		\end{frame}
+	}
+	\AtBeginSubsection[]{
+		\begin{frame}{Contenido}
+			\tableofcontents[currentsection, sectionstyle=show/shaded, subsectionstyle=show/shaded/hide]
+		\end{frame}
+	}
+	
+	%% ===========================
+	%% SECCIÓN 1: CSV DATA SET
+	%% ===========================
+	\section{\texorpdfstring{\faTable}{} 4.1 CSV Data Set Config --- Datos de Prueba Masivos}
+	\subsection{\texorpdfstring{\faTable}{} 4.1.1 Parametrizaci\'on con CSV}
+	
+	\begin{frame}{\faTable\ CSV Data Set Config: Simulando M\'ultiples Usuarios Reales}
+		\vspace{-0.6em}
+		\begin{infobox}
+			\small\textbf{\faInfoCircle\ Definici\'on:} El \textbf{CSV Data Set Config} permite que cada hilo consuma una fila diferente del CSV, generando datos \'unicos por petici\'on --- base de la \textbf{parametrizaci\'on masiva}.
+		\end{infobox}
 		\begin{columns}
 			\column{0.5\textwidth}
-			\begin{itemize}[label=\textcolor{primaryred}{\faCheckCircle}]
-				\item \textbf{CSV Data Set Config:} parametrizaci\'on masiva con m\'ultiples usuarios y datos de prueba
-				\item \textbf{Sharing Mode:} All Threads, Thread Group, Current Thread --- cu\'ando usar cada uno
-				\item \textbf{Funciones JMeter:} \texttt{\_\_Random}, \texttt{\_\_UUID}, \texttt{\_\_time}, \texttt{\_\_RandomString}, \texttt{\_\_digest}
+			\vspace{-0.3em}
+			\textbf{\small\faGears\ Campos de configuraci\'on:}
+			\begin{itemize}[label=\textcolor{primaryred}{\faCircle},itemsep=1pt,parsep=0pt]
+				\small
+				\item \textbf{Filename:} Ruta absoluta o relativa al CSV
+				\item \textbf{File Encoding:} UTF-8 (recomendado)
+				\item \textbf{Variable Names:} \texttt{user,pass,name,email}
+				\item \textbf{Ignore First Line:} Saltar cabecera del CSV
+				\item \textbf{Delimiter:} coma, punto y coma o tab
+				\item \textbf{Allow Quoted Data:} Valores con comas internas
+				\item \textbf{Recycle on EOF:} Reutilizar desde el inicio
+				\item \textbf{Sharing Mode:} C\'omo se comparten los datos
 			\end{itemize}
 			\column{0.5\textwidth}
-			\begin{itemize}[label=\textcolor{primaryred}{\faCheckCircle}]
-				\item \textbf{JSONPath:} sintaxis y expresiones de consulta
-				\item \textbf{Regex Extractor:} extracci\'on desde headers, URLs y texto libre
-				\item \textbf{JSR223 PostProcessor:} correlaci\'on compleja con Groovy
-				\item \textbf{Scope de variables:} Thread-scope (vars) vs. Global (props)
-				\item \textbf{Correlaci\'on encadenada:} flujo de datos din\'amicos entre peticiones
-			\end{itemize}
+			\begin{keybox}
+				\small\textbf{Ejemplo CSV (usuarios.csv):}\\[2pt]
+				\texttt{user,pass,nombre}\\
+				\texttt{admin@test.com,Admin123,Admin}\\
+				\texttt{user1@test.com,Pass456,Usuario1}\\
+				\texttt{user2@test.com,Pass789,Usuario2}\\[3pt]
+				\textbf{Uso en Body POST Login:}\\[2pt]
+				\texttt{\{}\\
+				\texttt{\ "email": "\$\{user\}",}\\
+				\texttt{\ "password": "\$\{pass\}"}\\
+				\texttt{\}}
+			\end{keybox}
 		\end{columns}
-	\end{infobox}
-	\begin{keybox}
-		\textbf{\faLightbulbO\ Pr\'oxima Clase:} Aprenderemos a configurar \textbf{Pruebas de Carga reales}: Load, Stress, Endurance y Spike Testing con Thread Groups avanzados y estrategias de ramp-up profesionales.
-	\end{keybox}
-\end{frame}
-
-\begin{frame}[plain]
-	\begin{tikzpicture}[remember picture,overlay]
-		\fill[deepgray!95!black] (current page.south west) rectangle (current page.north east);
-		\fill[premiumgold] (current page.north west) rectangle ([yshift=-0.45cm]current page.north east);
-		\fill[primaryred!80] (current page.south west) rectangle ([yshift=0.45cm]current page.south east);
-		\draw[white!25, line width=1pt, rounded corners=8pt]
-		([xshift=1.5cm, yshift=1.2cm]current page.south west)
-		rectangle ([xshift=-1.5cm, yshift=-1.2cm]current page.north east);
-		\node[text=premiumgold, font=\fontsize{28}{28}\selectfont]
-		at ([yshift=1.9cm]current page.center) {\faLineChart};
-		\draw[premiumgold, line width=1.5pt]
-		([xshift=-3.5cm, yshift=0.9cm]current page.center) -- ([xshift=3.5cm, yshift=0.9cm]current page.center);
-		\node[text=white, font=\Large\bfseries, anchor=center]
-		at ([yshift=0.35cm]current page.center) {!`Hasta la Pr\'oxima Clase!};
-		\node[text=white, font=\normalsize\bfseries, anchor=center]
-		at ([yshift=-0.3cm]current page.center) {Clase 4 --- Parametrizaci\'on, Funciones y Correlaci\'on Avanzada};
-		\node[text=white!60, font=\small, anchor=center]
-		at ([yshift=-0.95cm]current page.center) {Automatizaci\'on de APIs con Apache JMeter};
-		\node[text=premiumgold!80, font=\footnotesize, anchor=center]
-		at ([yshift=-1.55cm]current page.center) {Ingeniero de Automatizaci\'on --- Carlos Gamarra};
-		\draw[premiumgold, line width=1.5pt]
-		([xshift=-3.5cm, yshift=-2.05cm]current page.center) -- ([xshift=3.5cm, yshift=-2.05cm]current page.center);
-		\node[text=primaryred!60, font=\scriptsize, anchor=center]
-		at ([yshift=-2.5cm]current page.center) {\faStar\ !`Nos vemos en la Clase 5! \faStar};
-	\end{tikzpicture}
-\end{frame}
-
+	\end{frame}
+	
+	\begin{frame}{\faTable\ Sharing Mode del CSV Data Set Config}
+		\vspace{-0.4em}
+		\begin{infobox}
+			\small El \textbf{Sharing Mode} define c\'omo los hilos comparten el puntero del archivo CSV.
+		\end{infobox}
+		\begin{columns}
+			\column{0.5\textwidth}
+			\begin{itemize}[label=\textcolor{primaryred}{\faCircle},itemsep=2pt,parsep=0pt]
+				\small
+				\item \textbf{All Threads} (por defecto): todos los hilos comparten el puntero. Cada hilo toma la siguiente fila disponible --- \'util para que cada fila sea consumida una sola vez.
+				\item \textbf{Current Thread Group:} cada Thread Group tiene su propio puntero, permitiendo datos independientes por grupo.
+				\item \textbf{Current Thread:} cada hilo tiene su copia del CSV. Cada usuario repite el mismo conjunto de datos.
+			\end{itemize}
+			\column{0.5\textwidth}
+			\begin{keybox}
+				\small\textbf{Recomendaci\'on por escenario:}
+				\begin{itemize}[itemsep=1pt]
+					\item \textbf{Usuarios \'unicos:} All Threads + Recycle OFF + Stop Thread on EOF ON
+					\item \textbf{Carga continua:} All Threads + Recycle ON
+					\item \textbf{Datos por grupo:} Current Thread Group
+				\end{itemize}
+			\end{keybox}
+			\begin{warningbox}
+				\small\textbf{\faExclamationTriangle} Si el CSV tiene menos filas que hilos y Recycle=OFF y Stop Thread=OFF, los hilos sin datos usar\'an \texttt{<EOF>} como valor.
+			\end{warningbox}
+		\end{columns}
+	\end{frame}
+	
+	%% ===========================
+	%% SECCIÓN 2: FUNCIONES JMETER
+	%% ===========================
+	\section{\texorpdfstring{\faGears}{} 4.2 Funciones Integradas de JMeter}
+	\subsection{\texorpdfstring{\faCode}{} 4.2.1 Funciones de Generaci\'on de Datos}
+	
+	\begin{frame}{\faCode\ Funciones Integradas de JMeter --- Datos Din\'amicos}
+		\vspace{-1em}
+		\begin{infobox}
+			\textbf{\faInfoCircle\ Funciones JMeter:} Son expresiones especiales en la sintaxis \texttt{\$\{\_\_nombreFuncion(arg1,arg2,...)\}} que generan valores din\'amicos en tiempo de ejecuci\'on. Se pueden usar en cualquier campo de JMeter.
+		\end{infobox}
+		\vspace{-1.3em}
+		\begin{columns}
+			\column{0.5\textwidth}
+			\begin{keybox}
+				\textbf{\faBolt\ Generaci\'on de datos:}\\[4pt]
+				\texttt{\$\{\_\_Random(1,100,myVar)\}}\\
+				Genera entero aleatorio entre 1 y 100\\[4pt]
+				\texttt{\$\{\_\_RandomString(8,abcABC123)\}}\\
+				Cadena aleatoria de 8 caracteres\\[4pt]
+				\texttt{\$\{\_\_UUID()\}}\\
+				UUID v4 \'unico (Ej: a1b2-c3d4...)\\[4pt]
+				\texttt{\$\{\_\_RandomDate(,,,)\}}\\
+				Fecha aleatoria en rango definido
+			\end{keybox}
+			\column{0.5\textwidth}
+			\begin{keybox}
+				\textbf{\faClockO\ Tiempo y fecha:}\\[4pt]
+				\texttt{\$\{\_\_time(yyyy-MM-dd,)\}}\\
+				Fecha actual formateada\\[4pt]
+				\texttt{\$\{\_\_time(HH:mm:ss,)\}}\\
+				Hora actual\\[4pt]
+				\texttt{\$\{\_\_time(,)\}}\\
+				Timestamp epoch en milisegundos
+			\end{keybox}
+		\end{columns}
+	\end{frame}
+	
+	\begin{frame}{\faCode\ Funciones JMeter: Criptograf\'ia, Contador y Evaluaci\'on}
+		\begin{columns}
+			\column{0.5\textwidth}
+			\begin{keybox}
+				\textbf{\faKey\ Criptograf\'ia y hash:}\\[4pt]
+				\texttt{\$\{\_\_digest(MD5,texto,,)\}}\\
+				Hash MD5 del texto especificado\\[4pt]
+				\texttt{\$\{\_\_digest(SHA-256,texto,,)\}}\\
+				Hash SHA-256 (m\'as seguro)\\[4pt]
+				\textbf{\faRepeat\ Contador y evaluaci\'on:}\\[4pt]
+				\texttt{\$\{\_\_counter(TRUE,)\}}\\
+				Contador por hilo (reinicia por iter.)\\[4pt]
+				\texttt{\$\{\_\_eval(\$\{miVar\}\_sufijo)\}}\\
+				Evaluar expresiones anidadas
+			\end{keybox}
+			\column{0.5\textwidth}
+			\begin{warningbox}
+				\textbf{\faWrench\ Function Helper Dialog:}\\[4pt]
+				Men\'u \textbf{Tools} $\rightarrow$ \textbf{Function Helper Dialog}\\[4pt]
+				Permite construir y probar funciones con ayuda visual antes de usarlas en el plan de pruebas.
+			\end{warningbox}
+			\begin{infobox}
+				\textbf{\faInfoCircle\ Tip:} Combina \texttt{\_\_UUID()} con \texttt{\_\_digest(MD5,...)} para generar identificadores \'unicos en cada ejecuci\'on sin colisiones entre hilos.
+			\end{infobox}
+		\end{columns}
+	\end{frame}
+	
+	\begin{frame}{\faCode\ Funciones JMeter --- Manejo de Cadenas y Variables}
+		\begin{columns}
+			\column{0.5\textwidth}
+			\begin{keybox}
+				\textbf{\faEdit\ Manipulaci\'on de cadenas:}\\[4pt]
+				\texttt{\$\{\_\_substring(cadena,0,5,)\}}\\
+				Subcadena del car\'acter 0 al 5\\[4pt]
+				\texttt{\$\{\_\_strLen(texto,)\}}\\
+				Longitud de la cadena\\[4pt]
+				\texttt{\$\{\_\_regexFunction(...)\ \}}\\
+				Extraer con regex de cualquier cadena\\[4pt]
+				\texttt{\$\{\_\_escapeHtml(texto,)\}}\\
+				Escapar HTML para formularios
+			\end{keybox}
+			\column{0.5\textwidth}
+			\begin{keybox}
+				\textbf{\faDatabase\ Variables y propiedades:}\\[4pt]
+				\texttt{\$\{\_\_V(nombre\_variable)\}}\\
+				Evaluar variable cuyo nombre es din\'amico\\[4pt]
+				\texttt{\$\{\_\_P(propiedad,default)\}}\\
+				Leer propiedad de JMeter (CLI/Jenkins)\\[4pt]
+				\texttt{\$\{\_\_setProperty(nombre,valor,)\}}\\
+				Definir propiedad global\\[4pt]
+				\texttt{\$\{\_\_threadNum\}}\\
+				N\'umero del hilo actual (1, 2, 3...)
+			\end{keybox}
+		\end{columns}
+		\begin{infobox}
+			\textbf{\faLightbulbO\ Truco:} Usa \textbf{Tools} $\rightarrow$ \textbf{Function Helper Dialog} en JMeter para construir funciones con ayuda visual y probar su resultado antes de usarlas en el script.
+		\end{infobox}
+	\end{frame}
+	
+	%% ===========================
+	%% SECCIÓN 3: CORRELACIÓN AVANZADA
+	%% ===========================
+	\section{\texorpdfstring{\faLink}{} 4.3 Correlaci\'on Avanzada}
+	\subsection{\texorpdfstring{\faLink}{} 4.3.1 JSON y Regex Extractors}
+	
+	\begin{frame}{\faLink\ JSON Extractor: Correlaci\'on con JSONPath}
+		\begin{infobox}
+			\small\textbf{\faInfoCircle\ JSONPath:} Lenguaje de consulta para JSON (similar a XPath para XML). El \textbf{JSON Extractor} lo usa para extraer valores de la respuesta y almacenarlos en variables de hilo.
+		\end{infobox}
+		\begin{columns}
+			\column{0.5\textwidth}
+			\textbf{\small\faCode\ Sintaxis JSONPath:}
+			\begin{keybox}
+				\small
+				\texttt{\$} --- Ra\'iz del documento\\
+				\texttt{\$.campo} --- Campo directo\\
+				\texttt{\$.objeto.campo} --- Anidado\\
+				\texttt{\$.array[0]} --- Primer elemento\\
+				\texttt{\$.array[*].id} --- Todos los IDs\\
+				\texttt{\$.array[?(@.activo==true)]} --- Filtro\\
+				\texttt{\$..campo} --- B\'usqueda recursiva
+			\end{keybox}
+			\column{0.5\textwidth}
+			\begin{warningbox}
+				\textbf{\faWrench\ C\'omo agregar JSON Extractor:}\\[4pt]
+				Click derecho en la petici\'on HTTP\\
+				$\rightarrow$ \textbf{Add} $\rightarrow$ \textbf{Post Processors}\\
+				$\rightarrow$ \textbf{JSON Extractor}\\[4pt]
+				Campos clave:\\
+				\textbf{Variable name:} \texttt{jwtToken}\\
+				\textbf{JSON Path:} \texttt{\$.data.token}\\
+				\textbf{Match No.:} \texttt{0}=rand, \texttt{-1}=todos
+			\end{warningbox}
+		\end{columns}
+	\end{frame}
+	
+	\begin{frame}{\faLink\ JSON Extractor: Ejemplos Pr\'acticos de Extracci\'on}
+		\begin{columns}
+			\column{0.5\textwidth}
+			\textbf{\small\faSearch\ Ejemplos de extracci\'on:}
+			\begin{keybox}
+				\small\textbf{Respuesta:}\\
+				\texttt{\{"data":\{"token":"abc","id":5\}\}}\\[2pt]
+				\textbf{Extraer token:}\\
+				JSONPath: \texttt{\$.data.token} $\rightarrow$ \texttt{jwtToken}\\[2pt]
+				\textbf{Extraer ID:}\\
+				JSONPath: \texttt{\$.data.id} $\rightarrow$ \texttt{userId}\\[2pt]
+				\textbf{Primer elemento de array:}\\
+				JSONPath: \texttt{\$.results[0].name} $\rightarrow$ \texttt{firstName}
+			\end{keybox}
+			\column{0.5\textwidth}
+			\begin{infobox}
+				\textbf{\faLightbulbO\ Uso de la variable extra\'ida:}\\[4pt]
+				Header: \texttt{Authorization: Bearer \$\{jwtToken\}}\\[4pt]
+				URL din\'amica: \texttt{/api/users/\$\{userId\}/orders}\\[4pt]
+				Body: \texttt{\{"name":"\$\{firstName\}"\}}
+			\end{infobox}
+			\vspace{0.3em}
+			\begin{warningbox}
+				\small\textbf{\faExclamationTriangle\ Depurar:} Usa \textbf{View Results Tree} con vista \textbf{JSON Path Tester} para validar expresiones JSONPath antes de la carga.
+			\end{warningbox}
+		\end{columns}
+	\end{frame}
+	
+	\begin{frame}{\faLink\ Regex Extractor y JSR223 PostProcessor}
+		\vspace{-0.4em}
+		\begin{columns}
+			\column{0.5\textwidth}
+			\textbf{\small\faSearch\ Regex Extractor:}
+			\begin{infobox}
+				\small Extrae cualquier patr\'on de texto. Ideal cuando la respuesta no es JSON o se necesita extraer de cabeceras, URLs o texto libre.
+			\end{infobox}
+			\begin{keybox}
+				\small\textbf{Ejemplo:} Extraer Set-Cookie\\
+				\textbf{Apply to:} Response Headers\\
+				\textbf{Regular Expression:}\\
+				\texttt{JSESSIONID=(.+?);}\\
+				\textbf{Template:} \texttt{\$1\$}\\
+				\textbf{Variable:} \texttt{sessionId}
+			\end{keybox}
+			\column{0.5\textwidth}
+			\textbf{\small\faCode\ JSR223 PostProcessor (Groovy):}
+			\begin{keybox}
+				\small\texttt{import groovy.json.JsonSlurper}\\[2pt]
+				\texttt{def resp = prev.getResponseDataAsString()}\\
+				\texttt{def json = new JsonSlurper().parseText(resp)}\\[2pt]
+				\texttt{// Extraer y transformar}\\
+				\texttt{def token = json.data.token?.toUpperCase()}\\
+				\texttt{vars.put("TOKEN\_UPPER", token)}\\[2pt]
+				\texttt{// Combinar valores}\\
+				\texttt{def fullName = json.firstName + " " + json.lastName}\\
+				\texttt{vars.put("fullName", fullName)}
+			\end{keybox}
+		\end{columns}
+	\end{frame}
+	
+	%% ===========================
+	%% SECCIÓN 4: SCOPE DE VARIABLES
+	%% ===========================
+	\section{\texorpdfstring{\faDatabase}{} 4.4 Alcance de Variables y Datos Compartidos}
+	\subsection{\texorpdfstring{\faDatabase}{} 4.4.1 Variables Thread-scope vs. Global}
+	
+	\begin{frame}{\faDatabase\ Scope de Variables: Thread vs. Global vs. Properties}
+		\vspace{-1.1em}
+		\begin{columns}
+			\column{0.5\textwidth}
+			\begin{keybox}
+				\small\textbf{\faUser\ Variables de Hilo (Thread-scope):}
+				\begin{itemize}[itemsep=1pt]
+					\item Creadas con \texttt{vars.put()} o Extractores
+					\item Visibles \textbf{solo dentro del mismo hilo}
+					\item Cada usuario tiene su propia copia
+					\item Uso: tokens de sesi\'on, IDs \'unicos por usuario
+				\end{itemize}
+			\end{keybox}
+			\begin{advantagebox}
+				\small\textbf{\faUsers\ Propiedades (Global):}
+				\begin{itemize}[itemsep=1pt]
+					\item Creadas con \texttt{props.put()} o \texttt{\_\_setProperty}
+					\item Visibles para \textbf{todos los hilos} del Test Plan
+					\item Uso: token global, datos de setup compartidos
+				\end{itemize}
+			\end{advantagebox}
+			\column{0.5\textwidth}
+			\begin{disadvantagebox}
+				\small\textbf{\faExclamationTriangle\ Variables locales vs.\ globales:}
+				\begin{itemize}[itemsep=1pt]
+					\item \texttt{vars} = aislamiento por hilo --- sin race conditions
+					\item \texttt{props} = compartidas --- cuidado con concurrencia
+					\item Un hilo NO puede leer \texttt{vars} de otro hilo
+					\item Para compartir entre hilos $\rightarrow$ usar \texttt{props}
+				\end{itemize}
+			\end{disadvantagebox}
+			\begin{infobox}
+				\small\textbf{\faCog\ setUp Thread Group:} Patr\'on recomendado para inicializar propiedades globales (ej.\ login) antes de que arranquen los hilos de carga.
+			\end{infobox}
+		\end{columns}
+	\end{frame}
+	
+	\begin{frame}{\faDatabase\ Scope de Variables: Diagrama de Alcance}
+		\begin{columns}
+			\column{0.5\textwidth}
+			\begin{center}
+				\begin{tikzpicture}[scale=0.72]
+					\draw[fill=primaryred!10, rounded corners=5pt] (0,5.5) rectangle (5,7.5);
+					\node[font=\small\bfseries] at (2.5,7.1) {setUp Thread Group};
+					\node[font=\scriptsize] at (2.5,6.7) {props.put("globalToken", token)};
+					\node[font=\scriptsize] at (2.5,6.4) {Accesible por TODOS los hilos};
+					\draw[fill=accentgold!15, rounded corners=5pt] (0,2.5) rectangle (2.3,5.2);
+					\node[font=\scriptsize\bfseries] at (1.15,5.0) {Hilo 1};
+					\node[font=\scriptsize] at (1.15,4.6) {vars: user=A};
+					\node[font=\scriptsize] at (1.15,4.3) {vars: token=xyz};
+					\draw[fill=accentgold!15, rounded corners=5pt] (2.7,2.5) rectangle (5,5.2);
+					\node[font=\scriptsize\bfseries] at (3.85,5.0) {Hilo 2};
+					\node[font=\scriptsize] at (3.85,4.6) {vars: user=B};
+					\node[font=\scriptsize] at (3.85,4.3) {vars: token=abc};
+					\node[font=\scriptsize, text=deepgray] at (2.5,2.2) {Variables por hilo son INDEPENDIENTES};
+				\end{tikzpicture}
+			\end{center}
+			\column{0.5\textwidth}
+			\begin{keybox}
+				\small\textbf{\faTable\ Comparativa r\'apida:}\\[4pt]
+				\begin{tabular}{@{}p{1.6cm}p{1.6cm}p{1.4cm}@{}}
+					\textbf{Tipo} & \textbf{API} & \textbf{Alcance}\\
+					\hline
+					Thread var & \texttt{vars.put()} & Solo hilo\\
+					Propiedad & \texttt{props.put()} & Todos\\
+					CSV row & DataSet & Por hilo\\
+				\end{tabular}
+			\end{keybox}
+			\vspace{0.3em}
+			\begin{warningbox}
+				\small\textbf{\faExclamationTriangle\ Race condition:} Si dos hilos escriben la misma propiedad con \texttt{props.put()}, el resultado es no determinista. Usa \texttt{vars} para datos espec\'ificos por usuario.
+			\end{warningbox}
+		\end{columns}
+	\end{frame}
+	
+	%% ===========================
+	%% SECCIÓN 5: CORRELACIÓN ENCADENADA
+	%% ===========================
+	\section{\texorpdfstring{\faLink}{} 4.5 Flujo de Correlaci\'on Encadenada}
+	\subsection{\texorpdfstring{\faLink}{} 4.5.1 Encadenamiento de Peticiones}
+	
+	\begin{frame}{\faLink\ Correlaci\'on Encadenada: Flujo Completo con Datos Din\'amicos}
+		\begin{infobox}
+			\textbf{\faLightbulbO\ Correlaci\'on encadenada:} Cada respuesta alimenta la siguiente petici\'on con datos extra\'idos din\'amicamente. Es el patr\'on central en APIs con sesi\'on.
+		\end{infobox}
+		\begin{center}
+			\begin{tikzpicture}[scale=0.78, node distance=0.1cm]
+				\node[draw, fill=primaryred!15, rounded corners=4pt, minimum width=2.8cm, font=\tiny\bfseries] (p1) {POST /login};
+				\node[draw, fill=accentgold!20, rounded corners=4pt, minimum width=3.2cm, font=\tiny\bfseries, align=center, right=1.2cm of p1] (e1) {JSON Extractor\\token, userId};
+				\node[draw, fill=successgreen!15, rounded corners=4pt, minimum width=2.8cm, font=\tiny\bfseries, align=center, right=1.2cm of e1] (p2) {POST /products\\Bearer \$\{token\}};
+				\node[draw, fill=cyancolor!20, rounded corners=4pt, minimum width=3.2cm, font=\tiny\bfseries, align=center, right=1.2cm of p2] (e2) {JSON Extractor\\productId};
+				\node[draw, fill=purplecolor!20, rounded corners=4pt, minimum width=2.8cm, font=\tiny\bfseries, align=center, below=0.8cm of e2] (p3) {POST /orders\\\$\{productId\}, \$\{userId\}};
+				\node[draw, fill=premiumgold!30, rounded corners=4pt, minimum width=3.2cm, font=\tiny\bfseries, align=center, left=1.2cm of p3] (e3) {JSON Extractor\\orderId};
+				\node[draw, fill=dangerred!20, rounded corners=4pt, minimum width=2.8cm, font=\tiny\bfseries, align=center, left=1.2cm of e3] (p4) {GET /orders/\$\{orderId\}\\Verificar estado};
+				\draw[->, thick, primaryred] (p1) -- (e1);
+				\draw[->, thick, accentgold] (e1) -- (p2);
+				\draw[->, thick, successgreen] (p2) -- (e2);
+				\draw[->, thick, cyancolor] (e2) -- (p3);
+				\draw[->, thick, purplecolor] (p3) -- (e3);
+				\draw[->, thick, premiumgold!70!black] (e3) -- (p4);
+			\end{tikzpicture}
+		\end{center}
+		\begin{keybox}
+			\textbf{\faLightbulbO\ Principio:} Cada Extractor captura un valor de la respuesta y lo almacena en una variable que las peticiones posteriores consumen mediante \texttt{\$\{variable\}}.
+		\end{keybox}
+	\end{frame}
+	
+	%% ===========================
+	%% LECCIONES APRENDIDAS
+	%% ===========================
+	\section{\texorpdfstring{\faCheckCircle}{} 4.6 Lecciones Aprendidas}
+	
+	\begin{frame}{\faCheckCircle\ Lecciones Aprendidas --- Clase 4}
+		\begin{infobox}
+			\textbf{\faGraduationCap\ En esta clase aprendimos:}
+			\begin{columns}
+				\column{0.5\textwidth}
+				\begin{itemize}[label=\textcolor{primaryred}{\faCheckCircle}]
+					\item \textbf{CSV Data Set Config:} parametrizaci\'on masiva con m\'ultiples usuarios y datos de prueba
+					\item \textbf{Sharing Mode:} All Threads, Thread Group, Current Thread --- cu\'ando usar cada uno
+					\item \textbf{Funciones JMeter:} \texttt{\_\_Random}, \texttt{\_\_UUID}, \texttt{\_\_time}, \texttt{\_\_RandomString}, \texttt{\_\_digest}
+				\end{itemize}
+				\column{0.5\textwidth}
+				\begin{itemize}[label=\textcolor{primaryred}{\faCheckCircle}]
+					\item \textbf{JSONPath:} sintaxis y expresiones de consulta
+					\item \textbf{Regex Extractor:} extracci\'on desde headers, URLs y texto libre
+					\item \textbf{JSR223 PostProcessor:} correlaci\'on compleja con Groovy
+					\item \textbf{Scope de variables:} Thread-scope (vars) vs. Global (props)
+					\item \textbf{Correlaci\'on encadenada:} flujo de datos din\'amicos entre peticiones
+				\end{itemize}
+			\end{columns}
+		\end{infobox}
+		\begin{keybox}
+			\textbf{\faLightbulbO\ Pr\'oxima Clase:} Aprenderemos a configurar \textbf{Pruebas de Carga reales}: Load, Stress, Endurance y Spike Testing con Thread Groups avanzados y estrategias de ramp-up profesionales.
+		\end{keybox}
+	\end{frame}
+	
+	\begin{frame}[plain]
+		\begin{tikzpicture}[remember picture,overlay]
+			\fill[deepgray!95!black] (current page.south west) rectangle (current page.north east);
+			\fill[premiumgold] (current page.north west) rectangle ([yshift=-0.45cm]current page.north east);
+			\fill[primaryred!80] (current page.south west) rectangle ([yshift=0.45cm]current page.south east);
+			\draw[white!25, line width=1pt, rounded corners=8pt]
+			([xshift=1.5cm, yshift=1.2cm]current page.south west)
+			rectangle ([xshift=-1.5cm, yshift=-1.2cm]current page.north east);
+			\node[text=premiumgold, font=\fontsize{28}{28}\selectfont]
+			at ([yshift=1.9cm]current page.center) {\faLineChart};
+			\draw[premiumgold, line width=1.5pt]
+			([xshift=-3.5cm, yshift=0.9cm]current page.center) -- ([xshift=3.5cm, yshift=0.9cm]current page.center);
+			\node[text=white, font=\Large\bfseries, anchor=center]
+			at ([yshift=0.35cm]current page.center) {!`Hasta la Pr\'oxima Clase!};
+			\node[text=white, font=\normalsize\bfseries, anchor=center]
+			at ([yshift=-0.3cm]current page.center) {Clase 4 --- Parametrizaci\'on, Funciones y Correlaci\'on Avanzada};
+			\node[text=white!60, font=\small, anchor=center]
+			at ([yshift=-0.95cm]current page.center) {Automatizaci\'on de APIs con Apache JMeter};
+			\node[text=premiumgold!80, font=\footnotesize, anchor=center]
+			at ([yshift=-1.55cm]current page.center) {Ingeniero de Automatizaci\'on --- Carlos Gamarra};
+			\draw[premiumgold, line width=1.5pt]
+			([xshift=-3.5cm, yshift=-2.05cm]current page.center) -- ([xshift=3.5cm, yshift=-2.05cm]current page.center);
+			\node[text=primaryred!60, font=\scriptsize, anchor=center]
+			at ([yshift=-2.5cm]current page.center) {\faStar\ !`Nos vemos en la Clase 5! \faStar};
+		\end{tikzpicture}
+	\end{frame}
+	
 \end{document}

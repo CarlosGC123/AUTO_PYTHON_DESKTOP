@@ -1,0 +1,490 @@
+\documentclass[aspectratio=169]{beamer}
+\usetheme{Madrid}
+\usecolortheme{default}
+
+\definecolor{primarypurple}{RGB}{103,58,183}
+\definecolor{accentblue}{RGB}{21,101,192}
+\definecolor{warningorange}{RGB}{255,153,51}
+\definecolor{premiumgold}{RGB}{255,193,7}
+\definecolor{deepgray}{RGB}{52,58,64}
+\definecolor{lightgray}{RGB}{248,249,250}
+\definecolor{successgreen}{RGB}{40,167,69}
+\definecolor{dangerred}{RGB}{220,53,69}
+\definecolor{purplelight}{RGB}{149,117,205}
+\definecolor{cyancolor}{RGB}{0,172,193}
+
+\setbeamercolor{structure}{fg=primarypurple}
+\setbeamercolor{frametitle}{bg=primarypurple,fg=white}
+\setbeamercolor{title}{fg=primarypurple}
+\setbeamercolor{author}{fg=deepgray}
+\setbeamercolor{institute}{fg=deepgray}
+\setbeamercolor{date}{fg=deepgray}
+\setbeamercolor{item}{fg=primarypurple}
+\setbeamercolor{enumerate item}{fg=primarypurple}
+
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric,arrows,positioning,shadows,decorations.pathmorphing,backgrounds,calc}
+\usepackage{fontawesome}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{multicol}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\usepackage{colortbl}
+\usepackage{eso-pic}
+\graphicspath{{../assets/images/}}
+
+\newtcolorbox{advantagebox}{colback=successgreen!10,colframe=successgreen,boxrule=1pt,arc=3pt,left=5pt,right=5pt,top=5pt,bottom=5pt}
+\newtcolorbox{disadvantagebox}{colback=dangerred!10,colframe=dangerred,boxrule=1pt,arc=3pt,left=5pt,right=5pt,top=5pt,bottom=5pt}
+\newtcolorbox{infobox}{colback=primarypurple!10,colframe=primarypurple,boxrule=1pt,arc=3pt,left=5pt,right=5pt,top=5pt,bottom=5pt}
+\newtcolorbox{warningbox}{colback=warningorange!10,colframe=warningorange,boxrule=1pt,arc=3pt,left=5pt,right=5pt,top=5pt,bottom=5pt}
+\newtcolorbox{keybox}{colback=premiumgold!15,colframe=premiumgold!80!black,boxrule=1pt,arc=3pt,left=5pt,right=5pt,top=5pt,bottom=5pt}
+
+\title[Auto Mobile Java]{CLASE 4 --- Interacciones B\'asicas Mobile}
+\subtitle{\faMobile\ Curso de Automatizaci\'on Mobile con Appium y Java}
+\author[Carlos Gamarra]{Ingeniero de Automatizaci\'on\\{\large \textbf{Carlos Gamarra}}\inst{1}}
+
+\begin{document}
+\shorthandoff{"}
+\date{\faCalendar\ 22 de Agosto del 2026}
+
+\begin{frame}[plain]
+\begin{tikzpicture}[remember picture,overlay]
+\fill[white] (current page.south west) rectangle (current page.north east);
+\fill[primarypurple!92!black]
+(current page.north west) -- ([xshift=10cm]current page.north west) --
+([xshift=5.5cm]current page.south west) -- (current page.south west) -- cycle;
+\fill[premiumgold]
+([xshift=10cm]current page.north west) -- ([xshift=10.5cm]current page.north west) --
+([xshift=6.0cm]current page.south west) -- ([xshift=5.5cm]current page.south west) -- cycle;
+\fill[accentblue!75]
+([xshift=10.5cm]current page.north west) -- ([xshift=11.0cm]current page.north west) --
+([xshift=6.5cm]current page.south west) -- ([xshift=6.0cm]current page.south west) -- cycle;
+\fill[deepgray!12] (current page.south west) rectangle ([yshift=1.0cm]current page.south east);
+\node[text=premiumgold, font=\scriptsize\bfseries\sffamily, anchor=west]
+at ([xshift=0.55cm, yshift=1.8cm]current page.west) {C\ L\ A\ S\ E};
+\node[text=white, font=\fontsize{90}{90}\selectfont\bfseries, anchor=west]
+at ([xshift=0.4cm, yshift=0.0cm]current page.west) {4};
+\draw[premiumgold!70, line width=1.5pt]
+([xshift=0.55cm, yshift=-1.5cm]current page.west) -- ([xshift=4.8cm, yshift=-1.5cm]current page.west);
+\node[text=white!55, font=\tiny\sffamily, anchor=west]
+at ([xshift=0.55cm, yshift=-1.9cm]current page.west) {\faMobile\ AUTOMATIZACI\'ON MOBILE CON APPIUM Y JAVA};
+\node[text=deepgray!50, font=\tiny\bfseries\sffamily, anchor=west]
+at ([xshift=11.8cm, yshift=2.5cm]current page.west) {CURSO DE AUTOMATIZACI\'ON MOBILE --- APPIUM JAVA};
+\node[text=primarypurple!90!black, font=\large\bfseries, anchor=west, text width=7.5cm]
+at ([xshift=11.6cm, yshift=1.4cm]current page.west)
+{Interacciones B\'asicas\\ Tap, Swipe, Scroll\\ Alerts y Permisos};
+\draw[accentblue, line width=2pt]
+([xshift=11.6cm, yshift=0.3cm]current page.west) -- ([xshift=16.0cm, yshift=0.3cm]current page.west);
+\node[text=deepgray, font=\small, anchor=west]
+at ([xshift=11.6cm, yshift=-0.35cm]current page.west) {\faUser\ Carlos Gamarra};
+\node[text=deepgray!70, font=\scriptsize, anchor=west]
+at ([xshift=11.6cm, yshift=-0.95cm]current page.west) {Ingeniero de Automatizaci\'on};
+\node[text=deepgray!60, font=\scriptsize, anchor=west]
+at ([xshift=11.6cm, yshift=-1.5cm]current page.west) {\faCalendar\ 22 de Agosto del 2026};
+\end{tikzpicture}
+\end{frame}
+
+\begin{frame}{Contenido}
+\tableofcontents
+\end{frame}
+
+\AtBeginSection[]{
+\begin{frame}{Contenido}
+\tableofcontents[currentsection, sectionstyle=show/shaded, subsectionstyle=show/show/shaded]
+\end{frame}
+}
+\AtBeginSubsection[]{
+\begin{frame}{Contenido}
+\footnotesize\tableofcontents[currentsection, sectionstyle=show/shaded, subsectionstyle=show/shaded/hide]
+\end{frame}
+}
+
+%% ===========================
+%% SECCIÓN 4.1
+%% ===========================
+\section{\texorpdfstring{\faMobile}{} 4.1 Tap, LongPress y Type}
+\subsection{\texorpdfstring{\faMobile}{} 4.1.1 Interacciones Tactiles}
+
+\begin{frame}{\faMobile\ Tap, LongPress y Type en Appium (I/II)}
+\vspace{-0.4em}
+\begin{infobox}
+\small\textbf{\faInfoCircle\ Interacciones t\'actiles:} Las acciones de toque son el coraz\'on de la automatizaci\'on mobile. Appium expone estas acciones a trav\'es de las Interactions de Serenity o directamente con el \texttt{driver}.
+\end{infobox}
+\begin{columns}
+\column{0.5\textwidth}
+\begin{keybox}
+\footnotesize
+\textbf{Tap simple:}\\[1pt]
+\texttt{actor.attemptsTo(}\\[-1pt]
+\texttt{\ Tap.on(HomeScreen.BTN\_CARRITO))}\\[2pt]
+\textbf{LongPress (W3C Actions):}\\[1pt]
+\texttt{AppiumDriver d =}\\[-1pt]
+\texttt{\ BrowseMobileApp.as(actor).driver();}\\[-1pt]
+\texttt{PointerInput touch =}\\[-1pt]
+\texttt{\ new PointerInput(TOUCH, "p1");}\\[-1pt]
+\texttt{WebElement el = d.findElement(}\\[-1pt]
+\texttt{\ AppiumBy.id("com.app:id/item"));}\\[-1pt]
+\texttt{Sequence lp = new Sequence(touch,1)}\\[-1pt]
+\texttt{\ .addAction(touch.createPointerMove(}\\[-1pt]
+\texttt{\ \ Duration.ZERO,}\\[-1pt]
+\texttt{\ \ PointerInput.Origin.fromElement(el),}\\[-1pt]
+\texttt{\ \ 0, 0))}\\[-1pt]
+\texttt{\ .addAction(touch.createPointerDown(0))}\\[-1pt]
+\texttt{\ .addAction(new Pause(touch,}\\[-1pt]
+\texttt{\ \ Duration.ofMillis(1500)))}\\[-1pt]
+\texttt{\ .addAction(touch.createPointerUp(0));}\\[-1pt]
+\texttt{d.perform(List.of(lp));}
+\end{keybox}
+\column{0.5\textwidth}
+\begin{keybox}
+\footnotesize
+\textbf{Type (limpiar + escribir):}\\[2pt]
+\texttt{actor.attemptsTo(}\\[-1pt]
+\texttt{\ Clear.field(}\\[-1pt]
+\texttt{\ \ BusquedaScreen.INPUT),}\\[-1pt]
+\texttt{\ Enter.theValue("laptop")}\\[-1pt]
+\texttt{\ .into(BusquedaScreen.INPUT)}\\[-1pt]
+\texttt{);}\\[2pt]
+\textbf{Enviar teclado (ENTER/SEARCH):}\\[2pt]
+\texttt{AppiumDriver d =}\\[-1pt]
+\texttt{\ BrowseMobileApp.as(actor).driver();}\\[-1pt]
+\texttt{d.findElement(AppiumBy}\\[-1pt]
+\texttt{\ .accessibilityId("inputBuscar"))}\\[-1pt]
+\texttt{\ .sendKeys(Keys.SEARCH);}\\[2pt]
+\textcolor{warningorange}{\faWarning}\ En iOS usar \texttt{Keys.RETURN};\\ en Android usar \texttt{Keys.SEARCH}\\para la acci\'on de b\'usqueda.
+\end{keybox}
+\end{columns}
+\end{frame}
+
+\subsection{\texorpdfstring{\faMobile}{} 4.1.2 Scroll y ScrollTo en Appium}
+
+\begin{frame}{\faMobile\ Scroll y ScrollTo en Appium (II/II)}
+\vspace{-0.4em}
+\begin{infobox}
+\small\textbf{\faInfoCircle\ Scroll:} Para navegar listas largas, Appium ofrece scroll por coordenadas (W3C Actions) o el m\'etodo \texttt{mobile: scroll} de UiAutomator2 que permite scroll hasta encontrar un elemento.
+\end{infobox}
+\begin{columns}
+\column{0.52\textwidth}
+\begin{keybox}
+\footnotesize
+\textbf{Scroll con UiAutomator2 (Android):}\\[1pt]
+\texttt{AppiumDriver d =}\\[-1pt]
+\texttt{\ BrowseMobileApp.as(actor).driver();}\\[1pt]
+\texttt{d.findElement(AppiumBy}\\[-1pt]
+\texttt{\ .androidUIAutomator(}\\[-1pt]
+\texttt{\ "new UiScrollable("\\}\\[-1pt]
+\texttt{\ + "new UiSelector()"\\}\\[-1pt]
+\texttt{\ + ".scrollable(true))"\\}\\[-1pt]
+\texttt{\ + ".scrollIntoView("\\}\\[-1pt]
+\texttt{\ + "new UiSelector()"\\}\\[-1pt]
+\texttt{\ + ".text('Producto 50'))")));}
+\end{keybox}
+\column{0.48\textwidth}
+\begin{keybox}
+\footnotesize
+\textbf{Task ScrollHastaElemento.java:}\\[1pt]
+\texttt{public class ScrollHastaTexto}\\[-1pt]
+\texttt{\ implements Task \{}\\[-1pt]
+\texttt{\ private String texto;}\\[-1pt]
+\texttt{\ public static ScrollHastaTexto}\\[-1pt]
+\texttt{\ de(String t) \{}\\[-1pt]
+\texttt{\ \ ScrollHastaTexto task =}\\[-1pt]
+\texttt{\ \ \ new ScrollHastaTexto();}\\[-1pt]
+\texttt{\ \ task.texto = t; return task; \}}\\[-1pt]
+\texttt{\ @Override}\\[-1pt]
+\texttt{\ public <T extends Actor>}\\[-1pt]
+\texttt{\ void performAs(T actor) \{}\\[-1pt]
+\texttt{\ \ BrowseMobileApp.as(actor)}\\[-1pt]
+\texttt{\ \ .driver().findElement(}\\[-1pt]
+\texttt{\ \ AppiumBy.androidUIAutomator(}\\[-1pt]
+\texttt{\ \ \ "new UiScrollable(...)"\\}\\[-1pt]
+\texttt{\ \ \ + ".scrollIntoView("\\}\\[-1pt]
+\texttt{\ \ \ + "new UiSelector()"\\}\\[-1pt]
+\texttt{\ \ \ + ".text('" + texto + "'))"));}\\[-1pt]
+\texttt{\ \} \}}
+\end{keybox}
+\end{columns}
+\end{frame}
+
+%% ===========================
+%% SECCIÓN 4.2
+%% ===========================
+\section{\texorpdfstring{\faWarning}{} 4.2 Alerts, Dialogs y Permisos}
+\subsection{\texorpdfstring{\faWarning}{} 4.2.1 Manejo de Popups del Sistema}
+
+\begin{frame}{\faWarning\ Alerts y Dialogs del Sistema Android (I/II)}
+\vspace{-0.4em}
+\begin{infobox}
+\small\textbf{\faInfoCircle\ Popups del sistema:} Los di\'alogos nativos de Android (permisos de c\'amara, ubicaci\'on, notificaciones) son elementos de la capa \texttt{NATIVE\_APP} y se manejan con \texttt{driver.switchTo().alert()} o locators espec\'ificos.
+\end{infobox}
+\begin{columns}
+\column{0.5\textwidth}
+\begin{keybox}
+\footnotesize
+\textbf{Manejar alert nativo de Android:}\\[2pt]
+\texttt{// Aceptar un alert del sistema}\\[-1pt]
+\texttt{try \{}\\[-1pt]
+\texttt{\ Alert alert = driver}\\[-1pt]
+\texttt{\ \ .switchTo().alert();}\\[-1pt]
+\texttt{\ System.out.println(}\\[-1pt]
+\texttt{\ \ "Alert: " + alert.getText());}\\[-1pt]
+\texttt{\ alert.accept();}\\[-1pt]
+\texttt{\} catch (NoAlertPresentException e) \{}\\[-1pt]
+\texttt{\ // No hay alert, continuar}\\[-1pt]
+\texttt{\}}\\[2pt]
+\textbf{Task AceptarAlertSiExiste.java:}\\[1pt]
+\textcolor{accentblue}{\faArrowRight}\ Implementar con try/catch\\[1pt]
+\textcolor{accentblue}{\faArrowRight}\ Si no hay alert, no falla el test
+\end{keybox}
+\column{0.5\textwidth}
+\begin{keybox}
+\footnotesize
+\textbf{Permisos del sistema Android:}\\[2pt]
+\texttt{// Bot\'on "Permitir" en permiso de c\'amara}\\[-1pt]
+\texttt{Target BTN\_ALLOW = Target.the(}\\[-1pt]
+\texttt{\ "boton permitir")}\\[-1pt]
+\texttt{\ .located(AppiumBy.id(}\\[-1pt]
+\texttt{\ "com.android.permissioncontroller}\\[-1pt]
+\texttt{\ :id/permission\_allow\_button"));}\\[2pt]
+\texttt{actor.attemptsTo(}\\[-1pt]
+\texttt{\ Tap.on(BTN\_ALLOW));}\\[2pt]
+\textbf{Conceder permiso sin UI (m\'as robusto):}\\[1pt]
+\texttt{// En AppiumConfig, antes de abrir app:}\\[-1pt]
+\texttt{opts.setCapability(}\\[-1pt]
+\texttt{\ "appium:autoGrantPermissions",}\\[-1pt]
+\texttt{\ true);}
+\end{keybox}
+\end{columns}
+\end{frame}
+
+\subsection{\texorpdfstring{\faWarning}{} 4.2.2 autoGrantPermissions y Toast Messages}
+
+\begin{frame}{\faWarning\ autoGrantPermissions y Toast Messages (II/II)}
+\vspace{-0.4em}
+\begin{infobox}
+\small\textbf{\faInfoCircle\ Buenas pr\'acticas:} La capability \texttt{autoGrantPermissions:true} otorga todos los permisos autom\'aticamente al iniciar la app. Los Toast messages requieren un timeout corto para capturarlos.
+\end{infobox}
+\begin{columns}
+\column{0.5\textwidth}
+\begin{keybox}
+\footnotesize
+\textbf{Capabilities para permisos:}\\[2pt]
+\texttt{opts.setCapability(}\\[-1pt]
+\texttt{\ "appium:autoGrantPermissions",}\\[-1pt]
+\texttt{\ true);}\\[2pt]
+\texttt{\# O con UiAutomator2Options:}\\[-1pt]
+\texttt{opts.setAutoGrantPermissions(true);}\\[2pt]
+\textbf{Verificar permiso otorgado con ADB:}\\[1pt]
+\texttt{adb shell pm list permissions}\\[-1pt]
+\texttt{\ -g -d | grep -i camera}\\[2pt]
+\textcolor{successgreen}{\faCheckCircle}\ \textbf{Recomendaci\'on:} activar en entorno CI; en desarrollo puede convenir manejar el permiso manualmente para simular el flujo real del usuario.
+\end{keybox}
+\column{0.5\textwidth}
+\begin{keybox}
+\footnotesize
+\textbf{Verificar Toast Message:}\\[2pt]
+\texttt{// Toast dura ~2 seg; necesita wait}\\[-1pt]
+\texttt{Target TOAST = Target.the(}\\[-1pt]
+\texttt{\ "toast message")}\\[-1pt]
+\texttt{\ .located(AppiumBy.xpath(}\\[-1pt]
+\texttt{\ "//*[@class=}\\[-1pt]
+\texttt{\ android.widget.Toast]"));}\\[2pt]
+\texttt{actor.should(}\\[-1pt]
+\texttt{\ seeThat(TextoDeElemento}\\[-1pt]
+\texttt{\ .de(TOAST),}\\[-1pt]
+\texttt{\ containsString("\'Exito")));}\\[2pt]
+\textcolor{warningorange}{\faWarning}\ Los Toast solo son capturables\\
+en Android; en iOS no existen\\
+elementos Toast nativos.
+\end{keybox}
+\end{columns}
+\end{frame}
+
+%% ===========================
+%% SECCIÓN 4.3
+%% ===========================
+\section{\texorpdfstring{\faKey}{} 4.3 Waits en Mobile}
+\subsection{\texorpdfstring{\faKey}{} 4.3.1 Esperas Expl\'icitas e Impl\'icitas}
+
+\begin{frame}{\faKey\ Waits en Appium: Expl\'icitas vs Impl\'icitas}
+\vspace{-0.4em}
+\begin{infobox}
+\small\textbf{\faInfoCircle\ Waits:} Las apps mobile tienen tiempos de carga variables. Las esperas expl\'icitas (\texttt{WebDriverWait}) son la mejor pr\'actica; las impl\'icitas pueden enmascarar problemas de rendimiento.
+\end{infobox}
+\begin{columns}
+\column{0.52\textwidth}
+\begin{keybox}
+\footnotesize
+\textbf{Espera expl\'icita (recomendada):}\\[1pt]
+\texttt{AppiumDriver d =}\\[-1pt]
+\texttt{\ BrowseMobileApp.as(actor).driver();}\\[1pt]
+\texttt{WebDriverWait wait =}\\[-1pt]
+\texttt{\ new WebDriverWait(d,}\\[-1pt]
+\texttt{\ \ Duration.ofSeconds(10));}\\[1pt]
+\texttt{WebElement el = wait.until(}\\[-1pt]
+\texttt{\ ExpectedConditions}\\[-1pt]
+\texttt{\ .elementToBeClickable(}\\[-1pt]
+\texttt{\ By.id("com.app:id/btnLogin")));}\\[-1pt]
+\texttt{el.click();}\\[2pt]
+\textbf{Question con espera integrada:}\\[1pt]
+\texttt{actor.should(seeThat(}\\[-1pt]
+\texttt{\ VisibilidadDe.target(HOME.TITULO),}\\[-1pt]
+\texttt{\ is(true)));}
+\end{keybox}
+\column{0.48\textwidth}
+\begin{keybox}
+\footnotesize
+\textbf{Configurar waits en AppiumConfig:}\\[2pt]
+\texttt{// Implicit wait (evitar en lo posible)}\\[-1pt]
+\texttt{driver.manage().timeouts()}\\[-1pt]
+\texttt{\ .implicitlyWait(}\\[-1pt]
+\texttt{\ \ Duration.ofSeconds(5));}\\[2pt]
+\textbf{Serenity timeout global:}\\[1pt]
+\texttt{serenity.conf:}\\[-1pt]
+\texttt{webdriver.timeouts.implicitlywait}\\[-1pt]
+\texttt{\ = 5000}\\[-1pt]
+\texttt{webdriver.wait.for.timeout}\\[-1pt]
+\texttt{\ = 10000}\\[2pt]
+\textcolor{successgreen}{\faCheck}\ Preferir waits expl\'icitos\\por elemento sobre global implicit.\\[1pt]
+\textcolor{dangerred}{\faTimes}\ No mezclar ambos tipos de wait.
+\end{keybox}
+\end{columns}
+\end{frame}
+
+%% ===========================
+%% SECCIÓN 4.4 LECCIONES
+%% ===========================
+%%  ===========================
+%% SECCIÓN 4.4
+%% ===========================
+\section{\texorpdfstring{\faStar}{} 4.4 Resumen de la Clase 4}
+
+\begin{frame}{\faStar\ S\'intesis: Lo Esencial de la Clase 4}
+\begin{columns}
+\column{0.5\textwidth}
+\begin{advantagebox}
+\textbf{\faRocket\ Conceptos Aprendidos}
+\begin{itemize}[label=\textcolor{successgreen}{\faCheck}, leftmargin=*]
+\item Tap, LongPress W3C, Type+Clear y Scroll UiScrollable
+\item Alerts nativos Android: \texttt{switchTo().alert().accept()}
+\item \texttt{autoGrantPermissions}: capability para permisos autom\'aticos
+\item Waits expl\'icitos: \texttt{WebDriverWait} m\'as predecible que implicit wait
+\end{itemize}
+\end{advantagebox}
+\begin{warningbox}
+\textbf{\faExclamationTriangle\ Tareas para Casa}
+\begin{itemize}[label=\textcolor{warningorange}{\faBullseye}, leftmargin=*]
+\item Implementar Tasks Tap, LongPress y ScrollHastaTexto en el proyecto
+\item Probar manejo de permisos con y sin \texttt{autoGrantPermissions}
+\end{itemize}
+\end{warningbox}
+\column{0.5\textwidth}
+\begin{infobox}
+\textbf{\faDownload\ Elementos Clave}
+\begin{itemize}[label=\textcolor{primarypurple}{\faArrowRight}, leftmargin=*]
+\item \texttt{Tap.on(Target)} --- toque en Serenity Screenplay
+\item \texttt{PointerInput} + \texttt{Pause(1500ms)} --- LongPress W3C
+\item \texttt{UiScrollable} con \texttt{AppiumBy.androidUIAutomator}
+\item \texttt{serenity.conf}: \texttt{webdriver.wait.for.timeout} en ms
+\end{itemize}
+\end{infobox}
+\begin{keybox}
+\textbf{\faArrowRight\ Pr\'oxima Clase}
+\begin{itemize}[label=\textcolor{premiumgold!80!black}{\faStar}, leftmargin=*]
+\item \textbf{Clase 5}: T\'ecnicas ISTQB en Mobile Testing
+\item EP, BVA en campos mobile, Scenario Outline y 7 enfoques
+\end{itemize}
+\end{keybox}
+\end{columns}
+\end{frame}
+
+\begin{frame}{\faGraduationCap\ Puntos Clave de la Clase 4}
+\begin{center}
+\begin{tikzpicture}[scale=1.1]
+\draw[fill=accentblue!20, rounded corners=4pt] (0,3.2) rectangle (5.8,5.5);
+\node[font=\scriptsize\bfseries, text=accentblue!80!black] at (2.9,5.25) {\faTag\ Conceptos Fundamentales};
+\node[font=\scriptsize, align=left, text width=5.3cm] at (2.9,4.25) {
+\textbullet\ Tap = click mobile; LongPress = PointerInput+Pause(1500ms)\\
+\textbullet\ Type: \texttt{Clear.field} + \texttt{Enter.theValue} evita texto acumulado\\
+\textbullet\ Scroll Android: \texttt{UiScrollable.scrollIntoView} con text selector\\
+\textbullet\ Un solo tipo de wait por proyecto; preferir expl\'icito en mobile
+};
+\draw[fill=primarypurple!20, rounded corners=4pt] (6.1,3.2) rectangle (11.9,5.5);
+\node[font=\scriptsize\bfseries, text=primarypurple] at (9.0,5.25) {\faTag\ Interacciones y Waits};
+\node[font=\scriptsize, align=left, text width=5.3cm] at (9.0,4.25) {
+\textbullet\ \texttt{Tap.on(LoginScreen.BTN\_LOGIN)}\\
+\textbullet\ \texttt{driver.switchTo().alert().accept()}\\
+\textbullet\ \texttt{autoGrantPermissions: true} en capabilities\\
+\textbullet\ \texttt{WebDriverWait(driver,10).until(EC)}
+};
+\draw[fill=premiumgold!25, rounded corners=4pt] (1.5,1.2) rectangle (10.4,2.9);
+\node[font=\scriptsize\bfseries] at (5.95,2.65) {\faLightbulbO\ Task reutilizable = interacci\'on encapsulada + reporte legible};
+\node[font=\scriptsize, align=center] at (5.95,2.15) {Scroll en Task + Waits expl\'icitos = tests mobile estables y mantenibles};
+\node[font=\scriptsize] at (5.95,1.65) {\faArrowRight\ Clase 5: T\'ecnicas ISTQB --- EP, BVA, Scenario Outline y 7 enfoques};
+\end{tikzpicture}
+\end{center}
+\vspace{0.2cm}
+\begin{center}
+\colorbox{primarypurple!15}{\textbf{\faRocket\ \textexclamdown Interacciones mobile dominadas! Clase 5: t\'ecnicas ISTQB}}
+\end{center}
+\end{frame}
+
+\begin{frame}{\faBookmark\ Lecciones Aprendidas}
+\begin{infobox}
+\textbf{\faStar\ En esta clase aprendimos:}
+\vspace{0.1cm}
+\begin{columns}
+\column{0.5\textwidth}
+\begin{itemize}[label=\textcolor{primarypurple}{\faCheckCircle}, leftmargin=*]
+\item \textbf{Tap:} \texttt{Tap.on(Target)} en Serenity; \texttt{element.click()} directo
+\item \textbf{LongPress:} \texttt{PointerInput} + \texttt{Pause(duration)} de 1500ms
+\item \textbf{Type:} \texttt{Clear.field} + \texttt{Enter.theValue} para limpiar antes
+\item \textbf{Scroll:} \texttt{UiScrollable.scrollIntoView} con \texttt{AppiumBy}
+\item \textbf{Task Scroll:} \texttt{ScrollHastaTexto.de("texto")} reutilizable
+\end{itemize}
+\column{0.5\textwidth}
+\begin{itemize}[label=\textcolor{primarypurple}{\faCheckCircle}, leftmargin=*]
+\item \textbf{Alert nativo:} \texttt{switchTo().alert().accept()} en try/catch
+\item \textbf{autoGrantPermissions:} capability que otorga permisos al inicio
+\item \textbf{Toast:} xpath \texttt{android.widget.Toast}; solo en Android
+\item \textbf{Waits expl\'icitos:} \texttt{WebDriverWait} por elemento
+\item \textbf{serenity.conf:} \texttt{webdriver.wait.for.timeout} en milisegundos
+\end{itemize}
+\end{columns}
+\end{infobox}
+\end{frame}
+
+\begin{frame}[plain]
+\begin{tikzpicture}[remember picture,overlay]
+\fill[deepgray!95!black] (current page.south west) rectangle (current page.north east);
+\fill[premiumgold] (current page.north west) rectangle ([yshift=-0.45cm]current page.north east);
+\fill[primarypurple!80] (current page.south west) rectangle ([yshift=0.45cm]current page.south east);
+\draw[white!25, line width=1pt, rounded corners=8pt]
+([xshift=1.5cm, yshift=1.2cm]current page.south west)
+rectangle ([xshift=-1.5cm, yshift=-1.2cm]current page.north east);
+\node[text=premiumgold, font=\fontsize{40}{40}\selectfont]
+at ([yshift=1.5cm]current page.center) {\faMobile};
+\draw[premiumgold, line width=1.5pt]
+([xshift=-3.5cm, yshift=0.55cm]current page.center) -- ([xshift=3.5cm, yshift=0.55cm]current page.center);
+\node[text=white, font=\Large\bfseries, anchor=center]
+at ([yshift=0.0cm]current page.center) {!`Hasta la Pr\'oxima Clase!};
+\node[text=white, font=\normalsize\bfseries, anchor=center]
+at ([yshift=-0.65cm]current page.center) {Clase 4 --- Interacciones B\'asicas Mobile};
+\node[text=white!60, font=\small, anchor=center]
+at ([yshift=-1.3cm]current page.center) {Automatizaci\'on Mobile con Appium y Java};
+\node[text=premiumgold!80, font=\footnotesize, anchor=center]
+at ([yshift=-1.9cm]current page.center) {Ingeniero de Automatizaci\'on --- Carlos Gamarra};
+\draw[premiumgold, line width=1.5pt]
+([xshift=-3.5cm, yshift=-2.35cm]current page.center) -- ([xshift=3.5cm, yshift=-2.35cm]current page.center);
+\node[text=primarypurple!60, font=\scriptsize, anchor=center]
+at ([yshift=-2.75cm]current page.center) {\faStar\ !`Nos vemos en la Clase 5! \faStar};
+\end{tikzpicture}
+\end{frame}
+
+\end{document}

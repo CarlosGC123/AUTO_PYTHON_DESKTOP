@@ -1,0 +1,13 @@
+\babel@toc {spanish}{}\relax 
+\beamer@sectionintoc {1}{{{\FAone \symbol {35}}} 4.1 Modelo de Capas ISTQB CTAL-TAE v2.0}{3}{0}{1}
+\beamer@subsectionintoc {1}{1}{{{\FAone \symbol {35}}} 4.1.1 Las Tres Capas del Framework}{4}{0}{1}
+\beamer@sectionintoc {2}{{{\FAtwo \symbol {112}}} 4.2 Capa Guiones de Prueba}{7}{0}{2}
+\beamer@subsectionintoc {2}{1}{{{\FAtwo \symbol {112}}} 4.2.1 features/ y behave.ini}{8}{0}{2}
+\beamer@subsectionintoc {2}{2}{{{\FAtwo \symbol {47}}} 4.2.2 steps/ --- Step Definitions}{11}{0}{2}
+\beamer@sectionintoc {3}{{{\FAthree \symbol {114}}} 4.3 Capa Librer\'ias Base}{13}{0}{3}
+\beamer@subsectionintoc {3}{1}{{{\FAthree \symbol {114}}} 4.3.1 hooks/ y util/}{14}{0}{3}
+\beamer@subsectionintoc {3}{2}{{{\FAtwo \symbol {50}}} 4.3.2 config/ y requirements.txt}{17}{0}{3}
+\beamer@sectionintoc {4}{{{\FAone \symbol {31}}} 4.4 Capa L\'ogica de Negocio}{19}{0}{4}
+\beamer@subsectionintoc {4}{1}{{{\FAone \symbol {31}}} 4.4.1 page/ y tasks/ --- Targets y Acciones Generales}{20}{0}{4}
+\beamer@subsectionintoc {4}{2}{{{\FAone \symbol {155}}} 4.4.2 interaction/ y question/ --- Acciones At\'omicas y Verificaciones}{23}{0}{4}
+\beamer@sectionintoc {5}{{{\FAthree \symbol {20}}} Resumen de la Clase 4}{27}{0}{5}
